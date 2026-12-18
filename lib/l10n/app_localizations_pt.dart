@@ -1738,4 +1738,22 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get deleteForeverCheckHint =>
       'Não foram eliminados automaticamente (pasta partilhada, fora da sua pasta pessoal ou elemento não gerido pelo Yalın). Pode eliminá-los manualmente se já não precisar deles.';
+
+  @override
+  String get deleteForeverCleanButton => 'Eliminar restos';
+
+  @override
+  String get deleteForeverCleanTitle => 'Eliminar restos?';
+
+  @override
+  String deleteForeverCleanBody(int count) {
+    return '$count item(ns) restante(s) serão apagados definitivamente. Esta ação é irreversível.';
+  }
+
+  @override
+  String get deleteForeverCleanDone => 'Os restos eliminados foram apagados.';
+
+  @override
+  String get deleteForeverCheckSafeHint =>
+      'Apenas os restos que podem ser eliminados sem risco podem ser apagados com o botão abaixo; elimina os outros manualmente se já não precisares deles.';
 }

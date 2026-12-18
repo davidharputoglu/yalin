@@ -927,5 +927,17 @@
   "deleteForeverKindLauncher": "Raccourci .desktop",
   "deleteForeverCheckTitle": "Contrôle après suppression",
   "deleteForeverCheckBody": "Ces fichiers ou préfixes liés à l'entrée sont encore présents :",
-  "deleteForeverCheckHint": "Ils n'ont pas été supprimés automatiquement (dossier partagé, hors du dossier personnel ou élément non géré par Yalın). Tu peux les supprimer manuellement si tu n'en as plus besoin."
+  "deleteForeverCheckHint": "Ils n'ont pas été supprimés automatiquement (dossier partagé, hors du dossier personnel ou élément non géré par Yalın). Tu peux les supprimer manuellement si tu n'en as plus besoin.",
+  "deleteForeverCleanButton": "Supprimer les restes",
+  "deleteForeverCleanTitle": "Supprimer les restes ?",
+  "deleteForeverCleanBody": "{count} élément(s) restant(s) seront effacés définitivement. Cette action est irréversible.",
+  "@deleteForeverCleanBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteForeverCleanDone": "Les restes supprimés ont été effacés.",
+  "deleteForeverCheckSafeHint": "Seuls les restes supprimables sans risque peuvent être effacés avec le bouton ci-dessous ; les autres sont à supprimer manuellement si tu n'en as plus besoin."
 }

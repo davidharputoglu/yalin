@@ -1731,4 +1731,22 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get deleteForeverCheckHint =>
       'Otomatik olarak silinmediler (paylaşılan klasör, kişisel klasörün dışında veya Yalın tarafından yönetilmeyen öğe). Artık ihtiyacın yoksa bunları elle silebilirsin.';
+
+  @override
+  String get deleteForeverCleanButton => 'Kalanları sil';
+
+  @override
+  String get deleteForeverCleanTitle => 'Kalanlar silinsin mi?';
+
+  @override
+  String deleteForeverCleanBody(int count) {
+    return '$count kalan öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.';
+  }
+
+  @override
+  String get deleteForeverCleanDone => 'Silinen kalanlar temizlendi.';
+
+  @override
+  String get deleteForeverCheckSafeHint =>
+      'Yalnızca risksiz olarak silinebilen kalanlar aşağıdaki düğmeyle silinebilir; diğerlerini artık ihtiyacın yoksa elle sil.';
 }

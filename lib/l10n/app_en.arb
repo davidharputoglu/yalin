@@ -864,5 +864,10 @@
   "deleteForeverKindLauncher": "Desktop shortcut (.desktop)",
   "deleteForeverCheckTitle": "Post-deletion check",
   "deleteForeverCheckBody": "These files or prefixes linked to the entry are still present:",
-  "deleteForeverCheckHint": "They were not deleted automatically (shared folder, outside your home folder or item not managed by Yalın). You can delete them manually if you no longer need them."
+  "deleteForeverCheckHint": "They were not deleted automatically (shared folder, outside your home folder or item not managed by Yalın). You can delete them manually if you no longer need them.",
+  "deleteForeverCleanButton": "Delete leftovers",
+  "deleteForeverCleanTitle": "Delete leftovers?",
+  "deleteForeverCleanBody": "{count} remaining item(s) will be erased permanently. This action is irreversible.",
+  "deleteForeverCleanDone": "The deleted leftovers have been erased.",
+  "deleteForeverCheckSafeHint": "Only leftovers that can be deleted safely can be erased with the button below; delete the others manually if you no longer need them."
 }

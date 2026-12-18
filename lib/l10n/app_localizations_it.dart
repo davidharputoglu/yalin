@@ -1743,4 +1743,23 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get deleteForeverCheckHint =>
       'Non sono stati eliminati automaticamente (cartella condivisa, fuori dalla cartella personale o elemento non gestito da Yalın). Puoi eliminarli manualmente se non ti servono più.';
+
+  @override
+  String get deleteForeverCleanButton => 'Elimina resti';
+
+  @override
+  String get deleteForeverCleanTitle => 'Eliminare i resti?';
+
+  @override
+  String deleteForeverCleanBody(int count) {
+    return '$count elemento/i rimanente/i verrà/verranno cancellato/i definitivamente. Questa azione è irreversibile.';
+  }
+
+  @override
+  String get deleteForeverCleanDone =>
+      'I resti eliminati sono stati cancellati.';
+
+  @override
+  String get deleteForeverCheckSafeHint =>
+      'Solo i resti eliminabili senza rischio possono essere cancellati con il pulsante qui sotto; elimina gli altri manualmente se non ti servono più.';
 }

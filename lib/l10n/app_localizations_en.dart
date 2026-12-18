@@ -1730,4 +1730,23 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deleteForeverCheckHint =>
       'They were not deleted automatically (shared folder, outside your home folder or item not managed by Yalın). You can delete them manually if you no longer need them.';
+
+  @override
+  String get deleteForeverCleanButton => 'Delete leftovers';
+
+  @override
+  String get deleteForeverCleanTitle => 'Delete leftovers?';
+
+  @override
+  String deleteForeverCleanBody(int count) {
+    return '$count remaining item(s) will be erased permanently. This action is irreversible.';
+  }
+
+  @override
+  String get deleteForeverCleanDone =>
+      'The deleted leftovers have been erased.';
+
+  @override
+  String get deleteForeverCheckSafeHint =>
+      'Only leftovers that can be deleted safely can be erased with the button below; delete the others manually if you no longer need them.';
 }

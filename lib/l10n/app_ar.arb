@@ -864,5 +864,10 @@
   "deleteForeverKindLauncher": "اختصار .desktop",
   "deleteForeverCheckTitle": "فحص بعد الحذف",
   "deleteForeverCheckBody": "لا تزال هذه الملفات أو البادئات المرتبطة بالمدخل موجودة:",
-  "deleteForeverCheckHint": "لم يتم حذفها تلقائيًا (مجلد مشترك، خارج مجلدك الشخصي، أو عنصر غير مُدار بواسطة Yalın). يمكنك حذفها يدويًا إذا لم تعد بحاجة إليها."
+  "deleteForeverCheckHint": "لم يتم حذفها تلقائيًا (مجلد مشترك، خارج مجلدك الشخصي، أو عنصر غير مُدار بواسطة Yalın). يمكنك حذفها يدويًا إذا لم تعد بحاجة إليها.",
+  "deleteForeverCleanButton": "حذف البقايا",
+  "deleteForeverCleanTitle": "هل تريد حذف البقايا؟",
+  "deleteForeverCleanBody": "سيتم حذف {count} عنصرًا متبقيًا نهائيًا. هذا الإجراء لا يمكن التراجع عنه.",
+  "deleteForeverCleanDone": "تم مسح البقايا المحذوفة.",
+  "deleteForeverCheckSafeHint": "يمكن مسح البقايا التي يمكن حذفها دون خطر فقط باستخدام الزر أدناه؛ احذف البقية يدويًا إذا لم تعد بحاجة إليها."
 }

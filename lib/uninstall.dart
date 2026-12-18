@@ -444,6 +444,18 @@ class UninstallHelper {
     return failed;
   }
 
+  /// Vrai si [target] peut être supprimé sans risque après le contrôle
+  /// post-suppression : dans le dossier personnel, hors dossiers partagés,
+  /// et pour un préfixe Wine uniquement s'il est dédié à Yalın.
+  static bool canDeleteSafely(DeleteTarget target, {String? homeDir}) {
+    final home = homeDir ?? Platform.environment['HOME'] ?? '';
+    if (home.isEmpty) return false;
+    final n = p.normalize(target.path);
+    if (!isSafeTarget(n, home)) return false;
+    if (target.kind == 'prefix') return _isAllowedPrefix(n, home);
+    return true;
+  }
+
   /// Contrôle après suppression : recherche les fichiers, dossiers ou
   /// préfixes encore présents et liés à [entry] (cible du plan non
   /// supprimée, préfixe partagé/hors Yalın, dossier externe, raccourci
@@ -587,6 +599,43 @@ String _deleteKindLabel(AppLocalizations l, String kind) {
   };
 }
 
+Future<void> _showDeleteFailureDialog(
+  BuildContext context,
+  List<String> failed,
+) async {
+  await showDialog<void>(
+    context: context,
+    builder: (dialogContext) {
+      final l = AppLocalizations.of(dialogContext)!;
+      return AlertDialog(
+        backgroundColor: YalinColors.container,
+        scrollable: true,
+        title: Text(
+          l.deleteForeverFailedTitle,
+          style: TextStyle(color: YalinColors.textPrimary),
+        ),
+        content: Text(
+          l.deleteForeverFailedBody(failed.join('\n')),
+          style: TextStyle(
+            color: YalinColors.textSecondary,
+            fontSize: 12.5,
+            height: 1.4,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(
+              'OK',
+              style: TextStyle(color: YalinColors.turquoise),
+            ),
+          ),
+        ],
+      );
+    },
+  );
+}
+
 /// Confirme puis supprime définitivement [entries] : retire les entrées de
 /// la bibliothèque, efface leurs bannières, les dossiers de jeu et les
 /// préfixes Wine associés. Retourne true si les entrées ont été supprimées.
@@ -716,37 +765,7 @@ Future<bool> confirmPermanentDeleteEntries(
   }
   if (failed.isNotEmpty) {
     if (context.mounted) {
-      await showDialog<void>(
-        context: context,
-        builder: (dialogContext) {
-          final l = AppLocalizations.of(dialogContext)!;
-          return AlertDialog(
-            backgroundColor: YalinColors.container,
-            scrollable: true,
-            title: Text(
-              l.deleteForeverFailedTitle,
-              style: TextStyle(color: YalinColors.textPrimary),
-            ),
-            content: Text(
-              l.deleteForeverFailedBody(failed.join('\n')),
-              style: TextStyle(
-                color: YalinColors.textSecondary,
-                fontSize: 12.5,
-                height: 1.4,
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(dialogContext).pop(),
-                child: Text(
-                  'OK',
-                  style: TextStyle(color: YalinColors.turquoise),
-                ),
-              ),
-            ],
-          );
-        },
-      );
+      await _showDeleteFailureDialog(context, failed);
     }
     return false;
   }
@@ -764,19 +783,29 @@ Future<bool> confirmPermanentDeleteEntries(
   );
 
   // Contrôle après suppression : signale tout fichier, dossier ou préfixe
-  // encore présent et lié à l'entrée.
-  final remainingMap = <String, DeleteTarget>{};
-  for (var i = 0; i < entries.length; i++) {
-    final remaining =
-        await UninstallHelper.findRemaining(entries[i], plans[i]);
-    for (final t in remaining) {
-      remainingMap.putIfAbsent(t.path, () => t);
+  // encore présent et lié à l'entrée, et propose d'effacer ceux qui peuvent
+  // l'être sans risque après confirmation.
+  Future<List<DeleteTarget>> collectRemaining() async {
+    final remainingMap = <String, DeleteTarget>{};
+    for (var i = 0; i < entries.length; i++) {
+      final remaining =
+          await UninstallHelper.findRemaining(entries[i], plans[i]);
+      for (final t in remaining) {
+        remainingMap.putIfAbsent(t.path, () => t);
+      }
     }
-  }
-  if (remainingMap.isNotEmpty && context.mounted) {
-    final remaining = remainingMap.values.toList()
+    return remainingMap.values.toList()
       ..sort((a, b) => a.path.compareTo(b.path));
-    await showDialog<void>(
+  }
+
+  var remaining = await collectRemaining();
+  var cleanedAny = false;
+  while (remaining.isNotEmpty) {
+    if (!context.mounted) break;
+    final deletable = remaining
+        .where((t) => UninstallHelper.canDeleteSafely(t))
+        .toList();
+    final action = await showDialog<String>(
       context: context,
       builder: (dialogContext) {
         final l = AppLocalizations.of(dialogContext)!;
@@ -839,7 +868,9 @@ Future<bool> confirmPermanentDeleteEntries(
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  l.deleteForeverCheckHint,
+                  deletable.isNotEmpty
+                      ? l.deleteForeverCheckSafeHint
+                      : l.deleteForeverCheckHint,
                   style: TextStyle(
                     color: YalinColors.textSecondary,
                     fontSize: 11.5,
@@ -848,6 +879,131 @@ Future<bool> confirmPermanentDeleteEntries(
                 ),
               ],
             ),
+          ),
+          actions: [
+            if (deletable.isNotEmpty)
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop('clean'),
+                child: Text(
+                  l.deleteForeverCleanButton,
+                  style: TextStyle(color: YalinColors.danger),
+                ),
+              ),
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop('close'),
+              child: Text(
+                'OK',
+                style: TextStyle(color: YalinColors.turquoise),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+    if (action != 'clean' || !context.mounted) break;
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        final l = AppLocalizations.of(dialogContext)!;
+        return AlertDialog(
+          backgroundColor: YalinColors.container,
+          scrollable: true,
+          title: Text(
+            l.deleteForeverCleanTitle,
+            style: TextStyle(color: YalinColors.textPrimary),
+          ),
+          content: SizedBox(
+            width: 500,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l.deleteForeverCleanBody(deletable.length),
+                  style: TextStyle(
+                    color: YalinColors.textSecondary,
+                    fontSize: 13,
+                    height: 1.5,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxHeight: 210),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        for (final t in deletable)
+                          ListTile(
+                            dense: true,
+                            contentPadding: EdgeInsets.zero,
+                            minLeadingWidth: 22,
+                            leading: Icon(
+                              _deleteKindIcon(t.kind),
+                              size: 18,
+                              color: YalinColors.danger,
+                            ),
+                            title: Text(
+                              t.path,
+                              style: TextStyle(
+                                color: YalinColors.textPrimary,
+                                fontSize: 11.5,
+                                fontFamily: 'monospace',
+                              ),
+                            ),
+                            subtitle: Text(
+                              _deleteKindLabel(l, t.kind),
+                              style: TextStyle(
+                                color: YalinColors.textSecondary,
+                                fontSize: 10.5,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: Text(l.cancel),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: Text(
+                l.deleteForeverCleanButton,
+                style: TextStyle(color: YalinColors.danger),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+    if (confirmed != true) continue;
+    if (!context.mounted) break;
+
+    final cleanFailed = await UninstallHelper.execute(
+      DeletePlan(targets: deletable),
+    );
+    if (cleanFailed.isNotEmpty && context.mounted) {
+      await _showDeleteFailureDialog(context, cleanFailed);
+    }
+    if (cleanFailed.isEmpty) cleanedAny = true;
+    remaining = await collectRemaining();
+  }
+  if (cleanedAny && remaining.isEmpty && context.mounted) {
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        final l = AppLocalizations.of(dialogContext)!;
+        return AlertDialog(
+          backgroundColor: YalinColors.container,
+          content: Text(
+            l.deleteForeverCleanDone,
+            style: TextStyle(color: YalinColors.textPrimary, fontSize: 13),
           ),
           actions: [
             TextButton(

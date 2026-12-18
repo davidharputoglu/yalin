@@ -1721,4 +1721,22 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get deleteForeverCheckHint =>
       'لم يتم حذفها تلقائيًا (مجلد مشترك، خارج مجلدك الشخصي، أو عنصر غير مُدار بواسطة Yalın). يمكنك حذفها يدويًا إذا لم تعد بحاجة إليها.';
+
+  @override
+  String get deleteForeverCleanButton => 'حذف البقايا';
+
+  @override
+  String get deleteForeverCleanTitle => 'هل تريد حذف البقايا؟';
+
+  @override
+  String deleteForeverCleanBody(int count) {
+    return 'سيتم حذف $count عنصرًا متبقيًا نهائيًا. هذا الإجراء لا يمكن التراجع عنه.';
+  }
+
+  @override
+  String get deleteForeverCleanDone => 'تم مسح البقايا المحذوفة.';
+
+  @override
+  String get deleteForeverCheckSafeHint =>
+      'يمكن مسح البقايا التي يمكن حذفها دون خطر فقط باستخدام الزر أدناه؛ احذف البقية يدويًا إذا لم تعد بحاجة إليها.';
 }

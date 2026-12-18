@@ -864,5 +864,10 @@
   "deleteForeverKindLauncher": "Scorciatoia .desktop",
   "deleteForeverCheckTitle": "Controllo dopo l'eliminazione",
   "deleteForeverCheckBody": "Questi file o prefissi collegati alla voce sono ancora presenti:",
-  "deleteForeverCheckHint": "Non sono stati eliminati automaticamente (cartella condivisa, fuori dalla cartella personale o elemento non gestito da Yalın). Puoi eliminarli manualmente se non ti servono più."
+  "deleteForeverCheckHint": "Non sono stati eliminati automaticamente (cartella condivisa, fuori dalla cartella personale o elemento non gestito da Yalın). Puoi eliminarli manualmente se non ti servono più.",
+  "deleteForeverCleanButton": "Elimina resti",
+  "deleteForeverCleanTitle": "Eliminare i resti?",
+  "deleteForeverCleanBody": "{count} elemento/i rimanente/i verrà/verranno cancellato/i definitivamente. Questa azione è irreversibile.",
+  "deleteForeverCleanDone": "I resti eliminati sono stati cancellati.",
+  "deleteForeverCheckSafeHint": "Solo i resti eliminabili senza rischio possono essere cancellati con il pulsante qui sotto; elimina gli altri manualmente se non ti servono più."
 }

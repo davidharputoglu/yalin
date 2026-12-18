@@ -1744,4 +1744,22 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get deleteForeverCheckHint =>
       'Ils n\'ont pas été supprimés automatiquement (dossier partagé, hors du dossier personnel ou élément non géré par Yalın). Tu peux les supprimer manuellement si tu n\'en as plus besoin.';
+
+  @override
+  String get deleteForeverCleanButton => 'Supprimer les restes';
+
+  @override
+  String get deleteForeverCleanTitle => 'Supprimer les restes ?';
+
+  @override
+  String deleteForeverCleanBody(int count) {
+    return '$count élément(s) restant(s) seront effacés définitivement. Cette action est irréversible.';
+  }
+
+  @override
+  String get deleteForeverCleanDone => 'Les restes supprimés ont été effacés.';
+
+  @override
+  String get deleteForeverCheckSafeHint =>
+      'Seuls les restes supprimables sans risque peuvent être effacés avec le bouton ci-dessous ; les autres sont à supprimer manuellement si tu n\'en as plus besoin.';
 }

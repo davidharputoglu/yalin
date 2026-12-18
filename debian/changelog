@@ -1,3 +1,10 @@
+yalin (0.1.13-1) unstable; urgency=low
+
+  * Le dialogue « Contrôle après suppression » propose un bouton pour effacer les restes supprimables sans risque, après confirmation.
+  * Les restes protégés ou hors dossier personnel restent signalés pour suppression manuelle.
+
+ -- HARPUTOGLU David Yilmaz <kasparof57@gmail.com>  Fri, 18 Dec 2026 00:00:00 +0000
+
 yalin (0.1.12-1) unstable; urgency=low
 
   * La suppression définitive efface aussi le raccourci .desktop créé par Yalın (même si l'entrée a été renommée).

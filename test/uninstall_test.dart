@@ -318,6 +318,92 @@ void main() {
       expect(remaining.first.kind, 'game');
     });
 
+    test('classe les restes supprimables sans risque', () async {
+      final data = p.join(home, '.local', 'share', 'yalin');
+      expect(
+        UninstallHelper.canDeleteSafely(
+          DeleteTarget(path: p.join(home, '.wine'), kind: 'prefix'),
+          homeDir: home,
+        ),
+        false,
+      );
+      expect(
+        UninstallHelper.canDeleteSafely(
+          DeleteTarget(
+            path: p.join(data, 'prefixes', 'wine-9.0'),
+            kind: 'prefix',
+          ),
+          homeDir: home,
+        ),
+        false,
+      );
+      expect(
+        UninstallHelper.canDeleteSafely(
+          DeleteTarget(
+            path: p.join(data, 'prefixes', 'apps', 'MonApp'),
+            kind: 'prefix',
+          ),
+          homeDir: home,
+        ),
+        true,
+      );
+      expect(
+        UninstallHelper.canDeleteSafely(
+          DeleteTarget(
+            path: p.join(data, 'prefixes', 'gog-123'),
+            kind: 'prefix',
+          ),
+          homeDir: home,
+        ),
+        true,
+      );
+      expect(
+        UninstallHelper.canDeleteSafely(
+          DeleteTarget(
+            path: p.join(home, 'Downloads', 'file.exe'),
+            kind: 'file',
+          ),
+          homeDir: home,
+        ),
+        true,
+      );
+      expect(
+        UninstallHelper.canDeleteSafely(
+          const DeleteTarget(path: '/etc/passwd', kind: 'file'),
+          homeDir: home,
+        ),
+        false,
+      );
+
+      // Un dossier parent restant peut être effacé sans risque.
+      final folder = p.join(home, 'Apps', 'MonJeu');
+      final exe = p.join(folder, 'MonJeu.exe');
+      await file(exe);
+      await file(p.join(folder, 'data.pak'));
+      final entry = AppEntry(
+        name: 'MonJeu',
+        exec: "wine '$exe'",
+        path: exe,
+        extension: 'exe',
+        handler: 'wine',
+      );
+      final plan = await UninstallHelper.planFor(entry, homeDir: home);
+      await UninstallHelper.execute(plan, homeDir: home);
+      final remaining =
+          await UninstallHelper.findRemaining(entry, plan, homeDir: home);
+      expect(remaining.length, 1);
+      expect(
+        UninstallHelper.canDeleteSafely(remaining.first, homeDir: home),
+        true,
+      );
+      final failed = await UninstallHelper.execute(
+        DeletePlan(targets: remaining),
+        homeDir: home,
+      );
+      expect(failed, isEmpty);
+      expect(Directory(folder).existsSync(), false);
+    });
+
     test('Steam / Lutris virtuels : aucun fichier local supprimé', () async {
       for (final entry in [
         const AppEntry(

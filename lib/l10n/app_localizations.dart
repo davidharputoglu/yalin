@@ -3152,6 +3152,36 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ils n\'ont pas été supprimés automatiquement (dossier partagé, hors du dossier personnel ou élément non géré par Yalın). Tu peux les supprimer manuellement si tu n\'en as plus besoin.'**
   String get deleteForeverCheckHint;
+
+  /// No description provided for @deleteForeverCleanButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer les restes'**
+  String get deleteForeverCleanButton;
+
+  /// No description provided for @deleteForeverCleanTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer les restes ?'**
+  String get deleteForeverCleanTitle;
+
+  /// No description provided for @deleteForeverCleanBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} élément(s) restant(s) seront effacés définitivement. Cette action est irréversible.'**
+  String deleteForeverCleanBody(int count);
+
+  /// No description provided for @deleteForeverCleanDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les restes supprimés ont été effacés.'**
+  String get deleteForeverCleanDone;
+
+  /// No description provided for @deleteForeverCheckSafeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seuls les restes supprimables sans risque peuvent être effacés avec le bouton ci-dessous ; les autres sont à supprimer manuellement si tu n\'en as plus besoin.'**
+  String get deleteForeverCheckSafeHint;
 }
 
 class _AppLocalizationsDelegate
