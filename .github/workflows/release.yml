@@ -33,8 +33,29 @@ jobs:
           cp packaging/appimage/yalin-*-x86_64.AppImage .
       - name: Construire le paquet .deb
         run: |
-          dpkg-buildpackage -b -us -uc -nc
-          cp ../yalin_*.deb .
+          VER=0.1.0
+          ROOT="$PWD/package-deb/yalin_${VER}-1_amd64"
+          rm -rf package-deb
+          mkdir -p "$ROOT/DEBIAN" "$ROOT/opt/yalin" "$ROOT/usr/bin" \
+            "$ROOT/usr/share/applications" \
+            "$ROOT/usr/share/icons/hicolor/256x256/apps"
+          cp -r build/linux/x64/release/bundle/* "$ROOT/opt/yalin/"
+          ln -sf /opt/yalin/yalin "$ROOT/usr/bin/yalin"
+          cp yalin.desktop "$ROOT/usr/share/applications/yalin.desktop"
+          cp assets/icons/app_icon.png "$ROOT/usr/share/icons/hicolor/256x256/apps/yalin.png"
+          cat > "$ROOT/DEBIAN/control" <<EOF
+          Package: yalin
+          Version: ${VER}-1
+          Section: utils
+          Priority: optional
+          Architecture: amd64
+          Maintainer: HARPUTOGLU David Yilmaz <kasparof57@gmail.com>
+          Depends: libgtk-3-0, libsqlite3-0
+          Description: Fast, minimal Linux application and game launcher (Flutter/GTK)
+           Yalın is a fast, minimal Linux launcher with features close to Lutris
+           and Heroic Games Launcher.
+          EOF
+          dpkg-deb --build --root-owner-group "$ROOT" .
       - name: Construire le paquet .rpm
         run: |
           mkdir -p "$HOME/rpmbuild"/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
