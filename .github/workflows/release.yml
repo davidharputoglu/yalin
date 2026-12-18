@@ -57,20 +57,36 @@ jobs:
           EOF
           dpkg-deb --build --root-owner-group "$ROOT" .
       - name: Construire le paquet .rpm
+        id: rpm
+        continue-on-error: true
         run: |
           mkdir -p "$HOME/rpmbuild"/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
           tar -czf "$HOME/rpmbuild/SOURCES/yalin-0.1.0.tar.gz" \
             --exclude=.git --exclude='*.AppImage' --exclude=appimagetool \
             --transform 's,^\.,yalin-0.1.0,' .
-          rpmbuild -bb --nodeps --define "_topdir $HOME/rpmbuild" yalin.spec
+          set +e
+          OUT=$(rpmbuild -bb --nodeps --define "_topdir $HOME/rpmbuild" \
+            --define '_rpmformat 4' yalin.spec 2>&1)
+          RC=$?
+          if [ $RC -ne 0 ]; then
+            echo "$OUT" | tail -30
+            MSG=$(echo "$OUT" | tail -6 | tr '\n' '|' | tr -d '\r')
+            echo "::error title=rpmbuild::$MSG"
+            exit $RC
+          fi
           cp "$HOME/rpmbuild/RPMS/x86_64/"*.rpm .
       - name: Lister les fichiers à publier
-        run: ls -lh yalin-linux-x64.tar.gz yalin-*.AppImage yalin_*.deb yalin-*.rpm
+        id: files
+        run: |
+          FILES="yalin-linux-x64.tar.gz"
+          for f in yalin-*.AppImage yalin_*.deb yalin-*.rpm; do
+            if [ -f "$f" ]; then FILES="$FILES"$'\n'"$f"; fi
+          done
+          echo "list<<EOF" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "$FILES" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "$FILES"
       - name: Publier la release GitHub
         uses: softprops/action-gh-release@v2
         with:
-          files: |
-            yalin-linux-x64.tar.gz
-            yalin-*.AppImage
-            yalin_*.deb
-            yalin-*.rpm
+          files: ${{ steps.files.outputs.list }}
