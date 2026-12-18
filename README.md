@@ -1,9 +1,11 @@
 # Yalın
 
-Lanceur d'applications Linux rapide et épuré, inspiré de Rofi / Albert /
-Spotlight. Indexation SQLite, recherche instantanée, et prise en charge des
-fichiers `.swf` (Ruffle), `.appimage`, `.exe` (Wine, CrossOver, WineZGUI),
-`.sh` et des jeux (Lutris, ScummVM, MS-DOS).
+Lanceur pour Linux rapide et épuré, avec des fonctions proches de Lutris et
+Heroic Games Launcher : recherche instantanée des applications (indexation
+SQLite), bibliothèque de jeux et de programmes, installation de programmes
+Windows avec Wine (préfixe dédié par programme, plusieurs versions de Wine),
+et prise en charge des fichiers `.swf` (Ruffle), `.appimage`, `.exe` (Wine,
+CrossOver, WineZGUI), `.sh` et des jeux (Lutris, ScummVM, MS-DOS).
 
 Interface disponible en français, anglais, italien, portugais, espagnol,
 turc et arabe.
