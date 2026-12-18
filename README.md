@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <a href="#english"><img src="assets/flags/gb.png" alt="" width="18"> English</a> ·
-  <a href="#francais"><img src="assets/flags/fr.png" alt="" width="18"> Français</a> ·
-  <a href="#turkce"><img src="assets/flags/tr.png" alt="" width="18"> Türkçe</a>
+  <a href="#-english"><img src="assets/flags/gb.png" alt="" width="18"> English</a> ·
+  <a href="#-français"><img src="assets/flags/fr.png" alt="" width="18"> Français</a> ·
+  <a href="#-türkçe"><img src="assets/flags/tr.png" alt="" width="18"> Türkçe</a>
 </p>
 
 ---
