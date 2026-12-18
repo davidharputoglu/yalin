@@ -39,7 +39,7 @@ const double kWindowHeight = 480;
 
 // À garder synchronisé manuellement avec la version dans pubspec.yaml
 // et yalin.spec à chaque bump de version.
-const String kYalinVersion = '0.1.2';
+const String kYalinVersion = '0.1.3';
 const String kYalinGithubRepo = 'davidharputoglu/yalin';
 
 // ---------------------------------------------------------------------------
@@ -4096,6 +4096,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
     if (path == null || extension == null || !fileBased.contains(extension)) {
       return null;
     }
+    if (extension == 'sh') return ShellLaunch.ensureWorkDir(path);
     return p.dirname(path);
   }
 
@@ -5014,7 +5015,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
       target,
       options,
       terminal,
-      workDir: p.dirname(path),
+      workDir: ShellLaunch.ensureWorkDir(path),
     );
 
     await _saveAndLaunch(

@@ -105,6 +105,32 @@ class ShellLaunch {
     return options['terminalInDir'] != false;
   }
 
+  /// Dossier de travail dédié à un script .sh, dans les données de Yalın :
+  /// ~/.local/share/yalin/scripts/<nom-du-script>/
+  static String scriptsRoot() => p.join(
+        Platform.environment['HOME'] ?? '',
+        '.local',
+        'share',
+        'yalin',
+        'scripts',
+      );
+
+  static String workDirFor(String scriptPath) {
+    final base = p.basenameWithoutExtension(scriptPath).trim();
+    var safe = base.replaceAll(RegExp(r'[^a-zA-Z0-9._-]'), '_');
+    if (safe.isEmpty || safe == '.' || safe == '..') safe = 'script';
+    return p.join(scriptsRoot(), safe);
+  }
+
+  /// Crée le dossier dédié du script s'il n'existe pas et retourne son chemin.
+  static String ensureWorkDir(String scriptPath) {
+    final dir = workDirFor(scriptPath);
+    try {
+      Directory(dir).createSync(recursive: true);
+    } catch (_) {}
+    return dir;
+  }
+
   static String buildExec(
     String script,
     Map<String, Object?> options,

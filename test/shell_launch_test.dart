@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yalin/main.dart';
 
@@ -40,6 +42,15 @@ void main() {
       );
       expect(ShellLaunch.runInDir({'runInDir': true}), isTrue);
       expect(ShellLaunch.runInDir({}), isTrue);
+    });
+
+    test('dossier dédié créé pour chaque script .sh', () {
+      final dir = ShellLaunch.ensureWorkDir('/tmp/Mon Jeu/run.sh');
+      expect(dir, endsWith('/.local/share/yalin/scripts/Mon_Jeu'));
+      expect(Directory(dir).existsSync(), isTrue);
+      try {
+        Directory(dir).deleteSync(recursive: true);
+      } catch (_) {}
     });
   });
 }

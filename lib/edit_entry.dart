@@ -177,7 +177,7 @@ Future<void> applyEntryEdit(AppEntry entry, Map<String, Object?> result) async {
         usesWrapper ? wrapper : path,
         opts,
         terminal,
-        workDir: p.dirname(path),
+        workDir: ShellLaunch.ensureWorkDir(path),
       );
     }
     await AppDatabase.instance.updateEntryExtras(path, exec: rebuilt, options: opts);
