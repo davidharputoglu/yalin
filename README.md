@@ -9,15 +9,14 @@
 </p>
 
 <p align="center">
-  <a href="#english">🇬🇧 English</a> ·
-  <a href="#francais">🇫🇷 Français</a> ·
-  <a href="#turkce">🇹🇷 Türkçe</a>
+  <a href="#english"><img src="assets/flags/gb.png" alt="" width="18"> English</a> ·
+  <a href="#francais"><img src="assets/flags/fr.png" alt="" width="18"> Français</a> ·
+  <a href="#turkce"><img src="assets/flags/tr.png" alt="" width="18"> Türkçe</a>
 </p>
 
 ---
 
-<a id="english" name="english"></a>
-## 🇬🇧 English
+## <img src="assets/flags/gb.png" alt="" width="24"> English
 
 **Yalın** is a fast, minimal Linux launcher with features close to Lutris and Heroic Games Launcher.
 
@@ -31,7 +30,7 @@
 - **GOG.com**: Yalın downloads and updates the official `gogdl` binary by itself in its data folder (no system package, works on all Linux distributions). It signs in to GOG, lists your owned games, downloads and installs them with Wine. GOG offline installers (`.exe` + `.bin`) also work without an account.
 - **Battle.net helper** and per-entry option “Ask for a file at launch”.
 - **Auto-update**: Yalın downloads new versions in the background and starts the new version on the next launch. No password, no system package, all Linux distributions.
-- **7 interface languages**: 🇬🇧 English, 🇫🇷 Français, 🇮🇹 Italiano, 🇵🇹 Português, 🇪🇸 Español, 🇹🇷 Türkçe, 🇸🇦 العربية.
+- **7 interface languages**: <img src="assets/flags/gb.png" alt="" width="16"> English, <img src="assets/flags/fr.png" alt="" width="16"> Français, <img src="assets/flags/it.png" alt="" width="16"> Italiano, <img src="assets/flags/pt.png" alt="" width="16"> Português, <img src="assets/flags/es.png" alt="" width="16"> Español, <img src="assets/flags/tr.png" alt="" width="16"> Türkçe, <img src="assets/flags/sa.png" alt="" width="16"> العربية.
 
 ### Requirements
 
@@ -87,8 +86,7 @@ Developed by **HARPUTOGLU David Yilmaz**, with AI assistance.
 
 ---
 
-<a id="francais" name="francais"></a>
-## 🇫🇷 Français
+## <img src="assets/flags/fr.png" alt="" width="24"> Français
 
 **Yalın** est un lanceur pour Linux rapide et épuré, avec des fonctions proches de Lutris et Heroic Games Launcher.
 
@@ -102,7 +100,7 @@ Developed by **HARPUTOGLU David Yilmaz**, with AI assistance.
 - **GOG.com** : Yalın télécharge et met à jour tout seul le binaire officiel `gogdl` dans son dossier de données (sans paquet système, fonctionne sur toutes les distributions Linux). Il se connecte à GOG, liste tes jeux possédés, les télécharge et les installe avec Wine. Les installateurs hors ligne GOG (`.exe` + `.bin`) fonctionnent aussi sans compte.
 - **Aide Battle.net** et option « Demander un fichier à chaque lancement » par entrée.
 - **Mise à jour automatique** : Yalın télécharge les nouvelles versions en arrière-plan et lance la nouvelle version au démarrage suivant. Sans mot de passe, sans paquet système, sur toutes les distributions Linux.
-- **7 langues d'interface** : 🇬🇧 English, 🇫🇷 Français, 🇮🇹 Italiano, 🇵🇹 Português, 🇪🇸 Español, 🇹🇷 Türkçe, 🇸🇦 العربية.
+- **7 langues d'interface** : <img src="assets/flags/gb.png" alt="" width="16"> English, <img src="assets/flags/fr.png" alt="" width="16"> Français, <img src="assets/flags/it.png" alt="" width="16"> Italiano, <img src="assets/flags/pt.png" alt="" width="16"> Português, <img src="assets/flags/es.png" alt="" width="16"> Español, <img src="assets/flags/tr.png" alt="" width="16"> Türkçe, <img src="assets/flags/sa.png" alt="" width="16"> العربية.
 
 ### Prérequis
 
@@ -158,8 +156,7 @@ Développé par **HARPUTOGLU David Yilmaz**, aidé par l'IA.
 
 ---
 
-<a id="turkce" name="turkce"></a>
-## 🇹🇷 Türkçe
+## <img src="assets/flags/tr.png" alt="" width="24"> Türkçe
 
 **Yalın**, Lutris ve Heroic Games Launcher'a yakın özelliklere sahip, hızlı ve sade bir Linux başlatıcısıdır.
 
@@ -173,7 +170,7 @@ Développé par **HARPUTOGLU David Yilmaz**, aidé par l'IA.
 - **GOG.com**: Yalın, resmî `gogdl` ikilisini kendi veri klasörüne kendisi indirir ve günceller (sistem paketi yok, tüm Linux dağıtımlarında çalışır). GOG'a giriş yapar, sahip olduğun oyunları listeler, Wine ile indirir ve kurar. GOG çevrimdışı kurulum dosyaları (`.exe` + `.bin`) hesap olmadan da çalışır.
 - **Battle.net yardımcısı** ve her giriş için “Başlatırken dosya sor” seçeneği.
 - **Otomatik güncelleme**: Yalın yeni sürümleri arka planda indirir ve bir sonraki açılışta yeni sürümü başlatır. Parola yok, sistem paketi yok, tüm Linux dağıtımları.
-- **7 arayüz dili**: 🇬🇧 English, 🇫🇷 Français, 🇮🇹 Italiano, 🇵🇹 Português, 🇪🇸 Español, 🇹🇷 Türkçe, 🇸🇦 العربية.
+- **7 arayüz dili**: <img src="assets/flags/gb.png" alt="" width="16"> English, <img src="assets/flags/fr.png" alt="" width="16"> Français, <img src="assets/flags/it.png" alt="" width="16"> Italiano, <img src="assets/flags/pt.png" alt="" width="16"> Português, <img src="assets/flags/es.png" alt="" width="16"> Español, <img src="assets/flags/tr.png" alt="" width="16"> Türkçe, <img src="assets/flags/sa.png" alt="" width="16"> العربية.
 
 ### Gereksinimler
 
