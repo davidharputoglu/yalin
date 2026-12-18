@@ -48,11 +48,8 @@ Si le dossier compilé est absent, le script lance
 - RPM : `yalin.spec`
 - DEB : `debian/`
 - AppImage : `packaging/appimage/build-appimage.sh`
-- Flatpak : `packaging/flatpak/com.github.harputoglu.Yalin.yml` (voir
-  `packaging/flatpak/README.md`)
-- Snap : `packaging/snap/snapcraft.yaml`
 
-Pour RPM, DEB, AppImage, Flatpak et Snap, lance d'abord
+Pour RPM, DEB et AppImage, lance d'abord
 `flutter build linux --release`.
 
 ## Réglages
