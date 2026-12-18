@@ -373,5 +373,11 @@
   "launchNoOutput": "(program hiçbir mesaj yazdırmadı)",
   "settingsSectionLaunch": "Programları başlatma",
   "shDefaultsTitle": "Betikler (.sh)",
-  "shDefaultsHint": "Bir betik eklediğinde varsayılan olarak uygulanan ayarlar. Bunları betik betik de seçebilirsin: eklerken veya sonra «Düzenle» ile."
+  "shDefaultsHint": "Bir betik eklediğinde varsayılan olarak uygulanan ayarlar. Bunları betik betik de seçebilirsin: eklerken veya sonra «Düzenle» ile.",
+  "askFileAtLaunch": "Her başlatmada bir dosya sor",
+  "askFileAtLaunchHint": "Yalın bir dosya seçmek için pencere açar, sonra programı bu dosyayı bağımsız değişken olarak başlatır.",
+  "battleNetSection": "Battle.net (isteğe bağlı)",
+  "battleNetHint": "Battle.net tarafından yüklenen bir oyunu doğrudan açmak için kodunu aşağıya ekle (ör. World of Warcraft için WoW, Diablo III için D3). Komut aynı Wine klasörünü korur.",
+  "battleNetGameLabel": "Oyun kodu (ör. WoW, D3)",
+  "battleNetAddArg": "Bağımsız değişkeni başlatmaya ekle"
 }

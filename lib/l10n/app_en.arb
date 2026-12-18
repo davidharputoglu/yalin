@@ -311,5 +311,11 @@
   "launchNoOutput": "(the program printed no message)",
   "settingsSectionLaunch": "Program launching",
   "shDefaultsTitle": "Scripts (.sh)",
-  "shDefaultsHint": "Settings applied by default when you add a script. You can also choose them script by script, when adding or later with “Edit”."
+  "shDefaultsHint": "Settings applied by default when you add a script. You can also choose them script by script, when adding or later with “Edit”.",
+  "askFileAtLaunch": "Ask for a file at every launch",
+  "askFileAtLaunchHint": "Yalın opens a window to choose a file, then starts the program with that file as an argument.",
+  "battleNetSection": "Battle.net (optional)",
+  "battleNetHint": "To open a game installed by Battle.net directly, add its code below (e.g. WoW for World of Warcraft, D3 for Diablo III). The command keeps the same Wine folder.",
+  "battleNetGameLabel": "Game code (e.g. WoW, D3)",
+  "battleNetAddArg": "Add the argument to the launch command"
 }

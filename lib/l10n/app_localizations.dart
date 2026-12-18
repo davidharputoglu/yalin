@@ -1643,6 +1643,30 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Réglages appliqués par défaut quand tu ajoutes un script. Tu peux aussi les choisir script par script, à l\'ajout ou plus tard avec « Modifier ».'**
   String get shDefaultsHint;
+
+  /// In fr, this message translates to:
+  /// **"Demander un fichier à chaque lancement"**
+  String get askFileAtLaunch;
+
+  /// In fr, this message translates to:
+  /// **"Yalın ouvre une fenêtre pour choisir un fichier, puis lance le programme avec ce fichier en argument."**
+  String get askFileAtLaunchHint;
+
+  /// In fr, this message translates to:
+  /// **"Battle.net (optionnel)"**
+  String get battleNetSection;
+
+  /// In fr, this message translates to:
+  /// **"Pour ouvrir directement un jeu installé par Battle.net, ajoute son code ci-dessous (ex. WoW pour World of Warcraft, D3 pour Diablo III). La commande garde le même dossier Wine."**
+  String get battleNetHint;
+
+  /// In fr, this message translates to:
+  /// **"Code du jeu (ex. WoW, D3)"**
+  String get battleNetGameLabel;
+
+  /// In fr, this message translates to:
+  /// **"Ajouter l'argument au lancement"**
+  String get battleNetAddArg;
 }
 
 class _AppLocalizationsDelegate

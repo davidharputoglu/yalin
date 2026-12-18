@@ -885,4 +885,23 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get shDefaultsHint =>
       'Ajustes aplicados por defecto al añadir un script. También puedes elegirlos script por script, al añadir o más tarde con «Editar».';
+
+
+  @override
+  String get askFileAtLaunch => 'Pedir un archivo en cada inicio';
+
+  @override
+  String get askFileAtLaunchHint => 'Yalın abre una ventana para elegir un archivo y luego inicia el programa con ese archivo como argumento.';
+
+  @override
+  String get battleNetSection => 'Battle.net (opcional)';
+
+  @override
+  String get battleNetHint => 'Para abrir directamente un juego instalado por Battle.net, añade su código abajo (p. ej. WoW para World of Warcraft, D3 para Diablo III). El comando mantiene la misma carpeta Wine.';
+
+  @override
+  String get battleNetGameLabel => 'Código del juego (p. ej. WoW, D3)';
+
+  @override
+  String get battleNetAddArg => 'Añadir el argumento al inicio';
 }

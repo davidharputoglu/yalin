@@ -463,5 +463,11 @@
   "launchNoOutput": "(لم يعرض البرنامج أي رسالة)",
   "settingsSectionLaunch": "تشغيل البرامج",
   "shDefaultsTitle": "السكربتات (.sh)",
-  "shDefaultsHint": "إعدادات تُطبَّق افتراضيًا عند إضافة سكربت. يمكنك أيضًا اختيارها لكل سكربت على حدة، عند الإضافة أو لاحقًا عبر «تعديل»."
+  "shDefaultsHint": "إعدادات تُطبَّق افتراضيًا عند إضافة سكربت. يمكنك أيضًا اختيارها لكل سكربت على حدة، عند الإضافة أو لاحقًا عبر «تعديل».",
+  "askFileAtLaunch": "طلب ملف عند كل تشغيل",
+  "askFileAtLaunchHint": "يفتح Yalın نافذة لاختيار ملف، ثم يشغّل البرنامج بهذا الملف كوسيط.",
+  "battleNetSection": "Battle.net (اختياري)",
+  "battleNetHint": "لفتح لعبة ثبّتها Battle.net مباشرة، أضف رمزها أدناه (مثل WoW لـ World of Warcraft و D3 لـ Diablo III). يحتفظ الأمر بمجلد Wine نفسه.",
+  "battleNetGameLabel": "رمز اللعبة (مثل WoW أو D3)",
+  "battleNetAddArg": "إضافة الوسيط إلى أمر التشغيل"
 }

@@ -144,11 +144,16 @@ Future<void> applyEntryEdit(AppEntry entry, Map<String, Object?> result) async {
   // la commande est reconstruite — sauf si l'utilisateur a modifié la
   // commande lui-même dans le même enregistrement.
   final newOptions = result['options'];
+  final askFile = result['askFile'] == true;
+  final prevAskFile = entry.launchOptions['askFile'] == true;
+  var optionsSaved = false;
   if (!execEdited &&
       result['optionsChanged'] == true &&
       newOptions is Map &&
       (entry.extension == 'swf' || entry.extension == 'sh')) {
     final opts = Map<String, Object?>.from(newOptions);
+    opts.remove('askFile');
+    if (askFile) opts['askFile'] = true;
     String? rebuilt;
     if (entry.extension == 'swf') {
       final ruffle = await RuffleLaunch.resolveCommand();
@@ -174,6 +179,18 @@ Future<void> applyEntryEdit(AppEntry entry, Map<String, Object?> result) async {
       );
     }
     await AppDatabase.instance.updateEntryExtras(path, exec: rebuilt, options: opts);
+    optionsSaved = true;
+  }
+  // « Demander un fichier à chaque lancement » : valable pour tous les
+  // types d'éléments.
+  if (!optionsSaved && askFile != prevAskFile) {
+    final opts = Map<String, Object?>.from(entry.launchOptions);
+    if (askFile) {
+      opts['askFile'] = true;
+    } else {
+      opts.remove('askFile');
+    }
+    await AppDatabase.instance.updateEntryExtras(path, options: opts);
   }
 
   // Version de Wine changée : la commande est reconstruite (en gardant
@@ -244,6 +261,8 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
   bool _runnerChanged = false;
   late Map<String, Object?> _options; // Réglages de lancement (terminal, Ruffle)
   bool _optionsChanged = false;
+  bool _askFile = false; // Demander un fichier à chaque lancement
+  final TextEditingController _bnGameController = TextEditingController();
   bool _busy = false;
   String? _message;
   // Copies créées pendant cette session d'édition (pour nettoyer celles
@@ -263,6 +282,7 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
     _runner = e.runner;
     final saved = e.launchOptions;
     _options = (saved.isEmpty && e.extension == 'sh') ? ShellLaunch.guess(e.exec) : saved;
+    _askFile = saved['askFile'] == true;
   }
 
   @override
@@ -270,7 +290,19 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
     _nameController.dispose();
     _subcategoryController.dispose();
     _execController.dispose();
+    _bnGameController.dispose();
     super.dispose();
+  }
+
+  /// Ajoute --exec="launch CODE" à la commande (Battle.net).
+  void _addBattleNetArg() {
+    final code = _bnGameController.text.trim().replaceAll(RegExp(r'["\\]'), '');
+    if (code.isEmpty) return;
+    final arg = '--exec="launch $code"';
+    final current = _execController.text.trimRight();
+    if (current.contains(arg)) return;
+    _execController.text = current.isEmpty ? arg : '$current $arg';
+    setState(() {});
   }
 
   void _cleanup(String? keep) {
@@ -548,6 +580,45 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
                   },
                 ),
               ],
+              const SizedBox(height: 10),
+              SwitchListTile(
+                dense: true,
+                contentPadding: EdgeInsets.zero,
+                activeThumbColor: YalinColors.turquoise,
+                title: Text(
+                  l.askFileAtLaunch,
+                  style: const TextStyle(color: Colors.white, fontSize: 13.5),
+                ),
+                subtitle: Text(l.askFileAtLaunchHint, style: greyStyle),
+                value: _askFile,
+                onChanged: (v) => setState(() => _askFile = v),
+              ),
+              if (isWine) ...[
+                const SizedBox(height: 8),
+                Text(l.battleNetSection, style: sectionStyle),
+                const SizedBox(height: 6),
+                Text(l.battleNetHint, style: greyStyle),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: _bnGameController,
+                        style: const TextStyle(color: Colors.white),
+                        decoration: InputDecoration(
+                          labelText: l.battleNetGameLabel,
+                          labelStyle: const TextStyle(color: YalinColors.textSecondary),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    TextButton(
+                      onPressed: _addBattleNetArg,
+                      child: Text(l.battleNetAddArg, style: linkStyle),
+                    ),
+                  ],
+                ),
+              ],
               const SizedBox(height: 18),
               Text(l.editCommandLabel, style: sectionStyle),
               const SizedBox(height: 6),
@@ -608,6 +679,7 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
               'runnerChanged': _runnerChanged,
               'options': _options,
               'optionsChanged': _optionsChanged,
+              'askFile': _askFile,
             });
           },
           child: Text(l.save, style: const TextStyle(color: YalinColors.turquoise)),

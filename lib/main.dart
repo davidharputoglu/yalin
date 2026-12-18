@@ -3470,8 +3470,16 @@ class _LauncherScreenState extends State<LauncherScreen> {
   Future<void> _launchSelected() async {
     if (_results.isEmpty || _selectedIndex >= _results.length) return;
     final entry = _results[_selectedIndex];
+    var exec = entry.exec;
+    if (entry.launchOptions['askFile'] == true) {
+      // L'utilisateur a demandé un fichier au lancement : on ouvre le
+      // sélecteur et on ajoute le fichier choisi en argument.
+      final picked = await nativePick(context, folder: false);
+      if (picked == null || picked.isEmpty) return;
+      exec = '$exec ${shellQuote(picked)}';
+    }
     await _launchCommand(
-      entry.exec,
+      exec,
       workDir: _workDirFor(entry.extension, entry.path),
       label: entry.name,
     );

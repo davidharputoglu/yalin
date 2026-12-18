@@ -876,4 +876,23 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get shDefaultsHint =>
       'Bir betik eklediğinde varsayılan olarak uygulanan ayarlar. Bunları betik betik de seçebilirsin: eklerken veya sonra «Düzenle» ile.';
+
+
+  @override
+  String get askFileAtLaunch => 'Her başlatmada bir dosya sor';
+
+  @override
+  String get askFileAtLaunchHint => 'Yalın bir dosya seçmek için pencere açar, sonra programı bu dosyayı bağımsız değişken olarak başlatır.';
+
+  @override
+  String get battleNetSection => 'Battle.net (isteğe bağlı)';
+
+  @override
+  String get battleNetHint => 'Battle.net tarafından yüklenen bir oyunu doğrudan açmak için kodunu aşağıya ekle (ör. World of Warcraft için WoW, Diablo III için D3). Komut aynı Wine klasörünü korur.';
+
+  @override
+  String get battleNetGameLabel => 'Oyun kodu (ör. WoW, D3)';
+
+  @override
+  String get battleNetAddArg => 'Bağımsız değişkeni başlatmaya ekle';
 }

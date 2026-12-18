@@ -873,4 +873,23 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get shDefaultsHint =>
       'إعدادات تُطبَّق افتراضيًا عند إضافة سكربت. يمكنك أيضًا اختيارها لكل سكربت على حدة، عند الإضافة أو لاحقًا عبر «تعديل».';
+
+
+  @override
+  String get askFileAtLaunch => 'طلب ملف عند كل تشغيل';
+
+  @override
+  String get askFileAtLaunchHint => 'يفتح Yalın نافذة لاختيار ملف، ثم يشغّل البرنامج بهذا الملف كوسيط.';
+
+  @override
+  String get battleNetSection => 'Battle.net (اختياري)';
+
+  @override
+  String get battleNetHint => 'لفتح لعبة ثبّتها Battle.net مباشرة، أضف رمزها أدناه (مثل WoW لـ World of Warcraft و D3 لـ Diablo III). يحتفظ الأمر بمجلد Wine نفسه.';
+
+  @override
+  String get battleNetGameLabel => 'رمز اللعبة (مثل WoW أو D3)';
+
+  @override
+  String get battleNetAddArg => 'إضافة الوسيط إلى أمر التشغيل';
 }
