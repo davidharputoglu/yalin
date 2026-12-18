@@ -78,5 +78,7 @@ update-desktop-database %{_datadir}/applications &> /dev/null || :
 gtk-update-icon-cache %{_datadir}/icons/hicolor &> /dev/null || :
 
 %changelog
+* Fri Dec 18 2026 HARPUTOGLU David Yilmaz <kasparof57@gmail.com> - 0.1.0-1
+- Version initiale 0.1.0 de Yalın.
 * Sun Sep 06 2026 HARPUTOGLU David Yilmaz <kasparof57@gmail.com> - 0.1.0-1
 - Version initiale (0.1) du packaging RPM pour Yalın, aidé par l'IA.
