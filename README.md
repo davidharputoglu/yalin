@@ -70,6 +70,101 @@ If the compiled bundle is missing, the script runs `flutter build linux --releas
 
 Build with `flutter build linux --release` first.
 
+### Packages by distribution
+
+Yalın needs these packages at runtime:
+
+| Distribution | Runtime packages | Install command |
+| --- | --- | --- |
+| Debian / Ubuntu | `libgtk-3-0` (or `libgtk-3-0t64` on Ubuntu 24.04+), `libsqlite3-0`, `xdg-utils`, `wget`, `unzip` | `sudo apt install libgtk-3-0 libsqlite3-0 xdg-utils wget unzip` |
+| Fedora / RHEL | `gtk3`, `sqlite-libs`, `xdg-utils`, `wget`, `unzip` | `sudo dnf install gtk3 sqlite-libs xdg-utils wget unzip` |
+| Arch / Manjaro | `gtk3`, `sqlite`, `xdg-utils`, `wget`, `unzip` | `sudo pacman -S gtk3 sqlite xdg-utils wget unzip` |
+| openSUSE | `gtk3`, `libsqlite3-0`, `xdg-utils`, `wget`, `unzip` | `sudo zypper install gtk3 libsqlite3-0 xdg-utils wget unzip` |
+| Alpine | `gtk+3.0`, `sqlite-libs`, `xdg-utils`, `wget`, `unzip` | `sudo apk add gtk+3.0 sqlite-libs xdg-utils wget unzip` (see Alpine below) |
+| Solus, Mageia, Void, Gentoo, NixOS | GTK 3, SQLite 3, `xdg-utils`, `wget`, `unzip` with your package manager | see NixOS below |
+
+On other distributions, install packages with the same roles: GTK 3, SQLite 3, `xdg-utils`, `wget` and `unzip`.
+
+To build from source, also install `clang`, `cmake`, `ninja` / `ninja-build`, `pkg-config` / `pkgconf`, and the GTK 3 and SQLite development packages (`libgtk-3-dev libsqlite3-dev` on Debian/Ubuntu, `gtk3-devel sqlite-devel` on Fedora, `gtk3 sqlite` on Arch, `gtk3-devel sqlite3-devel` on openSUSE).
+
+Optional tools are needed only for their feature. Yalın can install them for you from its dialogs:
+
+- Wine: `wine`, `winetricks`
+- ScummVM: `scummvm`
+- MS-DOS: `dosbox` (`dosbox-staging` on Fedora)
+- Lutris: `lutris`
+- WineZGUI (native): `zenity`, `winetricks`, `exiftool` (`libimage-exiftool-perl` on Debian/Ubuntu), `icoutils`, `wget`, `zstd`
+
+### NixOS
+
+Yalın is distributed as a prebuilt glibc binary. NixOS cannot run it directly. Use one of these methods:
+
+**AppImage (recommended).** Run it with `appimage-run`:
+
+```bash
+nix-shell -p appimage-run
+appimage-run ./yalin-<version>-x86_64.AppImage
+```
+
+To open AppImages directly, add to `/etc/nixos/configuration.nix`:
+
+```nix
+programs.appimage.enable = true;
+programs.appimage.binfmt = true;
+```
+
+Then run `sudo nixos-rebuild switch` and start the file with `chmod +x yalin-<version>-x86_64.AppImage && ./yalin-<version>-x86_64.AppImage`.
+
+**Portable archive with nix-ld.** Add to `/etc/nixos/configuration.nix`:
+
+```nix
+environment.systemPackages = with pkgs; [ gtk3 xdg-utils wget unzip ];
+programs.nix-ld.enable = true;
+programs.nix-ld.libraries = with pkgs; [ gtk3 sqlite xdg-utils wget unzip ];
+```
+
+Apply and run:
+
+```bash
+sudo nixos-rebuild switch
+# log out and log in again
+mkdir -p ~/.local/opt/yalin
+cd ~/Downloads   # folder with yalin-linux-x64.tar.gz
+tar -xzf yalin-linux-x64.tar.gz -C ~/.local/opt/yalin
+~/.local/opt/yalin/yalin
+```
+
+If a library is missing, add it to `programs.nix-ld.libraries`. Install optional tools with Nix, for example `nix-env -iA nixos.wine nixos.winetricks`, or add them to `environment.systemPackages`.
+
+### Alpine Linux
+
+Alpine uses musl, and the prebuilt Yalın binary needs glibc. Run Yalın inside a glibc container with Distrobox. Distrobox shares your home folder and your display.
+
+```bash
+sudo apk add distrobox
+distrobox create --name yalin --image ubuntu:24.04
+distrobox enter yalin
+```
+
+Inside the container:
+
+```bash
+sudo apt update
+sudo apt install -y libgtk-3-0t64 libsqlite3-0 xdg-utils wget unzip
+mkdir -p ~/.local/opt/yalin
+cd ~/Downloads   # folder with yalin-linux-x64.tar.gz
+tar -xzf yalin-linux-x64.tar.gz -C ~/.local/opt/yalin
+~/.local/opt/yalin/yalin
+```
+
+Start Yalın from Alpine without entering the container:
+
+```bash
+distrobox enter yalin -- ~/.local/opt/yalin/yalin
+```
+
+Inside the container, Yalın detects Ubuntu/Debian. Install optional tools there with `apt` (for example `sudo apt install wine winetricks`). Packages installed with Alpine `apk` use musl and are not available to the glibc binary.
+
 ### Settings
 
 Settings (language, folders, RAWG API key, private Wine versions, Wine prefixes, GOG session) are stored in `~/.local/share/yalin/` and in the SQLite database `yalin.db` in the same folder.
@@ -140,6 +235,101 @@ Si le dossier compilé est absent, le script lance `flutter build linux --releas
 
 Lance d'abord `flutter build linux --release`.
 
+### Paquets selon la distribution
+
+Yalın a besoin de ces paquets à l'exécution :
+
+| Distribution | Paquets à l'exécution | Commande d'installation |
+| --- | --- | --- |
+| Debian / Ubuntu | `libgtk-3-0` (ou `libgtk-3-0t64` sur Ubuntu 24.04 et plus récent), `libsqlite3-0`, `xdg-utils`, `wget`, `unzip` | `sudo apt install libgtk-3-0 libsqlite3-0 xdg-utils wget unzip` |
+| Fedora / RHEL | `gtk3`, `sqlite-libs`, `xdg-utils`, `wget`, `unzip` | `sudo dnf install gtk3 sqlite-libs xdg-utils wget unzip` |
+| Arch / Manjaro | `gtk3`, `sqlite`, `xdg-utils`, `wget`, `unzip` | `sudo pacman -S gtk3 sqlite xdg-utils wget unzip` |
+| openSUSE | `gtk3`, `libsqlite3-0`, `xdg-utils`, `wget`, `unzip` | `sudo zypper install gtk3 libsqlite3-0 xdg-utils wget unzip` |
+| Alpine | `gtk+3.0`, `sqlite-libs`, `xdg-utils`, `wget`, `unzip` | `sudo apk add gtk+3.0 sqlite-libs xdg-utils wget unzip` (voir Alpine plus bas) |
+| Solus, Mageia, Void, Gentoo, NixOS | GTK 3, SQLite 3, `xdg-utils`, `wget`, `unzip` avec ton gestionnaire de paquets | voir NixOS plus bas |
+
+Sur les autres distributions, installe les paquets qui ont les mêmes rôles : GTK 3, SQLite 3, `xdg-utils`, `wget` et `unzip`.
+
+Pour compiler depuis les sources, installe aussi `clang`, `cmake`, `ninja` / `ninja-build`, `pkg-config` / `pkgconf`, et les paquets de développement GTK 3 et SQLite (`libgtk-3-dev libsqlite3-dev` sur Debian/Ubuntu, `gtk3-devel sqlite-devel` sur Fedora, `gtk3 sqlite` sur Arch, `gtk3-devel sqlite3-devel` sur openSUSE).
+
+Les outils optionnels ne sont nécessaires que pour leur fonction. Yalın peut les installer pour toi depuis ses dialogues :
+
+- Wine : `wine`, `winetricks`
+- ScummVM : `scummvm`
+- MS-DOS : `dosbox` (`dosbox-staging` sur Fedora)
+- Lutris : `lutris`
+- WineZGUI (natif) : `zenity`, `winetricks`, `exiftool` (`libimage-exiftool-perl` sur Debian/Ubuntu), `icoutils`, `wget`, `zstd`
+
+### NixOS
+
+Yalın est distribué comme un binaire glibc précompilé. NixOS ne peut pas le lancer directement. Utilise l'une de ces méthodes :
+
+**AppImage (recommandé).** Lance-le avec `appimage-run` :
+
+```bash
+nix-shell -p appimage-run
+appimage-run ./yalin-<version>-x86_64.AppImage
+```
+
+Pour ouvrir les AppImage directement, ajoute dans `/etc/nixos/configuration.nix` :
+
+```nix
+programs.appimage.enable = true;
+programs.appimage.binfmt = true;
+```
+
+Lance ensuite `sudo nixos-rebuild switch` et démarre le fichier avec `chmod +x yalin-<version>-x86_64.AppImage && ./yalin-<version>-x86_64.AppImage`.
+
+**Archive portable avec nix-ld.** Ajoute dans `/etc/nixos/configuration.nix` :
+
+```nix
+environment.systemPackages = with pkgs; [ gtk3 xdg-utils wget unzip ];
+programs.nix-ld.enable = true;
+programs.nix-ld.libraries = with pkgs; [ gtk3 sqlite xdg-utils wget unzip ];
+```
+
+Applique et lance :
+
+```bash
+sudo nixos-rebuild switch
+# déconnecte-toi puis reconnecte-toi
+mkdir -p ~/.local/opt/yalin
+cd ~/Téléchargements   # dossier qui contient yalin-linux-x64.tar.gz
+tar -xzf yalin-linux-x64.tar.gz -C ~/.local/opt/yalin
+~/.local/opt/yalin/yalin
+```
+
+Si une bibliothèque manque, ajoute-la dans `programs.nix-ld.libraries`. Installe les outils optionnels avec Nix, par exemple `nix-env -iA nixos.wine nixos.winetricks`, ou ajoute-les dans `environment.systemPackages`.
+
+### Alpine Linux
+
+Alpine utilise musl, et le binaire précompilé de Yalın a besoin de glibc. Lance Yalın dans un conteneur glibc avec Distrobox. Distrobox partage ton dossier personnel et ton affichage.
+
+```bash
+sudo apk add distrobox
+distrobox create --name yalin --image ubuntu:24.04
+distrobox enter yalin
+```
+
+Dans le conteneur :
+
+```bash
+sudo apt update
+sudo apt install -y libgtk-3-0t64 libsqlite3-0 xdg-utils wget unzip
+mkdir -p ~/.local/opt/yalin
+cd ~/Downloads   # dossier qui contient yalin-linux-x64.tar.gz
+tar -xzf yalin-linux-x64.tar.gz -C ~/.local/opt/yalin
+~/.local/opt/yalin/yalin
+```
+
+Pour lancer Yalın depuis Alpine sans entrer dans le conteneur :
+
+```bash
+distrobox enter yalin -- ~/.local/opt/yalin/yalin
+```
+
+Dans le conteneur, Yalın détecte Ubuntu/Debian. Installe les outils optionnels avec `apt` (par exemple `sudo apt install wine winetricks`). Les paquets installés avec `apk` sur Alpine utilisent musl et ne sont pas disponibles pour le binaire glibc.
+
 ### Réglages
 
 Les réglages (langue, dossiers, clé API RAWG, versions privées de Wine, préfixes Wine, session GOG) sont stockés dans `~/.local/share/yalin/` et dans la base SQLite `yalin.db` du même dossier.
@@ -209,6 +399,101 @@ Derlenmiş klasör yoksa ve Flutter `PATH` içindeyse betik `flutter build linux
 - Taşınabilir arşiv (`yalin-linux-x64.tar.gz`): her `v*` etiketinde GitHub Actions tarafından derlenir ve yayımlanır
 
 Önce `flutter build linux --release` komutunu çalıştır.
+
+### Dağıtıma göre paketler
+
+Yalın'ın çalışma zamanında şu paketlere ihtiyacı vardır:
+
+| Dağıtım | Çalışma zamanı paketleri | Kurulum komutu |
+| --- | --- | --- |
+| Debian / Ubuntu | `libgtk-3-0` (Ubuntu 24.04 ve üstünde `libgtk-3-0t64`), `libsqlite3-0`, `xdg-utils`, `wget`, `unzip` | `sudo apt install libgtk-3-0 libsqlite3-0 xdg-utils wget unzip` |
+| Fedora / RHEL | `gtk3`, `sqlite-libs`, `xdg-utils`, `wget`, `unzip` | `sudo dnf install gtk3 sqlite-libs xdg-utils wget unzip` |
+| Arch / Manjaro | `gtk3`, `sqlite`, `xdg-utils`, `wget`, `unzip` | `sudo pacman -S gtk3 sqlite xdg-utils wget unzip` |
+| openSUSE | `gtk3`, `libsqlite3-0`, `xdg-utils`, `wget`, `unzip` | `sudo zypper install gtk3 libsqlite3-0 xdg-utils wget unzip` |
+| Alpine | `gtk+3.0`, `sqlite-libs`, `xdg-utils`, `wget`, `unzip` | `sudo apk add gtk+3.0 sqlite-libs xdg-utils wget unzip` (aşağıdaki Alpine bölümüne bak) |
+| Solus, Mageia, Void, Gentoo, NixOS | GTK 3, SQLite 3, `xdg-utils`, `wget`, `unzip` (paket yöneticinle kur) | aşağıdaki NixOS bölümüne bak |
+
+Diğer dağıtımlarda aynı işlevi gören paketleri kur: GTK 3, SQLite 3, `xdg-utils`, `wget` ve `unzip`.
+
+Kaynaktan derlemek için ayrıca `clang`, `cmake`, `ninja` / `ninja-build`, `pkg-config` / `pkgconf` ve GTK 3 ile SQLite geliştirme paketlerini kur (`libgtk-3-dev libsqlite3-dev` Debian/Ubuntu'da, `gtk3-devel sqlite-devel` Fedora'da, `gtk3 sqlite` Arch'ta, `gtk3-devel sqlite3-devel` openSUSE'de).
+
+İsteğe bağlı araçlar yalnızca ilgili özellik için gerekir. Yalın bunları kendi pencerelerinden kurabilir:
+
+- Wine: `wine`, `winetricks`
+- ScummVM: `scummvm`
+- MS-DOS: `dosbox` (Fedora'da `dosbox-staging`)
+- Lutris: `lutris`
+- WineZGUI (yerel): `zenity`, `winetricks`, `exiftool` (Debian/Ubuntu'da `libimage-exiftool-perl`), `icoutils`, `wget`, `zstd`
+
+### NixOS
+
+Yalın önceden derlenmiş bir glibc ikilisi olarak dağıtılır. NixOS bunu doğrudan çalıştıramaz. Şu yöntemlerden birini kullan:
+
+**AppImage (önerilen).** `appimage-run` ile çalıştır:
+
+```bash
+nix-shell -p appimage-run
+appimage-run ./yalin-<version>-x86_64.AppImage
+```
+
+AppImage dosyalarını doğrudan açmak için `/etc/nixos/configuration.nix` dosyasına ekle:
+
+```nix
+programs.appimage.enable = true;
+programs.appimage.binfmt = true;
+```
+
+Sonra `sudo nixos-rebuild switch` komutunu çalıştır ve dosyayı `chmod +x yalin-<version>-x86_64.AppImage && ./yalin-<version>-x86_64.AppImage` ile başlat.
+
+**Taşınabilir arşiv ve nix-ld.** `/etc/nixos/configuration.nix` dosyasına ekle:
+
+```nix
+environment.systemPackages = with pkgs; [ gtk3 xdg-utils wget unzip ];
+programs.nix-ld.enable = true;
+programs.nix-ld.libraries = with pkgs; [ gtk3 sqlite xdg-utils wget unzip ];
+```
+
+Uygula ve çalıştır:
+
+```bash
+sudo nixos-rebuild switch
+# oturumu kapatıp yeniden aç
+mkdir -p ~/.local/opt/yalin
+cd ~/İndirilenler   # yalin-linux-x64.tar.gz dosyasının bulunduğu klasör
+tar -xzf yalin-linux-x64.tar.gz -C ~/.local/opt/yalin
+~/.local/opt/yalin/yalin
+```
+
+Eksik bir kütüphane varsa `programs.nix-ld.libraries` listesine ekle. İsteğe bağlı araçları Nix ile kur, örneğin `nix-env -iA nixos.wine nixos.winetricks`, ya da `environment.systemPackages` listesine ekle.
+
+### Alpine Linux
+
+Alpine musl kullanır, Yalın'ın önceden derlenmiş ikilisi ise glibc ister. Yalın'ı Distrobox ile glibc kullanan bir kapsayıcı içinde çalıştır. Distrobox ev klasörünü ve ekranı paylaşır.
+
+```bash
+sudo apk add distrobox
+distrobox create --name yalin --image ubuntu:24.04
+distrobox enter yalin
+```
+
+Kapsayıcının içinde:
+
+```bash
+sudo apt update
+sudo apt install -y libgtk-3-0t64 libsqlite3-0 xdg-utils wget unzip
+mkdir -p ~/.local/opt/yalin
+cd ~/Downloads   # yalin-linux-x64.tar.gz dosyasının bulunduğu klasör
+tar -xzf yalin-linux-x64.tar.gz -C ~/.local/opt/yalin
+~/.local/opt/yalin/yalin
+```
+
+Alpine'dan kapsayıcıya girmeden başlatmak için:
+
+```bash
+distrobox enter yalin -- ~/.local/opt/yalin/yalin
+```
+
+Kapsayıcıda Yalın Ubuntu/Debian algılar. İsteğe bağlı araçları orada `apt` ile kur (örneğin `sudo apt install wine winetricks`). Alpine'da `apk` ile kurulan paketler musl kullanır ve glibc ikilisi tarafından kullanılamaz.
 
 ### Ayarlar
 
