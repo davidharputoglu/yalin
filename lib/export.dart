@@ -102,7 +102,10 @@ class ExportHelper {
       '/sys',
     ];
     for (final root in systemRoots) {
-      if (p.equals(f, root) || p.isWithin(root, f)) return true;
+      if ((p.equals(f, root) || p.isWithin(root, f)) &&
+          !p.isWithin(h, f)) {
+        return true;
+      }
     }
     final shared = <String>[
       p.join(h, 'Desktop'),
