@@ -610,5 +610,6 @@
   "originDos": "MS-DOS",
   "originGogLinux": "GOG · Linux natif",
   "originGogWindows": "GOG · Windows (Wine)",
-  "originUnknown": "Inconnue"
+  "originUnknown": "Inconnue",
+  "launchTooltip": "Lancer"
 }

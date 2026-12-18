@@ -1133,4 +1133,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get originUnknown => 'Desconhecida';
+
+  @override
+  String get launchTooltip => 'Iniciar';
 }

@@ -1135,4 +1135,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get originUnknown => 'Inconnue';
+
+  @override
+  String get launchTooltip => 'Lancer';
 }

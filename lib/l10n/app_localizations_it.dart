@@ -1137,4 +1137,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get originUnknown => 'Sconosciuta';
+
+  @override
+  String get launchTooltip => 'Avvia';
 }

@@ -610,5 +610,6 @@
   "originDos": "MS-DOS",
   "originGogLinux": "GOG · yerel Linux",
   "originGogWindows": "GOG · Windows (Wine)",
-  "originUnknown": "Bilinmiyor"
+  "originUnknown": "Bilinmiyor",
+  "launchTooltip": "Başlat"
 }

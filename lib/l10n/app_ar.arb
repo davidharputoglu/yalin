@@ -610,5 +610,6 @@
   "originDos": "MS-DOS",
   "originGogLinux": "GOG · Linux أصلي",
   "originGogWindows": "GOG · Windows (Wine)",
-  "originUnknown": "غير معروف"
+  "originUnknown": "غير معروف",
+  "launchTooltip": "تشغيل"
 }

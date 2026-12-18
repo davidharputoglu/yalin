@@ -2139,4 +2139,10 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   /// In fr, this message translates to:
   /// **'Inconnue'**
   String get originUnknown;
+
+  /// No description provided for @launchTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lancer'**
+  String get launchTooltip;
 }

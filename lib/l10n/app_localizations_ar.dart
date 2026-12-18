@@ -1126,4 +1126,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get originUnknown => 'غير معروف';
+
+  @override
+  String get launchTooltip => 'تشغيل';
 }

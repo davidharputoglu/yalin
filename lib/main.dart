@@ -5700,7 +5700,13 @@ class _LauncherScreenState extends State<LauncherScreen> {
           color: Colors.transparent,
           child: InkWell(
             borderRadius: BorderRadius.circular(10),
+            // Clic simple : sélectionner seulement (évite un lancement
+            // accidentel). Double-clic, touche Entrée ou bouton Lancer
+            // pour démarrer l'application.
             onTap: () {
+              setState(() => _selectedIndex = index);
+            },
+            onDoubleTap: () {
               setState(() => _selectedIndex = index);
               _launchSelected();
             },
@@ -5757,15 +5763,29 @@ class _LauncherScreenState extends State<LauncherScreen> {
                       ],
                     ),
                   ),
-                  if (isSelected && app.path != null)
+                  if (isSelected) ...[
                     IconButton(
-                      onPressed: () => _showEditEntryDialog(app),
-                      icon: const Icon(Icons.tune, size: 18, color: YalinColors.textSecondary),
-                      tooltip: AppLocalizations.of(context)!.editEntryTooltip,
+                      onPressed: _launchSelected,
+                      icon: const Icon(
+                        Icons.play_arrow_rounded,
+                        size: 20,
+                        color: YalinColors.turquoise,
+                      ),
+                      tooltip: AppLocalizations.of(context)!.launchTooltip,
                       splashRadius: 16,
                       padding: EdgeInsets.zero,
                       constraints: const BoxConstraints(),
                     ),
+                    if (app.path != null)
+                      IconButton(
+                        onPressed: () => _showEditEntryDialog(app),
+                        icon: const Icon(Icons.tune, size: 18, color: YalinColors.textSecondary),
+                        tooltip: AppLocalizations.of(context)!.editEntryTooltip,
+                        splashRadius: 16,
+                        padding: EdgeInsets.zero,
+                        constraints: const BoxConstraints(),
+                      ),
+                  ],
                 ],
               ),
             ),
