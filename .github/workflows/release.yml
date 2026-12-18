@@ -66,7 +66,7 @@ jobs:
             --transform 's,^\.,yalin-0.1.0,' .
           set +e
           OUT=$(rpmbuild -bb --nodeps --define "_topdir $HOME/rpmbuild" \
-            --define '_rpmformat 4' yalin.spec 2>&1)
+            --define '_rpmformat 4' --define 'debug_package %{nil}' yalin.spec 2>&1)
           RC=$?
           if [ $RC -ne 0 ]; then
             echo "$OUT" | tail -30
