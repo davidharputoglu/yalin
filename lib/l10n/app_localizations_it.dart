@@ -1772,4 +1772,107 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get lutrisUseDefaultVersion => 'Usa la versione predefinita';
+
+  @override
+  String get settingsSectionItch => 'itch.io';
+
+  @override
+  String get itchHint =>
+      'Collega il tuo account itch.io con una chiave API per vedere i giochi acquistati e installarli.';
+
+  @override
+  String get itchApiKeyLabel => 'Chiave API itch.io';
+
+  @override
+  String get itchOpenApiKey => 'Apri la pagina delle chiavi API itch.io';
+
+  @override
+  String get itchConnectButton => 'Connetti a itch.io';
+
+  @override
+  String get itchConnectTitle => 'Connessione a itch.io';
+
+  @override
+  String get itchConnectFailed =>
+      'Connessione a itch.io non riuscita. Controlla la chiave API.';
+
+  @override
+  String itchConnected(String name) {
+    return 'Connesso a itch.io: $name';
+  }
+
+  @override
+  String get itchNotConnected => 'Non connesso a itch.io';
+
+  @override
+  String get itchLogoutButton => 'Disconnetti';
+
+  @override
+  String get itchGamesButton => 'I miei giochi itch.io';
+
+  @override
+  String get itchGamesTitle => 'I miei giochi itch.io';
+
+  @override
+  String get itchGamesLoading => 'Caricamento dei tuoi giochi itch.io…';
+
+  @override
+  String get itchGamesEmpty =>
+      'Nessun gioco trovato su questo account itch.io.';
+
+  @override
+  String get itchGamesError =>
+      'Impossibile ottenere l\'elenco dei giochi itch.io (chiave o rete).';
+
+  @override
+  String get itchConnectedToast => 'Connesso a itch.io';
+
+  @override
+  String get itchMenuOption => 'Gioco itch.io';
+
+  @override
+  String get itchMenuSubtitle =>
+      'Scarica e installa un gioco dal tuo account itch.io';
+
+  @override
+  String get itchChooseUploadTitle => 'Scegli un file';
+
+  @override
+  String get itchNoUploads => 'Nessun file scaricabile per questo gioco.';
+
+  @override
+  String get itchUploadsError => 'Impossibile ottenere i file del gioco.';
+
+  @override
+  String itchDownloading(String name) {
+    return 'Download di $name…';
+  }
+
+  @override
+  String itchDownloadFailed(String name) {
+    return 'Download di $name non riuscito.';
+  }
+
+  @override
+  String itchExtracting(String name) {
+    return 'Installazione di $name…';
+  }
+
+  @override
+  String get itchExtractFailed => 'Estrazione non riuscita.';
+
+  @override
+  String get itchMissingTool =>
+      'Strumento di estrazione mancante (installa unzip, 7z o bsdtar).';
+
+  @override
+  String get itchNoProgram => 'Nessun programma eseguibile trovato nel file.';
+
+  @override
+  String itchInstalled(String name) {
+    return '$name aggiunto alla libreria.';
+  }
+
+  @override
+  String get itchNoFileUrl => 'Link di download non trovato.';
 }

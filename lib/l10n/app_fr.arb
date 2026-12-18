@@ -942,5 +942,69 @@
   "deleteForeverCheckSafeHint": "Seuls les restes supprimables sans risque peuvent être effacés avec le bouton ci-dessous ; les autres sont à supprimer manuellement si tu n'en as plus besoin.",
   "lutrisChooseVersionTitle": "Choisir une version",
   "lutrisNoVersionFound": "Aucune version trouvée",
-  "lutrisUseDefaultVersion": "Utiliser la version par défaut"
+  "lutrisUseDefaultVersion": "Utiliser la version par défaut",
+  "settingsSectionItch": "itch.io",
+  "itchHint": "Connecte ton compte itch.io avec une clé API pour voir tes jeux achetés et les installer.",
+  "itchApiKeyLabel": "Clé API itch.io",
+  "itchOpenApiKey": "Ouvrir la page des clés API itch.io",
+  "itchConnectButton": "Se connecter à itch.io",
+  "itchConnectTitle": "Connexion à itch.io",
+  "itchConnectFailed": "Connexion itch.io impossible. Vérifie la clé API.",
+  "itchConnected": "Connecté à itch.io : {name}",
+  "@itchConnected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "itchNotConnected": "Non connecté à itch.io",
+  "itchLogoutButton": "Se déconnecter",
+  "itchGamesButton": "Mes jeux itch.io",
+  "itchGamesTitle": "Mes jeux itch.io",
+  "itchGamesLoading": "Chargement de tes jeux itch.io…",
+  "itchGamesEmpty": "Aucun jeu trouvé sur ce compte itch.io.",
+  "itchGamesError": "Impossible de récupérer la liste des jeux itch.io (clé ou réseau).",
+  "itchConnectedToast": "Connecté à itch.io",
+  "itchMenuOption": "Jeu itch.io",
+  "itchMenuSubtitle": "Télécharger et installer un jeu de ton compte itch.io",
+  "itchChooseUploadTitle": "Choisir un fichier",
+  "itchNoUploads": "Aucun fichier téléchargeable pour ce jeu.",
+  "itchUploadsError": "Impossible de récupérer les fichiers du jeu.",
+  "itchDownloading": "Téléchargement de {name}…",
+  "@itchDownloading": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "itchDownloadFailed": "Téléchargement de {name} impossible.",
+  "@itchDownloadFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "itchExtracting": "Installation de {name}…",
+  "@itchExtracting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "itchExtractFailed": "Décompression impossible.",
+  "itchMissingTool": "Outil de décompression manquant (installe unzip, 7z ou bsdtar).",
+  "itchNoProgram": "Aucun programme lançable trouvé dans le fichier.",
+  "itchInstalled": "{name} ajouté à la bibliothèque.",
+  "@itchInstalled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "itchNoFileUrl": "Lien de téléchargement introuvable."
 }

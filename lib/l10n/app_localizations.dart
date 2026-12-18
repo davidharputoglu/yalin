@@ -3200,6 +3200,180 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Utiliser la version par défaut'**
   String get lutrisUseDefaultVersion;
+
+  /// No description provided for @settingsSectionItch.
+  ///
+  /// In fr, this message translates to:
+  /// **'itch.io'**
+  String get settingsSectionItch;
+
+  /// No description provided for @itchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connecte ton compte itch.io avec une clé API pour voir tes jeux achetés et les installer.'**
+  String get itchHint;
+
+  /// No description provided for @itchApiKeyLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clé API itch.io'**
+  String get itchApiKeyLabel;
+
+  /// No description provided for @itchOpenApiKey.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir la page des clés API itch.io'**
+  String get itchOpenApiKey;
+
+  /// No description provided for @itchConnectButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter à itch.io'**
+  String get itchConnectButton;
+
+  /// No description provided for @itchConnectTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion à itch.io'**
+  String get itchConnectTitle;
+
+  /// No description provided for @itchConnectFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion itch.io impossible. Vérifie la clé API.'**
+  String get itchConnectFailed;
+
+  /// No description provided for @itchConnected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connecté à itch.io : {name}'**
+  String itchConnected(String name);
+
+  /// No description provided for @itchNotConnected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non connecté à itch.io'**
+  String get itchNotConnected;
+
+  /// No description provided for @itchLogoutButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter'**
+  String get itchLogoutButton;
+
+  /// No description provided for @itchGamesButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes jeux itch.io'**
+  String get itchGamesButton;
+
+  /// No description provided for @itchGamesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes jeux itch.io'**
+  String get itchGamesTitle;
+
+  /// No description provided for @itchGamesLoading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chargement de tes jeux itch.io…'**
+  String get itchGamesLoading;
+
+  /// No description provided for @itchGamesEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun jeu trouvé sur ce compte itch.io.'**
+  String get itchGamesEmpty;
+
+  /// No description provided for @itchGamesError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de récupérer la liste des jeux itch.io (clé ou réseau).'**
+  String get itchGamesError;
+
+  /// No description provided for @itchConnectedToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connecté à itch.io'**
+  String get itchConnectedToast;
+
+  /// No description provided for @itchMenuOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeu itch.io'**
+  String get itchMenuOption;
+
+  /// No description provided for @itchMenuSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Télécharger et installer un jeu de ton compte itch.io'**
+  String get itchMenuSubtitle;
+
+  /// No description provided for @itchChooseUploadTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir un fichier'**
+  String get itchChooseUploadTitle;
+
+  /// No description provided for @itchNoUploads.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun fichier téléchargeable pour ce jeu.'**
+  String get itchNoUploads;
+
+  /// No description provided for @itchUploadsError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de récupérer les fichiers du jeu.'**
+  String get itchUploadsError;
+
+  /// No description provided for @itchDownloading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargement de {name}…'**
+  String itchDownloading(String name);
+
+  /// No description provided for @itchDownloadFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargement de {name} impossible.'**
+  String itchDownloadFailed(String name);
+
+  /// No description provided for @itchExtracting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installation de {name}…'**
+  String itchExtracting(String name);
+
+  /// No description provided for @itchExtractFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décompression impossible.'**
+  String get itchExtractFailed;
+
+  /// No description provided for @itchMissingTool.
+  ///
+  /// In fr, this message translates to:
+  /// **'Outil de décompression manquant (installe unzip, 7z ou bsdtar).'**
+  String get itchMissingTool;
+
+  /// No description provided for @itchNoProgram.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun programme lançable trouvé dans le fichier.'**
+  String get itchNoProgram;
+
+  /// No description provided for @itchInstalled.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} ajouté à la bibliothèque.'**
+  String itchInstalled(String name);
+
+  /// No description provided for @itchNoFileUrl.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien de téléchargement introuvable.'**
+  String get itchNoFileUrl;
 }
 
 class _AppLocalizationsDelegate

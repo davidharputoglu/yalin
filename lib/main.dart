@@ -22,6 +22,7 @@ part 'gog.dart';
 part 'steam.dart';
 part 'steam_account.dart';
 part 'epic.dart';
+part 'itch.dart';
 part 'ea.dart';
 part 'task_progress.dart';
 part 'battlenet.dart';
@@ -53,7 +54,7 @@ const double kWindowHeight = 480;
 
 // À garder synchronisé manuellement avec la version dans pubspec.yaml
 // et yalin.spec à chaque bump de version.
-const String kYalinVersion = '0.1.15';
+const String kYalinVersion = '0.1.16';
 const String kYalinGithubRepo = 'davidharputoglu/yalin';
 
 // ---------------------------------------------------------------------------
@@ -2421,6 +2422,9 @@ class EntryInfo {
     final key = (keywords ?? '').toLowerCase();
     if (key.contains('battlenet') || key.contains('blizzard')) {
       return l.originBattleNet;
+    }
+    if (key.contains('itch.io')) {
+      return 'itch.io';
     }
     if (key.contains('gog')) {
       return ext == 'bin' ? l.originGogLinux : l.originGogWindows;
@@ -4798,6 +4802,13 @@ class _LauncherScreenState extends State<LauncherScreen> {
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.storefront_outlined, color: YalinColors.turquoise),
+              title: Text(l.itchMenuOption, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.itchMenuSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
+              onTap: () => Navigator.of(dialogContext).pop('itch'),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
               leading: Icon(Icons.videogame_asset_outlined, color: YalinColors.turquoise),
               title: Text(l.eaMenuOption, style: TextStyle(color: YalinColors.textPrimary)),
               subtitle: Text(l.eaMenuSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
@@ -4866,6 +4877,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
       await _pickSteamAccountGame();
     } else if (choice == 'epic') {
       await _openEpicGames();
+    } else if (choice == 'itch') {
+      await _openItchGames();
     } else if (choice == 'ea') {
       await _installEaAppFromMenu();
     } else if (choice == 'offline') {
@@ -5229,6 +5242,19 @@ class _LauncherScreenState extends State<LauncherScreen> {
     final game = await showEpicGamesDialog(context);
     if (game == null || !mounted) return;
     await installEpicGame(context, game);
+    if (mounted) await _onQueryChanged(_searchController.text);
+  }
+
+  /// Connexion itch.io puis sélection d'un jeu du compte.
+  Future<void> _openItchGames() async {
+    if (!await ItchHelper.isConnected()) {
+      if (!mounted) return;
+      final ok = await showItchConnectDialog(context);
+      if (ok != true || !mounted) return;
+    }
+    final game = await showItchGamesDialog(context);
+    if (game == null || !mounted) return;
+    await installItchGame(context, game);
     if (mounted) await _onQueryChanged(_searchController.text);
   }
 

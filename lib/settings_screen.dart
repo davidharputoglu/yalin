@@ -25,8 +25,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
   String? _gogVersion;
   SteamAccount? _steamAccount;
   String? _epicAccount;
+  String? _itchAccount;
   bool _eaInstalled = false;
   final TextEditingController _rawgController = TextEditingController();
+  final TextEditingController _itchKeyController = TextEditingController();
 
   @override
   void initState() {
@@ -37,6 +39,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   void dispose() {
     _rawgController.dispose();
+    _itchKeyController.dispose();
     super.dispose();
   }
 
@@ -54,6 +57,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _gogVersion = await GogHelper.installedVersion();
     _steamAccount = await SteamAccountHelper.load();
     _epicAccount = await EpicHelper.accountName();
+    _itchAccount = await ItchHelper.accountName();
     _eaInstalled = (await EaHelper.findLauncherExe()) != null;
     if (mounted) setState(() => _loaded = true);
   }
@@ -1043,6 +1047,81 @@ class _SettingsScreenState extends State<SettingsScreen> {
     ]);
   }
 
+  Widget _itchSection(AppLocalizations l) {
+    final connected = _itchAccount != null;
+    return _page(l.settingsSectionItch, [
+      Text(
+        l.itchHint,
+        style: TextStyle(color: YalinColors.textSecondary, fontSize: 13, height: 1.5),
+      ),
+      _gap(12),
+      Text(
+        connected ? l.itchConnected(_itchAccount!) : l.itchNotConnected,
+        style: TextStyle(color: YalinColors.textPrimary, fontSize: 14, fontWeight: FontWeight.w600),
+      ),
+      _gap(12),
+      TextField(
+        controller: _itchKeyController,
+        style: TextStyle(color: YalinColors.textPrimary),
+        decoration: InputDecoration(
+          labelText: l.itchApiKeyLabel,
+          labelStyle: TextStyle(color: YalinColors.textSecondary),
+        ),
+      ),
+      _gap(8),
+      _link(l.itchOpenApiKey, () => SystemHelper.openUrl(ItchHelper.apiKeyPage)),
+      _gap(12),
+      Wrap(
+        spacing: 10,
+        runSpacing: 10,
+        children: [
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: YalinColors.turquoise,
+              foregroundColor: YalinColors.onAccent,
+            ),
+            onPressed: () async {
+              final result = await ItchHelper.connect(_itchKeyController.text);
+              if (!mounted) return;
+              if (result.name != null) {
+                _itchKeyController.clear();
+                _toast(l.itchConnectedToast);
+                await _load();
+              } else {
+                _toast(l.itchConnectFailed);
+              }
+            },
+            child: Text(l.itchConnectButton),
+          ),
+          if (connected)
+            OutlinedButton(
+              onPressed: () async {
+                await ItchHelper.logout();
+                if (!mounted) return;
+                await _load();
+              },
+              child: Text(l.itchLogoutButton),
+            ),
+          OutlinedButton(
+            onPressed: () async {
+              if (_itchAccount == null) {
+                final ok = await showItchConnectDialog(context);
+                if (ok != true || !mounted) return;
+              }
+              final game = await showItchGamesDialog(context);
+              if (game == null || !mounted) return;
+              await installItchGame(context, game);
+              await _load();
+            },
+            child: Text(l.itchGamesButton),
+          ),
+        ],
+      ),
+      _gap(10),
+      _hint(l.steamMenuInAddHint),
+    ]);
+  }
+
   Widget _eaSection(AppLocalizations l) {
     return _page(l.settingsSectionEa, [
       Text(
@@ -1112,6 +1191,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       (Icons.storefront_outlined, l.settingsSectionGog, () => _gogSection(l)),
       (Icons.account_circle_outlined, l.settingsSectionSteam, () => _steamSection(l)),
       (Icons.extension_outlined, l.settingsSectionEpic, () => _epicSection(l)),
+      (Icons.storefront_outlined, l.settingsSectionItch, () => _itchSection(l)),
       (Icons.videogame_asset_outlined, l.settingsSectionEa, () => _eaSection(l)),
       (Icons.system_update_alt, l.settingsSectionUpdates, () => _updatesSection(l)),
       (Icons.info_outline, l.settingsSectionAbout, () => _aboutSection(l)),

@@ -1748,4 +1748,104 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get lutrisUseDefaultVersion => 'استخدم الإصدار الافتراضي';
+
+  @override
+  String get settingsSectionItch => 'itch.io';
+
+  @override
+  String get itchHint =>
+      'اربط حساب itch.io بمفتاح API لرؤية ألعابك المشتراة وتثبيتها.';
+
+  @override
+  String get itchApiKeyLabel => 'مفتاح API الخاص بـ itch.io';
+
+  @override
+  String get itchOpenApiKey => 'افتح صفحة مفاتيح API في itch.io';
+
+  @override
+  String get itchConnectButton => 'الاتصال بـ itch.io';
+
+  @override
+  String get itchConnectTitle => 'الاتصال بـ itch.io';
+
+  @override
+  String get itchConnectFailed => 'تعذر الاتصال بـ itch.io. تحقق من مفتاح API.';
+
+  @override
+  String itchConnected(String name) {
+    return 'متصل بـ itch.io: $name';
+  }
+
+  @override
+  String get itchNotConnected => 'غير متصل بـ itch.io';
+
+  @override
+  String get itchLogoutButton => 'قطع الاتصال';
+
+  @override
+  String get itchGamesButton => 'ألعابي على itch.io';
+
+  @override
+  String get itchGamesTitle => 'ألعابي على itch.io';
+
+  @override
+  String get itchGamesLoading => 'جارٍ تحميل ألعاب itch.io…';
+
+  @override
+  String get itchGamesEmpty => 'لم يتم العثور على ألعاب في حساب itch.io هذا.';
+
+  @override
+  String get itchGamesError =>
+      'تعذر جلب قائمة ألعاب itch.io (المفتاح أو الشبكة).';
+
+  @override
+  String get itchConnectedToast => 'تم الاتصال بـ itch.io';
+
+  @override
+  String get itchMenuOption => 'لعبة itch.io';
+
+  @override
+  String get itchMenuSubtitle => 'تنزيل لعبة من حساب itch.io وتثبيتها';
+
+  @override
+  String get itchChooseUploadTitle => 'اختر ملفًا';
+
+  @override
+  String get itchNoUploads => 'لا يوجد ملف قابل للتنزيل لهذه اللعبة.';
+
+  @override
+  String get itchUploadsError => 'تعذر جلب ملفات اللعبة.';
+
+  @override
+  String itchDownloading(String name) {
+    return 'جارٍ تنزيل $name…';
+  }
+
+  @override
+  String itchDownloadFailed(String name) {
+    return 'تعذر تنزيل $name.';
+  }
+
+  @override
+  String itchExtracting(String name) {
+    return 'جارٍ تثبيت $name…';
+  }
+
+  @override
+  String get itchExtractFailed => 'تعذر فك الضغط.';
+
+  @override
+  String get itchMissingTool =>
+      'أداة فك الضغط مفقودة (ثبّت unzip أو 7z أو bsdtar).';
+
+  @override
+  String get itchNoProgram => 'لم يتم العثور على برنامج قابل للتشغيل في الملف.';
+
+  @override
+  String itchInstalled(String name) {
+    return 'تمت إضافة $name إلى المكتبة.';
+  }
+
+  @override
+  String get itchNoFileUrl => 'لم يتم العثور على رابط التنزيل.';
 }

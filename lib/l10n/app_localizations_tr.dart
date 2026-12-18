@@ -1758,4 +1758,105 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get lutrisUseDefaultVersion => 'Varsayılan sürümü kullan';
+
+  @override
+  String get settingsSectionItch => 'itch.io';
+
+  @override
+  String get itchHint =>
+      'Satın aldığın oyunları görmek ve kurmak için itch.io hesabını API anahtarıyla bağla.';
+
+  @override
+  String get itchApiKeyLabel => 'itch.io API anahtarı';
+
+  @override
+  String get itchOpenApiKey => 'itch.io API anahtarları sayfasını aç';
+
+  @override
+  String get itchConnectButton => 'itch.io\'ya bağlan';
+
+  @override
+  String get itchConnectTitle => 'itch.io bağlantısı';
+
+  @override
+  String get itchConnectFailed =>
+      'itch.io bağlantısı başarısız. API anahtarını kontrol et.';
+
+  @override
+  String itchConnected(String name) {
+    return 'itch.io\'ya bağlı: $name';
+  }
+
+  @override
+  String get itchNotConnected => 'itch.io\'ya bağlı değil';
+
+  @override
+  String get itchLogoutButton => 'Bağlantıyı kes';
+
+  @override
+  String get itchGamesButton => 'itch.io oyunlarım';
+
+  @override
+  String get itchGamesTitle => 'itch.io oyunlarım';
+
+  @override
+  String get itchGamesLoading => 'itch.io oyunların yükleniyor…';
+
+  @override
+  String get itchGamesEmpty => 'Bu itch.io hesabında oyun bulunamadı.';
+
+  @override
+  String get itchGamesError =>
+      'itch.io oyun listesi alınamadı (anahtar veya ağ).';
+
+  @override
+  String get itchConnectedToast => 'itch.io\'ya bağlandı';
+
+  @override
+  String get itchMenuOption => 'itch.io oyunu';
+
+  @override
+  String get itchMenuSubtitle => 'itch.io hesabından bir oyun indir ve kur';
+
+  @override
+  String get itchChooseUploadTitle => 'Bir dosya seç';
+
+  @override
+  String get itchNoUploads => 'Bu oyun için indirilebilir dosya yok.';
+
+  @override
+  String get itchUploadsError => 'Oyun dosyaları alınamadı.';
+
+  @override
+  String itchDownloading(String name) {
+    return '$name indiriliyor…';
+  }
+
+  @override
+  String itchDownloadFailed(String name) {
+    return '$name indirilemedi.';
+  }
+
+  @override
+  String itchExtracting(String name) {
+    return '$name kuruluyor…';
+  }
+
+  @override
+  String get itchExtractFailed => 'Çıkarma başarısız.';
+
+  @override
+  String get itchMissingTool =>
+      'Çıkarma aracı eksik (unzip, 7z veya bsdtar kur).';
+
+  @override
+  String get itchNoProgram => 'Dosyada çalıştırılabilir program bulunamadı.';
+
+  @override
+  String itchInstalled(String name) {
+    return '$name kitaplığa eklendi.';
+  }
+
+  @override
+  String get itchNoFileUrl => 'İndirme bağlantısı bulunamadı.';
 }
