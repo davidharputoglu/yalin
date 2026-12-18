@@ -127,8 +127,18 @@ void main() {
 
         final scriptEntry = list[1] as Map<String, dynamic>;
         final scriptFiles = (scriptEntry['files'] as List).cast<String>();
-        expect(scriptFiles.any((f) => f.endsWith('run.sh')), isTrue);
-        expect(scriptFiles.any((f) => f.contains('save.dat')), isTrue);
+        expect(
+          scriptFiles.any(
+            (f) => File(p.join(result.folder, f, 'run.sh')).existsSync(),
+          ),
+          isTrue,
+        );
+        expect(
+          scriptFiles.any(
+            (f) => File(p.join(result.folder, f, 'save.dat')).existsSync(),
+          ),
+          isTrue,
+        );
 
         final sysEntry = list[2] as Map<String, dynamic>;
         expect(sysEntry['files_exported'], isFalse);

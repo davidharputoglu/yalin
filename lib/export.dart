@@ -205,7 +205,7 @@ class ExportHelper {
       } else {
         sources.add(parent);
       }
-      final work = ShellLaunch.workDirFor(src);
+      final work = ShellLaunch.workDirFor(src, home: home);
       if (await Directory(work).exists()) sources.add(work);
     }
 

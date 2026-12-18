@@ -107,24 +107,24 @@ class ShellLaunch {
 
   /// Dossier de travail dédié à un script .sh, dans les données de Yalın :
   /// ~/.local/share/yalin/scripts/<nom-du-script>/
-  static String scriptsRoot() => p.join(
-        Platform.environment['HOME'] ?? '',
+  static String scriptsRoot({String? home}) => p.join(
+        home ?? Platform.environment['HOME'] ?? '',
         '.local',
         'share',
         'yalin',
         'scripts',
       );
 
-  static String workDirFor(String scriptPath) {
+  static String workDirFor(String scriptPath, {String? home}) {
     final base = p.basenameWithoutExtension(scriptPath).trim();
     var safe = base.replaceAll(RegExp(r'[^a-zA-Z0-9._-]'), '_');
     if (safe.isEmpty || safe == '.' || safe == '..') safe = 'script';
-    return p.join(scriptsRoot(), safe);
+    return p.join(scriptsRoot(home: home), safe);
   }
 
   /// Crée le dossier dédié du script s'il n'existe pas et retourne son chemin.
-  static String ensureWorkDir(String scriptPath) {
-    final dir = workDirFor(scriptPath);
+  static String ensureWorkDir(String scriptPath, {String? home}) {
+    final dir = workDirFor(scriptPath, home: home);
     try {
       Directory(dir).createSync(recursive: true);
     } catch (_) {}
