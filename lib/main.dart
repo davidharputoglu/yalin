@@ -62,7 +62,7 @@ const double kWindowHeight = 480;
 
 // À garder synchronisé manuellement avec la version dans pubspec.yaml
 // et yalin.spec à chaque bump de version.
-const String kYalinVersion = '0.1.18';
+const String kYalinVersion = '0.1.19';
 const String kYalinGithubRepo = 'davidharputoglu/yalin';
 
 // ---------------------------------------------------------------------------
@@ -278,7 +278,20 @@ class YalinApp extends StatelessWidget {
 // ---------------------------------------------------------------------------
 /// Familles de distributions supportées pour l'installation de
 /// dépendances (chacune a son propre gestionnaire de paquets).
-enum DistroFamily { fedora, debian, arch, solus, opensuse, unknown }
+enum DistroFamily {
+  fedora,
+  debian,
+  arch,
+  solus,
+  opensuse,
+  mageia,
+  alpine,
+  voidLinux,
+  gentoo,
+  nixos,
+  guix,
+  unknown,
+}
 
 class SystemHelper {
   static bool? _isFlatpakCache;
@@ -330,7 +343,12 @@ class SystemHelper {
 
   static Future<bool> commandExists(String cmd) async {
     try {
-      final result = await hostRun('which', [cmd]);
+      // `command -v` (POSIX sh) fonctionne sur toutes les distributions,
+      // y compris celles sans la commande `which` (Alpine, minimales).
+      final result = await hostRun(
+        'sh',
+        ['-c', 'command -v "\$1" >/dev/null 2>&1', 'sh', cmd],
+      );
       return result.exitCode == 0;
     } catch (_) {
       return false;
@@ -376,10 +394,11 @@ class SystemHelper {
     return map;
   }
 
-  /// Détecte la famille de distribution à partir de ID/ID_LIKE. Couvre
-  /// les familles majeures (Fedora/RHEL, Debian/Ubuntu, Arch, Solus,
-  /// openSUSE) ; au-delà, "unknown" — Yalın guide alors l'utilisateur
-  /// vers une installation manuelle plutôt que de deviner.
+  /// Détecte la famille de distribution à partir de ID/ID_LIKE, puis du
+  /// gestionnaire de paquets présent (pour les dérivés et distributions
+  /// exotiques). Couvre Fedora/RHEL, Debian/Ubuntu, Arch, Solus,
+  /// openSUSE, Mageia, Alpine, Void, Gentoo, NixOS et Guix ; au-delà,
+  /// "unknown" — Yalın guide alors vers une installation manuelle.
   static Future<DistroFamily> detectDistroFamily() async {
     final osRelease = await readOsRelease();
     final combined =
@@ -393,6 +412,28 @@ class SystemHelper {
     if (combined.contains('arch')) return DistroFamily.arch;
     if (combined.contains('solus')) return DistroFamily.solus;
     if (combined.contains('suse')) return DistroFamily.opensuse;
+    if (combined.contains('mageia') ||
+        combined.contains('mandriva') ||
+        combined.contains('rosa')) {
+      return DistroFamily.mageia;
+    }
+    if (combined.contains('alpine')) return DistroFamily.alpine;
+    if (combined.contains('void')) return DistroFamily.voidLinux;
+    if (combined.contains('gentoo')) return DistroFamily.gentoo;
+    if (combined.contains('nixos')) return DistroFamily.nixos;
+    if (combined.contains('guix')) return DistroFamily.guix;
+    // Repli : gestionnaire de paquets détecté dans le PATH.
+    if (await commandExists('apt-get')) return DistroFamily.debian;
+    if (await commandExists('dnf')) return DistroFamily.fedora;
+    if (await commandExists('pacman')) return DistroFamily.arch;
+    if (await commandExists('zypper')) return DistroFamily.opensuse;
+    if (await commandExists('eopkg')) return DistroFamily.solus;
+    if (await commandExists('apk')) return DistroFamily.alpine;
+    if (await commandExists('xbps-install')) return DistroFamily.voidLinux;
+    if (await commandExists('emerge')) return DistroFamily.gentoo;
+    if (await commandExists('nix-env')) return DistroFamily.nixos;
+    if (await commandExists('urpmi')) return DistroFamily.mageia;
+    if (await commandExists('guix')) return DistroFamily.guix;
     return DistroFamily.unknown;
   }
 
@@ -448,7 +489,9 @@ class SystemHelper {
   }
 
   static const List<String> _terminals = [
-    'gnome-terminal', 'konsole', 'xfce4-terminal', 'xterm',
+    'gnome-terminal', 'konsole', 'xfce4-terminal', 'mate-terminal',
+    'lxterminal', 'qterminal', 'tilix', 'terminator', 'kitty',
+    'alacritty', 'foot', 'wezterm', 'urxvt', 'x-terminal-emulator', 'xterm',
   ];
 
   /// Ouvre [url] dans le navigateur système par défaut (xdg-open, le
@@ -482,20 +525,34 @@ class SystemHelper {
       'yalin_install_${DateTime.now().millisecondsSinceEpoch}.sh',
     ));
     await scriptFile.writeAsString(
-      '#!/bin/bash\nset -e\n$scriptContent\n'
+      '#!/bin/sh\nset -e\n$scriptContent\n'
       'echo\necho "--- Terminé. Appuyez sur Entrée pour fermer. ---"\nread\n',
     );
     await SystemHelper.hostRun('chmod', ['+x', scriptFile.path]);
+    final shell = await SystemHelper.commandExists('bash') ? 'bash' : 'sh';
 
     switch (terminal) {
       case 'gnome-terminal':
-        await SystemHelper.hostStart(terminal, ['--', 'bash', scriptFile.path]);
+      case 'mate-terminal':
+      case 'tilix':
+        await SystemHelper.hostStart(terminal, ['--', shell, scriptFile.path]);
         break;
       case 'konsole':
-        await SystemHelper.hostStart(terminal, ['-e', 'bash', scriptFile.path]);
+      case 'alacritty':
+        await SystemHelper.hostStart(terminal, ['-e', shell, scriptFile.path]);
         break;
-      default: // xfce4-terminal, xterm
-        await SystemHelper.hostStart(terminal, ['-e', 'bash ${scriptFile.path}']);
+      case 'kitty':
+      case 'foot':
+        await SystemHelper.hostStart(terminal, [shell, scriptFile.path]);
+        break;
+      case 'wezterm':
+        await SystemHelper.hostStart(terminal, ['start', '--', shell, scriptFile.path]);
+        break;
+      case 'terminator':
+        await SystemHelper.hostStart(terminal, ['-x', shell, scriptFile.path]);
+        break;
+      default: // xfce4-terminal, lxterminal, qterminal, urxvt, xterm...
+        await SystemHelper.hostStart(terminal, ['-e', '$shell "${scriptFile.path}"']);
     }
     return true;
   }
@@ -827,6 +884,31 @@ class WineHelper {
         return 'echo ">>> Installation de Wine (dépôts openSUSE officiels)"\n'
             'sudo zypper install -y wine winetricks';
 
+      case DistroFamily.mageia:
+        return 'echo ">>> Installation de Wine (dépôts Mageia officiels)"\n'
+            'sudo dnf install -y wine winetricks';
+
+      case DistroFamily.alpine:
+        return 'echo ">>> Installation de Wine (dépôts Alpine)"\n'
+            'sudo apk add wine winetricks';
+
+      case DistroFamily.voidLinux:
+        return 'echo ">>> Installation de Wine (dépôts Void Linux)"\n'
+            'sudo xbps-install -Sy wine winetricks';
+
+      case DistroFamily.gentoo:
+        return 'echo ">>> Installation de Wine (Portage)"\n'
+            'sudo emerge --ask=n app-emulation/wine-vanilla '
+            'app-emulation/winetricks';
+
+      case DistroFamily.nixos:
+        return 'echo ">>> Installation de Wine (NixOS)"\n'
+            'nix-env -iA nixos.wine nixos.winetricks';
+
+      case DistroFamily.guix:
+        return 'echo ">>> Installation de Wine (Guix)"\n'
+            'guix install wine winetricks';
+
       case DistroFamily.unknown:
         return 'echo "Distribution non reconnue automatiquement par Yalın."\n'
             'echo "Installe Wine via le gestionnaire de paquets de ta '
@@ -851,6 +933,21 @@ class WineHelper {
             break;
           case DistroFamily.arch:
             result = await SystemHelper.hostRun('pacman', ['-Q', pkg]);
+            break;
+          case DistroFamily.opensuse:
+          case DistroFamily.mageia:
+            result = await SystemHelper.hostRun('rpm', ['-q', pkg]);
+            break;
+          case DistroFamily.alpine:
+            result = await SystemHelper.hostRun('apk', ['info', '-e', pkg]);
+            break;
+          case DistroFamily.solus:
+            final r = await SystemHelper.hostRun(
+              'eopkg', ['list-installed'],
+            );
+            result = r.exitCode == 0 && (r.stdout as String).contains(pkg)
+                ? r
+                : ProcessResult(0, -1, '', '');
             break;
           default:
             continue;
@@ -882,9 +979,26 @@ class WineHelper {
           );
           final out = (r.stdout as String);
           return out.contains(pkg) ? pkg : null;
+        case DistroFamily.mageia:
+          final r = await SystemHelper.hostRun('dnf', ['check-update', pkg]);
+          return r.exitCode == 100 ? pkg : null;
         case DistroFamily.arch:
           final r = await SystemHelper.hostRun('pacman', ['-Qu', pkg]);
           return r.exitCode == 0 && (r.stdout as String).trim().isNotEmpty
+              ? pkg
+              : null;
+        case DistroFamily.opensuse:
+          final r = await SystemHelper.hostRun(
+            'zypper', ['--non-interactive', 'list-updates'],
+          );
+          return r.exitCode == 0 && (r.stdout as String).contains(pkg)
+              ? pkg
+              : null;
+        case DistroFamily.alpine:
+          final r = await SystemHelper.hostRun(
+            'apk', ['version', '-l', '<'],
+          );
+          return r.exitCode == 0 && (r.stdout as String).contains(pkg)
               ? pkg
               : null;
         default:
@@ -915,15 +1029,30 @@ class WineZguiHelper {
   static String buildInstallScript(DistroFamily family) {
     final depsCmd = switch (family) {
       DistroFamily.fedora => 'sudo dnf install -y zenity winetricks '
-          'perl-Image-ExifTool icoutils gnome-terminal wget zstd',
+          'perl-Image-ExifTool icoutils wget zstd',
       DistroFamily.debian => 'sudo apt install -y zenity winetricks '
-          'libimage-exiftool-perl icoutils gnome-terminal wget zstd',
+          'libimage-exiftool-perl icoutils wget zstd',
       DistroFamily.arch => 'sudo pacman -Sy --noconfirm zenity winetricks '
-          'perl-image-exiftool icoutils gnome-terminal wget zstd',
+          'perl-image-exiftool icoutils wget zstd',
       DistroFamily.solus => 'sudo eopkg install -y zenity winetricks '
-          'perl-image-exiftool icoutils gnome-terminal wget zstd',
+          'perl-image-exiftool icoutils wget zstd',
+      DistroFamily.opensuse => 'sudo zypper install -y zenity winetricks '
+          'perl-Image-ExifTool icoutils wget zstd',
+      DistroFamily.mageia => 'sudo dnf install -y zenity winetricks '
+          'perl-Image-ExifTool icoutils wget zstd',
+      DistroFamily.alpine => 'sudo apk add zenity winetricks exiftool '
+          'icoutils wget zstd',
+      DistroFamily.voidLinux => 'sudo xbps-install -Sy zenity winetricks '
+          'perl-Image-ExifTool icoutils wget zstd',
+      DistroFamily.gentoo => 'sudo emerge --ask=n net-misc/zenity '
+          'app-emulation/winetricks dev-perl/Image-ExifTool dev-util/icoutils '
+          'net-misc/wget app-arch/zstd',
+      DistroFamily.nixos => 'nix-env -iA nixos.zenity nixos.winetricks '
+          'nixos.exiftool nixos.icoutils nixos.wget nixos.zstd',
+      DistroFamily.guix => 'guix install zenity winetricks exiftool icoutils '
+          'wget zstd',
       _ => 'echo "Installe manuellement : zenity, winetricks, '
-          'perl-image-exiftool, icoutils, gnome-terminal, wget, zstd"',
+          'exiftool, icoutils, wget, zstd"',
     };
     return 'echo ">>> Dépendances WineZGUI"\n'
         '$depsCmd\n'
@@ -1413,6 +1542,24 @@ class DosHelper {
       case DistroFamily.opensuse:
         return 'echo ">>> Installation de DOSBox (dépôts openSUSE officiels)"\n'
             'sudo zypper install -y dosbox';
+      case DistroFamily.mageia:
+        return 'echo ">>> Installation de DOSBox (dépôts Mageia officiels)"\n'
+            'sudo dnf install -y dosbox';
+      case DistroFamily.alpine:
+        return 'echo ">>> Installation de DOSBox (dépôts Alpine)"\n'
+            'sudo apk add dosbox';
+      case DistroFamily.voidLinux:
+        return 'echo ">>> Installation de DOSBox (dépôts Void Linux)"\n'
+            'sudo xbps-install -Sy dosbox';
+      case DistroFamily.gentoo:
+        return 'echo ">>> Installation de DOSBox (Portage)"\n'
+            'sudo emerge --ask=n games-emulation/dosbox';
+      case DistroFamily.nixos:
+        return 'echo ">>> Installation de DOSBox (NixOS)"\n'
+            'nix-env -iA nixos.dosbox';
+      case DistroFamily.guix:
+        return 'echo ">>> Installation de DOSBox (Guix)"\n'
+            'guix install dosbox';
       case DistroFamily.unknown:
         return 'echo "Distribution non reconnue. Installe DOSBox (ou DOSBox '
             'Staging) via ton gestionnaire de paquets."';
@@ -2152,13 +2299,22 @@ class YalinUpdater {
     YalinUpdateInfo info,
     DistroFamily family,
   ) async {
-    final url = family == DistroFamily.debian ? info.debAssetUrl : info.rpmAssetUrl;
+    final isDeb = family == DistroFamily.debian;
+    final isDnf = family == DistroFamily.fedora ||
+        family == DistroFamily.mageia;
+    final isZypper = family == DistroFamily.opensuse;
+    // Les autres distributions (Arch, Alpine, NixOS...) utilisent la
+    // mise à jour automatique par archive portable (autoUpdateInBackground).
+    if (!isDeb && !isDnf && !isZypper) return false;
+    final url = isDeb ? info.debAssetUrl : info.rpmAssetUrl;
     if (url == null) return false;
 
-    final ext = family == DistroFamily.debian ? 'deb' : 'rpm';
-    final installCmd = family == DistroFamily.debian
+    final ext = isDeb ? 'deb' : 'rpm';
+    final installCmd = isDeb
         ? 'sudo apt install -y'
-        : 'sudo dnf install -y';
+        : isZypper
+            ? 'sudo zypper --non-interactive install'
+            : 'sudo dnf install -y';
 
     final script = 'echo ">>> Téléchargement de Yalın ${info.version}"\n'
         'cd /tmp\n'
@@ -2203,9 +2359,19 @@ class LutrisHelper {
       case DistroFamily.opensuse:
         return 'echo ">>> Installation de Lutris (dépôts openSUSE officiels)"\n'
             'sudo zypper install -y lutris';
+      case DistroFamily.mageia:
+        return 'echo ">>> Installation de Lutris (dépôts Mageia officiels)"\n'
+            'sudo dnf install -y lutris';
+      case DistroFamily.nixos:
+        return 'echo ">>> Installation de Lutris (NixOS)"\n'
+            'nix-env -iA nixos.lutris';
+      case DistroFamily.alpine:
+      case DistroFamily.voidLinux:
+      case DistroFamily.gentoo:
+      case DistroFamily.guix:
       case DistroFamily.unknown:
-        return 'echo "Distribution non reconnue. Installe Lutris via ton '
-            'gestionnaire de paquets, ou vois https://lutris.net/downloads"';
+        return 'echo "Installe Lutris via le gestionnaire de paquets de ta '
+            'distribution (ou Flatpak), ou vois https://lutris.net/downloads"';
     }
   }
 
@@ -2304,17 +2470,80 @@ class LutrisHelper {
 class ScummVmHelper {
   static Future<bool> isInstalled() => SystemHelper.commandExists('scummvm');
 
-  static String installScript() =>
-      'echo ">>> Installation de ScummVM (dépôts Fedora officiels)"\n'
-      'sudo dnf install -y scummvm';
+  static String installScript(DistroFamily family) {
+    switch (family) {
+      case DistroFamily.fedora:
+      case DistroFamily.mageia:
+        return 'echo ">>> Installation de ScummVM (dépôts officiels)"\n'
+            'sudo dnf install -y scummvm';
+      case DistroFamily.debian:
+        return 'echo ">>> Installation de ScummVM (dépôts officiels)"\n'
+            'sudo apt update\n'
+            'sudo apt install -y scummvm';
+      case DistroFamily.arch:
+        return 'echo ">>> Installation de ScummVM (dépôts Arch officiels)"\n'
+            'sudo pacman -Sy --noconfirm scummvm';
+      case DistroFamily.solus:
+        return 'echo ">>> Installation de ScummVM (dépôts Solus officiels)"\n'
+            'sudo eopkg install -y scummvm';
+      case DistroFamily.opensuse:
+        return 'echo ">>> Installation de ScummVM (dépôts openSUSE officiels)"\n'
+            'sudo zypper install -y scummvm';
+      case DistroFamily.alpine:
+        return 'echo ">>> Installation de ScummVM (dépôts Alpine)"\n'
+            'sudo apk add scummvm';
+      case DistroFamily.voidLinux:
+        return 'echo ">>> Installation de ScummVM (dépôts Void Linux)"\n'
+            'sudo xbps-install -Sy scummvm';
+      case DistroFamily.gentoo:
+        return 'echo ">>> Installation de ScummVM (Portage)"\n'
+            'sudo emerge --ask=n games-emulation/scummvm';
+      case DistroFamily.nixos:
+        return 'echo ">>> Installation de ScummVM (NixOS)"\n'
+            'nix-env -iA nixos.scummvm';
+      case DistroFamily.guix:
+        return 'echo ">>> Installation de ScummVM (Guix)"\n'
+            'guix install scummvm';
+      case DistroFamily.unknown:
+        return 'echo "Distribution non reconnue. Installe ScummVM via le '
+            'gestionnaire de paquets de ta distribution, ou vois '
+            'https://www.scummvm.org/downloads/"';
+    }
+  }
 
   /// Vérifie silencieusement si une mise à jour est disponible (jamais
   /// installée automatiquement, comme pour Wine).
-  static Future<String?> checkForUpdate() async {
+  static Future<String?> checkForUpdate(DistroFamily family) async {
     if (!await isInstalled()) return null;
     try {
-      final result = await SystemHelper.hostRun('dnf', ['check-update', 'scummvm']);
-      return result.exitCode == 100 ? 'scummvm' : null;
+      switch (family) {
+        case DistroFamily.fedora:
+        case DistroFamily.mageia:
+          final result =
+              await SystemHelper.hostRun('dnf', ['check-update', 'scummvm']);
+          return result.exitCode == 100 ? 'scummvm' : null;
+        case DistroFamily.arch:
+          final r = await SystemHelper.hostRun('pacman', ['-Qu', 'scummvm']);
+          return r.exitCode == 0 && (r.stdout as String).trim().isNotEmpty
+              ? 'scummvm'
+              : null;
+        case DistroFamily.opensuse:
+          final r = await SystemHelper.hostRun(
+            'zypper', ['--non-interactive', 'list-updates'],
+          );
+          return r.exitCode == 0 && (r.stdout as String).contains('scummvm')
+              ? 'scummvm'
+              : null;
+        case DistroFamily.alpine:
+          final r = await SystemHelper.hostRun(
+            'apk', ['version', '-l', '<'],
+          );
+          return r.exitCode == 0 && (r.stdout as String).contains('scummvm')
+              ? 'scummvm'
+              : null;
+        default:
+          return null;
+      }
     } catch (_) {
       return null;
     }
@@ -4522,7 +4751,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
     final updates = <String>[];
     final winePkg = await WineHelper.checkForUpdate(family);
     if (winePkg != null) updates.add(winePkg);
-    final scummvmPkg = await ScummVmHelper.checkForUpdate();
+    final scummvmPkg = await ScummVmHelper.checkForUpdate(family);
     if (scummvmPkg != null) updates.add(scummvmPkg);
 
     if (updates.isEmpty || !mounted) return;
@@ -4551,8 +4780,25 @@ class _LauncherScreenState extends State<LauncherScreen> {
     );
 
     if (proceed == true) {
-      final script = 'echo ">>> Mise à jour : ${updates.join(', ')}"\n'
-          'sudo dnf update -y ${updates.join(' ')}';
+      final pkgs = updates.join(' ');
+      final cmd = switch (family) {
+        DistroFamily.fedora || DistroFamily.mageia =>
+          'sudo dnf update -y $pkgs',
+        DistroFamily.debian =>
+          'sudo apt update && sudo apt install --only-upgrade -y $pkgs',
+        DistroFamily.arch => 'sudo pacman -Syu --noconfirm $pkgs',
+        DistroFamily.solus => 'sudo eopkg upgrade $pkgs',
+        DistroFamily.opensuse => 'sudo zypper update -y $pkgs',
+        DistroFamily.alpine => 'sudo apk upgrade $pkgs',
+        DistroFamily.voidLinux => 'sudo xbps-install -Su $pkgs',
+        DistroFamily.gentoo => 'sudo emerge --update $pkgs',
+        DistroFamily.nixos => 'nix-env -u $pkgs',
+        DistroFamily.guix => 'guix upgrade $pkgs',
+        DistroFamily.unknown =>
+          'echo "Mets à jour manuellement : ${updates.join(', ')}"',
+      };
+      final script =
+          'echo ">>> Mise à jour : ${updates.join(', ')}"\n$cmd';
       await SystemHelper.runInVisibleTerminal(script);
     }
   }
@@ -5577,8 +5823,9 @@ class _LauncherScreenState extends State<LauncherScreen> {
         ),
       );
       if (install != true) return;
+      final family = await SystemHelper.detectDistroFamily();
       final opened = await SystemHelper.runInVisibleTerminal(
-        ScummVmHelper.installScript(),
+        ScummVmHelper.installScript(family),
       );
       if (!mounted) return;
       _showSimpleMessage(opened ? l.scummvmTerminalOpened : l.noTerminalFound);

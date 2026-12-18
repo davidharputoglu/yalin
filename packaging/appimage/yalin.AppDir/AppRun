@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 # Point d'entrée de l'AppImage Yalın.
 # Le bundle Flutter (yalin, lib/, data/) est copié dans usr/bin par
 # build-appimage.sh : les bibliothèques partagées sont dans usr/bin/lib.

@@ -50,7 +50,7 @@ jobs:
           Priority: optional
           Architecture: amd64
           Maintainer: HARPUTOGLU David Yilmaz <kasparof57@gmail.com>
-          Depends: libgtk-3-0, libsqlite3-0
+          Depends: libgtk-3-0 | libgtk-3-0t64, libsqlite3-0
           Description: Fast, minimal Linux application and game launcher (Flutter/GTK)
            Yalın is a fast, minimal Linux launcher with features close to Lutris
            and Heroic Games Launcher.

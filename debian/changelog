@@ -1,3 +1,12 @@
+yalin (0.1.19-1) unstable; urgency=low
+
+  * Détection des distributions étendue : Alpine, Void, Gentoo, NixOS, Mageia, Guix.
+  * Commandes d'installation adaptées pour Wine, ScummVM, DOSBox, Lutris et WineZGUI.
+  * Terminal détecté parmi tous les émulateurs courants.
+  * Paquet Debian compatible avec libgtk-3-0t64 (Ubuntu 24.04 et plus récent).
+
+ -- HARPUTOGLU David Yilmaz <kasparof57@gmail.com>  Fri, 18 Dec 2026 00:00:00 +0000
+
 yalin (0.1.18-1) unstable; urgency=low
 
   * Le raccourci clavier global fonctionne sur GNOME, KDE, XFCE, Cinnamon, MATE et LXQt.
