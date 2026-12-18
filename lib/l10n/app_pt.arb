@@ -611,5 +611,11 @@
   "originGogLinux": "GOG · Linux nativo",
   "originGogWindows": "GOG · Windows (Wine)",
   "originUnknown": "Desconhecida",
-  "launchTooltip": "Iniciar"
+  "launchTooltip": "Iniciar",
+  "steamMenuOption": "Jogo Steam",
+  "steamMenuSubtitle": "Adicionar um jogo Steam já instalado",
+  "steamGamesTitle": "Jogos Steam instalados",
+  "steamGamesEmpty": "Nenhum jogo Steam instalado encontrado. Verifique se o Steam está instalado.",
+  "steamGamesLoading": "Procurando jogos Steam…",
+  "typeSteamGame": "Jogo Steam"
 }

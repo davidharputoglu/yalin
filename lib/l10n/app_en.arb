@@ -611,5 +611,11 @@
   "originGogLinux": "GOG · Native Linux",
   "originGogWindows": "GOG · Windows (Wine)",
   "originUnknown": "Unknown",
-  "launchTooltip": "Launch"
+  "launchTooltip": "Launch",
+  "steamMenuOption": "Steam game",
+  "steamMenuSubtitle": "Add an already installed Steam game",
+  "steamGamesTitle": "Installed Steam games",
+  "steamGamesEmpty": "No installed Steam games found. Check that Steam is installed.",
+  "steamGamesLoading": "Searching Steam games…",
+  "typeSteamGame": "Steam game"
 }

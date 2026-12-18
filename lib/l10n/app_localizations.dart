@@ -2145,4 +2145,40 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   /// In fr, this message translates to:
   /// **'Lancer'**
   String get launchTooltip;
+
+  /// No description provided for @steamMenuOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeu Steam'**
+  String get steamMenuOption;
+
+  /// No description provided for @steamMenuSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un jeu Steam déjà installé'**
+  String get steamMenuSubtitle;
+
+  /// No description provided for @steamGamesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeux Steam installés'**
+  String get steamGamesTitle;
+
+  /// No description provided for @steamGamesEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun jeu Steam installé trouvé. Vérifie que Steam est installé.'**
+  String get steamGamesEmpty;
+
+  /// No description provided for @steamGamesLoading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recherche des jeux Steam…'**
+  String get steamGamesLoading;
+
+  /// No description provided for @typeSteamGame.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeu Steam'**
+  String get typeSteamGame;
 }

@@ -611,5 +611,11 @@
   "originGogLinux": "GOG · Linux أصلي",
   "originGogWindows": "GOG · Windows (Wine)",
   "originUnknown": "غير معروف",
-  "launchTooltip": "تشغيل"
+  "launchTooltip": "تشغيل",
+  "steamMenuOption": "لعبة Steam",
+  "steamMenuSubtitle": "إضافة لعبة Steam مثبتة",
+  "steamGamesTitle": "ألعاب Steam المثبتة",
+  "steamGamesEmpty": "لم يتم العثور على ألعاب Steam مثبتة. تأكد من تثبيت Steam.",
+  "steamGamesLoading": "جارٍ البحث عن ألعاب Steam…",
+  "typeSteamGame": "لعبة Steam"
 }

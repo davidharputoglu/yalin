@@ -18,6 +18,7 @@ part 'library_screen.dart';
 part 'installer.dart';
 part 'launch_options.dart';
 part 'gog.dart';
+part 'steam.dart';
 
 // ---------------------------------------------------------------------------
 // Palette & constantes de style — Dark Turquoise
@@ -2110,6 +2111,7 @@ class EntryInfo {
       'bin' => l.typeLinuxBinary,
       'lutris' => l.typeLutrisGame,
       'scummvm' => l.typeScummVmGame,
+      'steam' => l.typeSteamGame,
       'desktop' => l.typeDesktopApp,
       _ => ext.isEmpty ? l.typeUnknown : '.${ext.toUpperCase()}',
     };
@@ -2147,6 +2149,8 @@ class EntryInfo {
         return 'Lutris';
       case 'scummvm':
         return 'ScummVM';
+      case 'steam':
+        return 'Steam';
       case 'desktop':
         return '${l.originLinux} · .desktop';
     }
@@ -4185,6 +4189,13 @@ class _LauncherScreenState extends State<LauncherScreen> {
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.gamepad_outlined, color: YalinColors.turquoise),
+              title: Text(l.steamMenuOption, style: const TextStyle(color: Colors.white)),
+              subtitle: Text(l.steamMenuSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
+              onTap: () => Navigator.of(dialogContext).pop('steam'),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.folder_open, color: YalinColors.turquoise),
               title: Text(l.offlineMenuOption, style: const TextStyle(color: Colors.white)),
               subtitle: Text(l.offlineMenuSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
@@ -4229,6 +4240,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
       if (!mounted) return;
       await installGogGame(context, game);
       await _onQueryChanged(_searchController.text);
+    } else if (choice == 'steam') {
+      await _pickSteamGame();
     } else if (choice == 'offline') {
       await importOfflineInstaller();
     } else if (choice == 'makeexec') {
@@ -4295,6 +4308,36 @@ class _LauncherScreenState extends State<LauncherScreen> {
       return;
     }
     await _installLutrisGame(picked as LutrisGame);
+  }
+
+  /// Ajoute un jeu Steam déjà installé à la bibliothèque et le lance.
+  Future<void> _pickSteamGame() async {
+    final l = AppLocalizations.of(context)!;
+    final game = await showSteamGamesDialog(context);
+    if (game == null || !mounted) return;
+    final key = 'steam:${game.appId}';
+    final existing = await AppDatabase.instance.getCategorization(key);
+    if (existing != null) {
+      await _launchCommand(existing['exec'] as String, label: game.name);
+      return;
+    }
+    if (!mounted) return;
+    final info = await _showCategorizeDialog(
+      l.categorizeQuestion(game.name),
+      itemName: game.name,
+      fileType: EntryInfo.typeLabel(l, 'steam'),
+      origin: EntryInfo.originLabel(l, extension: 'steam', handler: 'steam'),
+    );
+    if (info == null) return;
+    final exec = await SteamHelper.launchCommand(game.appId);
+    await _saveAndLaunch(
+      path: key,
+      exec: exec,
+      extension: 'steam',
+      handler: 'steam',
+      info: info,
+      nameOverride: game.name,
+    );
   }
 
   /// Ajoute un jeu du catalogue Lutris à la bibliothèque et le lance
@@ -5152,11 +5195,12 @@ class _LauncherScreenState extends State<LauncherScreen> {
     Map<String, Object?>? options,
     String? bannerSource,
     bool autoBanner = true,
+    String? nameOverride,
   }) async {
     final category = info['category'] as String;
     final subcategory = (info['subcategory'] as String?) ?? '';
     final comment = subcategory.isNotEmpty ? '$category · $subcategory' : category;
-    final name = p.basenameWithoutExtension(path);
+    final name = nameOverride ?? p.basenameWithoutExtension(path);
 
     await AppDatabase.instance.saveCategorizedFile(
       path: path,

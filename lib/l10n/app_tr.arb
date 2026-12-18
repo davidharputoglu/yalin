@@ -611,5 +611,11 @@
   "originGogLinux": "GOG · yerel Linux",
   "originGogWindows": "GOG · Windows (Wine)",
   "originUnknown": "Bilinmiyor",
-  "launchTooltip": "Başlat"
+  "launchTooltip": "Başlat",
+  "steamMenuOption": "Steam oyunu",
+  "steamMenuSubtitle": "Yüklü bir Steam oyunu ekle",
+  "steamGamesTitle": "Yüklü Steam oyunları",
+  "steamGamesEmpty": "Yüklü Steam oyunu bulunamadı. Steam'in yüklü olduğunu kontrol et.",
+  "steamGamesLoading": "Steam oyunları aranıyor…",
+  "typeSteamGame": "Steam oyunu"
 }

@@ -1136,4 +1136,22 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get launchTooltip => 'Iniciar';
+
+  @override
+  String get steamMenuOption => 'Jogo Steam';
+
+  @override
+  String get steamMenuSubtitle => 'Adicionar um jogo Steam já instalado';
+
+  @override
+  String get steamGamesTitle => 'Jogos Steam instalados';
+
+  @override
+  String get steamGamesEmpty => 'Nenhum jogo Steam instalado encontrado. Verifique se o Steam está instalado.';
+
+  @override
+  String get steamGamesLoading => 'Procurando jogos Steam…';
+
+  @override
+  String get typeSteamGame => 'Jogo Steam';
 }

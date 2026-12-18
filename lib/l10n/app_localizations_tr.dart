@@ -1132,4 +1132,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get launchTooltip => 'Başlat';
+
+  @override
+  String get steamMenuOption => 'Steam oyunu';
+
+  @override
+  String get steamMenuSubtitle => 'Yüklü bir Steam oyunu ekle';
+
+  @override
+  String get steamGamesTitle => 'Yüklü Steam oyunları';
+
+  @override
+  String get steamGamesEmpty => 'Yüklü Steam oyunu bulunamadı. Steam\'in yüklü olduğunu kontrol et.';
+
+  @override
+  String get steamGamesLoading => 'Steam oyunları aranıyor…';
+
+  @override
+  String get typeSteamGame => 'Steam oyunu';
 }

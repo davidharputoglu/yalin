@@ -1131,4 +1131,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get launchTooltip => 'Launch';
+
+  @override
+  String get steamMenuOption => 'Steam game';
+
+  @override
+  String get steamMenuSubtitle => 'Add an already installed Steam game';
+
+  @override
+  String get steamGamesTitle => 'Installed Steam games';
+
+  @override
+  String get steamGamesEmpty => 'No installed Steam games found. Check that Steam is installed.';
+
+  @override
+  String get steamGamesLoading => 'Searching Steam games…';
+
+  @override
+  String get typeSteamGame => 'Steam game';
 }

@@ -1129,4 +1129,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get launchTooltip => 'تشغيل';
+
+  @override
+  String get steamMenuOption => 'لعبة Steam';
+
+  @override
+  String get steamMenuSubtitle => 'إضافة لعبة Steam مثبتة';
+
+  @override
+  String get steamGamesTitle => 'ألعاب Steam المثبتة';
+
+  @override
+  String get steamGamesEmpty => 'لم يتم العثور على ألعاب Steam مثبتة. تأكد من تثبيت Steam.';
+
+  @override
+  String get steamGamesLoading => 'جارٍ البحث عن ألعاب Steam…';
+
+  @override
+  String get typeSteamGame => 'لعبة Steam';
 }
