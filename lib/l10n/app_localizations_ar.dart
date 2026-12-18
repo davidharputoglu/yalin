@@ -892,4 +892,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get battleNetAddArg => 'إضافة الوسيط إلى أمر التشغيل';
+
+
+  @override
+  String get lutrisOnlineSection => 'Lutris (عبر الإنترنت)';
+
+  @override
+  String get lutrisOnlineSubtitle => 'التثبيت أو التشغيل عبر Lutris';
 }

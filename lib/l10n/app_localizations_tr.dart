@@ -895,4 +895,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get battleNetAddArg => 'Bağımsız değişkeni başlatmaya ekle';
+
+
+  @override
+  String get lutrisOnlineSection => 'Lutris (çevrimiçi)';
+
+  @override
+  String get lutrisOnlineSubtitle => 'Lutris ile yükle veya başlat';
 }

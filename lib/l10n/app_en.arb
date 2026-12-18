@@ -317,5 +317,7 @@
   "battleNetSection": "Battle.net (optional)",
   "battleNetHint": "To open a game installed by Battle.net directly, add its code below (e.g. WoW for World of Warcraft, D3 for Diablo III). The command keeps the same Wine folder.",
   "battleNetGameLabel": "Game code (e.g. WoW, D3)",
-  "battleNetAddArg": "Add the argument to the launch command"
+  "battleNetAddArg": "Add the argument to the launch command",
+  "lutrisOnlineSection": "Lutris (online)",
+  "lutrisOnlineSubtitle": "Install or launch via Lutris"
 }

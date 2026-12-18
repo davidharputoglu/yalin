@@ -469,5 +469,7 @@
   "battleNetSection": "Battle.net (اختياري)",
   "battleNetHint": "لفتح لعبة ثبّتها Battle.net مباشرة، أضف رمزها أدناه (مثل WoW لـ World of Warcraft و D3 لـ Diablo III). يحتفظ الأمر بمجلد Wine نفسه.",
   "battleNetGameLabel": "رمز اللعبة (مثل WoW أو D3)",
-  "battleNetAddArg": "إضافة الوسيط إلى أمر التشغيل"
+  "battleNetAddArg": "إضافة الوسيط إلى أمر التشغيل",
+  "lutrisOnlineSection": "Lutris (عبر الإنترنت)",
+  "lutrisOnlineSubtitle": "التثبيت أو التشغيل عبر Lutris"
 }

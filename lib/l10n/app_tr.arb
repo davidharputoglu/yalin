@@ -379,5 +379,7 @@
   "battleNetSection": "Battle.net (isteğe bağlı)",
   "battleNetHint": "Battle.net tarafından yüklenen bir oyunu doğrudan açmak için kodunu aşağıya ekle (ör. World of Warcraft için WoW, Diablo III için D3). Komut aynı Wine klasörünü korur.",
   "battleNetGameLabel": "Oyun kodu (ör. WoW, D3)",
-  "battleNetAddArg": "Bağımsız değişkeni başlatmaya ekle"
+  "battleNetAddArg": "Bağımsız değişkeni başlatmaya ekle",
+  "lutrisOnlineSection": "Lutris (çevrimiçi)",
+  "lutrisOnlineSubtitle": "Lutris ile yükle veya başlat"
 }

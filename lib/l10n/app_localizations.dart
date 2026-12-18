@@ -1667,6 +1667,14 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **"Ajouter l'argument au lancement"**
   String get battleNetAddArg;
+
+  /// In fr, this message translates to:
+  /// **"Lutris (en ligne)"**
+  String get lutrisOnlineSection;
+
+  /// In fr, this message translates to:
+  /// **"Installer ou lancer via Lutris"**
+  String get lutrisOnlineSubtitle;
 }
 
 class _AppLocalizationsDelegate

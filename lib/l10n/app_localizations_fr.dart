@@ -901,4 +901,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get battleNetAddArg => 'Ajouter l\'argument au lancement';
+
+
+  @override
+  String get lutrisOnlineSection => 'Lutris (en ligne)';
+
+  @override
+  String get lutrisOnlineSubtitle => 'Installer ou lancer via Lutris';
 }

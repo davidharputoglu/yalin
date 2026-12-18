@@ -2467,6 +2467,13 @@ class _EntryRow extends _DisplayRow {
   _EntryRow(this.entry, this.resultIndex);
 }
 
+/// Résultat venu du catalogue en ligne Lutris (pas encore dans la
+/// bibliothèque locale).
+class _LutrisRow extends _DisplayRow {
+  final LutrisGame game;
+  _LutrisRow(this.game);
+}
+
 class LauncherScreen extends StatefulWidget {
   const LauncherScreen({super.key});
 
@@ -3160,6 +3167,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
 
   List<AppEntry> _results = [];
   List<_DisplayRow> _displayRows = [];
+  List<LutrisGame> _lutrisResults = [];
+  int _lutrisToken = 0;
   int _selectedIndex = 0;
   bool _isIndexing = true;
   String? _errorMessage;
@@ -3191,6 +3200,12 @@ class _LauncherScreenState extends State<LauncherScreen> {
         lastKey = key;
       }
       rows.add(_EntryRow(entry, i));
+    }
+    if (_lutrisResults.isNotEmpty) {
+      rows.add(_HeaderRow(l.lutrisOnlineSection));
+      for (final game in _lutrisResults) {
+        rows.add(_LutrisRow(game));
+      }
     }
     _displayRows = rows;
   }
@@ -3390,14 +3405,26 @@ class _LauncherScreenState extends State<LauncherScreen> {
   Future<void> _onQueryChanged(String query) async {
     final results = await AppDatabase.instance.search(query);
     if (!mounted) return;
+    final token = ++_lutrisToken;
     setState(() {
       _results = results;
+      _lutrisResults = [];
       _rebuildDisplayRows();
       _selectedIndex = 0;
     });
     if (_scrollController.hasClients) {
       _scrollController.jumpTo(0);
     }
+    // Recherche en ligne dans le catalogue public Lutris (à partir de
+    // 3 caractères). Les résultats arrivent après les résultats locaux.
+    final q = query.trim();
+    if (q.length < 3) return;
+    final games = await LutrisHelper.searchGames(q);
+    if (!mounted || token != _lutrisToken || games.isEmpty) return;
+    setState(() {
+      _lutrisResults = games.take(8).toList();
+      _rebuildDisplayRows();
+    });
   }
 
   bool _onHardwareKeyEvent(KeyEvent event) {
@@ -3827,53 +3854,64 @@ class _LauncherScreenState extends State<LauncherScreen> {
     }
   }
 
-  Future<void> _pickLutrisGame() async {
+  /// Vérifie que Lutris est installé ; sinon propose de l'installer.
+  /// Retourne true si Lutris est prêt à être utilisé.
+  Future<bool> _ensureLutrisInstalled() async {
     final l = AppLocalizations.of(context)!;
-    if (!await LutrisHelper.isInstalled()) {
-      if (!mounted) return;
-      final choice = await showDialog<String>(
-        context: context,
-        builder: (dialogContext) => AlertDialog(
-          backgroundColor: YalinColors.container,
-          title: Text(l.lutrisNotInstalledTitle, style: const TextStyle(color: Colors.white)),
-          content: Text(
-            l.lutrisNotInstalledBody,
-            style: const TextStyle(color: YalinColors.textSecondary),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              child: Text(l.cancel),
-            ),
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop('native'),
-              child: Text(l.classicInstallOption, style: const TextStyle(color: YalinColors.turquoise)),
-            ),
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop('flatpak'),
-              child: Text(l.viaFlatpakOption, style: const TextStyle(color: YalinColors.turquoise)),
-            ),
-          ],
+    if (await LutrisHelper.isInstalled()) return true;
+    if (!mounted) return false;
+    final choice = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: YalinColors.container,
+        title: Text(l.lutrisNotInstalledTitle, style: const TextStyle(color: Colors.white)),
+        content: Text(
+          l.lutrisNotInstalledBody,
+          style: const TextStyle(color: YalinColors.textSecondary),
         ),
-      );
-      if (choice == null) return;
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(l.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop('native'),
+            child: Text(l.classicInstallOption, style: const TextStyle(color: YalinColors.turquoise)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop('flatpak'),
+            child: Text(l.viaFlatpakOption, style: const TextStyle(color: YalinColors.turquoise)),
+          ),
+        ],
+      ),
+    );
+    if (choice == null) return false;
 
-      final family = await SystemHelper.detectDistroFamily();
-      final script = choice == 'flatpak'
-          ? LutrisHelper.buildFlatpakInstallScript()
-          : LutrisHelper.buildInstallScript(family);
-      final opened = await SystemHelper.runInVisibleTerminal(script);
-      if (!mounted) return;
-      _showSimpleMessage(opened ? l.lutrisTerminalOpened : l.noTerminalFound);
-      return;
-    }
+    final family = await SystemHelper.detectDistroFamily();
+    final script = choice == 'flatpak'
+        ? LutrisHelper.buildFlatpakInstallScript()
+        : LutrisHelper.buildInstallScript(family);
+    final opened = await SystemHelper.runInVisibleTerminal(script);
+    if (!mounted) return false;
+    _showSimpleMessage(opened ? l.lutrisTerminalOpened : l.noTerminalFound);
+    return false;
+  }
 
+  Future<void> _pickLutrisGame() async {
+    if (!await _ensureLutrisInstalled()) return;
     final picked = await showDialog<LutrisGame>(
       context: context,
       builder: (dialogContext) => const _LutrisGamePickerDialog(),
     );
     if (picked == null) return;
+    await _installLutrisGame(picked);
+  }
 
+  /// Ajoute un jeu du catalogue Lutris à la bibliothèque et le lance
+  /// (Lutris gère l'installation réelle via `lutris lutris:<slug>`).
+  Future<void> _installLutrisGame(LutrisGame picked) async {
+    final l = AppLocalizations.of(context)!;
+    if (!await _ensureLutrisInstalled()) return;
     final exec = 'lutris lutris:${picked.slug}';
     final existing = await AppDatabase.instance.getCategorization(exec);
     if (existing != null) {
@@ -5115,7 +5153,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
       );
     }
 
-    if (_results.isEmpty) {
+    if (_results.isEmpty && _lutrisResults.isEmpty) {
       return Center(
         child: Text(
           AppLocalizations.of(context)!.noResults,
@@ -5143,6 +5181,56 @@ class _LauncherScreenState extends State<LauncherScreen> {
                   fontSize: 10.5,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.8,
+                ),
+              ),
+            ),
+          );
+        }
+
+        if (row is _LutrisRow) {
+          final game = row.game;
+          final l = AppLocalizations.of(context)!;
+          return Material(
+            color: Colors.transparent,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(10),
+              onTap: () => _installLutrisGame(game),
+              child: Container(
+                margin: const EdgeInsets.symmetric(vertical: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Row(
+                  children: [
+                    const Icon(Icons.sports_esports, color: YalinColors.turquoise, size: 22),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            game.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: YalinColors.textPrimary,
+                              fontSize: 14.5,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          Text(
+                            l.lutrisOnlineSubtitle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: YalinColors.textSecondary,
+                              fontSize: 11.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.download_outlined, color: YalinColors.textSecondary, size: 18),
+                  ],
                 ),
               ),
             ),
