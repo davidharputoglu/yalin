@@ -585,5 +585,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "bannerFromFolder": "Escolher da pasta…",
+  "bannerFromFolderTitle": "Imagens encontradas na pasta"
 }

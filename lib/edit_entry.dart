@@ -12,6 +12,7 @@ part of 'main.dart';
 Future<bool> showEditEntryDialog(BuildContext context, AppEntry entry) async {
   final key = await AppDatabase.instance.getSetting('rawg_api_key');
   final runners = await WineRunnerHelper.listInstalled();
+  final nearby = await BannerHelper.imagesNear(entry.path ?? '');
   if (!context.mounted) return false;
   final result = await showDialog<Map<String, Object?>>(
     context: context,
@@ -19,6 +20,7 @@ Future<bool> showEditEntryDialog(BuildContext context, AppEntry entry) async {
       entry: entry,
       rawgConfigured: key != null && key.trim().isNotEmpty,
       installedRunners: runners,
+      nearbyImages: nearby,
       pickImage: () async {
         try {
           final src = await nativePick(dialogContext, folder: false);
@@ -237,12 +239,14 @@ class _EditEntryDialog extends StatefulWidget {
   final Future<String?> Function() pickImage;
   final Future<String?> Function() autoBanner;
   final List<InstalledRunner> installedRunners;
+  final List<String> nearbyImages;
   const _EditEntryDialog({
     required this.entry,
     required this.rawgConfigured,
     required this.pickImage,
     required this.autoBanner,
     required this.installedRunners,
+    required this.nearbyImages,
   });
 
   @override
@@ -350,6 +354,73 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
         _created.add(path);
         _bannerPath = path;
         _clearBanner = false;
+      } else {
+        _message = l.bannerAutoNotFound;
+      }
+    });
+  }
+
+  /// Laisse choisir une image déjà présente dans le dossier du jeu.
+  Future<void> _pickFromFolder() async {
+    final l = AppLocalizations.of(context)!;
+    final picked = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: YalinColors.container,
+        title: Text(
+          l.bannerFromFolderTitle,
+          style: const TextStyle(color: Colors.white, fontSize: 15),
+        ),
+        content: SizedBox(
+          width: 520,
+          height: 340,
+          child: GridView.builder(
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3,
+              mainAxisSpacing: 8,
+              crossAxisSpacing: 8,
+              childAspectRatio: 16 / 10,
+            ),
+            itemCount: widget.nearbyImages.length,
+            itemBuilder: (context, i) {
+              final path = widget.nearbyImages[i];
+              return GestureDetector(
+                onTap: () => Navigator.of(dialogContext).pop(path),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: Image.file(
+                    File(path),
+                    fit: BoxFit.cover,
+                    errorBuilder: (c, e, s) => Container(
+                      color: const Color(0xFF181818),
+                      child: const Icon(
+                        Icons.broken_image_outlined,
+                        color: YalinColors.textSecondary,
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(l.cancel),
+          ),
+        ],
+      ),
+    );
+    if (picked == null || !mounted) return;
+    final imported = await BannerHelper.importFile(picked, widget.entry.name);
+    if (!mounted) return;
+    setState(() {
+      if (imported != null) {
+        _created.add(imported);
+        _bannerPath = imported;
+        _clearBanner = false;
+        _message = null;
       } else {
         _message = l.bannerAutoNotFound;
       }
@@ -483,6 +554,11 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
                     onPressed: _busy ? null : _choose,
                     child: Text(l.bannerChange, style: linkStyle),
                   ),
+                  if (widget.nearbyImages.isNotEmpty)
+                    TextButton(
+                      onPressed: _busy ? null : _pickFromFolder,
+                      child: Text(l.bannerFromFolder, style: linkStyle),
+                    ),
                   TextButton(
                     onPressed: _busy ? null : _auto,
                     child: Text(l.bannerAuto, style: linkStyle),

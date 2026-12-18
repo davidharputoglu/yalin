@@ -585,5 +585,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "bannerFromFolder": "Klasörden seç…",
+  "bannerFromFolderTitle": "Klasörde bulunan resimler"
 }

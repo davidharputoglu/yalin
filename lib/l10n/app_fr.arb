@@ -585,5 +585,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "bannerFromFolder": "Choisir dans le dossier…",
+  "bannerFromFolderTitle": "Images trouvées dans le dossier"
 }

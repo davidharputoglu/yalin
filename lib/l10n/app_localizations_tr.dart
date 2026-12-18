@@ -1054,4 +1054,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String gogNoLinuxExe(String path) {
     return 'Oyun $path klasörüne indirildi, ancak çalıştırılabilir Linux programı bulunamadı.';
   }
+
+  @override
+  String get bannerFromFolder => 'Klasörden seç…';
+
+  @override
+  String get bannerFromFolderTitle => 'Klasörde bulunan resimler';
 }

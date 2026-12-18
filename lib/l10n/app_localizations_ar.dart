@@ -1051,4 +1051,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String gogNoLinuxExe(String path) {
     return 'تم تنزيل اللعبة في $path، لكن لم يتم العثور على برنامج Linux قابل للتشغيل.';
   }
+
+  @override
+  String get bannerFromFolder => 'اختر من المجلد…';
+
+  @override
+  String get bannerFromFolderTitle => 'الصور الموجودة في المجلد';
 }

@@ -1037,6 +1037,96 @@ class BannerHelper {
     if (url == null || url.isEmpty) return null;
     return download(url, name);
   }
+
+  static const Set<String> imageExts = {
+    '.png',
+    '.jpg',
+    '.jpeg',
+    '.webp',
+    '.bmp',
+    '.gif',
+  };
+
+  static bool isImagePath(String path) =>
+      imageExts.contains(p.extension(path).toLowerCase());
+
+  /// Images trouvées dans le dossier du jeu (ou le dossier donné), les
+  /// plus pertinentes pour une bannière en premier.
+  static Future<List<String>> imagesNear(String pathOrDir) async {
+    if (pathOrDir.isEmpty) return const [];
+    try {
+      final dirPath = FileSystemEntity.isDirectorySync(pathOrDir)
+          ? pathOrDir
+          : p.dirname(pathOrDir);
+      final dir = Directory(dirPath);
+      if (!await dir.exists()) return const [];
+      final found = <String>[];
+      var scanned = 0;
+      await for (final e
+          in dir.list(recursive: true, followLinks: false)) {
+        if (++scanned > 4000) break;
+        if (e is! File) continue;
+        final rel = p.relative(e.path, from: dirPath);
+        final segs = rel.split(p.separator);
+        if (segs.any((s) => s.startsWith('.'))) continue;
+        if (segs.length > 3) continue;
+        if (!isImagePath(e.path)) continue;
+        found.add(e.path);
+        if (found.length >= 60) break;
+      }
+
+      int score(String f) {
+        final n = p.basename(f).toLowerCase();
+        var s = 0;
+        if (n.contains('banner')) s += 100;
+        if (n.contains('cover') ||
+            n.contains('boxart') ||
+            n.contains('box_art') ||
+            n.contains('box-art') ||
+            n.contains('poster') ||
+            n.contains('front')) {
+          s += 80;
+        }
+        if (n.contains('logo') || n.contains('title')) s += 60;
+        if (n.contains('splash') ||
+            n.contains('loading') ||
+            n.contains('background') ||
+            n.contains('wallpaper')) {
+          s += 40;
+        }
+        if (n.contains('screenshot') || n.contains('screen')) s += 10;
+        return s;
+      }
+
+      final sizes = <String, int>{};
+      for (final f in found) {
+        try {
+          sizes[f] = await File(f).length();
+        } catch (_) {
+          sizes[f] = 0;
+        }
+      }
+      found.sort((a, b) {
+        final sa = score(a);
+        final sb = score(b);
+        if (sa != sb) return sb.compareTo(sa);
+        final la = sizes[a] ?? 0;
+        final lb = sizes[b] ?? 0;
+        if (la != lb) return lb.compareTo(la);
+        return a.compareTo(b);
+      });
+      return found;
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  /// Importe comme bannière la première image trouvée dans le dossier.
+  static Future<String?> fromNearby(String path, String name) async {
+    final imgs = await imagesNear(path);
+    if (imgs.isEmpty) return null;
+    return importFile(imgs.first, name);
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -4363,15 +4453,24 @@ class _LauncherScreenState extends State<LauncherScreen> {
     );
   }
 
-  /// Bannière automatique (RAWG) : seulement si une clé est réglée et que
-  /// l'élément n'a pas déjà d'image. En arrière-plan, échec silencieux.
-  Future<void> _autoBannerFor(String path, String name) async {
+  /// Bannière automatique : d'abord une image présente dans le dossier du
+  /// jeu, sinon RAWG (si une clé est réglée). En arrière-plan, échec
+  /// silencieux, et seulement si l'élément n'a pas déjà d'image.
+  Future<void> _autoBannerFor(
+    String path,
+    String name, {
+    bool allowRawg = true,
+  }) async {
     if ((await AppDatabase.instance.getSetting('auto_banner')) == 'false') return;
-    final key = await AppDatabase.instance.getSetting('rawg_api_key');
-    if (key == null || key.trim().isEmpty) return;
     final current = await AppDatabase.instance.getCategorization(path);
     if (current != null && current['banner_path'] != null) return;
-    final banner = await BannerHelper.fromRawg(name, key);
+    var banner = await BannerHelper.fromNearby(path, name);
+    if (banner == null && allowRawg) {
+      final key = await AppDatabase.instance.getSetting('rawg_api_key');
+      if (key != null && key.trim().isNotEmpty) {
+        banner = await BannerHelper.fromRawg(name, key);
+      }
+    }
     if (banner == null) return;
     await AppDatabase.instance.updateEntryExtras(path, bannerPath: banner);
     if (mounted) await _onQueryChanged(_searchController.text);
@@ -4854,11 +4953,10 @@ class _LauncherScreenState extends State<LauncherScreen> {
       options: options,
     );
 
-    if (category == 'Jeux') {
-      // Bannière automatique en arrière-plan (si clé RAWG réglée).
-      // ignore: unawaited_futures
-      _autoBannerFor(path, name);
-    }
+    // Bannière automatique en arrière-plan : image du dossier, sinon RAWG
+    // (pour les jeux seulement, si une clé est réglée).
+    // ignore: unawaited_futures
+    _autoBannerFor(path, name, allowRawg: category == 'Jeux');
 
     if (info['createDesktopEntry'] == true) {
       await IntegrationHelper.createDesktopEntry(

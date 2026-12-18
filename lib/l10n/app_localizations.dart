@@ -1989,4 +1989,16 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   /// In fr, this message translates to:
   /// **'Jeu téléchargé dans {path}, mais aucun programme Linux exécutable trouvé.'**
   String gogNoLinuxExe(String path);
+
+  /// No description provided for @bannerFromFolder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir dans le dossier…'**
+  String get bannerFromFolder;
+
+  /// No description provided for @bannerFromFolderTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Images trouvées dans le dossier'**
+  String get bannerFromFolderTitle;
 }

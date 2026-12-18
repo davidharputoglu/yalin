@@ -585,5 +585,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "bannerFromFolder": "اختر من المجلد…",
+  "bannerFromFolderTitle": "الصور الموجودة في المجلد"
 }

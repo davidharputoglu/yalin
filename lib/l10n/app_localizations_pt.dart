@@ -1058,4 +1058,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String gogNoLinuxExe(String path) {
     return 'Jogo descarregado em $path, mas não foi encontrado nenhum programa executável Linux.';
   }
+
+  @override
+  String get bannerFromFolder => 'Escolher da pasta…';
+
+  @override
+  String get bannerFromFolderTitle => 'Imagens encontradas na pasta';
 }
