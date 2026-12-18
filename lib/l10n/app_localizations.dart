@@ -1953,4 +1953,40 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   /// In fr, this message translates to:
   /// **'Installer avec des fichiers .exe et .bin déjà téléchargés'**
   String get offlineMenuSubtitle;
+
+  /// No description provided for @gogPlatformTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir la version de {name}'**
+  String gogPlatformTitle(String name);
+
+  /// No description provided for @gogPlatformLinux.
+  ///
+  /// In fr, this message translates to:
+  /// **'Version Linux native'**
+  String get gogPlatformLinux;
+
+  /// No description provided for @gogPlatformLinuxHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargée pour Linux, lancée directement sans Wine.'**
+  String get gogPlatformLinuxHint;
+
+  /// No description provided for @gogPlatformWindows.
+  ///
+  /// In fr, this message translates to:
+  /// **'Version Windows (Wine)'**
+  String get gogPlatformWindows;
+
+  /// No description provided for @gogPlatformWindowsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargée pour Windows, lancée avec Wine.'**
+  String get gogPlatformWindowsHint;
+
+  /// No description provided for @gogNoLinuxExe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeu téléchargé dans {path}, mais aucun programme Linux exécutable trouvé.'**
+  String gogNoLinuxExe(String path);
 }

@@ -1041,4 +1041,26 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get offlineMenuSubtitle => 'Instalar con archivos .exe y .bin ya descargados';
+
+  @override
+  String gogPlatformTitle(String name) {
+    return 'Elegir la versión de $name';
+  }
+
+  @override
+  String get gogPlatformLinux => 'Versión nativa para Linux';
+
+  @override
+  String get gogPlatformLinuxHint => 'Descargada para Linux, se inicia directamente sin Wine.';
+
+  @override
+  String get gogPlatformWindows => 'Versión Windows (Wine)';
+
+  @override
+  String get gogPlatformWindowsHint => 'Descargada para Windows, se inicia con Wine.';
+
+  @override
+  String gogNoLinuxExe(String path) {
+    return 'Juego descargado en $path, pero no se encontró ningún programa ejecutable de Linux.';
+  }
 }

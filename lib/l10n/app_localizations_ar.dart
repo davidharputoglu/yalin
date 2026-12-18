@@ -1029,4 +1029,26 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get offlineMenuSubtitle => 'التثبيت باستخدام ملفات .exe و .bin التي تم تنزيلها بالفعل';
+
+  @override
+  String gogPlatformTitle(String name) {
+    return 'اختر إصدار $name';
+  }
+
+  @override
+  String get gogPlatformLinux => 'إصدار Linux الأصلي';
+
+  @override
+  String get gogPlatformLinuxHint => 'يُنزَّل لنظام Linux ويُشغَّل مباشرة دون Wine.';
+
+  @override
+  String get gogPlatformWindows => 'إصدار Windows (Wine)';
+
+  @override
+  String get gogPlatformWindowsHint => 'يُنزَّل لنظام Windows ويُشغَّل باستخدام Wine.';
+
+  @override
+  String gogNoLinuxExe(String path) {
+    return 'تم تنزيل اللعبة في $path، لكن لم يتم العثور على برنامج Linux قابل للتشغيل.';
+  }
 }

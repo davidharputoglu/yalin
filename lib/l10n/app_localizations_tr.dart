@@ -1032,4 +1032,26 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get offlineMenuSubtitle => 'Zaten indirilmiş .exe ve .bin dosyalarıyla kur';
+
+  @override
+  String gogPlatformTitle(String name) {
+    return '$name sürümünü seç';
+  }
+
+  @override
+  String get gogPlatformLinux => 'Linux yerel sürümü';
+
+  @override
+  String get gogPlatformLinuxHint => 'Linux için indirilir, Wine olmadan doğrudan başlatılır.';
+
+  @override
+  String get gogPlatformWindows => 'Windows sürümü (Wine)';
+
+  @override
+  String get gogPlatformWindowsHint => 'Windows için indirilir, Wine ile başlatılır.';
+
+  @override
+  String gogNoLinuxExe(String path) {
+    return 'Oyun $path klasörüne indirildi, ancak çalıştırılabilir Linux programı bulunamadı.';
+  }
 }

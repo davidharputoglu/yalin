@@ -565,5 +565,25 @@
   },
   "offlineImportNoBin": "لم يتم العثور على ملف .bin بجوار ملف التثبيت. تابع إذا كان هذا طبيعيًا (مثلًا لملف .msi).",
   "offlineMenuOption": "ملف تثبيت دون اتصال (GOG…)",
-  "offlineMenuSubtitle": "التثبيت باستخدام ملفات .exe و .bin التي تم تنزيلها بالفعل"
+  "offlineMenuSubtitle": "التثبيت باستخدام ملفات .exe و .bin التي تم تنزيلها بالفعل",
+  "gogPlatformTitle": "اختر إصدار {name}",
+  "@gogPlatformTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gogPlatformLinux": "إصدار Linux الأصلي",
+  "gogPlatformLinuxHint": "يُنزَّل لنظام Linux ويُشغَّل مباشرة دون Wine.",
+  "gogPlatformWindows": "إصدار Windows (Wine)",
+  "gogPlatformWindowsHint": "يُنزَّل لنظام Windows ويُشغَّل باستخدام Wine.",
+  "gogNoLinuxExe": "تم تنزيل اللعبة في {path}، لكن لم يتم العثور على برنامج Linux قابل للتشغيل.",
+  "@gogNoLinuxExe": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  }
 }

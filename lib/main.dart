@@ -3703,7 +3703,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
   /// Dossier de travail à utiliser pour un élément importé : le dossier
   /// du fichier pour les types basés sur un fichier, rien sinon.
   String? _workDirFor(String? extension, String? path) {
-    const fileBased = {'sh', 'exe', 'appimage', 'swf', 'dos', 'bas'};
+    const fileBased = {'sh', 'exe', 'appimage', 'swf', 'dos', 'bas', 'bin'};
     if (path == null || extension == null || !fileBased.contains(extension)) {
       return null;
     }

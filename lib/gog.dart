@@ -11,7 +11,8 @@ class GogGame {
   final int id;
   final String title;
   final String? imageUrl;
-  const GogGame(this.id, this.title, {this.imageUrl});
+  final bool hasLinux;
+  const GogGame(this.id, this.title, {this.imageUrl, this.hasLinux = false});
 }
 
 class GogHelper {
@@ -238,7 +239,10 @@ class GogHelper {
               img = raw.startsWith('//') ? 'https:$raw' : raw;
             }
           }
-          games.add(GogGame(id, title, imageUrl: img));
+          var hasLinux = false;
+          final compat = item['content_system_compatibility'];
+          if (compat is Map && compat['linux'] == true) hasLinux = true;
+          games.add(GogGame(id, title, imageUrl: img, hasLinux: hasLinux));
         }
       }
       games.sort(
@@ -252,9 +256,14 @@ class GogHelper {
     }
   }
 
-  /// Télécharge et installe le jeu [id] (version Windows) dans [installRoot].
-  /// gogdl crée lui-même le sous-dossier du jeu.
-  static Future<bool> download(int id, String installRoot) async {
+  /// Télécharge et installe le jeu [id] dans [installRoot] pour la
+  /// plateforme [platform] (`windows` ou `linux`). gogdl crée lui-même le
+  /// sous-dossier du jeu.
+  static Future<bool> download(
+    int id,
+    String installRoot, {
+    String platform = 'windows',
+  }) async {
     final bin = await ensureInstalled();
     if (bin == null) return false;
     try {
@@ -270,7 +279,7 @@ class GogHelper {
         '--path',
         installRoot,
         '--platform',
-        'windows',
+        platform,
         '--lang',
         'en-US',
         '--skip-dlcs',
@@ -279,6 +288,44 @@ class GogHelper {
     } catch (_) {
       return false;
     }
+  }
+
+  /// Cherche les programmes Linux natifs d'un jeu téléchargé : fichiers
+  /// ELF exécutables ou scripts .sh, hors bibliothèques partagées.
+  static Future<List<String>> findLinuxExecutables(String root) async {
+    final out = <String>[];
+    var scanned = 0;
+    try {
+      await for (final e
+          in Directory(root).list(recursive: true, followLinks: false)) {
+        if (e is! File) continue;
+        if (++scanned > 40000) break;
+        final name = p.basename(e.path).toLowerCase();
+        if (name.endsWith('.so') || name.contains('.so.')) continue;
+        if (name.endsWith('.sh')) {
+          out.add(e.path);
+          continue;
+        }
+        try {
+          final raf = await e.open();
+          final head = await raf.read(4);
+          await raf.close();
+          if (head.length == 4 &&
+              head[0] == 0x7F &&
+              head[1] == 0x45 &&
+              head[2] == 0x4C &&
+              head[3] == 0x46) {
+            out.add(e.path);
+          }
+        } catch (_) {}
+      }
+    } catch (_) {}
+    out.sort((a, b) {
+      final da = p.split(a).length;
+      final db = p.split(b).length;
+      return da != db ? da.compareTo(db) : a.compareTo(b);
+    });
+    return out;
   }
 
   /// Cherche les programmes .exe d'un jeu téléchargé (les plus proches de la
@@ -735,6 +782,62 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
     root = folder;
   }
 
+  // 1b. Version à installer : Linux native (si disponible) ou Windows.
+  var platform = 'windows';
+  if (game.hasLinux) {
+    if (!context.mounted) return;
+    final chosenPlatform = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: YalinColors.container,
+        scrollable: true,
+        title: Text(
+          l.gogPlatformTitle(game.title),
+          style: const TextStyle(color: Colors.white),
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.computer, color: YalinColors.turquoise),
+              title: Text(
+                l.gogPlatformLinux,
+                style: const TextStyle(color: Colors.white),
+              ),
+              subtitle: Text(
+                l.gogPlatformLinuxHint,
+                style: const TextStyle(color: YalinColors.textSecondary, fontSize: 12),
+              ),
+              onTap: () => Navigator.of(dialogContext).pop('linux'),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.desktop_windows_outlined, color: YalinColors.turquoise),
+              title: Text(
+                l.gogPlatformWindows,
+                style: const TextStyle(color: Colors.white),
+              ),
+              subtitle: Text(
+                l.gogPlatformWindowsHint,
+                style: const TextStyle(color: YalinColors.textSecondary, fontSize: 12),
+              ),
+              onTap: () => Navigator.of(dialogContext).pop('windows'),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(l.cancel),
+          ),
+        ],
+      ),
+    );
+    if (chosenPlatform == null) return;
+    platform = chosenPlatform;
+  }
+
   // 2. Téléchargement (gogdl crée le sous-dossier du jeu).
   if (!context.mounted) return;
   // ignore: unawaited_futures
@@ -758,11 +861,50 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
       ),
     ),
   );
-  final ok = await GogHelper.download(game.id, root);
+  final ok = await GogHelper.download(game.id, root, platform: platform);
   if (context.mounted) Navigator.of(context, rootNavigator: true).pop();
   if (!context.mounted) return;
   if (!ok) {
     await _gogMessage(context, l.gogDownloadFailed(game.title));
+    return;
+  }
+
+  // 2b. Version Linux native : lancement direct, sans Wine.
+  if (platform == 'linux') {
+    final linuxExes = await GogHelper.findLinuxExecutables(root);
+    if (!context.mounted) return;
+    if (linuxExes.isEmpty) {
+      await _gogMessage(context, l.gogNoLinuxExe(root));
+      return;
+    }
+    List<String> selectedLinux;
+    if (linuxExes.length == 1) {
+      selectedLinux = [linuxExes.first];
+    } else {
+      final picked = await showDialog<List<String>>(
+        context: context,
+        builder: (_) => _InstalledProgramsDialog(paths: linuxExes, prefix: root),
+      );
+      if (picked == null || picked.isEmpty) return;
+      selectedLinux = picked;
+    }
+    for (final exe in selectedLinux) {
+      try {
+        await SystemHelper.hostRun('chmod', ['+x', exe]);
+      } catch (_) {}
+      await AppDatabase.instance.saveCategorizedFile(
+        path: exe,
+        name: game.title,
+        exec: shellQuote(exe),
+        comment: 'Jeux',
+        keywords: 'Jeux gog linux ${game.title} ${game.id}',
+        extension: 'bin',
+        category: 'Jeux',
+        subcategory: '',
+        handler: 'native',
+      );
+    }
+    if (context.mounted) await _gogMessage(context, l.gogInstalled(game.title));
     return;
   }
 

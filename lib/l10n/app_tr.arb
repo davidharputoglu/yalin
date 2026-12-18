@@ -565,5 +565,25 @@
   },
   "offlineImportNoBin": "Kurulum dosyasının yanında .bin dosyası bulunamadı. Bu normal ise devam et (örneğin bir .msi için).",
   "offlineMenuOption": "Çevrimdışı kurulum dosyası (GOG…)",
-  "offlineMenuSubtitle": "Zaten indirilmiş .exe ve .bin dosyalarıyla kur"
+  "offlineMenuSubtitle": "Zaten indirilmiş .exe ve .bin dosyalarıyla kur",
+  "gogPlatformTitle": "{name} sürümünü seç",
+  "@gogPlatformTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gogPlatformLinux": "Linux yerel sürümü",
+  "gogPlatformLinuxHint": "Linux için indirilir, Wine olmadan doğrudan başlatılır.",
+  "gogPlatformWindows": "Windows sürümü (Wine)",
+  "gogPlatformWindowsHint": "Windows için indirilir, Wine ile başlatılır.",
+  "gogNoLinuxExe": "Oyun {path} klasörüne indirildi, ancak çalıştırılabilir Linux programı bulunamadı.",
+  "@gogNoLinuxExe": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  }
 }

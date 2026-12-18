@@ -565,5 +565,25 @@
   },
   "offlineImportNoBin": "Aucun fichier .bin trouvé à côté de l'installateur. Continue si c'est normal (par exemple pour un .msi).",
   "offlineMenuOption": "Installateur hors ligne (GOG…)",
-  "offlineMenuSubtitle": "Installer avec des fichiers .exe et .bin déjà téléchargés"
+  "offlineMenuSubtitle": "Installer avec des fichiers .exe et .bin déjà téléchargés",
+  "gogPlatformTitle": "Choisir la version de {name}",
+  "@gogPlatformTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gogPlatformLinux": "Version Linux native",
+  "gogPlatformLinuxHint": "Téléchargée pour Linux, lancée directement sans Wine.",
+  "gogPlatformWindows": "Version Windows (Wine)",
+  "gogPlatformWindowsHint": "Téléchargée pour Windows, lancée avec Wine.",
+  "gogNoLinuxExe": "Jeu téléchargé dans {path}, mais aucun programme Linux exécutable trouvé.",
+  "@gogNoLinuxExe": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  }
 }
