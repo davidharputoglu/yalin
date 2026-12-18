@@ -17,6 +17,7 @@ part 'settings_screen.dart';
 part 'library_screen.dart';
 part 'installer.dart';
 part 'launch_options.dart';
+part 'gog.dart';
 
 // ---------------------------------------------------------------------------
 // Palette & constantes de style — Dark Turquoise
@@ -3411,6 +3412,9 @@ class _LauncherScreenState extends State<LauncherScreen> {
       // process) : ni attendue ni bloquante, échoue silencieusement.
       // ignore: unawaited_futures
       RuffleUpdater.checkAndUpdateInBackground();
+      // Téléchargement / mise à jour silencieuse de gogdl (GOG.com).
+      // ignore: unawaited_futures
+      GogHelper.checkAndUpdateInBackground();
       // Vérification (jamais installation automatique — sudo requis)
       // des mises à jour Wine/ScummVM.
       // ignore: unawaited_futures
@@ -3894,6 +3898,13 @@ class _LauncherScreenState extends State<LauncherScreen> {
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.storefront, color: YalinColors.turquoise),
+              title: Text(l.gogMenuOption, style: const TextStyle(color: Colors.white)),
+              subtitle: Text(l.gogMenuSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
+              onTap: () => Navigator.of(dialogContext).pop('gog'),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.lock_open, color: YalinColors.turquoise),
               title: Text(l.makeExecOption, style: const TextStyle(color: Colors.white)),
               subtitle: Text(l.makeExecSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
@@ -3925,6 +3936,12 @@ class _LauncherScreenState extends State<LauncherScreen> {
       await _pickScummVmGame();
     } else if (choice == 'lutris') {
       await _pickLutrisGame();
+    } else if (choice == 'gog') {
+      final game = await showGogGamesDialog(context);
+      if (game != null && mounted) {
+        await installGogGame(context, game);
+        await _onQueryChanged(_searchController.text);
+      }
     } else if (choice == 'makeexec') {
       await _makeFolderExecutable();
     } else if (choice == 'installer') {

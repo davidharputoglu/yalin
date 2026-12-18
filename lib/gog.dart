@@ -1,0 +1,892 @@
+part of 'main.dart';
+
+// ---------------------------------------------------------------------------
+// Intégration GOG.com : Yalın télécharge et met à jour tout seul le binaire
+// officiel gogdl (aucun paquet système, fonctionne sur toutes les
+// distributions Linux), gère la connexion GOG, la liste des jeux possédés,
+// le téléchargement et l'ajout à la bibliothèque (lancement via Wine).
+// ---------------------------------------------------------------------------
+
+class GogGame {
+  final int id;
+  final String title;
+  final String? imageUrl;
+  const GogGame(this.id, this.title, {this.imageUrl});
+}
+
+class GogHelper {
+  static String get _home => Platform.environment['HOME'] ?? '';
+  static String get dataDir => p.join(_home, '.local', 'share', 'yalin', 'gog');
+  static String get authPath => p.join(dataDir, 'auth.json');
+  static String get configDir => p.join(dataDir, 'config');
+  static String get defaultGamesDir => p.join(dataDir, 'games');
+  static String get _toolsDir =>
+      p.join(_home, '.local', 'share', 'yalin', 'tools', 'gogdl');
+  static String get binaryPath => p.join(_toolsDir, 'gogdl');
+  static String get _versionPath => p.join(_toolsDir, '.version');
+
+  static const String _clientId = '46899977096215655';
+  static const String _releasesApi =
+      'https://api.github.com/repos/Heroic-Games-Launcher/heroic-gogdl/releases/latest';
+
+  /// Page de connexion GOG (même flux que Heroic : le navigateur redirige
+  /// vers embed.gog.com/on_login_success?code=...).
+  static const String authUrl =
+      'https://auth.gog.com/auth?client_id=46899977096215655'
+      '&redirect_uri=https%3A%2F%2Fembed.gog.com%2Fon_login_success%3Forigin%3Dclient'
+      '&response_type=code&layout=galaxy';
+
+  static String _assetName() {
+    if (Abi.current() == Abi.linuxArm64) return 'gogdl_linux_arm64';
+    return 'gogdl_linux_x86_64';
+  }
+
+  /// Télécharge gogdl s'il manque et le met à jour silencieusement dès
+  /// qu'une nouvelle version est publiée. Retourne le chemin du binaire, ou
+  /// null si aucun binaire n'est disponible (pas de réseau, etc.).
+  static Future<String?> ensureInstalled() async {
+    final bin = File(binaryPath);
+    try {
+      final installed = await bin.exists();
+      final client = newHttpClient();
+      try {
+        final req = await client.getUrl(Uri.parse(_releasesApi));
+        req.headers.set('User-Agent', 'Yalin-App');
+        final resp = await req.close().timeout(_kHttpTimeout);
+        if (resp.statusCode == 200) {
+          final body = await resp
+              .transform(utf8.decoder)
+              .join()
+              .timeout(_kHttpTimeout);
+          final data = jsonDecode(body) as Map<String, dynamic>;
+          final tag = (data['tag_name'] as String? ?? '').trim();
+          final assets = data['assets'] as List<dynamic>? ?? const [];
+          String? url;
+          for (final a in assets) {
+            if (a is Map && a['name'] == _assetName()) {
+              url = a['browser_download_url'] as String?;
+            }
+          }
+          final versionFile = File(_versionPath);
+          final current = installed && await versionFile.exists()
+              ? (await versionFile.readAsString()).trim()
+              : '';
+          if (url != null && tag.isNotEmpty && (!installed || current != tag)) {
+            await Directory(_toolsDir).create(recursive: true);
+            final tmp = File('$binaryPath.download');
+            final r2 = await client.getUrl(Uri.parse(url));
+            r2.headers.set('User-Agent', 'Yalin-App');
+            final resp2 = await r2.close().timeout(_kHttpTimeout);
+            if (resp2.statusCode == 200) {
+              final sink = tmp.openWrite();
+              await resp2.pipe(sink);
+              await tmp.rename(binaryPath);
+              await SystemHelper.hostRun('chmod', ['+x', binaryPath]);
+              await versionFile.writeAsString(tag);
+            } else {
+              await resp2.drain<void>();
+              try {
+                await tmp.delete();
+              } catch (_) {}
+            }
+          }
+        } else {
+          await resp.drain<void>();
+        }
+      } finally {
+        client.close();
+      }
+      return await bin.exists() ? binaryPath : null;
+    } catch (_) {
+      return await bin.exists() ? binaryPath : null;
+    }
+  }
+
+  /// Mise à jour automatique en arrière-plan : jamais bloquante, échoue
+  /// silencieusement.
+  static Future<void> checkAndUpdateInBackground() async {
+    try {
+      await ensureInstalled();
+    } catch (_) {}
+  }
+
+  static Future<String?> installedVersion() async {
+    try {
+      if (!await File(binaryPath).exists()) return null;
+      final v = File(_versionPath);
+      if (await v.exists()) return (await v.readAsString()).trim();
+      return '?';
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<String?> _accessToken() async {
+    try {
+      final f = File(authPath);
+      if (!await f.exists()) return null;
+      final data = jsonDecode(await f.readAsString());
+      if (data is Map) {
+        final entry = data[_clientId];
+        if (entry is Map) {
+          final token = entry['access_token'];
+          if (token is String && token.isNotEmpty) return token;
+        }
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  static Future<bool> isLoggedIn() async => (await _accessToken()) != null;
+
+  /// Échange le code (ou l'adresse de retour complète contenant code=...)
+  /// contre des jetons GOG et les enregistre dans auth.json.
+  static Future<bool> login(String codeOrUrl) async {
+    var code = codeOrUrl.trim();
+    if (code.isEmpty) return false;
+    final m = RegExp(r'[?&]code=([^&\s]+)').firstMatch(code);
+    if (m != null) code = Uri.decodeComponent(m.group(1)!);
+    final bin = await ensureInstalled();
+    if (bin == null) return false;
+    await Directory(dataDir).create(recursive: true);
+    try {
+      final res = await SystemHelper.hostRun(
+        bin,
+        ['--auth-config-path', authPath, 'auth', '--code', code],
+      );
+      if (res.exitCode != 0) return false;
+      final out = (res.stdout as String? ?? '').trim();
+      if (out.isEmpty) return false;
+      try {
+        final decoded = jsonDecode(out);
+        if (decoded is Map && decoded['error'] == true) return false;
+      } catch (_) {
+        // Sortie non JSON : on vérifie simplement le fichier de jetons.
+      }
+      return await isLoggedIn();
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<void> logout() async {
+    try {
+      final f = File(authPath);
+      if (await f.exists()) await f.delete();
+    } catch (_) {}
+  }
+
+  /// Liste des jeux possédés sur le compte GOG (identifiants via
+  /// embed.gog.com/user/data/games, puis titres et jaquettes par lots de 50
+  /// via api.gog.com/products).
+  static Future<List<GogGame>> ownedGames() async {
+    final token = await _accessToken();
+    if (token == null) return [];
+    final client = newHttpClient();
+    try {
+      final req =
+          await client.getUrl(Uri.parse('https://embed.gog.com/user/data/games'));
+      req.headers.set('Authorization', 'Bearer $token');
+      req.headers.set('User-Agent', 'Yalin-App');
+      final resp = await req.close().timeout(_kHttpTimeout);
+      if (resp.statusCode != 200) {
+        await resp.drain<void>();
+        return [];
+      }
+      final body =
+          await resp.transform(utf8.decoder).join().timeout(_kHttpTimeout);
+      final decoded = jsonDecode(body);
+      if (decoded is! Map) return [];
+      final ids = (decoded['owned'] as List<dynamic>? ?? const [])
+          .map((e) => int.tryParse('$e'))
+          .whereType<int>()
+          .toList();
+      final games = <GogGame>[];
+      for (var i = 0; i < ids.length; i += 50) {
+        final end = i + 50 > ids.length ? ids.length : i + 50;
+        final chunk = ids.sublist(i, end);
+        final url =
+            'https://api.gog.com/products?ids=${chunk.join(',')}&locale=en-US';
+        final r = await client.getUrl(Uri.parse(url));
+        r.headers.set('User-Agent', 'Yalin-App');
+        final rr = await r.close().timeout(_kHttpTimeout);
+        if (rr.statusCode != 200) {
+          await rr.drain<void>();
+          continue;
+        }
+        final b =
+            await rr.transform(utf8.decoder).join().timeout(_kHttpTimeout);
+        final list = jsonDecode(b);
+        if (list is! List) continue;
+        for (final item in list) {
+          if (item is! Map) continue;
+          if (item['game_type'] == 'dlc') continue;
+          final id = item['id'];
+          final title = item['title'] as String? ?? '';
+          if (id is! int || title.isEmpty) continue;
+          String? img;
+          final images = item['images'];
+          if (images is Map) {
+            final raw =
+                (images['logo2x'] ?? images['logo'] ?? images['icon']) as String?;
+            if (raw != null && raw.isNotEmpty) {
+              img = raw.startsWith('//') ? 'https:$raw' : raw;
+            }
+          }
+          games.add(GogGame(id, title, imageUrl: img));
+        }
+      }
+      games.sort(
+        (a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()),
+      );
+      return games;
+    } catch (_) {
+      return [];
+    } finally {
+      client.close();
+    }
+  }
+
+  /// Télécharge et installe le jeu [id] (version Windows) dans [installRoot].
+  /// gogdl crée lui-même le sous-dossier du jeu.
+  static Future<bool> download(int id, String installRoot) async {
+    final bin = await ensureInstalled();
+    if (bin == null) return false;
+    try {
+      await Directory(installRoot).create(recursive: true);
+      await Directory(configDir).create(recursive: true);
+      final res = await SystemHelper.hostRun('env', [
+        'GOGDL_CONFIG_PATH=$configDir',
+        bin,
+        '--auth-config-path',
+        authPath,
+        'download',
+        '$id',
+        '--path',
+        installRoot,
+        '--platform',
+        'windows',
+        '--lang',
+        'en-US',
+        '--skip-dlcs',
+      ]);
+      return res.exitCode == 0;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Cherche les programmes .exe d'un jeu téléchargé (les plus proches de la
+  /// racine d'abord, en ignorant désinstalleurs et redistribuables).
+  static Future<List<String>> findExecutables(String root) async {
+    final out = <String>[];
+    const noisy = [
+      'unins',
+      'uninstall',
+      'redist',
+      'vcredist',
+      'vc_redist',
+      'dxsetup',
+      'dxwebsetup',
+      'dotnet',
+      'crashreport',
+      'crashpad',
+      'crashhandler',
+      'galaxycommunication',
+      'galaxyclient',
+    ];
+    var scanned = 0;
+    try {
+      await for (final e
+          in Directory(root).list(recursive: true, followLinks: false)) {
+        if (e is! File) continue;
+        if (++scanned > 40000) break;
+        final name = p.basename(e.path).toLowerCase();
+        if (!name.endsWith('.exe')) continue;
+        if (noisy.any(name.contains)) continue;
+        out.add(e.path);
+      }
+    } catch (_) {}
+    out.sort((a, b) {
+      final da = p.split(a).length;
+      final db = p.split(b).length;
+      return da != db ? da.compareTo(db) : a.compareTo(b);
+    });
+    return out;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Interface GOG (connexion, liste des jeux, installation)
+// ---------------------------------------------------------------------------
+
+Future<void> _gogMessage(BuildContext context, String message) async {
+  final l = AppLocalizations.of(context)!;
+  await showDialog<void>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      backgroundColor: YalinColors.container,
+      scrollable: true,
+      content: Text(
+        message,
+        style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(),
+          child: Text(l.close),
+        ),
+      ],
+    ),
+  );
+}
+
+/// Ouvre le navigateur sur la page de connexion GOG puis demande le code
+/// (ou l'adresse de retour). Retourne true si la connexion a réussi.
+Future<bool> showGogLoginDialog(BuildContext context) async {
+  await SystemHelper.openUrl(GogHelper.authUrl);
+  if (!context.mounted) return false;
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (_) => const _GogLoginDialog(),
+  );
+  return ok == true;
+}
+
+class _GogLoginDialog extends StatefulWidget {
+  const _GogLoginDialog();
+
+  @override
+  State<_GogLoginDialog> createState() => _GogLoginDialogState();
+}
+
+class _GogLoginDialogState extends State<_GogLoginDialog> {
+  final TextEditingController _controller = TextEditingController();
+  bool _busy = false;
+  bool _failed = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _failed = false;
+    });
+    final ok = await GogHelper.login(_controller.text);
+    if (!mounted) return;
+    if (ok) {
+      Navigator.of(context).pop(true);
+    } else {
+      setState(() {
+        _busy = false;
+        _failed = true;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return AlertDialog(
+      backgroundColor: YalinColors.container,
+      scrollable: true,
+      title: Text(
+        l.gogLoginTitle,
+        style: const TextStyle(color: Colors.white),
+      ),
+      content: SizedBox(
+        width: 460,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l.gogLoginBody,
+              style: const TextStyle(
+                color: YalinColors.textSecondary,
+                fontSize: 13,
+                height: 1.5,
+              ),
+            ),
+            const SizedBox(height: 14),
+            TextField(
+              controller: _controller,
+              autofocus: true,
+              style: const TextStyle(color: Colors.white, fontSize: 13),
+              decoration: InputDecoration(
+                labelText: l.gogLoginFieldLabel,
+                labelStyle: const TextStyle(color: YalinColors.textSecondary),
+                enabledBorder: const OutlineInputBorder(
+                  borderSide: BorderSide(color: YalinColors.divider),
+                ),
+                focusedBorder: const OutlineInputBorder(
+                  borderSide: BorderSide(color: YalinColors.turquoise),
+                ),
+              ),
+              onSubmitted: (_) => _submit(),
+            ),
+            if (_failed) ...[
+              const SizedBox(height: 10),
+              Text(
+                l.gogLoginFailed,
+                style: const TextStyle(color: Colors.redAccent, fontSize: 12),
+              ),
+            ],
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _busy ? null : () => Navigator.of(context).pop(false),
+          child: Text(l.cancel),
+        ),
+        TextButton(
+          onPressed: _busy ? null : _submit,
+          child: Text(
+            _busy ? '…' : l.gogLoginAction,
+            style: const TextStyle(color: YalinColors.turquoise),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Affiche la liste des jeux GOG possédés et retourne le jeu choisi.
+Future<GogGame?> showGogGamesDialog(BuildContext context) async {
+  return showDialog<GogGame>(
+    context: context,
+    builder: (_) => const _GogGamesDialog(),
+  );
+}
+
+class _GogGamesDialog extends StatefulWidget {
+  const _GogGamesDialog();
+
+  @override
+  State<_GogGamesDialog> createState() => _GogGamesDialogState();
+}
+
+class _GogGamesDialogState extends State<_GogGamesDialog> {
+  final TextEditingController _search = TextEditingController();
+  bool _loading = true;
+  bool _loggedIn = false;
+  bool _error = false;
+  List<GogGame> _games = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _error = false;
+    });
+    await GogHelper.ensureInstalled();
+    final logged = await GogHelper.isLoggedIn();
+    if (!mounted) return;
+    if (!logged) {
+      setState(() {
+        _loggedIn = false;
+        _loading = false;
+      });
+      return;
+    }
+    final games = await GogHelper.ownedGames();
+    if (!mounted) return;
+    setState(() {
+      _loggedIn = true;
+      _games = games;
+      _error = games.isEmpty;
+      _loading = false;
+    });
+  }
+
+  Future<void> _login() async {
+    final ok = await showGogLoginDialog(context);
+    if (!mounted) return;
+    if (ok) await _load();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final q = _search.text.trim().toLowerCase();
+    final filtered = q.isEmpty
+        ? _games
+        : _games.where((g) => g.title.toLowerCase().contains(q)).toList();
+    Widget body;
+    if (_loading) {
+      body = Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const CircularProgressIndicator(color: YalinColors.turquoise),
+          const SizedBox(height: 14),
+          Text(
+            l.gogGamesLoading,
+            style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+          ),
+        ],
+      );
+    } else if (!_loggedIn) {
+      body = Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l.gogNotLoggedIn,
+            style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+          ),
+          const SizedBox(height: 14),
+          TextButton(
+            onPressed: _login,
+            child: Text(
+              l.gogLoginButton,
+              style: const TextStyle(color: YalinColors.turquoise),
+            ),
+          ),
+        ],
+      );
+    } else if (_error) {
+      body = Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l.gogGamesError,
+            style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+          ),
+          const SizedBox(height: 10),
+          TextButton(
+            onPressed: _load,
+            child: Text(
+              l.gogRetry,
+              style: const TextStyle(color: YalinColors.turquoise),
+            ),
+          ),
+        ],
+      );
+    } else if (_games.isEmpty) {
+      body = Text(
+        l.gogGamesEmpty,
+        style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+      );
+    } else {
+      body = Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            controller: _search,
+            style: const TextStyle(color: Colors.white, fontSize: 13),
+            decoration: InputDecoration(
+              prefixIcon: const Icon(
+                Icons.search,
+                color: YalinColors.textSecondary,
+                size: 18,
+              ),
+              hintText: l.gogSearchHint,
+              hintStyle: const TextStyle(color: YalinColors.textSecondary),
+              isDense: true,
+              enabledBorder: const OutlineInputBorder(
+                borderSide: BorderSide(color: YalinColors.divider),
+              ),
+              focusedBorder: const OutlineInputBorder(
+                borderSide: BorderSide(color: YalinColors.turquoise),
+              ),
+            ),
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 340,
+            width: 460,
+            child: ListView.builder(
+              itemCount: filtered.length,
+              itemBuilder: (_, i) {
+                final g = filtered[i];
+                return ListTile(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(
+                    Icons.videogame_asset_outlined,
+                    color: YalinColors.turquoise,
+                    size: 20,
+                  ),
+                  title: Text(
+                    g.title,
+                    style: const TextStyle(color: Colors.white, fontSize: 13),
+                  ),
+                  subtitle: Text(
+                    '${g.id}',
+                    style: const TextStyle(
+                      color: YalinColors.textSecondary,
+                      fontSize: 11,
+                    ),
+                  ),
+                  onTap: () => Navigator.of(context).pop(g),
+                );
+              },
+            ),
+          ),
+        ],
+      );
+    }
+    return AlertDialog(
+      backgroundColor: YalinColors.container,
+      scrollable: true,
+      title: Text(
+        l.gogGamesTitle,
+        style: const TextStyle(color: Colors.white),
+      ),
+      content: body,
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l.close),
+        ),
+      ],
+    );
+  }
+}
+
+/// Télécharge un jeu GOG, retrouve son programme .exe et l'ajoute à la
+/// bibliothèque (lancement avec Wine dans un préfixe dédié).
+Future<void> installGogGame(BuildContext context, GogGame game) async {
+  final l = AppLocalizations.of(context)!;
+  final bin = await GogHelper.ensureInstalled();
+  if (bin == null) {
+    if (context.mounted) await _gogMessage(context, l.gogGogdlMissing);
+    return;
+  }
+  if (!context.mounted) return;
+
+  // 1. Dossier d'installation.
+  final defaultRoot = GogHelper.defaultGamesDir;
+  final choice = await showDialog<String>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      backgroundColor: YalinColors.container,
+      scrollable: true,
+      title: Text(
+        l.gogInstallTitle(game.title),
+        style: const TextStyle(color: Colors.white),
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l.gogInstallBody,
+            style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            defaultRoot,
+            style: const TextStyle(color: Colors.white, fontSize: 12),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(),
+          child: Text(l.cancel),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop('choose'),
+          child: Text(
+            l.gogInstallChoose,
+            style: const TextStyle(color: YalinColors.turquoise),
+          ),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop('default'),
+          child: Text(
+            l.gogInstallDefault,
+            style: const TextStyle(color: YalinColors.turquoise),
+          ),
+        ),
+      ],
+    ),
+  );
+  if (choice == null || !context.mounted) return;
+  var root = defaultRoot;
+  if (choice == 'choose') {
+    final folder = await nativePick(context, folder: true);
+    if (folder == null || folder.isEmpty) return;
+    root = folder;
+  }
+
+  // 2. Téléchargement (gogdl crée le sous-dossier du jeu).
+  if (!context.mounted) return;
+  // ignore: unawaited_futures
+  showDialog<void>(
+    context: context,
+    barrierDismissible: false,
+    builder: (dialogContext) => AlertDialog(
+      backgroundColor: YalinColors.container,
+      scrollable: true,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const LinearProgressIndicator(color: YalinColors.turquoise, minHeight: 3),
+          const SizedBox(height: 14),
+          Text(
+            l.gogDownloading(game.title),
+            style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+          ),
+        ],
+      ),
+    ),
+  );
+  final ok = await GogHelper.download(game.id, root);
+  if (context.mounted) Navigator.of(context, rootNavigator: true).pop();
+  if (!context.mounted) return;
+  if (!ok) {
+    await _gogMessage(context, l.gogDownloadFailed(game.title));
+    return;
+  }
+
+  // 3. Programme .exe du jeu.
+  final exes = await GogHelper.findExecutables(root);
+  if (!context.mounted) return;
+  if (exes.isEmpty) {
+    await _gogMessage(context, l.gogNoExe(root));
+    return;
+  }
+  List<String> selected;
+  if (exes.length == 1) {
+    selected = [exes.first];
+  } else {
+    final picked = await showDialog<List<String>>(
+      context: context,
+      builder: (_) => _InstalledProgramsDialog(paths: exes, prefix: root),
+    );
+    if (picked == null || picked.isEmpty) return;
+    selected = picked;
+  }
+  if (!context.mounted) return;
+
+  // 4. Wine (système ou version privée).
+  final runners = await WineRunnerHelper.listInstalled();
+  final wineInstalled = await WineHelper.isWineInstalled();
+  final ids = <String>[
+    if (wineInstalled) 'wine',
+    for (final r in runners) 'runner:${r.folder}',
+  ];
+  if (ids.isEmpty) {
+    if (!context.mounted) return;
+    final open = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: YalinColors.container,
+        scrollable: true,
+        title: Text(
+          l.wineRequiredTitle,
+          style: const TextStyle(color: Colors.white),
+        ),
+        content: Text(
+          l.wineRequiredBody,
+          style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(
+              l.wineRunnersManage,
+              style: const TextStyle(color: YalinColors.turquoise),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (open == true && context.mounted) {
+      await showDialog<void>(
+        context: context,
+        builder: (_) => const _WineRunnersDialog(),
+      );
+    }
+    return;
+  }
+  var chosen = ids.first;
+  if (ids.length > 1) {
+    if (!context.mounted) return;
+    final c = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => SimpleDialog(
+        backgroundColor: YalinColors.container,
+        title: Text(
+          l.wineRunnersTitle,
+          style: const TextStyle(color: Colors.white, fontSize: 16),
+        ),
+        children: [
+          for (final id in ids)
+            SimpleDialogOption(
+              onPressed: () => Navigator.of(dialogContext).pop(id),
+              child: Text(
+                id == 'wine' ? l.wineRunnersSystem : id.substring('runner:'.length),
+                style: const TextStyle(color: Colors.white, fontSize: 13),
+              ),
+            ),
+        ],
+      ),
+    );
+    if (c == null) return;
+    chosen = c;
+  }
+  InstalledRunner? runner;
+  if (chosen.startsWith('runner:')) {
+    final folder = chosen.substring('runner:'.length);
+    for (final r in runners) {
+      if (r.folder == folder) runner = r;
+    }
+  }
+
+  // 5. Préfixe dédié et ajout à la bibliothèque.
+  final prefix = p.join(
+    InstallerHelper.prefixesRoot,
+    'gog-${game.id}',
+  );
+  await Directory(prefix).create(recursive: true);
+  for (final exe in selected) {
+    final exec = runner != null
+        ? WineRunnerHelper.execFor(
+            runner: runner,
+            path: exe,
+            isolated: false,
+            prefix: prefix,
+          )
+        : WineRunnerHelper.systemExec(exe, isolated: false, prefix: prefix);
+    await AppDatabase.instance.saveCategorizedFile(
+      path: exe,
+      name: game.title,
+      exec: exec,
+      comment: 'Jeux',
+      keywords: 'Jeux gog ${game.title} ${game.id}',
+      extension: 'exe',
+      category: 'Jeux',
+      subcategory: '',
+      handler: 'wine',
+      runner: runner?.folder,
+    );
+  }
+  if (context.mounted) await _gogMessage(context, l.gogInstalled(game.title));
+}

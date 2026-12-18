@@ -21,6 +21,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _checkUpdates = true;
   String? _qbasicExe; // QBASIC.EXE / QB.EXE enregistré, ou null
   String? _dosbox; // DOSBox détecté (dosbox-staging, dosbox...), ou null
+  bool _gogLoggedIn = false;
+  String? _gogVersion;
   final TextEditingController _rawgController = TextEditingController();
 
   @override
@@ -45,6 +47,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _rawgController.text = await db.getSetting('rawg_api_key') ?? '';
     _qbasicExe = await QBasicHelper.installedExeName();
     _dosbox = await DosHelper.findDosbox();
+    _gogLoggedIn = await GogHelper.isLoggedIn();
+    _gogVersion = await GogHelper.installedVersion();
     if (mounted) setState(() => _loaded = true);
   }
 
@@ -359,6 +363,65 @@ class _SettingsScreenState extends State<SettingsScreen> {
     ]);
   }
 
+  Widget _gogSection(AppLocalizations l) {
+    return _page(l.settingsSectionGog, [
+      Text(
+        l.gogHint,
+        style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13, height: 1.5),
+      ),
+      _gap(12),
+      Text(
+        _gogLoggedIn ? l.gogLoggedIn : l.gogNotLoggedIn,
+        style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600),
+      ),
+      if (_gogVersion != null) ...[
+        _gap(4),
+        Text(
+          l.gogVersionLabel(_gogVersion!),
+          style: const TextStyle(color: YalinColors.textSecondary, fontSize: 12),
+        ),
+      ],
+      _gap(14),
+      Wrap(
+        spacing: 10,
+        runSpacing: 10,
+        children: [
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: YalinColors.turquoise,
+              foregroundColor: Colors.black,
+            ),
+            onPressed: () async {
+              final ok = await showGogLoginDialog(context);
+              if (!mounted) return;
+              if (ok) _toast(l.gogLoggedIn);
+              await _load();
+            },
+            child: Text(l.gogLoginButton),
+          ),
+          if (_gogLoggedIn)
+            OutlinedButton(
+              onPressed: () async {
+                await GogHelper.logout();
+                if (!mounted) return;
+                await _load();
+              },
+              child: Text(l.gogLogoutButton),
+            ),
+          OutlinedButton(
+            onPressed: () async {
+              final game = await showGogGamesDialog(context);
+              if (game == null || !mounted) return;
+              await installGogGame(context, game);
+              await _load();
+            },
+            child: Text(l.gogGamesButton),
+          ),
+        ],
+      ),
+    ]);
+  }
+
   Widget _aboutSection(AppLocalizations l) {
     return _page(l.settingsSectionAbout, [
       Text(
@@ -386,6 +449,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       (Icons.layers_outlined, l.settingsSectionWine, () => _wineSection(l)),
       (Icons.sports_esports_outlined, l.settingsSectionDos, () => _dosSection(l)),
       (Icons.cloud_outlined, l.settingsSectionOnline, () => _onlineSection(l)),
+      (Icons.storefront_outlined, l.settingsSectionGog, () => _gogSection(l)),
       (Icons.system_update_alt, l.settingsSectionUpdates, () => _updatesSection(l)),
       (Icons.info_outline, l.settingsSectionAbout, () => _aboutSection(l)),
     ];
