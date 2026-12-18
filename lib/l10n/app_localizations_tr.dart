@@ -877,25 +877,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shDefaultsHint =>
       'Bir betik eklediğinde varsayılan olarak uygulanan ayarlar. Bunları betik betik de seçebilirsin: eklerken veya sonra «Düzenle» ile.';
 
-
   @override
   String get askFileAtLaunch => 'Her başlatmada bir dosya sor';
 
   @override
-  String get askFileAtLaunchHint => 'Yalın bir dosya seçmek için pencere açar, sonra programı bu dosyayı bağımsız değişken olarak başlatır.';
+  String get askFileAtLaunchHint =>
+      'Yalın bir dosya seçmek için pencere açar, sonra programı bu dosyayı bağımsız değişken olarak başlatır.';
 
   @override
   String get battleNetSection => 'Battle.net (isteğe bağlı)';
 
   @override
-  String get battleNetHint => 'Battle.net tarafından yüklenen bir oyunu doğrudan açmak için kodunu aşağıya ekle (ör. World of Warcraft için WoW, Diablo III için D3). Komut aynı Wine klasörünü korur.';
+  String get battleNetHint =>
+      'Battle.net tarafından yüklenen bir oyunu doğrudan açmak için kodunu aşağıya ekle (ör. World of Warcraft için WoW, Diablo III için D3). Komut aynı Wine klasörünü korur.';
 
   @override
   String get battleNetGameLabel => 'Oyun kodu (ör. WoW, D3)';
 
   @override
   String get battleNetAddArg => 'Bağımsız değişkeni başlatmaya ekle';
-
 
   @override
   String get lutrisOnlineSection => 'Lutris (çevrimiçi)';
@@ -907,7 +907,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsSectionGog => 'GOG.com';
 
   @override
-  String get gogHint => 'Oyunlarını görmek ve kurmak için GOG hesabını bağla. Yalın, gogdl\'yi sistem paketi olmadan kendisi indirir ve günceller.';
+  String get gogHint =>
+      'Oyunlarını görmek ve kurmak için GOG hesabını bağla. Yalın, gogdl\'yi sistem paketi olmadan kendisi indirir ve günceller.';
 
   @override
   String get gogLoginButton => 'GOG\'a giriş yap';
@@ -925,7 +926,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get gogLoginTitle => 'GOG girişi';
 
   @override
-  String get gogLoginBody => '1. Tarayıcın GOG giriş sayfasını açar.\n2. Giriş yaptıktan sonra sayfanın adresini (code=... içerir) veya yalnızca kodu kopyala.\n3. Aşağıya yapıştır ve onayla.';
+  String get gogLoginBody =>
+      '1. Tarayıcın GOG giriş sayfasını açar.\n2. Giriş yaptıktan sonra sayfanın adresini (code=... içerir) veya yalnızca kodu kopyala.\n3. Aşağıya yapıştır ve onayla.';
 
   @override
   String get gogLoginFieldLabel => 'Kod veya dönüş adresi';
@@ -934,7 +936,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get gogLoginAction => 'Girişi onayla';
 
   @override
-  String get gogLoginFailed => 'GOG\'a giriş yapılamadı. Kodu kontrol edip yeniden dene.';
+  String get gogLoginFailed =>
+      'GOG\'a giriş yapılamadı. Kodu kontrol edip yeniden dene.';
 
   @override
   String get gogGamesButton => 'GOG oyunlarım';
@@ -1011,7 +1014,8 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get yalinAutoUpdateHint => 'Yalın arka planda kendini günceller, parola gerekmez. Yeni sürüm bir sonraki açılışta etkin olur.';
+  String get yalinAutoUpdateHint =>
+      'Yalın arka planda kendini günceller, parola gerekmez. Yeni sürüm bir sonraki açılışta etkin olur.';
 
   @override
   String get offlineImportButton => 'Kurulum dosyalarım zaten var…';
@@ -1025,13 +1029,15 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get offlineImportNoBin => 'Kurulum dosyasının yanında .bin dosyası bulunamadı. Bu normal ise devam et (örneğin bir .msi için).';
+  String get offlineImportNoBin =>
+      'Kurulum dosyasının yanında .bin dosyası bulunamadı. Bu normal ise devam et (örneğin bir .msi için).';
 
   @override
   String get offlineMenuOption => 'Çevrimdışı kurulum dosyası (GOG…)';
 
   @override
-  String get offlineMenuSubtitle => 'Zaten indirilmiş .exe ve .bin dosyalarıyla kur';
+  String get offlineMenuSubtitle =>
+      'Zaten indirilmiş .exe ve .bin dosyalarıyla kur';
 
   @override
   String gogPlatformTitle(String name) {
@@ -1042,13 +1048,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get gogPlatformLinux => 'Linux yerel sürümü';
 
   @override
-  String get gogPlatformLinuxHint => 'Linux için indirilir, Wine olmadan doğrudan başlatılır.';
+  String get gogPlatformLinuxHint =>
+      'Linux için indirilir, Wine olmadan doğrudan başlatılır.';
 
   @override
   String get gogPlatformWindows => 'Windows sürümü (Wine)';
 
   @override
-  String get gogPlatformWindowsHint => 'Windows için indirilir, Wine ile başlatılır.';
+  String get gogPlatformWindowsHint =>
+      'Windows için indirilir, Wine ile başlatılır.';
 
   @override
   String gogNoLinuxExe(String path) {
@@ -1143,7 +1151,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get steamGamesTitle => 'Yüklü Steam oyunları';
 
   @override
-  String get steamGamesEmpty => 'Yüklü Steam oyunu bulunamadı. Steam\'in yüklü olduğunu kontrol et.';
+  String get steamGamesEmpty =>
+      'Yüklü Steam oyunu bulunamadı. Steam\'in yüklü olduğunu kontrol et.';
 
   @override
   String get steamGamesLoading => 'Steam oyunları aranıyor…';
@@ -1155,7 +1164,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get battlenetMenuOption => 'Battle.net (Blizzard)';
 
   @override
-  String get battlenetMenuSubtitle => 'Battle.net başlatıcısını yükle veya ekle';
+  String get battlenetMenuSubtitle =>
+      'Battle.net başlatıcısını yükle veya ekle';
 
   @override
   String get battlenetDownloadTitle => 'Battle.net kurulumu';
@@ -1170,10 +1180,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get battlenetInstallTitle => 'Battle.net kurulumu';
 
   @override
-  String get battlenetInstalling => 'Battle.net başlatıcısı Wine ile kuruluyor…';
+  String get battlenetInstalling =>
+      'Battle.net başlatıcısı Wine ile kuruluyor…';
 
   @override
-  String get battlenetInstallFailed => 'Battle.net kurulamadı (başlatıcı bulunamadı).';
+  String get battlenetInstallFailed =>
+      'Battle.net kurulamadı (başlatıcı bulunamadı).';
 
   @override
   String get typeBattleNet => 'Battle.net başlatıcısı';
@@ -1200,7 +1212,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get archiveMenuOption => 'Sıkıştırılmış arşivi içe aktar';
 
   @override
-  String get archiveMenuSubtitle => 'ZIP, 7Z, RAR, TAR…: oyunu veya aracı çıkar ve ekle';
+  String get archiveMenuSubtitle =>
+      'ZIP, 7Z, RAR, TAR…: oyunu veya aracı çıkar ve ekle';
 
   @override
   String archiveDetected(String name) {
@@ -1208,7 +1221,8 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get archiveBody => 'Yalın arşivi bu klasöre çıkarır, sonra kitaplığa eklenecek programı arar.';
+  String get archiveBody =>
+      'Yalın arşivi bu klasöre çıkarır, sonra kitaplığa eklenecek programı arar.';
 
   @override
   String get archiveFolderLabel => 'Kurulum klasörü';
@@ -1225,7 +1239,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get archiveExtractFailed => 'Arşiv çıkarılamadı.';
 
   @override
-  String get archiveMissingTool => 'Bir çıkarma aracı kur (unzip, 7zip/7z veya unrar), sonra tekrar dene.';
+  String get archiveMissingTool =>
+      'Bir çıkarma aracı kur (unzip, 7zip/7z veya unrar), sonra tekrar dene.';
 
   @override
   String archiveNoProgram(String folder) {
@@ -1242,13 +1257,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsSectionExport => 'Dışa aktar';
 
   @override
-  String get exportHint => 'Uygulamalarını ve Yalın yapılandırmasını Linux dosya sistemiyle (ext4, ext3, btrfs, xfs…) biçimlendirilmiş harici bir diske aktar. NTFS, exFAT ve FAT diskler kabul edilmez.';
+  String get exportHint =>
+      'Uygulamalarını ve Yalın yapılandırmasını Linux dosya sistemiyle (ext4, ext3, btrfs, xfs…) biçimlendirilmiş harici bir diske aktar. NTFS, exFAT ve FAT diskler kabul edilmez.';
 
   @override
-  String get exportAppsTitle => 'Uygulamaları dışa aktar (oyunlar ve yardımcı programlar)';
+  String get exportAppsTitle =>
+      'Uygulamaları dışa aktar (oyunlar ve yardımcı programlar)';
 
   @override
-  String get exportAppsSubtitle => 'Uygulama dosyalarını, kitaplığı ve kapak görsellerini harici bir Linux diskine kopyalar.';
+  String get exportAppsSubtitle =>
+      'Uygulama dosyalarını, kitaplığı ve kapak görsellerini harici bir Linux diskine kopyalar.';
 
   @override
   String get exportAppsButton => 'Uygulamaları dışa aktar…';
@@ -1257,22 +1275,26 @@ class AppLocalizationsTr extends AppLocalizations {
   String get exportConfigTitle => 'Yalın yapılandırmasını dışa aktar';
 
   @override
-  String get exportConfigSubtitle => 'Ayarları, kitaplığı, kapak görsellerini, betikleri ve GOG oturumunu kopyalar.';
+  String get exportConfigSubtitle =>
+      'Ayarları, kitaplığı, kapak görsellerini, betikleri ve GOG oturumunu kopyalar.';
 
   @override
   String get exportConfigButton => 'Yapılandırmayı dışa aktar…';
 
   @override
-  String get exportConfigNote => 'Oyunlar ve araçlar (Wine, Ruffle, GOG) yapılandırmaya dahil değildir: bunları «Uygulamaları dışa aktar» ile dışa aktar.';
+  String get exportConfigNote =>
+      'Oyunlar ve araçlar (Wine, Ruffle, GOG) yapılandırmaya dahil değildir: bunları «Uygulamaları dışa aktar» ile dışa aktar.';
 
   @override
   String get exportLinuxOnlyTitle => 'Linux diski gerekli';
 
   @override
-  String get exportLinuxOnlyBody => 'Seçilen klasör bir Linux diskinde değil (ext4, ext3, btrfs, xfs…).\n\nLinux dosya sistemiyle biçimlendirilmiş harici bir diskte bir klasör seç. NTFS, exFAT ve FAT diskler kabul edilmez.';
+  String get exportLinuxOnlyBody =>
+      'Seçilen klasör bir Linux diskinde değil (ext4, ext3, btrfs, xfs…).\n\nLinux dosya sistemiyle biçimlendirilmiş harici bir diskte bir klasör seç. NTFS, exFAT ve FAT diskler kabul edilmez.';
 
   @override
-  String get exportEmptyLibrary => 'Kitaplığın boş: dışa aktarılacak uygulama yok.';
+  String get exportEmptyLibrary =>
+      'Kitaplığın boş: dışa aktarılacak uygulama yok.';
 
   @override
   String exportAppsProgress(String name) {
@@ -1306,7 +1328,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsSectionAppearance => 'Görünüm';
 
   @override
-  String get appearanceHint => 'Yalın\'ın görünümünü kişiselleştir. Seçilen tema kaydedilir ve sonraki açılışta yeniden uygulanır.';
+  String get appearanceHint =>
+      'Yalın\'ın görünümünü kişiselleştir. Seçilen tema kaydedilir ve sonraki açılışta yeniden uygulanır.';
 
   @override
   String get themeSectionPresets => 'YERLEŞİK TEMALAR';
@@ -1315,7 +1338,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get themeSectionCustom => 'TEMALARIM';
 
   @override
-  String get themeCustomEmpty => 'Henüz özel tema yok. Kendi renklerinle bir tane oluştur.';
+  String get themeCustomEmpty =>
+      'Henüz özel tema yok. Kendi renklerinle bir tane oluştur.';
 
   @override
   String get themeCreateButton => 'Özel tema oluştur…';

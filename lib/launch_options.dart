@@ -281,13 +281,13 @@ class _LaunchOptionsEditorState extends State<LaunchOptionsEditor> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    sectionStyle = TextStyle(
+    final sectionStyle = TextStyle(
       color: YalinColors.turquoise,
       fontSize: 11,
       fontWeight: FontWeight.w700,
       letterSpacing: 0.8,
     );
-    greyStyle = TextStyle(color: YalinColors.textSecondary, fontSize: 11.5);
+    final greyStyle = TextStyle(color: YalinColors.textSecondary, fontSize: 11.5);
 
     Widget toggle(
       String title,

@@ -3506,13 +3506,13 @@ class _WineRunnersDialogState extends State<_WineRunnersDialog> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    sectionStyle = TextStyle(
+    final sectionStyle = TextStyle(
       color: YalinColors.turquoise,
       fontSize: 11,
       fontWeight: FontWeight.w700,
       letterSpacing: 0.8,
     );
-    greyStyle = TextStyle(color: YalinColors.textSecondary, fontSize: 12, height: 1.4);
+    final greyStyle = TextStyle(color: YalinColors.textSecondary, fontSize: 12, height: 1.4);
     final available = (_available ?? const <RemoteRunner>[])
         .where((r) => r.staging == _staging)
         .take(15)
@@ -4125,7 +4125,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
     final path = app.path;
     if (path == null) return;
     final l = AppLocalizations.of(context)!;
-    itemStyle = TextStyle(color: YalinColors.textPrimary, fontSize: 13);
+    final itemStyle = TextStyle(color: YalinColors.textPrimary, fontSize: 13);
     final choice = await showMenu<String>(
       context: context,
       color: YalinColors.container,
@@ -6136,7 +6136,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
         // Couleur de repli visible si l'image ne charge pas (fichier
         // absent/corrompu) : évite un écran cassé au démarrage.
         color: YalinColors.background,
-        image: DecorationImage(
+        image: const DecorationImage(
           image: AssetImage('assets/images/splash_background.png'),
           fit: BoxFit.cover,
         ),

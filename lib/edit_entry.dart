@@ -450,14 +450,14 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
     final isDos = widget.entry.extension == 'dos' || widget.entry.extension == 'bas';
     final isWine = widget.entry.handler == 'wine';
     final folder = _folderToOpen();
-    sectionStyle = TextStyle(
+    final sectionStyle = TextStyle(
       color: YalinColors.turquoise,
       fontSize: 11,
       fontWeight: FontWeight.w700,
       letterSpacing: 0.8,
     );
-    linkStyle = TextStyle(color: YalinColors.turquoise, fontSize: 12.5);
-    greyStyle = TextStyle(color: YalinColors.textSecondary, fontSize: 11.5);
+    final linkStyle = TextStyle(color: YalinColors.turquoise, fontSize: 12.5);
+    final greyStyle = TextStyle(color: YalinColors.textSecondary, fontSize: 11.5);
     final speeds = <(String, String)>[
       ('auto', l.dosSpeedAuto),
       ('slow', l.dosSpeedSlow),

@@ -83,8 +83,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -92,9 +91,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
     delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -891,7 +888,7 @@ abstract class AppLocalizations {
   /// No description provided for @bannerAuto.
   ///
   /// In fr, this message translates to:
-  /// **'Automatique (RAWG)'**
+  /// **'Automatique (Steam)'**
   String get bannerAuto;
 
   /// No description provided for @bannerRemove.
@@ -1221,7 +1218,7 @@ abstract class AppLocalizations {
   /// No description provided for @autoBannerToggle.
   ///
   /// In fr, this message translates to:
-  /// **'Récupérer automatiquement les bannières (RAWG)'**
+  /// **'Récupérer automatiquement les bannières'**
   String get autoBannerToggle;
 
   /// No description provided for @rawgKeySaved.
@@ -1644,37 +1641,54 @@ abstract class AppLocalizations {
   /// **'Réglages appliqués par défaut quand tu ajoutes un script. Tu peux aussi les choisir script par script, à l\'ajout ou plus tard avec « Modifier ».'**
   String get shDefaultsHint;
 
+  /// No description provided for @askFileAtLaunch.
+  ///
   /// In fr, this message translates to:
-  /// **"Demander un fichier à chaque lancement"**
+  /// **'Demander un fichier à chaque lancement'**
   String get askFileAtLaunch;
 
+  /// No description provided for @askFileAtLaunchHint.
+  ///
   /// In fr, this message translates to:
-  /// **"Yalın ouvre une fenêtre pour choisir un fichier, puis lance le programme avec ce fichier en argument."**
+  /// **'Yalın ouvre une fenêtre pour choisir un fichier, puis lance le programme avec ce fichier en argument.'**
   String get askFileAtLaunchHint;
 
+  /// No description provided for @battleNetSection.
+  ///
   /// In fr, this message translates to:
-  /// **"Battle.net (optionnel)"**
+  /// **'Battle.net (optionnel)'**
   String get battleNetSection;
 
+  /// No description provided for @battleNetHint.
+  ///
   /// In fr, this message translates to:
-  /// **"Pour ouvrir directement un jeu installé par Battle.net, ajoute son code ci-dessous (ex. WoW pour World of Warcraft, D3 pour Diablo III). La commande garde le même dossier Wine."**
+  /// **'Pour ouvrir directement un jeu installé par Battle.net, ajoute son code ci-dessous (ex. WoW pour World of Warcraft, D3 pour Diablo III). La commande garde le même dossier Wine.'**
   String get battleNetHint;
 
+  /// No description provided for @battleNetGameLabel.
+  ///
   /// In fr, this message translates to:
-  /// **"Code du jeu (ex. WoW, D3)"**
+  /// **'Code du jeu (ex. WoW, D3)'**
   String get battleNetGameLabel;
 
+  /// No description provided for @battleNetAddArg.
+  ///
   /// In fr, this message translates to:
-  /// **"Ajouter l'argument au lancement"**
+  /// **'Ajouter l\'argument au lancement'**
   String get battleNetAddArg;
 
+  /// No description provided for @lutrisOnlineSection.
+  ///
   /// In fr, this message translates to:
-  /// **"Lutris (en ligne)"**
+  /// **'Lutris (en ligne)'**
   String get lutrisOnlineSection;
 
+  /// No description provided for @lutrisOnlineSubtitle.
+  ///
   /// In fr, this message translates to:
-  /// **"Installer ou lancer via Lutris"**
+  /// **'Installer ou lancer via Lutris'**
   String get lutrisOnlineSubtitle;
+
   /// No description provided for @settingsSectionGog.
   ///
   /// In fr, this message translates to:
@@ -2192,215 +2206,429 @@ abstract class AppLocalizations {
   String get originBattleNet;
 
   /// No description provided for @gogToolDownloading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargement de gogdl…'**
   String get gogToolDownloading;
 
   /// No description provided for @gogInstallFolderLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossier d\'installation'**
   String get gogInstallFolderLabel;
 
   /// No description provided for @gogInstallDlcs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installer aussi les DLC'**
   String get gogInstallDlcs;
 
   /// No description provided for @gogInstallLanguage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue du jeu'**
   String get gogInstallLanguage;
 
   /// No description provided for @gogViewStore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la fiche GOG (vidéos, images)'**
   String get gogViewStore;
 
   /// No description provided for @archiveMenuOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer une archive compressée'**
   String get archiveMenuOption;
 
   /// No description provided for @archiveMenuSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'ZIP, 7Z, RAR, TAR… : décompresser et ajouter le jeu ou l\'utilitaire'**
   String get archiveMenuSubtitle;
 
   /// No description provided for @archiveDetected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Archive détectée : {name}'**
   String archiveDetected(String name);
 
   /// No description provided for @archiveBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Yalın décompresse l\'archive dans ce dossier, puis cherche le programme à ajouter à la bibliothèque.'**
   String get archiveBody;
 
   /// No description provided for @archiveFolderLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossier d\'installation'**
   String get archiveFolderLabel;
 
   /// No description provided for @archiveExtract.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décompresser'**
   String get archiveExtract;
 
   /// No description provided for @archiveExtracting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décompression de {name}…'**
   String archiveExtracting(String name);
 
   /// No description provided for @archiveExtractFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de décompresser l\'archive.'**
   String get archiveExtractFailed;
 
   /// No description provided for @archiveMissingTool.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installe un outil de décompression (unzip, 7zip/7z ou unrar), puis réessaie.'**
   String get archiveMissingTool;
 
   /// No description provided for @archiveNoProgram.
+  ///
+  /// In fr, this message translates to:
+  /// **'Archive décompressée dans {folder}, mais aucun programme à lancer n\'a été trouvé.'**
   String archiveNoProgram(String folder);
 
   /// No description provided for @archiveChooseTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis le programme à ajouter'**
   String get archiveChooseTitle;
 
   /// No description provided for @binaryDetected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Binaire Linux détecté'**
   String get binaryDetected;
 
   /// No description provided for @settingsSectionExport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Export'**
   String get settingsSectionExport;
 
   /// No description provided for @exportHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporte tes applications et la configuration de Yalın vers un disque externe formaté en système de fichiers Linux (ext4, ext3, btrfs, xfs…). Les disques NTFS, exFAT et FAT ne sont pas acceptés.'**
   String get exportHint;
 
   /// No description provided for @exportAppsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter les applications (jeux et utilitaires)'**
   String get exportAppsTitle;
 
   /// No description provided for @exportAppsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copie les fichiers des applications, la bibliothèque et les bannières vers un disque externe Linux.'**
   String get exportAppsSubtitle;
 
   /// No description provided for @exportAppsButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter les applications…'**
   String get exportAppsButton;
 
   /// No description provided for @exportConfigTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter la configuration de Yalın'**
   String get exportConfigTitle;
 
   /// No description provided for @exportConfigSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copie les réglages, la bibliothèque, les bannières, les scripts et la session GOG.'**
   String get exportConfigSubtitle;
 
   /// No description provided for @exportConfigButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter la configuration…'**
   String get exportConfigButton;
 
   /// No description provided for @exportConfigNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les jeux et les outils (Wine, Ruffle, GOG) ne sont pas inclus dans la configuration : exporte-les avec « Exporter les applications ».'**
   String get exportConfigNote;
 
   /// No description provided for @exportLinuxOnlyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disque Linux requis'**
   String get exportLinuxOnlyTitle;
 
   /// No description provided for @exportLinuxOnlyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le dossier choisi n\'est pas sur un disque Linux (ext4, ext3, btrfs, xfs…).\n\nChoisis un dossier sur un disque externe formaté en système de fichiers Linux. Les disques NTFS, exFAT et FAT ne sont pas acceptés.'**
   String get exportLinuxOnlyBody;
 
   /// No description provided for @exportEmptyLibrary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta bibliothèque est vide : il n\'y a aucune application à exporter.'**
   String get exportEmptyLibrary;
 
   /// No description provided for @exportAppsProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Export de {name}…'**
   String exportAppsProgress(String name);
 
   /// No description provided for @exportAppsDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} application(s) exportée(s) dans {folder}.'**
   String exportAppsDone(int count, String folder);
 
   /// No description provided for @exportAppsDoneMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} application(s) exportée(s) dans {folder}.\n{missing} application(s) sans fichiers (application système ou fichier introuvable) : seule la fiche a été exportée.'**
   String exportAppsDoneMissing(int count, String folder, int missing);
 
   /// No description provided for @exportConfigProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Export de la configuration…'**
   String get exportConfigProgress;
 
   /// No description provided for @exportConfigDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Configuration exportée dans {folder}.'**
   String exportConfigDone(String folder);
 
   /// No description provided for @exportFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'export a échoué : {error}'**
   String exportFailed(String error);
+
   /// No description provided for @settingsSectionAppearance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Apparence'**
   String get settingsSectionAppearance;
 
   /// No description provided for @appearanceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personnalise l\'apparence de Yalın. Le thème choisi est enregistré et réappliqué au prochain lancement.'**
   String get appearanceHint;
 
   /// No description provided for @themeSectionPresets.
+  ///
+  /// In fr, this message translates to:
+  /// **'THÈMES INTÉGRÉS'**
   String get themeSectionPresets;
 
   /// No description provided for @themeSectionCustom.
+  ///
+  /// In fr, this message translates to:
+  /// **'MES THÈMES'**
   String get themeSectionCustom;
 
   /// No description provided for @themeCustomEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun thème personnalisé pour l\'instant. Crée le tien avec tes propres couleurs.'**
   String get themeCustomEmpty;
 
   /// No description provided for @themeCreateButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un thème personnalisé…'**
   String get themeCreateButton;
 
   /// No description provided for @themeEditButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
   String get themeEditButton;
 
   /// No description provided for @themeDeleteButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
   String get themeDeleteButton;
 
   /// No description provided for @themeEditorTitleNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau thème personnalisé'**
   String get themeEditorTitleNew;
 
   /// No description provided for @themeEditorTitleEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le thème'**
   String get themeEditorTitleEdit;
 
   /// No description provided for @themeNameLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du thème'**
   String get themeNameLabel;
 
   /// No description provided for @themeNameRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donne un nom au thème.'**
   String get themeNameRequired;
 
   /// No description provided for @themeColorBackground.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrière-plan'**
   String get themeColorBackground;
 
   /// No description provided for @themeColorContainer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Panneaux'**
   String get themeColorContainer;
 
   /// No description provided for @themeColorAccent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couleur d\'accent'**
   String get themeColorAccent;
 
   /// No description provided for @themeColorText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte'**
   String get themeColorText;
 
   /// No description provided for @themePreview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aperçu'**
   String get themePreview;
 
   /// No description provided for @themeHue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Teinte'**
   String get themeHue;
 
   /// No description provided for @themeSaturation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saturation'**
   String get themeSaturation;
 
   /// No description provided for @themeBrightness.
+  ///
+  /// In fr, this message translates to:
+  /// **'Luminosité'**
   String get themeBrightness;
 
   /// No description provided for @themeHexLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code couleur (#RRGGBB)'**
   String get themeHexLabel;
 
   /// No description provided for @themeSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème « {name} » enregistré.'**
   String themeSaved(String name);
 
   /// No description provided for @themeDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème supprimé.'**
   String get themeDeleted;
 
   /// No description provided for @themeDeleteConfirmTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer ce thème ?'**
   String get themeDeleteConfirmTitle;
 
   /// No description provided for @themeDeleteConfirmBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le thème « {name} » sera supprimé de tes thèmes personnalisés.'**
   String themeDeleteConfirmBody(String name);
 
   /// No description provided for @clearSearch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer la recherche'**
   String get clearSearch;
 
   /// No description provided for @themeNameTurquoise.
+  ///
+  /// In fr, this message translates to:
+  /// **'Turquoise'**
   String get themeNameTurquoise;
 
   /// No description provided for @themeNameAquamarine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aigue-marine'**
   String get themeNameAquamarine;
 
   /// No description provided for @themeNameBlack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Noir'**
   String get themeNameBlack;
 
   /// No description provided for @themeNameDark.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sombre'**
   String get themeNameDark;
 
   /// No description provided for @themeNameOcean.
+  ///
+  /// In fr, this message translates to:
+  /// **'Océan'**
   String get themeNameOcean;
 
   /// No description provided for @themeNameEmerald.
+  ///
+  /// In fr, this message translates to:
+  /// **'Émeraude'**
   String get themeNameEmerald;
 
   /// No description provided for @themeNameAmethyst.
+  ///
+  /// In fr, this message translates to:
+  /// **'Améthyste'**
   String get themeNameAmethyst;
 
   /// No description provided for @themeNameAmber.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ambre'**
   String get themeNameAmber;
 
   /// No description provided for @themeNameRuby.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rubis'**
   String get themeNameRuby;
 
   /// No description provided for @themeNameRose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rose'**
   String get themeNameRose;
 }
 

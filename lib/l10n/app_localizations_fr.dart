@@ -637,8 +637,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get openDataFolder => 'Ouvrir le dossier de données de Yalın';
 
   @override
-  String get autoBannerToggle =>
-      'Récupérer automatiquement les bannières';
+  String get autoBannerToggle => 'Récupérer automatiquement les bannières';
 
   @override
   String get rawgKeySaved => 'Clé enregistrée.';
@@ -883,25 +882,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shDefaultsHint =>
       'Réglages appliqués par défaut quand tu ajoutes un script. Tu peux aussi les choisir script par script, à l\'ajout ou plus tard avec « Modifier ».';
 
-
   @override
   String get askFileAtLaunch => 'Demander un fichier à chaque lancement';
 
   @override
-  String get askFileAtLaunchHint => 'Yalın ouvre une fenêtre pour choisir un fichier, puis lance le programme avec ce fichier en argument.';
+  String get askFileAtLaunchHint =>
+      'Yalın ouvre une fenêtre pour choisir un fichier, puis lance le programme avec ce fichier en argument.';
 
   @override
   String get battleNetSection => 'Battle.net (optionnel)';
 
   @override
-  String get battleNetHint => 'Pour ouvrir directement un jeu installé par Battle.net, ajoute son code ci-dessous (ex. WoW pour World of Warcraft, D3 pour Diablo III). La commande garde le même dossier Wine.';
+  String get battleNetHint =>
+      'Pour ouvrir directement un jeu installé par Battle.net, ajoute son code ci-dessous (ex. WoW pour World of Warcraft, D3 pour Diablo III). La commande garde le même dossier Wine.';
 
   @override
   String get battleNetGameLabel => 'Code du jeu (ex. WoW, D3)';
 
   @override
   String get battleNetAddArg => 'Ajouter l\'argument au lancement';
-
 
   @override
   String get lutrisOnlineSection => 'Lutris (en ligne)';
@@ -913,7 +912,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsSectionGog => 'GOG.com';
 
   @override
-  String get gogHint => 'Connecte ton compte GOG pour voir tes jeux et les installer. Yalın télécharge et met à jour gogdl tout seul, sans paquet système.';
+  String get gogHint =>
+      'Connecte ton compte GOG pour voir tes jeux et les installer. Yalın télécharge et met à jour gogdl tout seul, sans paquet système.';
 
   @override
   String get gogLoginButton => 'Se connecter à GOG';
@@ -931,7 +931,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gogLoginTitle => 'Connexion à GOG';
 
   @override
-  String get gogLoginBody => '1. Ton navigateur s\'ouvre sur la page de connexion GOG.\n2. Après la connexion, copie l\'adresse de la page (elle contient code=...) ou seulement le code.\n3. Colle-la ci-dessous puis valide.';
+  String get gogLoginBody =>
+      '1. Ton navigateur s\'ouvre sur la page de connexion GOG.\n2. Après la connexion, copie l\'adresse de la page (elle contient code=...) ou seulement le code.\n3. Colle-la ci-dessous puis valide.';
 
   @override
   String get gogLoginFieldLabel => 'Code ou adresse de retour';
@@ -940,7 +941,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gogLoginAction => 'Valider la connexion';
 
   @override
-  String get gogLoginFailed => 'Connexion GOG impossible. Vérifie le code et réessaie.';
+  String get gogLoginFailed =>
+      'Connexion GOG impossible. Vérifie le code et réessaie.';
 
   @override
   String get gogGamesButton => 'Mes jeux GOG';
@@ -955,7 +957,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gogGamesLoading => 'Chargement de tes jeux GOG…';
 
   @override
-  String get gogGamesError => 'Impossible de récupérer la liste des jeux GOG (connexion ou réseau).';
+  String get gogGamesError =>
+      'Impossible de récupérer la liste des jeux GOG (connexion ou réseau).';
 
   @override
   String get gogRetry => 'Réessayer';
@@ -964,7 +967,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gogMenuOption => 'Jeu GOG.com';
 
   @override
-  String get gogMenuSubtitle => 'Télécharger et installer un jeu de ton compte GOG';
+  String get gogMenuSubtitle =>
+      'Télécharger et installer un jeu de ton compte GOG';
 
   @override
   String gogInstallTitle(String name) {
@@ -1001,7 +1005,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get gogGogdlMissing => 'Impossible de télécharger gogdl (pas de réseau ?).';
+  String get gogGogdlMissing =>
+      'Impossible de télécharger gogdl (pas de réseau ?).';
 
   @override
   String get gogSearchHint => 'Rechercher un jeu';
@@ -1017,7 +1022,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get yalinAutoUpdateHint => 'Yalın se met à jour tout seul en arrière-plan, sans mot de passe. La nouvelle version s\'active au prochain lancement.';
+  String get yalinAutoUpdateHint =>
+      'Yalın se met à jour tout seul en arrière-plan, sans mot de passe. La nouvelle version s\'active au prochain lancement.';
 
   @override
   String get offlineImportButton => 'J\'ai déjà les fichiers d\'installation…';
@@ -1031,13 +1037,15 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get offlineImportNoBin => 'Aucun fichier .bin trouvé à côté de l\'installateur. Continue si c\'est normal (par exemple pour un .msi).';
+  String get offlineImportNoBin =>
+      'Aucun fichier .bin trouvé à côté de l\'installateur. Continue si c\'est normal (par exemple pour un .msi).';
 
   @override
   String get offlineMenuOption => 'Installateur hors ligne (GOG…)';
 
   @override
-  String get offlineMenuSubtitle => 'Installer avec des fichiers .exe et .bin déjà téléchargés';
+  String get offlineMenuSubtitle =>
+      'Installer avec des fichiers .exe et .bin déjà téléchargés';
 
   @override
   String gogPlatformTitle(String name) {
@@ -1048,13 +1056,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gogPlatformLinux => 'Version Linux native';
 
   @override
-  String get gogPlatformLinuxHint => 'Téléchargée pour Linux, lancée directement sans Wine.';
+  String get gogPlatformLinuxHint =>
+      'Téléchargée pour Linux, lancée directement sans Wine.';
 
   @override
   String get gogPlatformWindows => 'Version Windows (Wine)';
 
   @override
-  String get gogPlatformWindowsHint => 'Téléchargée pour Windows, lancée avec Wine.';
+  String get gogPlatformWindowsHint =>
+      'Téléchargée pour Windows, lancée avec Wine.';
 
   @override
   String gogNoLinuxExe(String path) {
@@ -1149,7 +1159,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get steamGamesTitle => 'Jeux Steam installés';
 
   @override
-  String get steamGamesEmpty => 'Aucun jeu Steam installé trouvé. Vérifie que Steam est installé.';
+  String get steamGamesEmpty =>
+      'Aucun jeu Steam installé trouvé. Vérifie que Steam est installé.';
 
   @override
   String get steamGamesLoading => 'Recherche des jeux Steam…';
@@ -1161,25 +1172,30 @@ class AppLocalizationsFr extends AppLocalizations {
   String get battlenetMenuOption => 'Battle.net (Blizzard)';
 
   @override
-  String get battlenetMenuSubtitle => 'Installer ou ajouter le lanceur Battle.net';
+  String get battlenetMenuSubtitle =>
+      'Installer ou ajouter le lanceur Battle.net';
 
   @override
   String get battlenetDownloadTitle => 'Installation de Battle.net';
 
   @override
-  String get battlenetDownloading => 'Téléchargement de l\'installeur Battle.net…';
+  String get battlenetDownloading =>
+      'Téléchargement de l\'installeur Battle.net…';
 
   @override
-  String get battlenetDownloadFailed => 'Le téléchargement de Battle.net a échoué.';
+  String get battlenetDownloadFailed =>
+      'Le téléchargement de Battle.net a échoué.';
 
   @override
   String get battlenetInstallTitle => 'Installation de Battle.net';
 
   @override
-  String get battlenetInstalling => 'Installation du lanceur Battle.net avec Wine…';
+  String get battlenetInstalling =>
+      'Installation du lanceur Battle.net avec Wine…';
 
   @override
-  String get battlenetInstallFailed => 'Battle.net n\'a pas pu être installé (lanceur introuvable).';
+  String get battlenetInstallFailed =>
+      'Battle.net n\'a pas pu être installé (lanceur introuvable).';
 
   @override
   String get typeBattleNet => 'Lanceur Battle.net';
@@ -1206,7 +1222,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get archiveMenuOption => 'Importer une archive compressée';
 
   @override
-  String get archiveMenuSubtitle => 'ZIP, 7Z, RAR, TAR… : décompresser et ajouter le jeu ou l\'utilitaire';
+  String get archiveMenuSubtitle =>
+      'ZIP, 7Z, RAR, TAR… : décompresser et ajouter le jeu ou l\'utilitaire';
 
   @override
   String archiveDetected(String name) {
@@ -1214,7 +1231,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get archiveBody => 'Yalın décompresse l\'archive dans ce dossier, puis cherche le programme à ajouter à la bibliothèque.';
+  String get archiveBody =>
+      'Yalın décompresse l\'archive dans ce dossier, puis cherche le programme à ajouter à la bibliothèque.';
 
   @override
   String get archiveFolderLabel => 'Dossier d\'installation';
@@ -1231,7 +1249,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get archiveExtractFailed => 'Impossible de décompresser l\'archive.';
 
   @override
-  String get archiveMissingTool => 'Installe un outil de décompression (unzip, 7zip/7z ou unrar), puis réessaie.';
+  String get archiveMissingTool =>
+      'Installe un outil de décompression (unzip, 7zip/7z ou unrar), puis réessaie.';
 
   @override
   String archiveNoProgram(String folder) {
@@ -1248,13 +1267,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsSectionExport => 'Export';
 
   @override
-  String get exportHint => 'Exporte tes applications et la configuration de Yalın vers un disque externe formaté en système de fichiers Linux (ext4, ext3, btrfs, xfs…). Les disques NTFS, exFAT et FAT ne sont pas acceptés.';
+  String get exportHint =>
+      'Exporte tes applications et la configuration de Yalın vers un disque externe formaté en système de fichiers Linux (ext4, ext3, btrfs, xfs…). Les disques NTFS, exFAT et FAT ne sont pas acceptés.';
 
   @override
-  String get exportAppsTitle => 'Exporter les applications (jeux et utilitaires)';
+  String get exportAppsTitle =>
+      'Exporter les applications (jeux et utilitaires)';
 
   @override
-  String get exportAppsSubtitle => 'Copie les fichiers des applications, la bibliothèque et les bannières vers un disque externe Linux.';
+  String get exportAppsSubtitle =>
+      'Copie les fichiers des applications, la bibliothèque et les bannières vers un disque externe Linux.';
 
   @override
   String get exportAppsButton => 'Exporter les applications…';
@@ -1263,22 +1285,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportConfigTitle => 'Exporter la configuration de Yalın';
 
   @override
-  String get exportConfigSubtitle => 'Copie les réglages, la bibliothèque, les bannières, les scripts et la session GOG.';
+  String get exportConfigSubtitle =>
+      'Copie les réglages, la bibliothèque, les bannières, les scripts et la session GOG.';
 
   @override
   String get exportConfigButton => 'Exporter la configuration…';
 
   @override
-  String get exportConfigNote => 'Les jeux et les outils (Wine, Ruffle, GOG) ne sont pas inclus dans la configuration : exporte-les avec « Exporter les applications ».';
+  String get exportConfigNote =>
+      'Les jeux et les outils (Wine, Ruffle, GOG) ne sont pas inclus dans la configuration : exporte-les avec « Exporter les applications ».';
 
   @override
   String get exportLinuxOnlyTitle => 'Disque Linux requis';
 
   @override
-  String get exportLinuxOnlyBody => 'Le dossier choisi n\'est pas sur un disque Linux (ext4, ext3, btrfs, xfs…).\n\nChoisis un dossier sur un disque externe formaté en système de fichiers Linux. Les disques NTFS, exFAT et FAT ne sont pas acceptés.';
+  String get exportLinuxOnlyBody =>
+      'Le dossier choisi n\'est pas sur un disque Linux (ext4, ext3, btrfs, xfs…).\n\nChoisis un dossier sur un disque externe formaté en système de fichiers Linux. Les disques NTFS, exFAT et FAT ne sont pas acceptés.';
 
   @override
-  String get exportEmptyLibrary => 'Ta bibliothèque est vide : il n\'y a aucune application à exporter.';
+  String get exportEmptyLibrary =>
+      'Ta bibliothèque est vide : il n\'y a aucune application à exporter.';
 
   @override
   String exportAppsProgress(String name) {
@@ -1312,7 +1338,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsSectionAppearance => 'Apparence';
 
   @override
-  String get appearanceHint => 'Personnalise l\'apparence de Yalın. Le thème choisi est enregistré et réappliqué au prochain lancement.';
+  String get appearanceHint =>
+      'Personnalise l\'apparence de Yalın. Le thème choisi est enregistré et réappliqué au prochain lancement.';
 
   @override
   String get themeSectionPresets => 'THÈMES INTÉGRÉS';
@@ -1321,7 +1348,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get themeSectionCustom => 'MES THÈMES';
 
   @override
-  String get themeCustomEmpty => 'Aucun thème personnalisé pour l\'instant. Crée le tien avec tes propres couleurs.';
+  String get themeCustomEmpty =>
+      'Aucun thème personnalisé pour l\'instant. Crée le tien avec tes propres couleurs.';
 
   @override
   String get themeCreateButton => 'Créer un thème personnalisé…';
