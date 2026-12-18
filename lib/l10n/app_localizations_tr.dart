@@ -1749,4 +1749,13 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get deleteForeverCheckSafeHint =>
       'Yalnızca risksiz olarak silinebilen kalanlar aşağıdaki düğmeyle silinebilir; diğerlerini artık ihtiyacın yoksa elle sil.';
+
+  @override
+  String get lutrisChooseVersionTitle => 'Bir sürüm seç';
+
+  @override
+  String get lutrisNoVersionFound => 'Sürüm bulunamadı';
+
+  @override
+  String get lutrisUseDefaultVersion => 'Varsayılan sürümü kullan';
 }

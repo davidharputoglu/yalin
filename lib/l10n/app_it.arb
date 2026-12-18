@@ -869,5 +869,8 @@
   "deleteForeverCleanTitle": "Eliminare i resti?",
   "deleteForeverCleanBody": "{count} elemento/i rimanente/i verrà/verranno cancellato/i definitivamente. Questa azione è irreversibile.",
   "deleteForeverCleanDone": "I resti eliminati sono stati cancellati.",
-  "deleteForeverCheckSafeHint": "Solo i resti eliminabili senza rischio possono essere cancellati con il pulsante qui sotto; elimina gli altri manualmente se non ti servono più."
+  "deleteForeverCheckSafeHint": "Solo i resti eliminabili senza rischio possono essere cancellati con il pulsante qui sotto; elimina gli altri manualmente se non ti servono più.",
+  "lutrisChooseVersionTitle": "Scegli una versione",
+  "lutrisNoVersionFound": "Nessuna versione trovata",
+  "lutrisUseDefaultVersion": "Usa la versione predefinita"
 }

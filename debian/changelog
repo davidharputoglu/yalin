@@ -1,3 +1,10 @@
+yalin (0.1.15-1) unstable; urgency=low
+
+  * Les résultats Lutris affichent les magasins disponibles (GOG, Steam, Epic Games, EA, etc.).
+  * Un dialogue permet de choisir la version/magasin d'un jeu avant de lancer son installation via Lutris.
+
+ -- HARPUTOGLU David Yilmaz <kasparof57@gmail.com>  Fri, 18 Dec 2026 00:00:00 +0000
+
 yalin (0.1.14-1) unstable; urgency=low
 
   * La recherche de jeux Lutris affiche maintenant les résultats automatiquement pendant la frappe (à partir de 2 lettres, avec un court délai).

@@ -1756,4 +1756,13 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get deleteForeverCheckSafeHint =>
       'Apenas os restos que podem ser eliminados sem risco podem ser apagados com o botão abaixo; elimina os outros manualmente se já não precisares deles.';
+
+  @override
+  String get lutrisChooseVersionTitle => 'Escolher uma versão';
+
+  @override
+  String get lutrisNoVersionFound => 'Nenhuma versão encontrada';
+
+  @override
+  String get lutrisUseDefaultVersion => 'Usar a versão predefinida';
 }

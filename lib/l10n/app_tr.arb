@@ -869,5 +869,8 @@
   "deleteForeverCleanTitle": "Kalanlar silinsin mi?",
   "deleteForeverCleanBody": "{count} kalan öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.",
   "deleteForeverCleanDone": "Silinen kalanlar temizlendi.",
-  "deleteForeverCheckSafeHint": "Yalnızca risksiz olarak silinebilen kalanlar aşağıdaki düğmeyle silinebilir; diğerlerini artık ihtiyacın yoksa elle sil."
+  "deleteForeverCheckSafeHint": "Yalnızca risksiz olarak silinebilen kalanlar aşağıdaki düğmeyle silinebilir; diğerlerini artık ihtiyacın yoksa elle sil.",
+  "lutrisChooseVersionTitle": "Bir sürüm seç",
+  "lutrisNoVersionFound": "Sürüm bulunamadı",
+  "lutrisUseDefaultVersion": "Varsayılan sürümü kullan"
 }

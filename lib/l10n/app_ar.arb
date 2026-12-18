@@ -869,5 +869,8 @@
   "deleteForeverCleanTitle": "هل تريد حذف البقايا؟",
   "deleteForeverCleanBody": "سيتم حذف {count} عنصرًا متبقيًا نهائيًا. هذا الإجراء لا يمكن التراجع عنه.",
   "deleteForeverCleanDone": "تم مسح البقايا المحذوفة.",
-  "deleteForeverCheckSafeHint": "يمكن مسح البقايا التي يمكن حذفها دون خطر فقط باستخدام الزر أدناه؛ احذف البقية يدويًا إذا لم تعد بحاجة إليها."
+  "deleteForeverCheckSafeHint": "يمكن مسح البقايا التي يمكن حذفها دون خطر فقط باستخدام الزر أدناه؛ احذف البقية يدويًا إذا لم تعد بحاجة إليها.",
+  "lutrisChooseVersionTitle": "اختر إصدارًا",
+  "lutrisNoVersionFound": "لم يتم العثور على إصدار",
+  "lutrisUseDefaultVersion": "استخدم الإصدار الافتراضي"
 }

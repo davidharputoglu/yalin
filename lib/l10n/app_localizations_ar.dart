@@ -1739,4 +1739,13 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get deleteForeverCheckSafeHint =>
       'يمكن مسح البقايا التي يمكن حذفها دون خطر فقط باستخدام الزر أدناه؛ احذف البقية يدويًا إذا لم تعد بحاجة إليها.';
+
+  @override
+  String get lutrisChooseVersionTitle => 'اختر إصدارًا';
+
+  @override
+  String get lutrisNoVersionFound => 'لم يتم العثور على إصدار';
+
+  @override
+  String get lutrisUseDefaultVersion => 'استخدم الإصدار الافتراضي';
 }

@@ -53,7 +53,7 @@ const double kWindowHeight = 480;
 
 // À garder synchronisé manuellement avec la version dans pubspec.yaml
 // et yalin.spec à chaque bump de version.
-const String kYalinVersion = '0.1.14';
+const String kYalinVersion = '0.1.15';
 const String kYalinGithubRepo = 'davidharputoglu/yalin';
 
 // ---------------------------------------------------------------------------
@@ -951,10 +951,131 @@ class WineZguiHelper {
 // déléguer via `lutris lutris:<slug>` (installe si absent, lance sinon
 // — géré nativement par Lutris).
 // ---------------------------------------------------------------------------
+/// Version (installateur) proposée par Lutris pour un jeu.
+class LutrisInstaller {
+  final String name;
+  final String slug;
+  final String store;
+  final String runner;
+  const LutrisInstaller({
+    required this.name,
+    required this.slug,
+    required this.store,
+    required this.runner,
+  });
+}
+
+/// Magasin lisible correspondant à un service fournisseur Lutris.
+/// Retourne null pour les services qui ne sont pas des magasins (IGDB).
+String? lutrisStoreLabel(String service) {
+  switch (service.trim().toLowerCase()) {
+    case 'steam':
+      return 'Steam';
+    case 'gog':
+      return 'GOG';
+    case 'epic':
+    case 'epicgames':
+    case 'epic-games':
+    case 'epic_games':
+    case 'egs':
+      return 'Epic Games';
+    case 'ea':
+    case 'origin':
+    case 'eagames':
+    case 'ea_games':
+      return 'EA';
+    case 'humble':
+    case 'humblebundle':
+    case 'humble-bundle':
+      return 'Humble Bundle';
+    case 'ubisoft':
+    case 'uplay':
+      return 'Ubisoft';
+    case 'battlenet':
+    case 'battle-net':
+    case 'blizzard':
+      return 'Battle.net';
+    case 'xbox':
+    case 'microsoft':
+      return 'Xbox';
+    case 'itch':
+    case 'itchio':
+    case 'itch.io':
+      return 'itch.io';
+    case 'amazon':
+      return 'Amazon Games';
+    case 'gmg':
+      return 'Green Man Gaming';
+    case 'gamesplanet':
+      return 'GamesPlanet';
+    case 'zoomplatform':
+      return 'Zoom Platform';
+    case 'rockstar':
+    case 'rockstargames':
+      return 'Rockstar Games';
+    case 'igdb':
+      return null;
+    default:
+      return null;
+  }
+}
+
+/// Magasin d'un installateur Lutris, déduit de sa version, de son slug ou
+/// de son runner (les champs steamid/gogid du jeu ne distinguent pas les
+/// versions entre elles).
+String lutrisInstallerStore(String version, String slug, String runner) {
+  final hay = '${version.toLowerCase()} ${slug.toLowerCase()}';
+  final run = runner.trim().toLowerCase();
+  if (hay.contains('gog') || hay.contains('galaxy')) return 'GOG';
+  if (hay.contains('steam') || run == 'steam') return 'Steam';
+  if (hay.contains('epic')) return 'Epic Games';
+  if (hay.contains('ea app') ||
+      hay.contains('origin') ||
+      RegExp(r'(^|[^a-z])ea([^a-z]|$)').hasMatch(hay)) {
+    return 'EA';
+  }
+  if (hay.contains('humble')) return 'Humble Bundle';
+  if (hay.contains('ubisoft') || hay.contains('uplay')) return 'Ubisoft';
+  if (hay.contains('battle.net') ||
+      hay.contains('battlenet') ||
+      hay.contains('blizzard')) {
+    return 'Battle.net';
+  }
+  if (hay.contains('xbox')) return 'Xbox';
+  if (hay.contains('itch.io') ||
+      RegExp(r'(^|[^a-z])itch([^a-z]|$)').hasMatch(hay)) {
+    return 'itch.io';
+  }
+  if (hay.contains('amazon')) return 'Amazon Games';
+  if (hay.contains('gmg') || hay.contains('green man')) {
+    return 'Green Man Gaming';
+  }
+  if (hay.contains('gamesplanet')) return 'GamesPlanet';
+  if (hay.contains('zoom')) return 'Zoom Platform';
+  if (hay.contains('rockstar')) return 'Rockstar Games';
+  if (hay.contains('retail') || hay.contains('disc') || hay.contains('dvd')) {
+    return 'Retail';
+  }
+  final v = version.trim();
+  return v.isEmpty ? 'Lutris' : v;
+}
+
 class LutrisGame {
   final String name;
   final String slug;
-  const LutrisGame(this.name, this.slug);
+  final List<String> stores;
+  final String? installerSlug;
+  final String? store;
+  const LutrisGame(
+    this.name,
+    this.slug, {
+    this.stores = const [],
+    this.installerSlug,
+    this.store,
+  });
+
+  /// Identifiant passé à Lutris : l'installateur choisi, sinon le jeu.
+  String get execSlug => installerSlug ?? slug;
 }
 
 // ---------------------------------------------------------------------------
@@ -2102,12 +2223,64 @@ class LutrisHelper {
       final decoded = jsonDecode(body) as Map<String, dynamic>;
       final results = decoded['results'] as List<dynamic>? ?? [];
       return results
-          .map((g) => LutrisGame(
-                (g as Map<String, dynamic>)['name'] as String? ?? '',
-                g['slug'] as String? ?? '',
-              ))
+          .map((raw) {
+            final g = raw as Map<String, dynamic>;
+            final stores = <String>[];
+            for (final p in (g['provider_games'] as List<dynamic>? ?? [])) {
+              if (p is! Map<String, dynamic>) continue;
+              final label = lutrisStoreLabel(p['service'] as String? ?? '');
+              if (label != null && !stores.contains(label)) stores.add(label);
+            }
+            return LutrisGame(
+              g['name'] as String? ?? '',
+              g['slug'] as String? ?? '',
+              stores: stores,
+            );
+          })
           .where((g) => g.slug.isNotEmpty)
           .toList();
+    } catch (_) {
+      return [];
+    } finally {
+      client.close();
+    }
+  }
+
+  /// Liste les versions/installateurs d'un jeu (GOG, Steam, Epic Games,
+  /// EA, etc.) pour permettre le choix du magasin avant l'installation.
+  static Future<List<LutrisInstaller>> fetchInstallers(String gameSlug) async {
+    if (gameSlug.trim().isEmpty) return [];
+    final client = newHttpClient();
+    try {
+      final uri = Uri.parse(
+        'https://lutris.net/api/games/${Uri.encodeComponent(gameSlug)}',
+      );
+      final request = await client.getUrl(uri);
+      request.headers.set('User-Agent', 'Yalin-App');
+      final response = await request.close().timeout(_kHttpTimeout);
+      if (response.statusCode != 200) return [];
+      final body =
+          await response.transform(utf8.decoder).join().timeout(_kHttpTimeout);
+      final decoded = jsonDecode(body);
+      if (decoded is! Map<String, dynamic>) return [];
+      final list = decoded['installers'] as List<dynamic>? ?? [];
+      final out = <LutrisInstaller>[];
+      final seen = <String>{};
+      for (final raw in list) {
+        if (raw is! Map<String, dynamic>) continue;
+        if (raw['draft'] == true || raw['published'] == false) continue;
+        final slug = (raw['slug'] as String? ?? '').trim();
+        if (slug.isEmpty || !seen.add(slug)) continue;
+        final version = (raw['version'] as String? ?? '').trim();
+        final runner = (raw['runner'] as String? ?? '').trim();
+        out.add(LutrisInstaller(
+          name: version.isEmpty ? slug : version,
+          slug: slug,
+          store: lutrisInstallerStore(version, slug, runner),
+          runner: runner,
+        ));
+      }
+      return out;
     } catch (_) {
       return [];
     } finally {
@@ -3096,6 +3269,34 @@ class _InstalledAppPickerDialogState extends State<_InstalledAppPickerDialog> {
   }
 }
 
+/// Petite étiquette de magasin (GOG, Steam, Epic Games, EA…).
+class _LutrisStoreBadge extends StatelessWidget {
+  final String label;
+  const _LutrisStoreBadge(this.label);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+      decoration: BoxDecoration(
+        color: YalinColors.turquoise.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(
+          color: YalinColors.turquoise.withValues(alpha: 0.45),
+        ),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          color: YalinColors.turquoise,
+          fontSize: 10.5,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    );
+  }
+}
+
 /// Recherche live dans le catalogue public Lutris (lutris.net/api/games).
 class _LutrisGamePickerDialog extends StatefulWidget {
   const _LutrisGamePickerDialog();
@@ -3217,7 +3418,15 @@ class _LutrisGamePickerDialogState extends State<_LutrisGamePickerDialog> {
                                 final game = _results[index];
                                 return ListTile(
                                   title: Text(game.name, style: TextStyle(color: YalinColors.textPrimary)),
-                                  subtitle: Text(game.slug, style: TextStyle(color: YalinColors.textSecondary, fontSize: 11)),
+                                  subtitle: Wrap(
+                                    spacing: 6,
+                                    runSpacing: 4,
+                                    crossAxisAlignment: WrapCrossAlignment.center,
+                                    children: [
+                                      Text(game.slug, style: TextStyle(color: YalinColors.textSecondary, fontSize: 11)),
+                                      for (final store in game.stores) _LutrisStoreBadge(store),
+                                    ],
+                                  ),
                                   onTap: () => Navigator.of(context).pop(game),
                                 );
                               },
@@ -3234,6 +3443,114 @@ class _LutrisGamePickerDialogState extends State<_LutrisGamePickerDialog> {
             style: TextStyle(color: YalinColors.turquoise),
           ),
         ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l.cancel),
+        ),
+      ],
+    );
+  }
+}
+
+/// Choix de la version/magasin Lutris (GOG, Steam, Epic Games, EA…)
+/// avant l'installation.
+class _LutrisVersionDialog extends StatefulWidget {
+  final LutrisGame game;
+  const _LutrisVersionDialog({required this.game});
+
+  @override
+  State<_LutrisVersionDialog> createState() => _LutrisVersionDialogState();
+}
+
+class _LutrisVersionDialogState extends State<_LutrisVersionDialog> {
+  List<LutrisInstaller>? _installers;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final installers = await LutrisHelper.fetchInstallers(widget.game.slug);
+    if (!mounted) return;
+    setState(() => _installers = installers);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final installers = _installers;
+    return AlertDialog(
+      backgroundColor: YalinColors.container,
+      title: Text(
+        l.lutrisChooseVersionTitle,
+        style: TextStyle(color: YalinColors.textPrimary),
+      ),
+      content: SizedBox(
+        width: 420,
+        height: 300,
+        child: installers == null
+            ? Center(
+                child: CircularProgressIndicator(color: YalinColors.turquoise),
+              )
+            : installers.isEmpty
+                ? Center(
+                    child: Text(
+                      l.lutrisNoVersionFound,
+                      style: TextStyle(color: YalinColors.textSecondary),
+                      textAlign: TextAlign.center,
+                    ),
+                  )
+                : ListView.builder(
+                    itemCount: installers.length,
+                    itemBuilder: (context, index) {
+                      final installer = installers[index];
+                      return ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(
+                          installer.name,
+                          style: TextStyle(color: YalinColors.textPrimary),
+                        ),
+                        subtitle: Wrap(
+                          spacing: 6,
+                          runSpacing: 2,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            if (installer.store != installer.name)
+                              _LutrisStoreBadge(installer.store),
+                            if (installer.runner.isNotEmpty)
+                              Text(
+                                installer.runner,
+                                style: TextStyle(
+                                  color: YalinColors.textSecondary,
+                                  fontSize: 11,
+                                ),
+                              ),
+                          ],
+                        ),
+                        onTap: () => Navigator.of(context).pop(
+                          LutrisGame(
+                            widget.game.name,
+                            widget.game.slug,
+                            stores: widget.game.stores,
+                            installerSlug: installer.slug,
+                            store: installer.store,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+      ),
+      actions: [
+        if (installers != null && installers.isEmpty)
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(widget.game),
+            child: Text(
+              l.lutrisUseDefaultVersion,
+              style: TextStyle(color: YalinColors.turquoise),
+            ),
+          ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
           child: Text(l.cancel),
@@ -4925,7 +5242,13 @@ class _LauncherScreenState extends State<LauncherScreen> {
   Future<void> _installLutrisGame(LutrisGame picked) async {
     final l = AppLocalizations.of(context)!;
     if (!await _ensureLutrisInstalled()) return;
-    final exec = 'lutris lutris:${picked.slug}';
+    if (!mounted) return;
+    final chosen = await showDialog<LutrisGame>(
+      context: context,
+      builder: (dialogContext) => _LutrisVersionDialog(game: picked),
+    );
+    if (chosen == null || !mounted) return;
+    final exec = 'lutris lutris:${chosen.execSlug}';
     final existing = await AppDatabase.instance.getCategorization(exec);
     if (existing != null) {
       await _launchCommand(existing['exec'] as String);
@@ -4933,9 +5256,12 @@ class _LauncherScreenState extends State<LauncherScreen> {
     }
 
     if (!mounted) return;
+    final title = chosen.store == null
+        ? '${chosen.name} (Lutris)'
+        : '${chosen.name} (Lutris · ${chosen.store})';
     final info = await _showCategorizeDialog(
-      l.categorizeQuestion('${picked.name} (Lutris)'),
-      itemName: picked.name,
+      l.categorizeQuestion(title),
+      itemName: chosen.name,
       fileType: EntryInfo.typeLabel(l, 'lutris'),
       origin: EntryInfo.originLabel(l, extension: 'lutris', handler: 'lutris'),
     );
@@ -6717,7 +7043,9 @@ class _LauncherScreenState extends State<LauncherScreen> {
                             ),
                           ),
                           Text(
-                            l.lutrisOnlineSubtitle,
+                            game.stores.isEmpty
+                                ? l.lutrisOnlineSubtitle
+                                : '${l.lutrisOnlineSubtitle} · ${game.stores.join(' · ')}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(

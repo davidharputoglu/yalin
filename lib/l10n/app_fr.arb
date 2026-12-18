@@ -939,5 +939,8 @@
     }
   },
   "deleteForeverCleanDone": "Les restes supprimés ont été effacés.",
-  "deleteForeverCheckSafeHint": "Seuls les restes supprimables sans risque peuvent être effacés avec le bouton ci-dessous ; les autres sont à supprimer manuellement si tu n'en as plus besoin."
+  "deleteForeverCheckSafeHint": "Seuls les restes supprimables sans risque peuvent être effacés avec le bouton ci-dessous ; les autres sont à supprimer manuellement si tu n'en as plus besoin.",
+  "lutrisChooseVersionTitle": "Choisir une version",
+  "lutrisNoVersionFound": "Aucune version trouvée",
+  "lutrisUseDefaultVersion": "Utiliser la version par défaut"
 }

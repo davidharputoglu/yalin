@@ -3182,6 +3182,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Seuls les restes supprimables sans risque peuvent être effacés avec le bouton ci-dessous ; les autres sont à supprimer manuellement si tu n\'en as plus besoin.'**
   String get deleteForeverCheckSafeHint;
+
+  /// No description provided for @lutrisChooseVersionTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir une version'**
+  String get lutrisChooseVersionTitle;
+
+  /// No description provided for @lutrisNoVersionFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune version trouvée'**
+  String get lutrisNoVersionFound;
+
+  /// No description provided for @lutrisUseDefaultVersion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utiliser la version par défaut'**
+  String get lutrisUseDefaultVersion;
 }
 
 class _AppLocalizationsDelegate

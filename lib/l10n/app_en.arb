@@ -869,5 +869,8 @@
   "deleteForeverCleanTitle": "Delete leftovers?",
   "deleteForeverCleanBody": "{count} remaining item(s) will be erased permanently. This action is irreversible.",
   "deleteForeverCleanDone": "The deleted leftovers have been erased.",
-  "deleteForeverCheckSafeHint": "Only leftovers that can be deleted safely can be erased with the button below; delete the others manually if you no longer need them."
+  "deleteForeverCheckSafeHint": "Only leftovers that can be deleted safely can be erased with the button below; delete the others manually if you no longer need them.",
+  "lutrisChooseVersionTitle": "Choose a version",
+  "lutrisNoVersionFound": "No version found",
+  "lutrisUseDefaultVersion": "Use default version"
 }

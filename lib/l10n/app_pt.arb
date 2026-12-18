@@ -869,5 +869,8 @@
   "deleteForeverCleanTitle": "Eliminar restos?",
   "deleteForeverCleanBody": "{count} item(ns) restante(s) serão apagados definitivamente. Esta ação é irreversível.",
   "deleteForeverCleanDone": "Os restos eliminados foram apagados.",
-  "deleteForeverCheckSafeHint": "Apenas os restos que podem ser eliminados sem risco podem ser apagados com o botão abaixo; elimina os outros manualmente se já não precisares deles."
+  "deleteForeverCheckSafeHint": "Apenas os restos que podem ser eliminados sem risco podem ser apagados com o botão abaixo; elimina os outros manualmente se já não precisares deles.",
+  "lutrisChooseVersionTitle": "Escolher uma versão",
+  "lutrisNoVersionFound": "Nenhuma versão encontrada",
+  "lutrisUseDefaultVersion": "Usar a versão predefinida"
 }
