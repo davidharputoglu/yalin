@@ -11,8 +11,15 @@ class GogGame {
   final int id;
   final String title;
   final String? imageUrl;
+  final String? bannerUrl; // Grande image d'arrière-plan (bannière)
   final bool hasLinux;
-  const GogGame(this.id, this.title, {this.imageUrl, this.hasLinux = false});
+  const GogGame(
+    this.id,
+    this.title, {
+    this.imageUrl,
+    this.bannerUrl,
+    this.hasLinux = false,
+  });
 }
 
 class GogHelper {
@@ -231,6 +238,7 @@ class GogHelper {
           final title = item['title'] as String? ?? '';
           if (id is! int || title.isEmpty) continue;
           String? img;
+          String? banner;
           final images = item['images'];
           if (images is Map) {
             final raw =
@@ -238,11 +246,24 @@ class GogHelper {
             if (raw != null && raw.isNotEmpty) {
               img = raw.startsWith('//') ? 'https:$raw' : raw;
             }
+            final rawBanner =
+                (images['background'] ?? images['logo2x'] ?? images['logo'])
+                    as String?;
+            if (rawBanner != null && rawBanner.isNotEmpty) {
+              banner =
+                  rawBanner.startsWith('//') ? 'https:$rawBanner' : rawBanner;
+            }
           }
           var hasLinux = false;
           final compat = item['content_system_compatibility'];
           if (compat is Map && compat['linux'] == true) hasLinux = true;
-          games.add(GogGame(id, title, imageUrl: img, hasLinux: hasLinux));
+          games.add(GogGame(
+            id,
+            title,
+            imageUrl: img,
+            bannerUrl: banner,
+            hasLinux: hasLinux,
+          ));
         }
       }
       games.sort(
@@ -914,6 +935,15 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
     return;
   }
 
+  // Bannière : image GOG du jeu, sinon Steam public (sans clé).
+  String? gogBanner;
+  if (game.bannerUrl != null && game.bannerUrl!.isNotEmpty) {
+    gogBanner = await BannerHelper.download(game.bannerUrl!, game.title);
+  }
+  if (gogBanner == null) {
+    gogBanner = await BannerHelper.fromSteam(game.title);
+  }
+
   // 2b. Version Linux native : lancement direct, sans Wine.
   if (platform == 'linux') {
     final linuxExes = await GogHelper.findLinuxExecutables(root);
@@ -947,6 +977,7 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
         category: 'Jeux',
         subcategory: '',
         handler: 'native',
+        bannerPath: gogBanner,
       );
     }
     if (context.mounted) {
@@ -1085,6 +1116,7 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
       subcategory: '',
       handler: 'wine',
       runner: runner?.folder,
+      bannerPath: gogBanner,
     );
   }
   if (context.mounted) {

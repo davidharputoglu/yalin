@@ -453,7 +453,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bannerChange => 'Görsel seç…';
 
   @override
-  String get bannerAuto => 'Otomatik (RAWG)';
+  String get bannerAuto => 'Otomatik (Steam)';
 
   @override
   String get bannerRemove => 'Görseli kaldır';
@@ -635,7 +635,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get openDataFolder => 'Yalın veri klasörünü aç';
 
   @override
-  String get autoBannerToggle => 'Bannerları otomatik al (RAWG)';
+  String get autoBannerToggle => 'Banner\'ları otomatik getir';
 
   @override
   String get rawgKeySaved => 'Anahtar kaydedildi.';

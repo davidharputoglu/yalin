@@ -452,7 +452,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bannerChange => 'اختر صورة…';
 
   @override
-  String get bannerAuto => 'تلقائي (RAWG)';
+  String get bannerAuto => 'تلقائي (Steam)';
 
   @override
   String get bannerRemove => 'إزالة الصورة';
@@ -634,7 +634,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get openDataFolder => 'فتح مجلد بيانات Yalın';
 
   @override
-  String get autoBannerToggle => 'جلب اللافتات تلقائيًا (RAWG)';
+  String get autoBannerToggle => 'جلب اللافتات تلقائياً';
 
   @override
   String get rawgKeySaved => 'تم حفظ المفتاح.';

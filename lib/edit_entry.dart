@@ -30,7 +30,7 @@ Future<bool> showEditEntryDialog(BuildContext context, AppEntry entry) async {
           return null;
         }
       },
-      autoBanner: () => BannerHelper.fromRawg(entry.name, key),
+      autoBanner: () => BannerHelper.auto(entry.name, key),
     ),
   );
   if (result == null) return false;
@@ -338,10 +338,6 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
 
   Future<void> _auto() async {
     final l = AppLocalizations.of(context)!;
-    if (!widget.rawgConfigured) {
-      setState(() => _message = l.bannerAutoNeedsKey);
-      return;
-    }
     setState(() {
       _busy = true;
       _message = null;

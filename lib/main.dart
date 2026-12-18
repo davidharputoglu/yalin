@@ -1041,6 +1041,81 @@ class BannerHelper {
     return download(url, name);
   }
 
+  static String _normalizeName(String s) => s
+      .toLowerCase()
+      .replaceAll(RegExp(r'[^a-z0-9]+'), ' ')
+      .trim();
+
+  /// Bannière via la boutique Steam publique : aucune clé et aucun compte.
+  /// Cherche le nom, puis télécharge l'image d'en-tête du jeu.
+  static Future<String?> fromSteam(String name) async {
+    final query = name.trim();
+    if (query.isEmpty) return null;
+    final client = newHttpClient();
+    try {
+      final uri = Uri.parse(
+        'https://store.steampowered.com/api/storesearch/'
+        '?term=${Uri.encodeQueryComponent(query)}&l=english&cc=US',
+      );
+      final request = await client.getUrl(uri);
+      request.headers.set('User-Agent', 'Yalin-App');
+      final response = await request.close().timeout(_kHttpTimeout);
+      if (response.statusCode != 200) {
+        await response.drain<void>();
+        return null;
+      }
+      final body = await response
+          .transform(utf8.decoder)
+          .join()
+          .timeout(_kHttpTimeout);
+      final decoded = jsonDecode(body);
+      final rawItems = decoded is Map ? decoded['items'] : null;
+      if (rawItems is! List || rawItems.isEmpty) return null;
+
+      final wanted = _normalizeName(query);
+      Map<dynamic, dynamic>? best;
+      var bestScore = -1;
+      for (final item in rawItems) {
+        if (item is! Map) continue;
+        if (item['type'] != 'app') continue;
+        final id = item['id'];
+        final title = item['name'] as String? ?? '';
+        if (id == null || title.isEmpty) continue;
+        final cand = _normalizeName(title);
+        final score = cand == wanted
+            ? 100
+            : (cand.contains(wanted) || wanted.contains(cand))
+                ? 60
+                : 10;
+        if (score > bestScore) {
+          bestScore = score;
+          best = item;
+        }
+      }
+      if (best == null) return null;
+      final id = best['id'];
+      final base =
+          'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/$id';
+      return await download('$base/header.jpg', name) ??
+          await download('$base/capsule_616x353.jpg', name);
+    } catch (_) {
+      return null;
+    } finally {
+      client.close();
+    }
+  }
+
+  /// Bannière automatique : Steam (sans clé) d'abord, puis RAWG si une clé
+  /// est réglée.
+  static Future<String?> auto(String name, String? rawgKey) async {
+    final steam = await fromSteam(name);
+    if (steam != null) return steam;
+    if (rawgKey != null && rawgKey.trim().isNotEmpty) {
+      return fromRawg(name, rawgKey);
+    }
+    return null;
+  }
+
   static const Set<String> imageExts = {
     '.png',
     '.jpg',
@@ -3705,6 +3780,9 @@ class _LauncherScreenState extends State<LauncherScreen> {
       // Téléchargement / mise à jour silencieuse de gogdl (GOG.com).
       // ignore: unawaited_futures
       GogHelper.checkAndUpdateInBackground();
+      // Bannières manquantes des jeux déjà installés (Steam, sans clé).
+      // ignore: unawaited_futures
+      _backfillMissingBanners();
       // Vérification (jamais installation automatique — sudo requis)
       // des mises à jour Wine/ScummVM.
       // ignore: unawaited_futures
@@ -4901,8 +4979,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
   }
 
   /// Bannière automatique : d'abord une image présente dans le dossier du
-  /// jeu, sinon RAWG (si une clé est réglée). En arrière-plan, échec
-  /// silencieux, et seulement si l'élément n'a pas déjà d'image.
+  /// jeu, sinon Steam (sans clé) puis RAWG (si une clé est réglée). En
+  /// arrière-plan, échec silencieux, et seulement si absent.
   Future<void> _autoBannerFor(
     String path,
     String name, {
@@ -4914,13 +4992,52 @@ class _LauncherScreenState extends State<LauncherScreen> {
     var banner = await BannerHelper.fromNearby(path, name);
     if (banner == null && allowRawg) {
       final key = await AppDatabase.instance.getSetting('rawg_api_key');
-      if (key != null && key.trim().isNotEmpty) {
-        banner = await BannerHelper.fromRawg(name, key);
-      }
+      banner = await BannerHelper.auto(name, key);
     }
     if (banner == null) return;
     await AppDatabase.instance.updateEntryExtras(path, bannerPath: banner);
     if (mounted) await _onQueryChanged(_searchController.text);
+  }
+
+  bool _bannerBackfillStarted = false;
+
+  /// Complète une fois par lancement les bannières manquantes des jeux
+  /// (Steam public, sans clé) : utile pour les jeux déjà installés.
+  Future<void> _backfillMissingBanners() async {
+    if (_bannerBackfillStarted) return;
+    _bannerBackfillStarted = true;
+    if ((await AppDatabase.instance.getSetting('auto_banner')) == 'false') {
+      return;
+    }
+    final all = await AppDatabase.instance.search('');
+    final candidates = all
+        .where((e) =>
+            e.category == 'Jeux' &&
+            (e.bannerPath == null ||
+                e.bannerPath!.isEmpty ||
+                !File(e.bannerPath!).existsSync()))
+        .toList();
+    // Priorité aux jeux GOG (leur jaquette est souvent absente avant cette
+    // version), puis les autres.
+    candidates.sort((a, b) {
+      final ag = (a.keywords ?? '').toLowerCase().contains('gog') ? 0 : 1;
+      final bg = (b.keywords ?? '').toLowerCase().contains('gog') ? 0 : 1;
+      return ag.compareTo(bg);
+    });
+    final missing = candidates.take(12).toList();
+    if (missing.isEmpty) return;
+    final key = await AppDatabase.instance.getSetting('rawg_api_key');
+    for (final e in missing) {
+      if (!mounted) return;
+      final path = e.path ?? e.exec;
+      final banner = await BannerHelper.fromNearby(path, e.name) ??
+          await BannerHelper.auto(e.name, key);
+      if (banner == null) continue;
+      final current = await AppDatabase.instance.getCategorization(path);
+      if (current == null || current['banner_path'] != null) continue;
+      await AppDatabase.instance.updateEntryExtras(path, bannerPath: banner);
+      if (mounted) await _onQueryChanged(_searchController.text);
+    }
   }
 
   /// DOSBox est-il installé ? Sinon propose de l'installer dans un terminal.

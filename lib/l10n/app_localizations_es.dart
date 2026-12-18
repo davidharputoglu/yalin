@@ -459,7 +459,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bannerChange => 'Elegir una imagen…';
 
   @override
-  String get bannerAuto => 'Automática (RAWG)';
+  String get bannerAuto => 'Automática (Steam)';
 
   @override
   String get bannerRemove => 'Quitar imagen';
@@ -642,7 +642,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get openDataFolder => 'Abrir la carpeta de datos de Yalın';
 
   @override
-  String get autoBannerToggle => 'Obtener banners automáticamente (RAWG)';
+  String get autoBannerToggle => 'Obtener banners automáticamente';
 
   @override
   String get rawgKeySaved => 'Clave guardada.';

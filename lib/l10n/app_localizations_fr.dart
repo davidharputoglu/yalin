@@ -454,7 +454,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bannerChange => 'Choisir une image…';
 
   @override
-  String get bannerAuto => 'Automatique (RAWG)';
+  String get bannerAuto => 'Automatique (Steam)';
 
   @override
   String get bannerRemove => 'Retirer l\'image';
@@ -638,7 +638,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get autoBannerToggle =>
-      'Récupérer automatiquement les bannières (RAWG)';
+      'Récupérer automatiquement les bannières';
 
   @override
   String get rawgKeySaved => 'Clé enregistrée.';
