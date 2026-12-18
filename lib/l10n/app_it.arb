@@ -632,5 +632,38 @@
   "gogInstallFolderLabel": "Cartella di installazione",
   "gogInstallDlcs": "Installa anche i DLC",
   "gogInstallLanguage": "Lingua del gioco",
-  "gogViewStore": "Vedi la scheda GOG (video, immagini)"
+  "gogViewStore": "Vedi la scheda GOG (video, immagini)",
+  "archiveMenuOption": "Importa un archivio compresso",
+  "archiveMenuSubtitle": "ZIP, 7Z, RAR, TAR…: estrai e aggiungi il gioco o l'utilità",
+  "archiveDetected": "Archivio rilevato: {name}",
+  "@archiveDetected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "archiveBody": "Yalın estrae l'archivio in questa cartella e cerca il programma da aggiungere alla libreria.",
+  "archiveFolderLabel": "Cartella di installazione",
+  "archiveExtract": "Estrai",
+  "archiveExtracting": "Estrazione di {name}…",
+  "@archiveExtracting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "archiveExtractFailed": "Impossibile estrarre l'archivio.",
+  "archiveMissingTool": "Installa uno strumento di estrazione (unzip, 7zip/7z o unrar) e riprova.",
+  "archiveNoProgram": "Archivio estratto in {folder}, ma non è stato trovato alcun programma da avviare.",
+  "@archiveNoProgram": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "archiveChooseTitle": "Scegli il programma da aggiungere",
+  "binaryDetected": "Binario Linux rilevato"
 }

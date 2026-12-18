@@ -1,3 +1,9 @@
+yalin (0.1.4-1) unstable; urgency=low
+
+  * Import des archives compressées (ZIP, 7Z, RAR, TAR…) : décompression et détection du programme.
+
+ -- HARPUTOGLU David Yilmaz <kasparof57@gmail.com>  Fri, 18 Dec 2026 00:00:00 +0000
+
 yalin (0.1.3-1) unstable; urgency=low
 
   * Dossier dédié créé automatiquement pour chaque script .sh.

@@ -21,6 +21,7 @@ part 'gog.dart';
 part 'steam.dart';
 part 'task_progress.dart';
 part 'battlenet.dart';
+part 'archive.dart';
 
 // ---------------------------------------------------------------------------
 // Palette & constantes de style — Dark Turquoise
@@ -39,7 +40,7 @@ const double kWindowHeight = 480;
 
 // À garder synchronisé manuellement avec la version dans pubspec.yaml
 // et yalin.spec à chaque bump de version.
-const String kYalinVersion = '0.1.3';
+const String kYalinVersion = '0.1.4';
 const String kYalinGithubRepo = 'davidharputoglu/yalin';
 
 // ---------------------------------------------------------------------------
@@ -4274,6 +4275,13 @@ class _LauncherScreenState extends State<LauncherScreen> {
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.folder_zip_outlined, color: YalinColors.turquoise),
+              title: Text(l.archiveMenuOption, style: const TextStyle(color: Colors.white)),
+              subtitle: Text(l.archiveMenuSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
+              onTap: () => Navigator.of(dialogContext).pop('archive'),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.apps, color: YalinColors.turquoise),
               title: Text(l.installedAppOption, style: const TextStyle(color: Colors.white)),
               subtitle: Text(l.installedAppSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
@@ -4347,6 +4355,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
     );
 
     if (choice == 'file') {
+      await _pickAndHandleFile();
+    } else if (choice == 'archive') {
       await _pickAndHandleFile();
     } else if (choice == 'installed') {
       await _pickInstalledApp();
@@ -4819,9 +4829,15 @@ class _LauncherScreenState extends State<LauncherScreen> {
     if (!mounted) return;
     final l = AppLocalizations.of(context)!;
 
-    if (await SystemHelper.isOnWindowsFilesystem(path)) {
+    if (!ArchiveHelper.isArchive(path) &&
+        await SystemHelper.isOnWindowsFilesystem(path)) {
       if (!mounted) return;
       _showSimpleMessage(l.windowsFilesystemBlocked);
+      return;
+    }
+
+    if (ArchiveHelper.isArchive(path)) {
+      await _handleArchive(path);
       return;
     }
 
@@ -4873,6 +4889,243 @@ class _LauncherScreenState extends State<LauncherScreen> {
           _showSimpleMessage(l.unsupportedFileType(extension));
         }
     }
+  }
+
+  /// Archive compressée (ZIP, 7Z, RAR, TAR…) : demande le dossier
+  /// d'installation, décompresse, puis laisse choisir le programme à ajouter
+  /// (script .sh, AppImage, .exe/.msi ou binaire Linux).
+  Future<void> _handleArchive(String path) async {
+    final l = AppLocalizations.of(context)!;
+    final name = ArchiveHelper.baseName(path);
+    var root = ArchiveHelper.defaultInstallDir(path);
+    final chosenRoot = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setState) => AlertDialog(
+          backgroundColor: YalinColors.container,
+          scrollable: true,
+          title: Text(
+            l.archiveDetected(name),
+            style: const TextStyle(color: Colors.white),
+          ),
+          content: SizedBox(
+            width: 460,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l.archiveBody,
+                  style: const TextStyle(
+                    color: YalinColors.textSecondary,
+                    fontSize: 13,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  l.archiveFolderLabel,
+                  style: const TextStyle(
+                    color: YalinColors.textSecondary,
+                    fontSize: 11.5,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF181818),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Text(
+                    root,
+                    style: const TextStyle(color: Colors.white, fontSize: 12),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton(
+                    onPressed: () async {
+                      final folder = await nativePick(dialogContext, folder: true);
+                      if (folder != null &&
+                          folder.isNotEmpty &&
+                          dialogContext.mounted) {
+                        setState(() => root = folder);
+                      }
+                    },
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                    child: Text(
+                      l.gogInstallChoose,
+                      style: const TextStyle(
+                        color: YalinColors.turquoise,
+                        fontSize: 12.5,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(l.cancel),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(root),
+              child: Text(
+                l.archiveExtract,
+                style: const TextStyle(color: YalinColors.turquoise),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (chosenRoot == null || chosenRoot.isEmpty || !mounted) return;
+    root = chosenRoot;
+
+    final progress = TaskProgressNotifier(
+      TaskProgress(message: l.archiveExtracting(name)),
+    );
+    // ignore: unawaited_futures
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => TaskProgressDialog(
+        title: l.archiveExtracting(name),
+        progress: progress,
+      ),
+    );
+    final result = await ArchiveHelper.extract(
+      path,
+      root,
+      onProgress: (v) => progress.update(v, l.archiveExtracting(name)),
+    );
+    if (mounted) Navigator.of(context, rootNavigator: true).pop();
+    if (!mounted) return;
+    if (!result.ok) {
+      _showSimpleMessage(
+        result.missingTool ? l.archiveMissingTool : l.archiveExtractFailed,
+      );
+      return;
+    }
+
+    // Remet les droits d'exécution perdus à la décompression.
+    final nonExec = await ExecFixHelper.findNonExecutable(root);
+    if (nonExec.isNotEmpty) await ExecFixHelper.makeExecutable(nonExec);
+    if (!mounted) return;
+
+    final candidates = await ArchiveHelper.findCandidates(root);
+    if (!mounted) return;
+    if (candidates.isEmpty) {
+      _showSimpleMessage(l.archiveNoProgram(root));
+      return;
+    }
+
+    ArchiveCandidate? selected;
+    if (candidates.length == 1) {
+      selected = candidates.first;
+    } else {
+      selected = await showDialog<ArchiveCandidate>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          backgroundColor: YalinColors.container,
+          scrollable: true,
+          title: Text(
+            l.archiveChooseTitle,
+            style: const TextStyle(color: Colors.white),
+          ),
+          content: SizedBox(
+            width: 460,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final c in candidates.take(60))
+                  ListTile(
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(
+                      _archiveCandidateIcon(c.kind),
+                      color: YalinColors.turquoise,
+                      size: 20,
+                    ),
+                    title: Text(
+                      p.relative(c.path, from: root),
+                      style: const TextStyle(color: Colors.white, fontSize: 13),
+                    ),
+                    subtitle: Text(
+                      EntryInfo.typeLabel(l, c.kind == 'native' ? 'bin' : c.kind),
+                      style: const TextStyle(
+                        color: YalinColors.textSecondary,
+                        fontSize: 11.5,
+                      ),
+                    ),
+                    onTap: () => Navigator.of(dialogContext).pop(c),
+                  ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(l.cancel),
+            ),
+          ],
+        ),
+      );
+    }
+    if (selected == null || !mounted) return;
+    await _installExtractedCandidate(selected);
+  }
+
+  IconData _archiveCandidateIcon(String kind) {
+    return switch (kind) {
+      'sh' => Icons.terminal,
+      'appimage' => Icons.widgets_outlined,
+      'exe' || 'msi' => Icons.desktop_windows_outlined,
+      _ => Icons.memory,
+    };
+  }
+
+  /// Ajoute le programme choisi dans l'archive décompressée en réutilisant
+  /// les gestionnaires existants (script, AppImage, Wine, installeur…).
+  Future<void> _installExtractedCandidate(ArchiveCandidate candidate) async {
+    if (candidate.kind == 'sh') {
+      await _handleShellScript(
+        candidate.path,
+        workDirOverride: p.dirname(candidate.path),
+      );
+      return;
+    }
+    if (candidate.kind == 'native') {
+      await _handleNativeBinary(candidate.path);
+      return;
+    }
+    await _handleFilePath(candidate.path);
+  }
+
+  /// Binaire ELF Linux (jeu décompressé sans script .sh) : ajout direct.
+  Future<void> _handleNativeBinary(String path) async {
+    final l = AppLocalizations.of(context)!;
+    try {
+      await SystemHelper.hostRun('chmod', ['+x', path]);
+    } catch (_) {}
+    if (!mounted) return;
+    final info = await _showCategorizeDialog(
+      l.binaryDetected,
+      itemName: p.basenameWithoutExtension(path),
+      fileType: EntryInfo.typeLabel(l, 'bin'),
+      origin: EntryInfo.originLabel(l, extension: 'bin', handler: 'native'),
+    );
+    if (info == null) return;
+    await _saveAndLaunch(
+      path: path,
+      exec: shellQuote(path),
+      extension: 'bin',
+      handler: 'native',
+      info: info,
+    );
   }
 
   Future<void> _handleSwf(String path) async {
@@ -4975,7 +5228,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
   /// Lancé dans un terminal visible comme les installations Wine : ces
   /// scripts demandent souvent une confirmation ou affichent leur
   /// progression, contrairement à un exécutable silencieux.
-  Future<void> _handleShellScript(String path) async {
+  Future<void> _handleShellScript(String path, {String? workDirOverride}) async {
     final l = AppLocalizations.of(context)!;
     try {
       await SystemHelper.hostRun('chmod', ['+x', path]);
@@ -5015,7 +5268,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
       target,
       options,
       terminal,
-      workDir: ShellLaunch.ensureWorkDir(path),
+      workDir: workDirOverride ?? ShellLaunch.ensureWorkDir(path),
     );
 
     await _saveAndLaunch(

@@ -1195,4 +1195,46 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get gogViewStore => 'GOG sayfasını gör (videolar, resimler)';
+
+  @override
+  String get archiveMenuOption => 'Sıkıştırılmış arşivi içe aktar';
+
+  @override
+  String get archiveMenuSubtitle => 'ZIP, 7Z, RAR, TAR…: oyunu veya aracı çıkar ve ekle';
+
+  @override
+  String archiveDetected(String name) {
+    return 'Arşiv algılandı: $name';
+  }
+
+  @override
+  String get archiveBody => 'Yalın arşivi bu klasöre çıkarır, sonra kitaplığa eklenecek programı arar.';
+
+  @override
+  String get archiveFolderLabel => 'Kurulum klasörü';
+
+  @override
+  String get archiveExtract => 'Çıkar';
+
+  @override
+  String archiveExtracting(String name) {
+    return '$name çıkarılıyor…';
+  }
+
+  @override
+  String get archiveExtractFailed => 'Arşiv çıkarılamadı.';
+
+  @override
+  String get archiveMissingTool => 'Bir çıkarma aracı kur (unzip, 7zip/7z veya unrar), sonra tekrar dene.';
+
+  @override
+  String archiveNoProgram(String folder) {
+    return 'Arşiv $folder klasörüne çıkarıldı, ancak başlatılacak bir program bulunamadı.';
+  }
+
+  @override
+  String get archiveChooseTitle => 'Eklenecek programı seç';
+
+  @override
+  String get binaryDetected => 'Linux ikilisi algılandı';
 }

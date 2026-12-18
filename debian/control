@@ -8,7 +8,7 @@ Homepage: https://github.com/davidharputoglu/yalin
 
 Package: yalin
 Architecture: amd64
-Depends: ${shlibs:Depends}, ${misc:Depends}, libgtk-3-0, libsqlite3-0
+Depends: ${shlibs:Depends}, ${misc:Depends}, libgtk-3-0, libsqlite3-0, unzip
 Description: Launcher d'applications Linux ultra-rapide et épuré
  Yalın est un lanceur pour Linux rapide et épuré, avec des fonctions
  proches de Lutris et Heroic Games Launcher : indexation SQLite,

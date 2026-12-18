@@ -1194,4 +1194,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gogViewStore => 'View GOG page (videos, images)';
+
+  @override
+  String get archiveMenuOption => 'Import a compressed archive';
+
+  @override
+  String get archiveMenuSubtitle => 'ZIP, 7Z, RAR, TAR…: extract and add the game or utility';
+
+  @override
+  String archiveDetected(String name) {
+    return 'Archive detected: $name';
+  }
+
+  @override
+  String get archiveBody => 'Yalın extracts the archive into this folder, then looks for the program to add to the library.';
+
+  @override
+  String get archiveFolderLabel => 'Installation folder';
+
+  @override
+  String get archiveExtract => 'Extract';
+
+  @override
+  String archiveExtracting(String name) {
+    return 'Extracting $name…';
+  }
+
+  @override
+  String get archiveExtractFailed => 'Cannot extract the archive.';
+
+  @override
+  String get archiveMissingTool => 'Install an extraction tool (unzip, 7zip/7z or unrar), then try again.';
+
+  @override
+  String archiveNoProgram(String folder) {
+    return 'Archive extracted to $folder, but no program to launch was found.';
+  }
+
+  @override
+  String get archiveChooseTitle => 'Choose the program to add';
+
+  @override
+  String get binaryDetected => 'Linux binary detected';
 }

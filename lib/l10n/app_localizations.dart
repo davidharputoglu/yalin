@@ -2256,4 +2256,40 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
 
   /// No description provided for @gogViewStore.
   String get gogViewStore;
+
+  /// No description provided for @archiveMenuOption.
+  String get archiveMenuOption;
+
+  /// No description provided for @archiveMenuSubtitle.
+  String get archiveMenuSubtitle;
+
+  /// No description provided for @archiveDetected.
+  String archiveDetected(String name);
+
+  /// No description provided for @archiveBody.
+  String get archiveBody;
+
+  /// No description provided for @archiveFolderLabel.
+  String get archiveFolderLabel;
+
+  /// No description provided for @archiveExtract.
+  String get archiveExtract;
+
+  /// No description provided for @archiveExtracting.
+  String archiveExtracting(String name);
+
+  /// No description provided for @archiveExtractFailed.
+  String get archiveExtractFailed;
+
+  /// No description provided for @archiveMissingTool.
+  String get archiveMissingTool;
+
+  /// No description provided for @archiveNoProgram.
+  String archiveNoProgram(String folder);
+
+  /// No description provided for @archiveChooseTitle.
+  String get archiveChooseTitle;
+
+  /// No description provided for @binaryDetected.
+  String get binaryDetected;
 }

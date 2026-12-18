@@ -1204,4 +1204,46 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get gogViewStore => 'Ver la ficha de GOG (vídeos, imágenes)';
+
+  @override
+  String get archiveMenuOption => 'Importar un archivo comprimido';
+
+  @override
+  String get archiveMenuSubtitle => 'ZIP, 7Z, RAR, TAR…: descomprimir y añadir el juego o la utilidad';
+
+  @override
+  String archiveDetected(String name) {
+    return 'Archivo detectado: $name';
+  }
+
+  @override
+  String get archiveBody => 'Yalın descomprime el archivo en esta carpeta y busca el programa para añadir a la biblioteca.';
+
+  @override
+  String get archiveFolderLabel => 'Carpeta de instalación';
+
+  @override
+  String get archiveExtract => 'Descomprimir';
+
+  @override
+  String archiveExtracting(String name) {
+    return 'Descomprimiendo $name…';
+  }
+
+  @override
+  String get archiveExtractFailed => 'No se puede descomprimir el archivo.';
+
+  @override
+  String get archiveMissingTool => 'Instala una herramienta de descompresión (unzip, 7zip/7z o unrar) y vuelve a intentarlo.';
+
+  @override
+  String archiveNoProgram(String folder) {
+    return 'Archivo descomprimido en $folder, pero no se encontró ningún programa para iniciar.';
+  }
+
+  @override
+  String get archiveChooseTitle => 'Elige el programa que quieres añadir';
+
+  @override
+  String get binaryDetected => 'Binario Linux detectado';
 }

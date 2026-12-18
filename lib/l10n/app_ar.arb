@@ -632,5 +632,38 @@
   "gogInstallFolderLabel": "مجلد التثبيت",
   "gogInstallDlcs": "تثبيت الإضافات (DLC) أيضاً",
   "gogInstallLanguage": "لغة اللعبة",
-  "gogViewStore": "عرض صفحة GOG (فيديوهات، صور)"
+  "gogViewStore": "عرض صفحة GOG (فيديوهات، صور)",
+  "archiveMenuOption": "استيراد أرشيف مضغوط",
+  "archiveMenuSubtitle": "ZIP و7Z وRAR وTAR…: فك الضغط وإضافة اللعبة أو الأداة",
+  "archiveDetected": "تم اكتشاف أرشيف: {name}",
+  "@archiveDetected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "archiveBody": "يفك Yalın ضغط الأرشيف في هذا المجلد، ثم يبحث عن البرنامج لإضافته إلى المكتبة.",
+  "archiveFolderLabel": "مجلد التثبيت",
+  "archiveExtract": "فك الضغط",
+  "archiveExtracting": "جاري فك ضغط {name}…",
+  "@archiveExtracting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "archiveExtractFailed": "تعذر فك ضغط الأرشيف.",
+  "archiveMissingTool": "ثبّت أداة فك ضغط (unzip أو 7zip/7z أو unrar) ثم أعد المحاولة.",
+  "archiveNoProgram": "تم فك ضغط الأرشيف في {folder}، لكن لم يتم العثور على برنامج لتشغيله.",
+  "@archiveNoProgram": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "archiveChooseTitle": "اختر البرنامج المراد إضافته",
+  "binaryDetected": "تم اكتشاف ملف تنفيذي لنظام Linux"
 }

@@ -632,5 +632,38 @@
   "gogInstallFolderLabel": "Kurulum klasörü",
   "gogInstallDlcs": "DLC'leri de kur",
   "gogInstallLanguage": "Oyun dili",
-  "gogViewStore": "GOG sayfasını gör (videolar, resimler)"
+  "gogViewStore": "GOG sayfasını gör (videolar, resimler)",
+  "archiveMenuOption": "Sıkıştırılmış arşivi içe aktar",
+  "archiveMenuSubtitle": "ZIP, 7Z, RAR, TAR…: oyunu veya aracı çıkar ve ekle",
+  "archiveDetected": "Arşiv algılandı: {name}",
+  "@archiveDetected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "archiveBody": "Yalın arşivi bu klasöre çıkarır, sonra kitaplığa eklenecek programı arar.",
+  "archiveFolderLabel": "Kurulum klasörü",
+  "archiveExtract": "Çıkar",
+  "archiveExtracting": "{name} çıkarılıyor…",
+  "@archiveExtracting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "archiveExtractFailed": "Arşiv çıkarılamadı.",
+  "archiveMissingTool": "Bir çıkarma aracı kur (unzip, 7zip/7z veya unrar), sonra tekrar dene.",
+  "archiveNoProgram": "Arşiv {folder} klasörüne çıkarıldı, ancak başlatılacak bir program bulunamadı.",
+  "@archiveNoProgram": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "archiveChooseTitle": "Eklenecek programı seç",
+  "binaryDetected": "Linux ikilisi algılandı"
 }

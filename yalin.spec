@@ -1,5 +1,5 @@
 Name:           yalin
-Version:        0.1.3
+Version:        0.1.4
 Release:        1%{?dist}
 Summary:        Fast, minimal Linux application launcher
 Summary(fr):    Launcher d'applications Linux ultra-rapide et épuré
@@ -19,6 +19,7 @@ BuildRequires:  sqlite-devel
 
 Requires:       gtk3
 Requires:       sqlite-libs
+Requires:       unzip
 
 %description
 Yalın is a fast, minimal launcher for Linux with features close to Lutris
@@ -78,6 +79,8 @@ update-desktop-database %{_datadir}/applications &> /dev/null || :
 gtk-update-icon-cache %{_datadir}/icons/hicolor &> /dev/null || :
 
 %changelog
+* Fri Dec 18 2026 HARPUTOGLU David Yilmaz <kasparof57@gmail.com> - 0.1.4-1
+- Import des archives compressées : décompression et détection du programme.
 * Fri Dec 18 2026 HARPUTOGLU David Yilmaz <kasparof57@gmail.com> - 0.1.3-1
 - Dossier dédié créé automatiquement pour chaque script .sh.
 * Fri Dec 18 2026 HARPUTOGLU David Yilmaz <kasparof57@gmail.com> - 0.1.2-1

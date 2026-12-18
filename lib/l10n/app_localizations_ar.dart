@@ -1192,4 +1192,46 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gogViewStore => 'عرض صفحة GOG (فيديوهات، صور)';
+
+  @override
+  String get archiveMenuOption => 'استيراد أرشيف مضغوط';
+
+  @override
+  String get archiveMenuSubtitle => 'ZIP و7Z وRAR وTAR…: فك الضغط وإضافة اللعبة أو الأداة';
+
+  @override
+  String archiveDetected(String name) {
+    return 'تم اكتشاف أرشيف: $name';
+  }
+
+  @override
+  String get archiveBody => 'يفك Yalın ضغط الأرشيف في هذا المجلد، ثم يبحث عن البرنامج لإضافته إلى المكتبة.';
+
+  @override
+  String get archiveFolderLabel => 'مجلد التثبيت';
+
+  @override
+  String get archiveExtract => 'فك الضغط';
+
+  @override
+  String archiveExtracting(String name) {
+    return 'جاري فك ضغط $name…';
+  }
+
+  @override
+  String get archiveExtractFailed => 'تعذر فك ضغط الأرشيف.';
+
+  @override
+  String get archiveMissingTool => 'ثبّت أداة فك ضغط (unzip أو 7zip/7z أو unrar) ثم أعد المحاولة.';
+
+  @override
+  String archiveNoProgram(String folder) {
+    return 'تم فك ضغط الأرشيف في $folder، لكن لم يتم العثور على برنامج لتشغيله.';
+  }
+
+  @override
+  String get archiveChooseTitle => 'اختر البرنامج المراد إضافته';
+
+  @override
+  String get binaryDetected => 'تم اكتشاف ملف تنفيذي لنظام Linux';
 }
