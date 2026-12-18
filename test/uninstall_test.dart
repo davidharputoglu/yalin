@@ -211,7 +211,7 @@ void main() {
       expect(remaining.first.kind, 'prefix');
     });
 
-    test('signale un raccourci .desktop Yalın restant', () async {
+    test('supprime le raccourci .desktop créé par Yalın', () async {
       final launcher = p.join(
         home,
         '.local',
@@ -231,11 +231,39 @@ void main() {
         handler: 'steam',
       );
       final plan = await UninstallHelper.planFor(entry, homeDir: home);
-      expect(plan.isEmpty, true);
-      final remaining =
-          await UninstallHelper.findRemaining(entry, plan, homeDir: home);
-      expect(remaining.map((t) => t.path).toSet(), {p.normalize(launcher)});
-      expect(remaining.first.kind, 'launcher');
+      expect(plan.targets.map((t) => t.path).toSet(), {p.normalize(launcher)});
+      expect(plan.targets.first.kind, 'launcher');
+      final failed = await UninstallHelper.execute(plan, homeDir: home);
+      expect(failed, isEmpty);
+      expect(File(launcher).existsSync(), false);
+      expect(
+        await UninstallHelper.findRemaining(entry, plan, homeDir: home),
+        isEmpty,
+      );
+    });
+
+    test('trouve le raccourci .desktop Yalın même après renommage de l\'entrée', () async {
+      final launcher = p.join(
+        home,
+        '.local',
+        'share',
+        'applications',
+        'yalin-ancien_nom.desktop',
+      );
+      await file(
+        launcher,
+        "[Desktop Entry]\nExec=sh -c 'steam -applaunch 10'\nX-Created-By=Yalin\n",
+      );
+      const entry = AppEntry(
+        name: 'Nouveau nom',
+        exec: 'steam -applaunch 10',
+        path: 'steam:10',
+        extension: 'steam',
+        handler: 'steam',
+      );
+      final plan = await UninstallHelper.planFor(entry, homeDir: home);
+      expect(plan.targets.map((t) => t.path).toSet(), {p.normalize(launcher)});
+      expect(plan.targets.first.kind, 'launcher');
     });
 
     test('signale un dossier de jeu GOG hors dossier personnel', () async {

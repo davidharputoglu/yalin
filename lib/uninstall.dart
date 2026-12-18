@@ -206,6 +206,42 @@ class UninstallHelper {
     return null;
   }
 
+  /// Raccourcis .desktop créés par Yalın pour [entry] (marqués
+  /// X-Created-By=Yalin, avec la même commande/chemin ou le même nom).
+  static Future<List<String>> _yalinLaunchersFor(
+    AppEntry entry,
+    String home,
+  ) async {
+    final dir = Directory(p.join(home, '.local', 'share', 'applications'));
+    if (!await dir.exists()) return const [];
+    final safeName = entry.name
+        .replaceAll(RegExp(r'[^A-Za-z0-9_-]'), '_')
+        .toLowerCase();
+    final expected = 'yalin-$safeName.desktop';
+    final src = entry.path ?? '';
+    final out = <String>[];
+    try {
+      await for (final ent in dir.list(followLinks: false)) {
+        if (ent is! File) continue;
+        final base = p.basename(ent.path);
+        if (!base.startsWith('yalin-') || !base.endsWith('.desktop')) {
+          continue;
+        }
+        try {
+          final content = await ent.readAsString();
+          if (!content.contains('X-Created-By=Yalin')) continue;
+          final matchesExec = content.contains(entry.exec) ||
+              (src.isNotEmpty && content.contains(src));
+          if (matchesExec || base == expected) {
+            out.add(p.normalize(ent.path));
+          }
+        } catch (_) {}
+      }
+    } catch (_) {}
+    out.sort();
+    return out;
+  }
+
   /// Calcule les dossiers/préfixes à supprimer pour [entry].
   static Future<DeletePlan> planFor(
     AppEntry entry, {
@@ -223,6 +259,7 @@ class UninstallHelper {
     final prefixes = <String>{};
     final dataDirs = <String>{};
     final files = <String>{};
+    final launchers = <String>{};
 
     Future<void> addDir(Set<String> set, String path, {String? kind}) async {
       final n = p.normalize(path);
@@ -335,6 +372,11 @@ class UninstallHelper {
       await addDir(dataDirs, p.join(data, 'ea'));
     }
 
+    // Raccourci .desktop créé par Yalın pour cette entrée.
+    for (final launcher in await _yalinLaunchersFor(entry, home)) {
+      await addFile(launchers, launcher);
+    }
+
     // Déduplique : un dossier contenu dans un autre n'est pas listé deux fois.
     bool contains(String parent, String child) =>
         p.equals(parent, child) || p.isWithin(parent, child);
@@ -352,6 +394,12 @@ class UninstallHelper {
             !prefixList.any((x) => contains(x, f)) &&
             !dataList.any((d) => contains(d, f)))
         .toList();
+    final launcherList = launchers
+        .where((f) =>
+            !gameList.any((g) => contains(g, f)) &&
+            !prefixList.any((x) => contains(x, f)) &&
+            !dataList.any((d) => contains(d, f)))
+        .toList();
 
     gameList.sort();
     final targets = <DeleteTarget>[
@@ -359,6 +407,8 @@ class UninstallHelper {
       for (final x in prefixList..sort()) DeleteTarget(path: x, kind: 'prefix'),
       for (final d in dataList..sort()) DeleteTarget(path: d, kind: 'data'),
       for (final f in fileList..sort()) DeleteTarget(path: f, kind: 'file'),
+      for (final f in launcherList..sort())
+        DeleteTarget(path: f, kind: 'launcher'),
     ];
     return DeletePlan(targets: targets);
   }
@@ -437,29 +487,10 @@ class UninstallHelper {
       await checkPath(banner, 'file');
     }
 
-    // 4. Raccourci .desktop créé par Yalın pour cette entrée.
-    try {
-      final safeName = entry.name
-          .replaceAll(RegExp(r'[^A-Za-z0-9_-]'), '_')
-          .toLowerCase();
-      final launcher = p.join(
-        home,
-        '.local',
-        'share',
-        'applications',
-        'yalin-$safeName.desktop',
-      );
-      final f = File(launcher);
-      if (await f.exists()) {
-        final content = await f.readAsString();
-        final src = entry.path ?? '';
-        if (content.contains('X-Created-By=Yalin') &&
-            (content.contains(entry.exec) ||
-                (src.isNotEmpty && content.contains(src)))) {
-          await checkPath(launcher, 'launcher');
-        }
-      }
-    } catch (_) {}
+    // 4. Raccourcis .desktop créés par Yalın pour cette entrée.
+    for (final launcher in await _yalinLaunchersFor(entry, home)) {
+      await checkPath(launcher, 'launcher');
+    }
 
     final src = (entry.path ?? '').trim();
     final ext = (entry.extension ?? '').toLowerCase();
