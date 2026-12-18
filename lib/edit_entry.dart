@@ -339,7 +339,10 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
   }
 
   Future<void> _loadDxvk() async {
-    final prefix = await DxvkHelper.prefixFromExec(widget.entry.exec);
+    final prefix = await DxvkHelper.prefixFromExec(
+      widget.entry.exec,
+      runner: widget.entry.runner,
+    );
     if (prefix == null) return;
     final dv = await DxvkHelper.installedVersion(prefix, DxvkKind.dxvk);
     final vv = await DxvkHelper.installedVersion(prefix, DxvkKind.vkd3d);
@@ -365,21 +368,36 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
       return;
     }
     setState(() => _dxvkBusy = true);
-    var ok = true;
+    var err = DxvkInstallError.none;
+    var removeOk = true;
     if (action == 'remove') {
-      await DxvkHelper.remove(prefix, kind);
+      removeOk = await DxvkHelper.remove(prefix, kind);
     } else {
-      ok = await DxvkHelper.install(prefix, kind);
+      err = await DxvkHelper.install(prefix, kind);
     }
     await _loadDxvk();
     if (!mounted) return;
     setState(() => _dxvkBusy = false);
     final v = kind == DxvkKind.dxvk ? _dxvkVersion : _vkd3dVersion;
-    final msg = action == 'remove'
-        ? l.dxvkRemoved
-        : ok
-            ? l.dxvkInstalled(v ?? '')
-            : l.dxvkFailed;
+    final String msg;
+    if (action == 'remove') {
+      msg = removeOk ? l.dxvkRemoved : l.dxvkInvalidPrefix;
+    } else {
+      switch (err) {
+        case DxvkInstallError.none:
+          msg = l.dxvkInstalled(v ?? '');
+          break;
+        case DxvkInstallError.invalidPrefix:
+          msg = l.dxvkInvalidPrefix;
+          break;
+        case DxvkInstallError.missingZstd:
+          msg = l.dxvkZstdMissing;
+          break;
+        case DxvkInstallError.failed:
+          msg = l.dxvkFailed;
+          break;
+      }
+    }
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(msg),

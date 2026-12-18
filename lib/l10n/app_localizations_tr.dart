@@ -2371,4 +2371,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get diagnosticsAllOk => 'Tüm ana önkoşullar mevcut.';
+
+  @override
+  String get dxvkInvalidPrefix =>
+      'Geçersiz Wine öneki: user.reg yok. Öneki oluşturmak için oyunu bir kez başlat.';
+
+  @override
+  String get dxvkZstdMissing =>
+      'VKD3D kurmak için zstd gerekli. Dağıtımının paket yöneticisiyle kur.';
 }

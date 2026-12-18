@@ -1053,5 +1053,7 @@
   "diagnosticsCheckGpu": "Ekran kartı",
   "diagnosticsInstallHint": "Dağıtımının paket yöneticisiyle kur.",
   "diagnosticsVulkanHint": "DXVK ve VKD3D için Vulkan gerekir.",
-  "diagnosticsAllOk": "Tüm ana önkoşullar mevcut."
+  "diagnosticsAllOk": "Tüm ana önkoşullar mevcut.",
+  "dxvkInvalidPrefix": "Geçersiz Wine öneki: user.reg yok. Öneki oluşturmak için oyunu bir kez başlat.",
+  "dxvkZstdMissing": "VKD3D kurmak için zstd gerekli. Dağıtımının paket yöneticisiyle kur."
 }

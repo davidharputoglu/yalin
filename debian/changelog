@@ -1,3 +1,11 @@
+yalin (0.2.1-1) unstable; urgency=low
+
+  * DXVK/VKD3D : préfixe Wine valide obligatoire (user.reg présent), aucun préfixe créé.
+  * Plus de repli sur ~/.wine pour un runner privé.
+  * Message clair si zstd manque pour installer VKD3D.
+
+ -- HARPUTOGLU David Yilmaz <kasparof57@gmail.com>  Fri, 18 Dec 2026 00:00:00 +0000
+
 yalin (0.2.0-1) unstable; urgency=low
 
   * DXVK et VKD3D : installation et retrait par préfixe Wine depuis la fiche du jeu.

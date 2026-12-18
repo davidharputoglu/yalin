@@ -2401,4 +2401,12 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get diagnosticsAllOk =>
       'Todos los requisitos principales están presentes.';
+
+  @override
+  String get dxvkInvalidPrefix =>
+      'Prefijo Wine no válido: falta user.reg. Inicia el juego una vez para crear el prefijo.';
+
+  @override
+  String get dxvkZstdMissing =>
+      'zstd es necesario para instalar VKD3D. Instálalo con el gestor de paquetes de tu distribución.';
 }

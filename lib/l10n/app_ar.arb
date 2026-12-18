@@ -1053,5 +1053,7 @@
   "diagnosticsCheckGpu": "بطاقة الرسومات",
   "diagnosticsInstallHint": "ثبّته باستخدام مدير حزم توزيعتك.",
   "diagnosticsVulkanHint": "Vulkan مطلوب لـ DXVK وVKD3D.",
-  "diagnosticsAllOk": "جميع المتطلبات الأساسية متوفرة."
+  "diagnosticsAllOk": "جميع المتطلبات الأساسية متوفرة.",
+  "dxvkInvalidPrefix": "بادئة Wine غير صالحة: ملف user.reg مفقود. شغّل اللعبة مرة واحدة لإنشاء البادئة.",
+  "dxvkZstdMissing": "يلزم zstd لتثبيت VKD3D. ثبّته بمدير حزم توزيعتك."
 }

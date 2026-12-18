@@ -1053,5 +1053,7 @@
   "diagnosticsCheckGpu": "Graphics card",
   "diagnosticsInstallHint": "Install it with your distribution's package manager.",
   "diagnosticsVulkanHint": "Vulkan is required for DXVK and VKD3D.",
-  "diagnosticsAllOk": "All main requirements are present."
+  "diagnosticsAllOk": "All main requirements are present.",
+  "dxvkInvalidPrefix": "Invalid Wine prefix: user.reg is missing. Start the game once to create the prefix.",
+  "dxvkZstdMissing": "zstd is required to install VKD3D. Install it with your distribution package manager."
 }

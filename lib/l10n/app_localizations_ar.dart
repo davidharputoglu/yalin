@@ -2353,4 +2353,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get diagnosticsAllOk => 'جميع المتطلبات الأساسية متوفرة.';
+
+  @override
+  String get dxvkInvalidPrefix =>
+      'بادئة Wine غير صالحة: ملف user.reg مفقود. شغّل اللعبة مرة واحدة لإنشاء البادئة.';
+
+  @override
+  String get dxvkZstdMissing =>
+      'يلزم zstd لتثبيت VKD3D. ثبّته بمدير حزم توزيعتك.';
 }

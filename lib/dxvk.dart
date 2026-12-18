@@ -21,6 +21,8 @@ class DxvkRelease {
   }
 }
 
+enum DxvkInstallError { none, invalidPrefix, missingZstd, failed }
+
 class DxvkHelper {
   static const String _dxvkRepo = 'doitsujin/dxvk';
   static const String _vkd3dRepo = 'HansKristian-Work/vkd3d-proton';
@@ -45,23 +47,48 @@ class DxvkHelper {
         kind == DxvkKind.dxvk ? '.yalin_dxvk_version' : '.yalin_vkd3d_version',
       );
 
-  /// Extrait le préfixe Wine d'une commande de lancement. Sans WINEPREFIX
-  /// explicite, Wine utilise ~/.wine.
-  static Future<String?> prefixFromExec(String exec) async {
+  /// Extrait le préfixe Wine d'une commande de lancement.
+  ///
+  /// Sans WINEPREFIX explicite, on retombe sur ~/.wine seulement pour un
+  /// Wine système. Pour un runner privé (champ [runner] ou binaire Wine
+  /// par chemin absolu), on refuse de deviner ~/.wine : cela créerait un
+  /// faux préfixe au mauvais endroit.
+  static Future<String?> prefixFromExec(String exec, {String? runner}) async {
     final m = RegExp(
       r"""WINEPREFIX=(?:'([^']*)'|"([^"]*)"|([^\s]+))""",
     ).firstMatch(exec);
-    String? prefix = m?.group(1) ?? m?.group(2) ?? m?.group(3);
-    if (prefix == null || prefix.isEmpty) {
-      final home = Platform.environment['HOME'] ?? '';
-      if (home.isEmpty) return null;
-      prefix = p.join(home, '.wine');
+    final explicit = m?.group(1) ?? m?.group(2) ?? m?.group(3);
+    if (explicit != null && explicit.isNotEmpty) return explicit;
+    if (runner != null && runner.isNotEmpty) return null;
+    if (exec.contains(WineRunnerHelper.runnersPath)) return null;
+    // Binaire Wine appelé par chemin absolu (runner privé ou chemin
+    // personnalisé) : pas de repli sur ~/.wine.
+    if (RegExp(r"""(?:^|\s|')(/[^'\s]*/bin/wine(?:64)?)(?:'|\s|$)""").hasMatch(exec)) {
+      return null;
     }
-    return prefix;
+    final home = Platform.environment['HOME'] ?? '';
+    if (home.isEmpty) return null;
+    return p.join(home, '.wine');
+  }
+
+  /// Un préfixe Wine valide existe déjà : dossier présent, `user.reg`
+  /// présent et `drive_c/windows/system32` présent. On n'en crée jamais.
+  static Future<bool> isValidPrefix(String prefix) async {
+    try {
+      if (!await Directory(prefix).exists()) return false;
+      if (!await File(p.join(prefix, 'user.reg')).exists()) return false;
+      if (!await Directory(p.join(prefix, 'drive_c', 'windows', 'system32')).exists()) {
+        return false;
+      }
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   static Future<String?> installedVersion(String prefix, DxvkKind kind) async {
     try {
+      if (!await isValidPrefix(prefix)) return null;
       final f = File(_marker(prefix, kind));
       if (!await f.exists()) return null;
       final v = (await f.readAsString()).trim();
@@ -84,6 +111,7 @@ class DxvkHelper {
         final d = Directory(root);
         if (!await d.exists()) continue;
         if (root.endsWith('.wine')) {
+          if (!await isValidPrefix(root)) continue;
           if (await File(_marker(root, DxvkKind.dxvk)).exists() ||
               await File(_marker(root, DxvkKind.vkd3d)).exists()) {
             return true;
@@ -92,6 +120,7 @@ class DxvkHelper {
         }
         await for (final e in d.list(followLinks: false)) {
           if (e is! Directory) continue;
+          if (!await isValidPrefix(e.path)) continue;
           if (await File(_marker(e.path, DxvkKind.dxvk)).exists() ||
               await File(_marker(e.path, DxvkKind.vkd3d)).exists()) {
             return true;
@@ -154,9 +183,20 @@ class DxvkHelper {
   }
 
   /// Télécharge et installe DXVK ou VKD3D dans [prefix].
-  static Future<bool> install(String prefix, DxvkKind kind) async {
+  /// Refuse un préfixe qui n'a pas de `user.reg` valide, sans rien créer.
+  static Future<DxvkInstallError> install(
+    String prefix,
+    DxvkKind kind,
+  ) async {
+    // Vérifié avant tout téléchargement et sans créer de dossier.
+    if (!await isValidPrefix(prefix)) {
+      return DxvkInstallError.invalidPrefix;
+    }
     final release = await latest(kind);
-    if (release == null) return false;
+    if (release == null) return DxvkInstallError.failed;
+    if (release.zstd && !await SystemHelper.commandExists('zstd')) {
+      return DxvkInstallError.missingZstd;
+    }
     final home = Platform.environment['HOME'] ?? '';
     final tmp = Directory(
       p.join(
@@ -169,6 +209,7 @@ class DxvkHelper {
       ),
     );
     final client = newHttpClient();
+    var wroteDlls = false;
     try {
       await tmp.create(recursive: true);
       final archive = File(p.join(tmp.path, 'archive'));
@@ -177,7 +218,7 @@ class DxvkHelper {
       final dlResp = await dl.close().timeout(_kHttpTimeout);
       if (dlResp.statusCode != 200) {
         await dlResp.drain<void>();
-        return false;
+        return DxvkInstallError.failed;
       }
       final sink = archive.openWrite();
       await dlResp.pipe(sink);
@@ -187,7 +228,7 @@ class DxvkHelper {
           ? ['--zstd', '-xf', archive.path, '-C', extractDir.path]
           : ['-xzf', archive.path, '-C', extractDir.path];
       final res = await SystemHelper.hostRun('tar', tarArgs);
-      if (res.exitCode != 0) return false;
+      if (res.exitCode != 0) return DxvkInstallError.failed;
 
       final dlls = kind == DxvkKind.dxvk ? _dxvkDlls : _vkd3dDlls;
       final found = <String, Map<int, String>>{}; // dll -> {32/64: path}
@@ -199,30 +240,47 @@ class DxvkHelper {
         final arch = RegExp(r'/(x32|syswow64)/').hasMatch(norm) ? 32 : 64;
         found.putIfAbsent(base, () => {})[arch] = e.path;
       }
-      if (found.isEmpty) return false;
+      if (found.isEmpty) return DxvkInstallError.failed;
 
       final win = p.join(prefix, 'drive_c', 'windows');
       final sys32 = Directory(p.join(win, 'system32'));
       final syswow = Directory(p.join(win, 'syswow64'));
-      await sys32.create(recursive: true);
+      if (!await sys32.exists()) return DxvkInstallError.invalidPrefix;
+      // Préfixe 32 bits sans syswow64 : on ne crée pas de dossier, on
+      // copie seulement les DLL correspondant aux dossiers présents.
+      final hasWow64 = await syswow.exists();
       for (final entry in found.entries) {
         final x64 = entry.value[64];
         final x32 = entry.value[32];
         if (x64 != null) {
           await File(x64).copy(p.join(sys32.path, entry.key));
+          wroteDlls = true;
         }
-        if (x32 != null) {
-          await syswow.create(recursive: true);
+        if (x32 != null && hasWow64) {
           await File(x32).copy(p.join(syswow.path, entry.key));
+          wroteDlls = true;
         }
       }
       final overrides =
           kind == DxvkKind.dxvk ? _dxvkOverrides : _vkd3dOverrides;
-      await _setOverrides(prefix, overrides, true);
+      final regOk = await _setOverrides(prefix, overrides, true);
+      if (!regOk) {
+        // user.reg illisible/absent : on annule les DLL copiées.
+        await _deleteDlls(prefix, dlls);
+        return DxvkInstallError.invalidPrefix;
+      }
       await File(_marker(prefix, kind)).writeAsString(release.version);
-      return true;
+      return DxvkInstallError.none;
     } catch (_) {
-      return false;
+      if (wroteDlls) {
+        try {
+          await _deleteDlls(
+            prefix,
+            kind == DxvkKind.dxvk ? _dxvkDlls : _vkd3dDlls,
+          );
+        } catch (_) {}
+      }
+      return DxvkInstallError.failed;
     } finally {
       client.close();
       try {
@@ -231,39 +289,52 @@ class DxvkHelper {
     }
   }
 
-  /// Retire les DLL copiées et les surcharges du préfixe.
-  static Future<void> remove(String prefix, DxvkKind kind) async {
-    try {
-      final dlls = kind == DxvkKind.dxvk ? _dxvkDlls : _vkd3dDlls;
-      final win = p.join(prefix, 'drive_c', 'windows');
-      for (final sub in ['system32', 'syswow64']) {
-        for (final dll in dlls) {
-          final f = File(p.join(win, sub, dll));
-          if (await f.exists()) {
-            try {
-              await f.delete();
-            } catch (_) {}
-          }
+  static Future<void> _deleteDlls(String prefix, List<String> dlls) async {
+    final win = p.join(prefix, 'drive_c', 'windows');
+    for (final sub in ['system32', 'syswow64']) {
+      for (final dll in dlls) {
+        final f = File(p.join(win, sub, dll));
+        if (await f.exists()) {
+          try {
+            await f.delete();
+          } catch (_) {}
         }
       }
+    }
+  }
+
+  /// Retire les DLL copiées et les surcharges du préfixe. Retourne false
+  /// si le préfixe est invalide (aucune écriture dans user.reg).
+  static Future<bool> remove(String prefix, DxvkKind kind) async {
+    if (!await isValidPrefix(prefix)) return false;
+    try {
+      await _deleteDlls(
+        prefix,
+        kind == DxvkKind.dxvk ? _dxvkDlls : _vkd3dDlls,
+      );
       final overrides =
           kind == DxvkKind.dxvk ? _dxvkOverrides : _vkd3dOverrides;
-      await _setOverrides(prefix, overrides, false);
+      final ok = await _setOverrides(prefix, overrides, false);
+      if (!ok) return false;
       final marker = File(_marker(prefix, kind));
       if (await marker.exists()) await marker.delete();
-    } catch (_) {}
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   /// Ajoute ou retire les surcharges de DLL dans user.reg, sans lancer Wine.
-  static Future<void> _setOverrides(
+  /// N'écrit que si `user.reg` existe déjà : retourne false sinon.
+  static Future<bool> _setOverrides(
     String prefix,
     List<String> names,
     bool enabled,
   ) async {
     try {
       final f = File(p.join(prefix, 'user.reg'));
-      const header = 'WINE REGISTRY Version 2\n';
-      final content = await f.exists() ? await f.readAsString() : header;
+      if (!await f.exists()) return false;
+      final content = await f.readAsString();
       final lines = content.split('\n');
       const section = '[Software\\\\Wine\\\\DllOverrides]';
       var start = -1;
@@ -277,7 +348,7 @@ class DxvkHelper {
         if (enabled) for (final n in names) '"$n"="native,builtin"',
       ];
       if (start == -1) {
-        if (!enabled) return;
+        if (!enabled) return true;
         final ts = DateTime.now().millisecondsSinceEpoch ~/ 1000;
         final buf = StringBuffer(content);
         if (!buf.toString().endsWith('\n')) buf.write('\n');
@@ -286,9 +357,8 @@ class DxvkHelper {
           buf.write('$e\n');
         }
         buf.write('\n');
-        await f.parent.create(recursive: true);
         await f.writeAsString(buf.toString());
-        return;
+        return true;
       }
       var end = lines.length;
       for (var i = start + 1; i < lines.length; i++) {
@@ -317,6 +387,9 @@ class DxvkHelper {
         ...lines.sublist(end),
       ];
       await f.writeAsString(rebuilt.join('\n'));
-    } catch (_) {}
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 }

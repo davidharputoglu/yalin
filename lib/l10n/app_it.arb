@@ -1053,5 +1053,7 @@
   "diagnosticsCheckGpu": "Scheda grafica",
   "diagnosticsInstallHint": "Installalo con il gestore di pacchetti della tua distribuzione.",
   "diagnosticsVulkanHint": "Vulkan è necessario per DXVK e VKD3D.",
-  "diagnosticsAllOk": "Tutti i prerequisiti principali sono presenti."
+  "diagnosticsAllOk": "Tutti i prerequisiti principali sono presenti.",
+  "dxvkInvalidPrefix": "Prefisso Wine non valido: manca user.reg. Avvia il gioco una volta per creare il prefisso.",
+  "dxvkZstdMissing": "zstd è necessario per installare VKD3D. Installalo con il gestore di pacchetti della tua distribuzione."
 }

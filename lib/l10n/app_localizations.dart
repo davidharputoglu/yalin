@@ -4286,6 +4286,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Tous les prérequis principaux sont présents.'**
   String get diagnosticsAllOk;
+
+  /// Préfixe Wine sans user.reg
+  ///
+  /// In fr, this message translates to:
+  /// **'Préfixe Wine invalide : user.reg est absent. Lance le jeu une première fois pour créer le préfixe.'**
+  String get dxvkInvalidPrefix;
+
+  /// zstd absent pour extraire VKD3D
+  ///
+  /// In fr, this message translates to:
+  /// **'zstd est nécessaire pour installer VKD3D. Installe-le avec le gestionnaire de paquets de ta distribution.'**
+  String get dxvkZstdMissing;
 }
 
 class _AppLocalizationsDelegate
