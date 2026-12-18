@@ -1674,4 +1674,47 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get eaAddedToLibrary => 'EA App kütüphaneye eklendi.';
+
+  @override
+  String get deleteForeverButton => 'Kalıcı olarak sil';
+
+  @override
+  String get deleteForeverTitle => 'Kalıcı olarak silinsin mi?';
+
+  @override
+  String deleteForeverBody(String name) {
+    return '«$name» ve dosyaları diskten silinecek. Bu işlem geri alınamaz.';
+  }
+
+  @override
+  String deleteForeverBodyCount(int count) {
+    return '$count öğe ve dosyaları diskten silinecek. Bu işlem geri alınamaz.';
+  }
+
+  @override
+  String get deleteForeverTargetsLabel => 'Silinecekler:';
+
+  @override
+  String get deleteForeverKindGame => 'Oyun / uygulama klasörü';
+
+  @override
+  String get deleteForeverKindPrefix => 'Wine öneki';
+
+  @override
+  String get deleteForeverKindData => 'Veri klasörü';
+
+  @override
+  String get deleteForeverKindFile => 'Dosya';
+
+  @override
+  String get deleteForeverNoTargets =>
+      'Oyun klasörü veya Wine öneki bulunamadı: yalnızca kitaplık girdisi ve başlık görseli silinecek.';
+
+  @override
+  String get deleteForeverFailedTitle => 'Silme tamamlanmadı';
+
+  @override
+  String deleteForeverFailedBody(String paths) {
+    return 'Silinemedi:\n$paths\nGirdi kitaplıkta korunuyor.';
+  }
 }

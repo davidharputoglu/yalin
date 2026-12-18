@@ -1673,4 +1673,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eaAddedToLibrary => 'EA App added to library.';
+
+  @override
+  String get deleteForeverButton => 'Delete permanently';
+
+  @override
+  String get deleteForeverTitle => 'Delete permanently?';
+
+  @override
+  String deleteForeverBody(String name) {
+    return '\"$name\" and its files will be erased from the disk. This action is irreversible.';
+  }
+
+  @override
+  String deleteForeverBodyCount(int count) {
+    return '$count items and their files will be erased from the disk. This action is irreversible.';
+  }
+
+  @override
+  String get deleteForeverTargetsLabel => 'Will be deleted:';
+
+  @override
+  String get deleteForeverKindGame => 'Game / application folder';
+
+  @override
+  String get deleteForeverKindPrefix => 'Wine prefix';
+
+  @override
+  String get deleteForeverKindData => 'Data folder';
+
+  @override
+  String get deleteForeverKindFile => 'File';
+
+  @override
+  String get deleteForeverNoTargets =>
+      'No game folder or Wine prefix found: only the library entry and its banner will be deleted.';
+
+  @override
+  String get deleteForeverFailedTitle => 'Deletion incomplete';
+
+  @override
+  String deleteForeverFailedBody(String paths) {
+    return 'Could not delete:\n$paths\nThe entry is kept in the library.';
+  }
 }

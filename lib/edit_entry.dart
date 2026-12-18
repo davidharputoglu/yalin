@@ -442,6 +442,14 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
     Navigator.of(context).pop(<String, Object?>{'deleted': true});
   }
 
+  Future<void> _deleteForever() async {
+    final done =
+        await confirmPermanentDeleteEntries(context, [widget.entry]);
+    if (!done || !mounted) return;
+    _cleanup(null);
+    Navigator.of(context).pop(<String, Object?>{'deleted': true});
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
@@ -720,6 +728,17 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
                     child: Text(
                       l.deleteButton,
                       style: TextStyle(color: YalinColors.danger, fontSize: 12.5),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: _deleteForever,
+                    child: Text(
+                      l.deleteForeverButton,
+                      style: TextStyle(
+                        color: YalinColors.danger,
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ],

@@ -66,6 +66,15 @@ class _LibraryScreenState extends State<LibraryScreen> {
     }
   }
 
+  Future<void> _deleteForeverSelected() async {
+    final done =
+        await confirmPermanentDeleteEntries(context, _selectedEntries);
+    if (done) {
+      _selected.clear();
+      await _reload();
+    }
+  }
+
   Future<void> _changeCategory() async {
     final entries = _selectedEntries;
     if (entries.isEmpty) return;
@@ -192,6 +201,14 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   tooltip: l.deleteButton,
                   icon: Icon(Icons.delete_outline, color: YalinColors.danger),
                   onPressed: _deleteSelected,
+                ),
+                IconButton(
+                  tooltip: l.deleteForeverButton,
+                  icon: Icon(
+                    Icons.delete_forever_outlined,
+                    color: YalinColors.danger,
+                  ),
+                  onPressed: _deleteForeverSelected,
                 ),
               ],
               IconButton(

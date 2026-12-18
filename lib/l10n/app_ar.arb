@@ -848,5 +848,17 @@
   "eaInstallTitle": "تثبيت EA App",
   "eaInstalling": "جارٍ تثبيت EA App باستخدام Wine…",
   "eaInstallFailed": "تعذّر تثبيت EA App.",
-  "eaAddedToLibrary": "تمت إضافة EA App إلى المكتبة."
+  "eaAddedToLibrary": "تمت إضافة EA App إلى المكتبة.",
+  "deleteForeverButton": "حذف نهائي",
+  "deleteForeverTitle": "هل تريد الحذف النهائي؟",
+  "deleteForeverBody": "سيتم مسح «{name}» وملفاته من القرص. هذا الإجراء لا يمكن التراجع عنه.",
+  "deleteForeverBodyCount": "سيتم مسح {count} عنصرًا وملفاتها من القرص. هذا الإجراء لا يمكن التراجع عنه.",
+  "deleteForeverTargetsLabel": "سيتم حذف:",
+  "deleteForeverKindGame": "مجلد اللعبة / التطبيق",
+  "deleteForeverKindPrefix": "بادئة Wine",
+  "deleteForeverKindData": "مجلد البيانات",
+  "deleteForeverKindFile": "ملف",
+  "deleteForeverNoTargets": "لم يتم العثور على مجلد لعبة أو بادئة Wine: سيتم حذف مدخل المكتبة وصورته فقط.",
+  "deleteForeverFailedTitle": "الحذف غير مكتمل",
+  "deleteForeverFailedBody": "تعذّر الحذف:\n{paths}\nتم الإبقاء على المدخل في المكتبة."
 }

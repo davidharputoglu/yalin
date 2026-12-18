@@ -1664,4 +1664,47 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get eaAddedToLibrary => 'تمت إضافة EA App إلى المكتبة.';
+
+  @override
+  String get deleteForeverButton => 'حذف نهائي';
+
+  @override
+  String get deleteForeverTitle => 'هل تريد الحذف النهائي؟';
+
+  @override
+  String deleteForeverBody(String name) {
+    return 'سيتم مسح «$name» وملفاته من القرص. هذا الإجراء لا يمكن التراجع عنه.';
+  }
+
+  @override
+  String deleteForeverBodyCount(int count) {
+    return 'سيتم مسح $count عنصرًا وملفاتها من القرص. هذا الإجراء لا يمكن التراجع عنه.';
+  }
+
+  @override
+  String get deleteForeverTargetsLabel => 'سيتم حذف:';
+
+  @override
+  String get deleteForeverKindGame => 'مجلد اللعبة / التطبيق';
+
+  @override
+  String get deleteForeverKindPrefix => 'بادئة Wine';
+
+  @override
+  String get deleteForeverKindData => 'مجلد البيانات';
+
+  @override
+  String get deleteForeverKindFile => 'ملف';
+
+  @override
+  String get deleteForeverNoTargets =>
+      'لم يتم العثور على مجلد لعبة أو بادئة Wine: سيتم حذف مدخل المكتبة وصورته فقط.';
+
+  @override
+  String get deleteForeverFailedTitle => 'الحذف غير مكتمل';
+
+  @override
+  String deleteForeverFailedBody(String paths) {
+    return 'تعذّر الحذف:\n$paths\nتم الإبقاء على المدخل في المكتبة.';
+  }
 }

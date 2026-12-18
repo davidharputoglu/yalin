@@ -848,5 +848,17 @@
   "eaInstallTitle": "EA App kuruluyor",
   "eaInstalling": "EA App Wine ile kuruluyor…",
   "eaInstallFailed": "EA App kurulamadı.",
-  "eaAddedToLibrary": "EA App kütüphaneye eklendi."
+  "eaAddedToLibrary": "EA App kütüphaneye eklendi.",
+  "deleteForeverButton": "Kalıcı olarak sil",
+  "deleteForeverTitle": "Kalıcı olarak silinsin mi?",
+  "deleteForeverBody": "«{name}» ve dosyaları diskten silinecek. Bu işlem geri alınamaz.",
+  "deleteForeverBodyCount": "{count} öğe ve dosyaları diskten silinecek. Bu işlem geri alınamaz.",
+  "deleteForeverTargetsLabel": "Silinecekler:",
+  "deleteForeverKindGame": "Oyun / uygulama klasörü",
+  "deleteForeverKindPrefix": "Wine öneki",
+  "deleteForeverKindData": "Veri klasörü",
+  "deleteForeverKindFile": "Dosya",
+  "deleteForeverNoTargets": "Oyun klasörü veya Wine öneki bulunamadı: yalnızca kitaplık girdisi ve başlık görseli silinecek.",
+  "deleteForeverFailedTitle": "Silme tamamlanmadı",
+  "deleteForeverFailedBody": "Silinemedi:\n{paths}\nGirdi kitaplıkta korunuyor."
 }

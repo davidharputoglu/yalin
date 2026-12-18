@@ -848,5 +848,17 @@
   "eaInstallTitle": "Installazione di EA App",
   "eaInstalling": "Installazione di EA App con Wine…",
   "eaInstallFailed": "Impossibile installare EA App.",
-  "eaAddedToLibrary": "EA App aggiunta alla libreria."
+  "eaAddedToLibrary": "EA App aggiunta alla libreria.",
+  "deleteForeverButton": "Elimina definitivamente",
+  "deleteForeverTitle": "Eliminare definitivamente?",
+  "deleteForeverBody": "«{name}» e i suoi file verranno cancellati dal disco. Questa azione è irreversibile.",
+  "deleteForeverBodyCount": "{count} elementi e i loro file verranno cancellati dal disco. Questa azione è irreversibile.",
+  "deleteForeverTargetsLabel": "Verranno eliminati:",
+  "deleteForeverKindGame": "Cartella gioco / applicazione",
+  "deleteForeverKindPrefix": "Prefisso Wine",
+  "deleteForeverKindData": "Cartella dati",
+  "deleteForeverKindFile": "File",
+  "deleteForeverNoTargets": "Nessuna cartella di gioco o prefisso Wine trovato: verranno eliminati solo la voce della libreria e il suo banner.",
+  "deleteForeverFailedTitle": "Eliminazione incompleta",
+  "deleteForeverFailedBody": "Impossibile eliminare:\n{paths}\nLa voce viene mantenuta nella libreria."
 }

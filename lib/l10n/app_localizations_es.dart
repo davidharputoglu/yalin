@@ -1688,4 +1688,47 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eaAddedToLibrary => 'EA App añadida a la biblioteca.';
+
+  @override
+  String get deleteForeverButton => 'Eliminar definitivamente';
+
+  @override
+  String get deleteForeverTitle => '¿Eliminar definitivamente?';
+
+  @override
+  String deleteForeverBody(String name) {
+    return '«$name» y sus archivos se borrarán del disco. Esta acción es irreversible.';
+  }
+
+  @override
+  String deleteForeverBodyCount(int count) {
+    return 'Se borrarán $count elementos y sus archivos del disco. Esta acción es irreversible.';
+  }
+
+  @override
+  String get deleteForeverTargetsLabel => 'Se eliminarán:';
+
+  @override
+  String get deleteForeverKindGame => 'Carpeta del juego / aplicación';
+
+  @override
+  String get deleteForeverKindPrefix => 'Prefijo de Wine';
+
+  @override
+  String get deleteForeverKindData => 'Carpeta de datos';
+
+  @override
+  String get deleteForeverKindFile => 'Archivo';
+
+  @override
+  String get deleteForeverNoTargets =>
+      'No se encontró ninguna carpeta de juego ni prefijo de Wine: solo se eliminarán la entrada de la biblioteca y su banner.';
+
+  @override
+  String get deleteForeverFailedTitle => 'Eliminación incompleta';
+
+  @override
+  String deleteForeverFailedBody(String paths) {
+    return 'No se pudo eliminar:\n$paths\nLa entrada se conserva en la biblioteca.';
+  }
 }

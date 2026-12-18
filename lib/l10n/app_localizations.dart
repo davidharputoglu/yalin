@@ -3056,6 +3056,78 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'EA App ajoutée à la bibliothèque.'**
   String get eaAddedToLibrary;
+
+  /// No description provided for @deleteForeverButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer définitivement'**
+  String get deleteForeverButton;
+
+  /// No description provided for @deleteForeverTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer définitivement ?'**
+  String get deleteForeverTitle;
+
+  /// No description provided for @deleteForeverBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {name} » et ses fichiers seront effacés du disque. Cette action est irréversible.'**
+  String deleteForeverBody(String name);
+
+  /// No description provided for @deleteForeverBodyCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} éléments et leurs fichiers seront effacés du disque. Cette action est irréversible.'**
+  String deleteForeverBodyCount(int count);
+
+  /// No description provided for @deleteForeverTargetsLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seront supprimés :'**
+  String get deleteForeverTargetsLabel;
+
+  /// No description provided for @deleteForeverKindGame.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossier du jeu / de l\'application'**
+  String get deleteForeverKindGame;
+
+  /// No description provided for @deleteForeverKindPrefix.
+  ///
+  /// In fr, this message translates to:
+  /// **'Préfixe Wine'**
+  String get deleteForeverKindPrefix;
+
+  /// No description provided for @deleteForeverKindData.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossier de données'**
+  String get deleteForeverKindData;
+
+  /// No description provided for @deleteForeverKindFile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fichier'**
+  String get deleteForeverKindFile;
+
+  /// No description provided for @deleteForeverNoTargets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun dossier de jeu ni préfixe Wine associé détecté : seule l\'entrée de la bibliothèque et sa bannière seront supprimées.'**
+  String get deleteForeverNoTargets;
+
+  /// No description provided for @deleteForeverFailedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suppression incomplète'**
+  String get deleteForeverFailedTitle;
+
+  /// No description provided for @deleteForeverFailedBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de supprimer :\n{paths}\nL\'entrée est conservée dans la bibliothèque.'**
+  String deleteForeverFailedBody(String paths);
 }
 
 class _AppLocalizationsDelegate

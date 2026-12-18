@@ -890,5 +890,38 @@
   "eaInstallTitle": "Installation de l'EA App",
   "eaInstalling": "Installation de l'EA App avec Wine…",
   "eaInstallFailed": "Installation de l'EA App impossible.",
-  "eaAddedToLibrary": "EA App ajoutée à la bibliothèque."
+  "eaAddedToLibrary": "EA App ajoutée à la bibliothèque.",
+  "deleteForeverButton": "Supprimer définitivement",
+  "deleteForeverTitle": "Supprimer définitivement ?",
+  "deleteForeverBody": "« {name} » et ses fichiers seront effacés du disque. Cette action est irréversible.",
+  "@deleteForeverBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteForeverBodyCount": "{count} éléments et leurs fichiers seront effacés du disque. Cette action est irréversible.",
+  "@deleteForeverBodyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteForeverTargetsLabel": "Seront supprimés :",
+  "deleteForeverKindGame": "Dossier du jeu / de l'application",
+  "deleteForeverKindPrefix": "Préfixe Wine",
+  "deleteForeverKindData": "Dossier de données",
+  "deleteForeverKindFile": "Fichier",
+  "deleteForeverNoTargets": "Aucun dossier de jeu ni préfixe Wine associé détecté : seule l'entrée de la bibliothèque et sa bannière seront supprimées.",
+  "deleteForeverFailedTitle": "Suppression incomplète",
+  "deleteForeverFailedBody": "Impossible de supprimer :\n{paths}\nL'entrée est conservée dans la bibliothèque.",
+  "@deleteForeverFailedBody": {
+    "placeholders": {
+      "paths": {
+        "type": "String"
+      }
+    }
+  }
 }

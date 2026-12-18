@@ -13,6 +13,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'l10n/app_localizations.dart';
 
 part 'edit_entry.dart';
+part 'uninstall.dart';
 part 'settings_screen.dart';
 part 'library_screen.dart';
 part 'installer.dart';
@@ -52,7 +53,7 @@ const double kWindowHeight = 480;
 
 // À garder synchronisé manuellement avec la version dans pubspec.yaml
 // et yalin.spec à chaque bump de version.
-const String kYalinVersion = '0.1.9';
+const String kYalinVersion = '0.1.10';
 const String kYalinGithubRepo = 'davidharputoglu/yalin';
 
 // ---------------------------------------------------------------------------
