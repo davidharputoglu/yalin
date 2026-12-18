@@ -28,16 +28,18 @@ Le dossier produit est `build/linux/x64/release/bundle`.
 ## Installer avec le script
 
 `install.sh` installe Yalın pour l'utilisateur courant : il demande la
-langue de l'interface et le dossier d'installation, copie l'application,
-crée le raccourci du menu et la commande `~/.local/bin/yalin`.
+langue de l'interface, le nom affiché de l'application et le dossier
+d'installation, copie l'application, crée le raccourci du menu et la commande
+`~/.local/bin/yalin`.
 
 ```bash
 ./install.sh
 # ou sans question :
-./install.sh --lang fr --dir ~/.local/opt/yalin --yes
+./install.sh --lang fr --name 'Yalın' --dir ~/.local/opt/yalin --yes
 ```
 
 Options : `--lang CODE` (`fr`, `en`, `it`, `pt`, `es`, `tr`, `ar`),
+`--name NOM` (nom affiché dans le menu, la fenêtre et l'en-tête),
 `--dir CHEMIN`, `--yes`, `--help`.
 
 Si le dossier compilé est absent, le script lance

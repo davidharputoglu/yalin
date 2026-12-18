@@ -66,6 +66,10 @@ HttpClient newHttpClient() {
 /// Langue de l'interface choisie dans Paramètres (null = langue du système).
 final ValueNotifier<Locale?> appLocale = ValueNotifier<Locale?>(null);
 
+/// Nom affiché de l'application (choisi pendant l'installation, « Yalın »
+/// par défaut).
+final ValueNotifier<String> appName = ValueNotifier<String>('Yalın');
+
 /// Style de fenêtre : 'normal' (barre de titre du système : réduire,
 /// agrandir, fermer) ou 'frameless' (sans bordure, style lanceur).
 final ValueNotifier<String> windowStyle = ValueNotifier<String>('normal');
@@ -158,6 +162,21 @@ class WindowController {
     appLocale.value = (lang == null || lang.isEmpty || lang == 'system')
         ? null
         : Locale(lang);
+    // Nom affiché choisi pendant l'installation (script install.sh).
+    try {
+      final home = Platform.environment['HOME'] ?? '';
+      final xdg = Platform.environment['XDG_DATA_HOME'];
+      final shareDir = (xdg != null && xdg.isNotEmpty)
+          ? xdg
+          : p.join(home, '.local', 'share');
+      final nameFile = File(p.join(shareDir, 'yalin', 'local_name'));
+      if (await nameFile.exists()) {
+        final name = (await nameFile.readAsString()).trim();
+        if (name.isNotEmpty && name.length <= 64) {
+          appName.value = name;
+        }
+      }
+    } catch (_) {}
   }
 }
 
@@ -184,11 +203,13 @@ class YalinApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<Locale?>(
-      valueListenable: appLocale,
-      builder: (context, locale, _) => MaterialApp(
-      title: 'Yalın',
-      locale: locale,
+    return ValueListenableBuilder<String>(
+      valueListenable: appName,
+      builder: (context, name, _) => ValueListenableBuilder<Locale?>(
+        valueListenable: appLocale,
+        builder: (context, locale, _) => MaterialApp(
+          title: name,
+          locale: locale,
       debugShowCheckedModeBanner: false,
       localizationsDelegates: const [
         AppLocalizations.delegate,
@@ -214,7 +235,8 @@ class YalinApp extends StatelessWidget {
           brightness: Brightness.dark,
         ),
       ),
-      home: const LauncherScreen(),
+          home: const LauncherScreen(),
+        ),
       ),
     );
   }
@@ -4970,13 +4992,16 @@ class _LauncherScreenState extends State<LauncherScreen> {
             ),
           ),
           const SizedBox(width: 10),
-          const Text(
-            'Yalın',
-            style: TextStyle(
-              color: YalinColors.turquoise,
-              fontSize: 20,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 0.5,
+          ValueListenableBuilder<String>(
+            valueListenable: appName,
+            builder: (context, name, _) => Text(
+              name,
+              style: const TextStyle(
+                color: YalinColors.turquoise,
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0.5,
+              ),
             ),
           ),
           const Spacer(),

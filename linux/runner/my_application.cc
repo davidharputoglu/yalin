@@ -48,6 +48,23 @@ static gboolean is_frameless_style() {
   return g_str_has_prefix(g_strstrip(contents), "frameless");
 }
 
+// Nom affiché choisi à l'installation (fichier local_name du dossier de
+// données), « Yalın » par défaut.
+static gchar* read_local_name() {
+  const gchar* xdg = g_getenv("XDG_DATA_HOME");
+  g_autofree gchar* path = (xdg != nullptr && *xdg != '\0')
+      ? g_build_filename(xdg, "yalin", "local_name", nullptr)
+      : g_build_filename(g_get_home_dir(), ".local", "share", "yalin",
+                         "local_name", nullptr);
+  g_autofree gchar* contents = nullptr;
+  if (g_file_get_contents(path, &contents, nullptr, nullptr)) {
+    gchar* name = g_strstrip(g_strdup(contents));
+    if (name[0] != '\0') return name;
+    g_free(name);
+  }
+  return g_strdup("Yalın");
+}
+
 // Lit une chaîne dans les arguments (Map) envoyés par Dart, ou renvoie
 // [fallback] : sert à afficher les sélecteurs de fichiers dans la langue
 // de l'interface.
@@ -294,7 +311,8 @@ static void my_application_activate(GApplication* application) {
 
   // Titre officiel : utilisé par le gestionnaire de fenêtres / la barre
   // des tâches, même si aucune décoration n'est visible.
-  gtk_window_set_title(window, "Yalın");
+  g_autofree gchar* local_name = read_local_name();
+  gtk_window_set_title(window, local_name);
 
   // Icône de la fenêtre : nom installé dans le thème hicolor par les
   // paquets et par install.sh (share/icons/hicolor/.../apps/yalin.png).
