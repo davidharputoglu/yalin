@@ -1,3 +1,9 @@
+yalin (0.1.7-1) unstable; urgency=low
+
+  * Corrige le gel au démarrage : la fenêtre s'affiche immédiatement et les réglages (thème, langue, nom) se chargent pendant l'écran de démarrage.
+
+ -- HARPUTOGLU David Yilmaz <kasparof57@gmail.com>  Fri, 18 Dec 2026 00:00:00 +0000
+
 yalin (0.1.6-1) unstable; urgency=low
 
   * Interface modernisée : thème turquoise par défaut, thèmes aigue-marine, noir, sombre et bien d'autres.

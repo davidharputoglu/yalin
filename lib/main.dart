@@ -49,7 +49,7 @@ const double kWindowHeight = 480;
 
 // À garder synchronisé manuellement avec la version dans pubspec.yaml
 // et yalin.spec à chaque bump de version.
-const String kYalinVersion = '0.1.6';
+const String kYalinVersion = '0.1.7';
 const String kYalinGithubRepo = 'davidharputoglu/yalin';
 
 // ---------------------------------------------------------------------------
@@ -66,13 +66,8 @@ Future<void> main(List<String> args) async {
   sqfliteFfiInit();
   databaseFactory = databaseFactoryFfi;
 
-  // Charge le thème, la langue et le nom avant le premier affichage.
-  try {
-    await WindowController.loadSavedSettings();
-  } catch (_) {
-    // Réglages illisibles : on démarre avec les valeurs par défaut.
-  }
-
+  // Affiche la fenêtre tout de suite : les réglages (thème, langue, nom)
+  // sont chargés ensuite dans _initialize(), pendant l'écran de démarrage.
   runApp(const YalinApp());
 }
 
