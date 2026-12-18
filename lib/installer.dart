@@ -100,8 +100,8 @@ class InstallerHelper {
     final out = <String>[];
     for (final path in after.difference(before)) {
       final parts = p.split(p.relative(path, from: root));
-      // Program Files / <dossier du programme> / ... / fichier.exe
-      if (parts.length < 3) continue;
+      // Program Files / <dossier du programme> / fichier.exe
+      if (parts.length != 3) continue;
       if (_builtinDirs.contains(parts[1].toLowerCase())) continue;
       final name = p.basename(path).toLowerCase();
       if (_noisyNames.any(name.contains)) continue;

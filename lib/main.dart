@@ -3938,10 +3938,10 @@ class _LauncherScreenState extends State<LauncherScreen> {
       await _pickLutrisGame();
     } else if (choice == 'gog') {
       final game = await showGogGamesDialog(context);
-      if (game != null && context.mounted) {
-        await installGogGame(context, game);
-        await _onQueryChanged(_searchController.text);
-      }
+      if (game == null) return;
+      if (!mounted) return;
+      await installGogGame(context, game);
+      await _onQueryChanged(_searchController.text);
     } else if (choice == 'makeexec') {
       await _makeFolderExecutable();
     } else if (choice == 'installer') {
