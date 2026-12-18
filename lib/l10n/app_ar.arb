@@ -665,5 +665,67 @@
     }
   },
   "archiveChooseTitle": "اختر البرنامج المراد إضافته",
-  "binaryDetected": "تم اكتشاف ملف تنفيذي لنظام Linux"
+  "binaryDetected": "تم اكتشاف ملف تنفيذي لنظام Linux",
+  "settingsSectionExport": "تصدير",
+  "exportHint": "صدّر تطبيقاتك وإعدادات Yalın إلى قرص خارجي مهيأ بنظام ملفات Linux (ext4، ext3، btrfs، xfs…). لا تُقبل أقراص NTFS وexFAT وFAT.",
+  "exportAppsTitle": "تصدير التطبيقات (الألعاب والأدوات)",
+  "exportAppsSubtitle": "ينسخ ملفات التطبيقات والمكتبة والأغلفة إلى قرص Linux خارجي.",
+  "exportAppsButton": "تصدير التطبيقات…",
+  "exportConfigTitle": "تصدير إعدادات Yalın",
+  "exportConfigSubtitle": "ينسخ الإعدادات والمكتبة والأغلفة والسكربتات وجلسة GOG.",
+  "exportConfigButton": "تصدير الإعدادات…",
+  "exportConfigNote": "الألعاب والأدوات (Wine وRuffle وGOG) غير مضمنة في الإعدادات: صدّرها عبر «تصدير التطبيقات».",
+  "exportLinuxOnlyTitle": "مطلوب قرص Linux",
+  "exportLinuxOnlyBody": "المجلد المختار ليس على قرص Linux (ext4، ext3، btrfs، xfs…).\n\nاختر مجلدًا على قرص خارجي مهيأ بنظام ملفات Linux. لا تُقبل أقراص NTFS وexFAT وFAT.",
+  "exportEmptyLibrary": "مكتبتك فارغة: لا يوجد تطبيق لتصديره.",
+  "exportAppsProgress": "جارٍ تصدير {name}…",
+  "@exportAppsProgress": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "exportAppsDone": "تم تصدير {count} تطبيقًا إلى {folder}.",
+  "@exportAppsDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "exportAppsDoneMissing": "تم تصدير {count} تطبيقًا إلى {folder}.\n{missing} تطبيقًا بدون ملفات (تطبيق نظام أو ملف غير موجود): تم تصدير البطاقة فقط.",
+  "@exportAppsDoneMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "folder": {
+        "type": "String"
+      },
+      "missing": {
+        "type": "int"
+      }
+    }
+  },
+  "exportConfigProgress": "جارٍ تصدير الإعدادات…",
+  "exportConfigDone": "تم تصدير الإعدادات إلى {folder}.",
+  "@exportConfigDone": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFailed": "فشل التصدير: {error}",
+  "@exportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  }
 }

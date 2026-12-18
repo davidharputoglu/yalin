@@ -1234,4 +1234,68 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get binaryDetected => 'تم اكتشاف ملف تنفيذي لنظام Linux';
+
+  @override
+  String get settingsSectionExport => 'تصدير';
+
+  @override
+  String get exportHint => 'صدّر تطبيقاتك وإعدادات Yalın إلى قرص خارجي مهيأ بنظام ملفات Linux (ext4، ext3، btrfs، xfs…). لا تُقبل أقراص NTFS وexFAT وFAT.';
+
+  @override
+  String get exportAppsTitle => 'تصدير التطبيقات (الألعاب والأدوات)';
+
+  @override
+  String get exportAppsSubtitle => 'ينسخ ملفات التطبيقات والمكتبة والأغلفة إلى قرص Linux خارجي.';
+
+  @override
+  String get exportAppsButton => 'تصدير التطبيقات…';
+
+  @override
+  String get exportConfigTitle => 'تصدير إعدادات Yalın';
+
+  @override
+  String get exportConfigSubtitle => 'ينسخ الإعدادات والمكتبة والأغلفة والسكربتات وجلسة GOG.';
+
+  @override
+  String get exportConfigButton => 'تصدير الإعدادات…';
+
+  @override
+  String get exportConfigNote => 'الألعاب والأدوات (Wine وRuffle وGOG) غير مضمنة في الإعدادات: صدّرها عبر «تصدير التطبيقات».';
+
+  @override
+  String get exportLinuxOnlyTitle => 'مطلوب قرص Linux';
+
+  @override
+  String get exportLinuxOnlyBody => 'المجلد المختار ليس على قرص Linux (ext4، ext3، btrfs، xfs…).\n\nاختر مجلدًا على قرص خارجي مهيأ بنظام ملفات Linux. لا تُقبل أقراص NTFS وexFAT وFAT.';
+
+  @override
+  String get exportEmptyLibrary => 'مكتبتك فارغة: لا يوجد تطبيق لتصديره.';
+
+  @override
+  String exportAppsProgress(String name) {
+    return 'جارٍ تصدير $name…';
+  }
+
+  @override
+  String exportAppsDone(int count, String folder) {
+    return 'تم تصدير $count تطبيقًا إلى $folder.';
+  }
+
+  @override
+  String exportAppsDoneMissing(int count, String folder, int missing) {
+    return 'تم تصدير $count تطبيقًا إلى $folder.\n$missing تطبيقًا بدون ملفات (تطبيق نظام أو ملف غير موجود): تم تصدير البطاقة فقط.';
+  }
+
+  @override
+  String get exportConfigProgress => 'جارٍ تصدير الإعدادات…';
+
+  @override
+  String exportConfigDone(String folder) {
+    return 'تم تصدير الإعدادات إلى $folder.';
+  }
+
+  @override
+  String exportFailed(String error) {
+    return 'فشل التصدير: $error';
+  }
 }

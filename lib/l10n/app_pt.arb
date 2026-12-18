@@ -665,5 +665,67 @@
     }
   },
   "archiveChooseTitle": "Escolhe o programa a adicionar",
-  "binaryDetected": "Binário Linux detetado"
+  "binaryDetected": "Binário Linux detetado",
+  "settingsSectionExport": "Exportar",
+  "exportHint": "Exporta as tuas aplicações e a configuração do Yalın para um disco externo formatado com um sistema de ficheiros Linux (ext4, ext3, btrfs, xfs…). Os discos NTFS, exFAT e FAT não são aceites.",
+  "exportAppsTitle": "Exportar as aplicações (jogos e utilitários)",
+  "exportAppsSubtitle": "Copia os ficheiros das aplicações, a biblioteca e as capas para um disco externo Linux.",
+  "exportAppsButton": "Exportar as aplicações…",
+  "exportConfigTitle": "Exportar a configuração do Yalın",
+  "exportConfigSubtitle": "Copia as definições, a biblioteca, as capas, os scripts e a sessão GOG.",
+  "exportConfigButton": "Exportar a configuração…",
+  "exportConfigNote": "Os jogos e as ferramentas (Wine, Ruffle, GOG) não estão incluídos na configuração: exporta-os com «Exportar as aplicações».",
+  "exportLinuxOnlyTitle": "É necessário um disco Linux",
+  "exportLinuxOnlyBody": "A pasta escolhida não está num disco Linux (ext4, ext3, btrfs, xfs…).\n\nEscolhe uma pasta num disco externo formatado com um sistema de ficheiros Linux. Os discos NTFS, exFAT e FAT não são aceites.",
+  "exportEmptyLibrary": "A tua biblioteca está vazia: não há nenhuma aplicação para exportar.",
+  "exportAppsProgress": "A exportar {name}…",
+  "@exportAppsProgress": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "exportAppsDone": "{count} aplicação(ões) exportada(s) para {folder}.",
+  "@exportAppsDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "exportAppsDoneMissing": "{count} aplicação(ões) exportada(s) para {folder}.\n{missing} aplicação(ões) sem ficheiros (aplicação do sistema ou ficheiro não encontrado): apenas a ficha foi exportada.",
+  "@exportAppsDoneMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "folder": {
+        "type": "String"
+      },
+      "missing": {
+        "type": "int"
+      }
+    }
+  },
+  "exportConfigProgress": "A exportar a configuração…",
+  "exportConfigDone": "Configuração exportada para {folder}.",
+  "@exportConfigDone": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFailed": "A exportação falhou: {error}",
+  "@exportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  }
 }

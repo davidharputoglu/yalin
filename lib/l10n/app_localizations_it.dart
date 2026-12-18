@@ -1245,4 +1245,68 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get binaryDetected => 'Binario Linux rilevato';
+
+  @override
+  String get settingsSectionExport => 'Esporta';
+
+  @override
+  String get exportHint => 'Esporta le tue applicazioni e la configurazione di Yalın su un disco esterno formattato con un file system Linux (ext4, ext3, btrfs, xfs…). I dischi NTFS, exFAT e FAT non sono accettati.';
+
+  @override
+  String get exportAppsTitle => 'Esporta le applicazioni (giochi e utilità)';
+
+  @override
+  String get exportAppsSubtitle => 'Copia i file delle applicazioni, la libreria e le copertine su un disco esterno Linux.';
+
+  @override
+  String get exportAppsButton => 'Esporta le applicazioni…';
+
+  @override
+  String get exportConfigTitle => 'Esporta la configurazione di Yalın';
+
+  @override
+  String get exportConfigSubtitle => 'Copia impostazioni, libreria, copertine, script e sessione GOG.';
+
+  @override
+  String get exportConfigButton => 'Esporta la configurazione…';
+
+  @override
+  String get exportConfigNote => 'Giochi e strumenti (Wine, Ruffle, GOG) non sono inclusi nella configurazione: esportali con «Esporta le applicazioni».';
+
+  @override
+  String get exportLinuxOnlyTitle => 'Serve un disco Linux';
+
+  @override
+  String get exportLinuxOnlyBody => 'La cartella scelta non si trova su un disco Linux (ext4, ext3, btrfs, xfs…).\n\nScegli una cartella su un disco esterno formattato con un file system Linux. I dischi NTFS, exFAT e FAT non sono accettati.';
+
+  @override
+  String get exportEmptyLibrary => 'La tua libreria è vuota: non c\'è nessuna applicazione da esportare.';
+
+  @override
+  String exportAppsProgress(String name) {
+    return 'Esportazione di $name…';
+  }
+
+  @override
+  String exportAppsDone(int count, String folder) {
+    return '$count applicazione/i esportata/e in $folder.';
+  }
+
+  @override
+  String exportAppsDoneMissing(int count, String folder, int missing) {
+    return '$count applicazione/i esportata/e in $folder.\n$missing applicazione/i senza file (applicazione di sistema o file non trovato): è stata esportata solo la scheda.';
+  }
+
+  @override
+  String get exportConfigProgress => 'Esportazione della configurazione…';
+
+  @override
+  String exportConfigDone(String folder) {
+    return 'Configurazione esportata in $folder.';
+  }
+
+  @override
+  String exportFailed(String error) {
+    return 'Esportazione non riuscita: $error';
+  }
 }

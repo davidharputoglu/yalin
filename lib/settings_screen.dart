@@ -215,6 +215,199 @@ class _SettingsScreenState extends State<SettingsScreen> {
     ]);
   }
 
+  Future<void> _showLinuxOnlyDialog(AppLocalizations l) async {
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: YalinColors.container,
+        scrollable: true,
+        title: Text(
+          l.exportLinuxOnlyTitle,
+          style: const TextStyle(color: Colors.white),
+        ),
+        content: Text(
+          l.exportLinuxOnlyBody,
+          style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(l.close),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _exportApplications() async {
+    final l = AppLocalizations.of(context)!;
+    final entries = await AppDatabase.instance.listLibrary();
+    if (!mounted) return;
+    if (entries.isEmpty) {
+      _toast(l.exportEmptyLibrary);
+      return;
+    }
+    final dest = await nativePick(context, folder: true);
+    if (dest == null || dest.isEmpty || !mounted) return;
+    if (!await ExportHelper.isOnLinuxFilesystem(dest)) {
+      if (!mounted) return;
+      await _showLinuxOnlyDialog(l);
+      return;
+    }
+    if (!mounted) return;
+    final progress = TaskProgressNotifier(
+      TaskProgress(message: l.exportAppsProgress('')),
+    );
+    // ignore: unawaited_futures
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => TaskProgressDialog(
+        title: l.exportAppsTitle,
+        progress: progress,
+      ),
+    );
+    final result = await ExportHelper.exportApplications(
+      destination: dest,
+      entries: entries,
+      onProgress: (v, name) => progress.update(v, l.exportAppsProgress(name)),
+    );
+    if (mounted) Navigator.of(context, rootNavigator: true).pop();
+    if (!mounted) return;
+    if (!result.ok) {
+      _toast(l.exportFailed(result.message));
+      return;
+    }
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: YalinColors.container,
+        scrollable: true,
+        title: Text(
+          l.exportAppsTitle,
+          style: const TextStyle(color: Colors.white),
+        ),
+        content: Text(
+          result.metadataOnly > 0
+              ? l.exportAppsDoneMissing(
+                  result.exported,
+                  result.folder,
+                  result.metadataOnly,
+                )
+              : l.exportAppsDone(result.exported, result.folder),
+          style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(l.close),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _exportConfig() async {
+    final l = AppLocalizations.of(context)!;
+    final dest = await nativePick(context, folder: true);
+    if (dest == null || dest.isEmpty || !mounted) return;
+    if (!await ExportHelper.isOnLinuxFilesystem(dest)) {
+      if (!mounted) return;
+      await _showLinuxOnlyDialog(l);
+      return;
+    }
+    if (!mounted) return;
+    final progress = TaskProgressNotifier(
+      TaskProgress(message: l.exportConfigProgress),
+    );
+    // ignore: unawaited_futures
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => TaskProgressDialog(
+        title: l.exportConfigTitle,
+        progress: progress,
+      ),
+    );
+    final result = await ExportHelper.exportConfig(
+      destination: dest,
+      onProgress: (v, _) => progress.update(v, l.exportConfigProgress),
+    );
+    if (mounted) Navigator.of(context, rootNavigator: true).pop();
+    if (!mounted) return;
+    if (!result.ok) {
+      _toast(l.exportFailed(result.message));
+      return;
+    }
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: YalinColors.container,
+        scrollable: true,
+        title: Text(
+          l.exportConfigTitle,
+          style: const TextStyle(color: Colors.white),
+        ),
+        content: Text(
+          l.exportConfigDone(result.folder),
+          style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(l.close),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _exportSection(AppLocalizations l) {
+    return _page(l.settingsSectionExport, [
+      _hint(l.exportHint),
+      _gap(14),
+      _label(l.exportAppsTitle),
+      Text(
+        l.exportAppsSubtitle,
+        style: const TextStyle(
+          color: YalinColors.textSecondary,
+          fontSize: 12.5,
+          height: 1.4,
+        ),
+      ),
+      _gap(8),
+      FilledButton(
+        style: FilledButton.styleFrom(
+          backgroundColor: YalinColors.turquoise,
+          foregroundColor: Colors.black,
+        ),
+        onPressed: _exportApplications,
+        child: Text(l.exportAppsButton),
+      ),
+      _gap(22),
+      _label(l.exportConfigTitle),
+      Text(
+        l.exportConfigSubtitle,
+        style: const TextStyle(
+          color: YalinColors.textSecondary,
+          fontSize: 12.5,
+          height: 1.4,
+        ),
+      ),
+      _gap(8),
+      FilledButton(
+        style: FilledButton.styleFrom(
+          backgroundColor: YalinColors.turquoise,
+          foregroundColor: Colors.black,
+        ),
+        onPressed: _exportConfig,
+        child: Text(l.exportConfigButton),
+      ),
+      _gap(10),
+      _hint(l.exportConfigNote),
+    ]);
+  }
+
   Widget _wineSection(AppLocalizations l) {
     return _page(l.settingsSectionWine, [
       _hint(l.wineRunnersHint),
@@ -446,6 +639,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       (Icons.tune, l.settingsSectionGeneral, () => _generalSection(l)),
       (Icons.play_circle_outline, l.settingsSectionLaunch, () => _launchSection(l)),
       (Icons.collections_bookmark_outlined, l.settingsSectionLibrary, () => _librarySection(l)),
+      (Icons.save_alt, l.settingsSectionExport, () => _exportSection(l)),
       (Icons.layers_outlined, l.settingsSectionWine, () => _wineSection(l)),
       (Icons.sports_esports_outlined, l.settingsSectionDos, () => _dosSection(l)),
       (Icons.cloud_outlined, l.settingsSectionOnline, () => _onlineSection(l)),

@@ -1675,57 +1675,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **"Installer ou lancer via Lutris"**
   String get lutrisOnlineSubtitle;
-}
-
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
-  const _AppLocalizationsDelegate();
-
-  @override
-  Future<AppLocalizations> load(Locale locale) {
-    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
-  }
-
-  @override
-  bool isSupported(Locale locale) => <String>[
-        'ar',
-        'en',
-        'es',
-        'fr',
-        'it',
-        'pt',
-        'tr'
-      ].contains(locale.languageCode);
-
-  @override
-  bool shouldReload(_AppLocalizationsDelegate old) => false;
-}
-
-AppLocalizations lookupAppLocalizations(Locale locale) {
-  // Lookup logic when only language code is specified.
-  switch (locale.languageCode) {
-    case 'ar':
-      return AppLocalizationsAr();
-    case 'en':
-      return AppLocalizationsEn();
-    case 'es':
-      return AppLocalizationsEs();
-    case 'fr':
-      return AppLocalizationsFr();
-    case 'it':
-      return AppLocalizationsIt();
-    case 'pt':
-      return AppLocalizationsPt();
-    case 'tr':
-      return AppLocalizationsTr();
-  }
-
-  throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
-
   /// No description provided for @settingsSectionGog.
   ///
   /// In fr, this message translates to:
@@ -2292,4 +2241,108 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
 
   /// No description provided for @binaryDetected.
   String get binaryDetected;
+
+  /// No description provided for @settingsSectionExport.
+  String get settingsSectionExport;
+
+  /// No description provided for @exportHint.
+  String get exportHint;
+
+  /// No description provided for @exportAppsTitle.
+  String get exportAppsTitle;
+
+  /// No description provided for @exportAppsSubtitle.
+  String get exportAppsSubtitle;
+
+  /// No description provided for @exportAppsButton.
+  String get exportAppsButton;
+
+  /// No description provided for @exportConfigTitle.
+  String get exportConfigTitle;
+
+  /// No description provided for @exportConfigSubtitle.
+  String get exportConfigSubtitle;
+
+  /// No description provided for @exportConfigButton.
+  String get exportConfigButton;
+
+  /// No description provided for @exportConfigNote.
+  String get exportConfigNote;
+
+  /// No description provided for @exportLinuxOnlyTitle.
+  String get exportLinuxOnlyTitle;
+
+  /// No description provided for @exportLinuxOnlyBody.
+  String get exportLinuxOnlyBody;
+
+  /// No description provided for @exportEmptyLibrary.
+  String get exportEmptyLibrary;
+
+  /// No description provided for @exportAppsProgress.
+  String exportAppsProgress(String name);
+
+  /// No description provided for @exportAppsDone.
+  String exportAppsDone(int count, String folder);
+
+  /// No description provided for @exportAppsDoneMissing.
+  String exportAppsDoneMissing(int count, String folder, int missing);
+
+  /// No description provided for @exportConfigProgress.
+  String get exportConfigProgress;
+
+  /// No description provided for @exportConfigDone.
+  String exportConfigDone(String folder);
+
+  /// No description provided for @exportFailed.
+  String exportFailed(String error);
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) => <String>[
+        'ar',
+        'en',
+        'es',
+        'fr',
+        'it',
+        'pt',
+        'tr'
+      ].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'pt':
+      return AppLocalizationsPt();
+    case 'tr':
+      return AppLocalizationsTr();
+  }
+
+  throw FlutterError(
+      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
 }

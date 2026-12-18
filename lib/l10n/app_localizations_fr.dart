@@ -1243,4 +1243,68 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get binaryDetected => 'Binaire Linux détecté';
+
+  @override
+  String get settingsSectionExport => 'Export';
+
+  @override
+  String get exportHint => 'Exporte tes applications et la configuration de Yalın vers un disque externe formaté en système de fichiers Linux (ext4, ext3, btrfs, xfs…). Les disques NTFS, exFAT et FAT ne sont pas acceptés.';
+
+  @override
+  String get exportAppsTitle => 'Exporter les applications (jeux et utilitaires)';
+
+  @override
+  String get exportAppsSubtitle => 'Copie les fichiers des applications, la bibliothèque et les bannières vers un disque externe Linux.';
+
+  @override
+  String get exportAppsButton => 'Exporter les applications…';
+
+  @override
+  String get exportConfigTitle => 'Exporter la configuration de Yalın';
+
+  @override
+  String get exportConfigSubtitle => 'Copie les réglages, la bibliothèque, les bannières, les scripts et la session GOG.';
+
+  @override
+  String get exportConfigButton => 'Exporter la configuration…';
+
+  @override
+  String get exportConfigNote => 'Les jeux et les outils (Wine, Ruffle, GOG) ne sont pas inclus dans la configuration : exporte-les avec « Exporter les applications ».';
+
+  @override
+  String get exportLinuxOnlyTitle => 'Disque Linux requis';
+
+  @override
+  String get exportLinuxOnlyBody => 'Le dossier choisi n\'est pas sur un disque Linux (ext4, ext3, btrfs, xfs…).\n\nChoisis un dossier sur un disque externe formaté en système de fichiers Linux. Les disques NTFS, exFAT et FAT ne sont pas acceptés.';
+
+  @override
+  String get exportEmptyLibrary => 'Ta bibliothèque est vide : il n\'y a aucune application à exporter.';
+
+  @override
+  String exportAppsProgress(String name) {
+    return 'Export de $name…';
+  }
+
+  @override
+  String exportAppsDone(int count, String folder) {
+    return '$count application(s) exportée(s) dans $folder.';
+  }
+
+  @override
+  String exportAppsDoneMissing(int count, String folder, int missing) {
+    return '$count application(s) exportée(s) dans $folder.\n$missing application(s) sans fichiers (application système ou fichier introuvable) : seule la fiche a été exportée.';
+  }
+
+  @override
+  String get exportConfigProgress => 'Export de la configuration…';
+
+  @override
+  String exportConfigDone(String folder) {
+    return 'Configuration exportée dans $folder.';
+  }
+
+  @override
+  String exportFailed(String error) {
+    return 'L\'export a échoué : $error';
+  }
 }

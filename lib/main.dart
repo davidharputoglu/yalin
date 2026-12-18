@@ -22,6 +22,7 @@ part 'steam.dart';
 part 'task_progress.dart';
 part 'battlenet.dart';
 part 'archive.dart';
+part 'export.dart';
 
 // ---------------------------------------------------------------------------
 // Palette & constantes de style — Dark Turquoise
@@ -40,7 +41,7 @@ const double kWindowHeight = 480;
 
 // À garder synchronisé manuellement avec la version dans pubspec.yaml
 // et yalin.spec à chaque bump de version.
-const String kYalinVersion = '0.1.4';
+const String kYalinVersion = '0.1.5';
 const String kYalinGithubRepo = 'davidharputoglu/yalin';
 
 // ---------------------------------------------------------------------------

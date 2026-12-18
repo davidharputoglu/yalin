@@ -1236,4 +1236,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get binaryDetected => 'Linux binary detected';
+
+  @override
+  String get settingsSectionExport => 'Export';
+
+  @override
+  String get exportHint => 'Export your applications and Yalın configuration to an external disk formatted with a Linux filesystem (ext4, ext3, btrfs, xfs…). NTFS, exFAT and FAT disks are not accepted.';
+
+  @override
+  String get exportAppsTitle => 'Export applications (games and utilities)';
+
+  @override
+  String get exportAppsSubtitle => 'Copies the application files, the library and the banners to an external Linux disk.';
+
+  @override
+  String get exportAppsButton => 'Export applications…';
+
+  @override
+  String get exportConfigTitle => 'Export Yalın configuration';
+
+  @override
+  String get exportConfigSubtitle => 'Copies settings, library, banners, scripts and the GOG session.';
+
+  @override
+  String get exportConfigButton => 'Export configuration…';
+
+  @override
+  String get exportConfigNote => 'Games and tools (Wine, Ruffle, GOG) are not included in the configuration: export them with “Export applications”.';
+
+  @override
+  String get exportLinuxOnlyTitle => 'Linux disk required';
+
+  @override
+  String get exportLinuxOnlyBody => 'The chosen folder is not on a Linux disk (ext4, ext3, btrfs, xfs…).\n\nChoose a folder on an external disk formatted with a Linux filesystem. NTFS, exFAT and FAT disks are not accepted.';
+
+  @override
+  String get exportEmptyLibrary => 'Your library is empty: there is no application to export.';
+
+  @override
+  String exportAppsProgress(String name) {
+    return 'Exporting $name…';
+  }
+
+  @override
+  String exportAppsDone(int count, String folder) {
+    return '$count application(s) exported to $folder.';
+  }
+
+  @override
+  String exportAppsDoneMissing(int count, String folder, int missing) {
+    return '$count application(s) exported to $folder.\n$missing application(s) without files (system application or missing file): only the entry was exported.';
+  }
+
+  @override
+  String get exportConfigProgress => 'Exporting configuration…';
+
+  @override
+  String exportConfigDone(String folder) {
+    return 'Configuration exported to $folder.';
+  }
+
+  @override
+  String exportFailed(String error) {
+    return 'Export failed: $error';
+  }
 }

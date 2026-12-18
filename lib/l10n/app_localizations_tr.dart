@@ -1237,4 +1237,68 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get binaryDetected => 'Linux ikilisi algılandı';
+
+  @override
+  String get settingsSectionExport => 'Dışa aktar';
+
+  @override
+  String get exportHint => 'Uygulamalarını ve Yalın yapılandırmasını Linux dosya sistemiyle (ext4, ext3, btrfs, xfs…) biçimlendirilmiş harici bir diske aktar. NTFS, exFAT ve FAT diskler kabul edilmez.';
+
+  @override
+  String get exportAppsTitle => 'Uygulamaları dışa aktar (oyunlar ve yardımcı programlar)';
+
+  @override
+  String get exportAppsSubtitle => 'Uygulama dosyalarını, kitaplığı ve kapak görsellerini harici bir Linux diskine kopyalar.';
+
+  @override
+  String get exportAppsButton => 'Uygulamaları dışa aktar…';
+
+  @override
+  String get exportConfigTitle => 'Yalın yapılandırmasını dışa aktar';
+
+  @override
+  String get exportConfigSubtitle => 'Ayarları, kitaplığı, kapak görsellerini, betikleri ve GOG oturumunu kopyalar.';
+
+  @override
+  String get exportConfigButton => 'Yapılandırmayı dışa aktar…';
+
+  @override
+  String get exportConfigNote => 'Oyunlar ve araçlar (Wine, Ruffle, GOG) yapılandırmaya dahil değildir: bunları «Uygulamaları dışa aktar» ile dışa aktar.';
+
+  @override
+  String get exportLinuxOnlyTitle => 'Linux diski gerekli';
+
+  @override
+  String get exportLinuxOnlyBody => 'Seçilen klasör bir Linux diskinde değil (ext4, ext3, btrfs, xfs…).\n\nLinux dosya sistemiyle biçimlendirilmiş harici bir diskte bir klasör seç. NTFS, exFAT ve FAT diskler kabul edilmez.';
+
+  @override
+  String get exportEmptyLibrary => 'Kitaplığın boş: dışa aktarılacak uygulama yok.';
+
+  @override
+  String exportAppsProgress(String name) {
+    return '$name dışa aktarılıyor…';
+  }
+
+  @override
+  String exportAppsDone(int count, String folder) {
+    return '$count uygulama $folder klasörüne dışa aktarıldı.';
+  }
+
+  @override
+  String exportAppsDoneMissing(int count, String folder, int missing) {
+    return '$count uygulama $folder klasörüne dışa aktarıldı.\n$missing uygulamanın dosyası yok (sistem uygulaması veya dosya bulunamadı): yalnızca kaydı dışa aktarıldı.';
+  }
+
+  @override
+  String get exportConfigProgress => 'Yapılandırma dışa aktarılıyor…';
+
+  @override
+  String exportConfigDone(String folder) {
+    return 'Yapılandırma $folder klasörüne dışa aktarıldı.';
+  }
+
+  @override
+  String exportFailed(String error) {
+    return 'Dışa aktarma başarısız: $error';
+  }
 }

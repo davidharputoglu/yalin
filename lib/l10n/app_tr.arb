@@ -665,5 +665,67 @@
     }
   },
   "archiveChooseTitle": "Eklenecek programı seç",
-  "binaryDetected": "Linux ikilisi algılandı"
+  "binaryDetected": "Linux ikilisi algılandı",
+  "settingsSectionExport": "Dışa aktar",
+  "exportHint": "Uygulamalarını ve Yalın yapılandırmasını Linux dosya sistemiyle (ext4, ext3, btrfs, xfs…) biçimlendirilmiş harici bir diske aktar. NTFS, exFAT ve FAT diskler kabul edilmez.",
+  "exportAppsTitle": "Uygulamaları dışa aktar (oyunlar ve yardımcı programlar)",
+  "exportAppsSubtitle": "Uygulama dosyalarını, kitaplığı ve kapak görsellerini harici bir Linux diskine kopyalar.",
+  "exportAppsButton": "Uygulamaları dışa aktar…",
+  "exportConfigTitle": "Yalın yapılandırmasını dışa aktar",
+  "exportConfigSubtitle": "Ayarları, kitaplığı, kapak görsellerini, betikleri ve GOG oturumunu kopyalar.",
+  "exportConfigButton": "Yapılandırmayı dışa aktar…",
+  "exportConfigNote": "Oyunlar ve araçlar (Wine, Ruffle, GOG) yapılandırmaya dahil değildir: bunları «Uygulamaları dışa aktar» ile dışa aktar.",
+  "exportLinuxOnlyTitle": "Linux diski gerekli",
+  "exportLinuxOnlyBody": "Seçilen klasör bir Linux diskinde değil (ext4, ext3, btrfs, xfs…).\n\nLinux dosya sistemiyle biçimlendirilmiş harici bir diskte bir klasör seç. NTFS, exFAT ve FAT diskler kabul edilmez.",
+  "exportEmptyLibrary": "Kitaplığın boş: dışa aktarılacak uygulama yok.",
+  "exportAppsProgress": "{name} dışa aktarılıyor…",
+  "@exportAppsProgress": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "exportAppsDone": "{count} uygulama {folder} klasörüne dışa aktarıldı.",
+  "@exportAppsDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "exportAppsDoneMissing": "{count} uygulama {folder} klasörüne dışa aktarıldı.\n{missing} uygulamanın dosyası yok (sistem uygulaması veya dosya bulunamadı): yalnızca kaydı dışa aktarıldı.",
+  "@exportAppsDoneMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "folder": {
+        "type": "String"
+      },
+      "missing": {
+        "type": "int"
+      }
+    }
+  },
+  "exportConfigProgress": "Yapılandırma dışa aktarılıyor…",
+  "exportConfigDone": "Yapılandırma {folder} klasörüne dışa aktarıldı.",
+  "@exportConfigDone": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFailed": "Dışa aktarma başarısız: {error}",
+  "@exportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  }
 }

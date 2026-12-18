@@ -1,3 +1,9 @@
+yalin (0.1.5-1) unstable; urgency=low
+
+  * Export des applications (jeux et utilitaires) et de la configuration de Yalın vers un disque externe Linux (ext4, ext3, btrfs, xfs…).
+
+ -- HARPUTOGLU David Yilmaz <kasparof57@gmail.com>  Fri, 18 Dec 2026 00:00:00 +0000
+
 yalin (0.1.4-1) unstable; urgency=low
 
   * Import des archives compressées (ZIP, 7Z, RAR, TAR…) : décompression et détection du programme.
