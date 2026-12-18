@@ -75,6 +75,10 @@ void main() {
       final failed = await UninstallHelper.execute(plan, homeDir: home);
       expect(failed, isEmpty);
       expect(Directory(prefix).existsSync(), false);
+      expect(
+        await UninstallHelper.findRemaining(entry, plan, homeDir: home),
+        isEmpty,
+      );
     });
 
     test('jeu d\'archive dans le dossier géré par Yalın', () async {
@@ -97,6 +101,10 @@ void main() {
       await UninstallHelper.execute(plan, homeDir: home);
       expect(Directory(gameDir).existsSync(), false);
       expect(File(p.join(data, 'games', 'Autre', 'autre.bin')).existsSync(), true);
+      expect(
+        await UninstallHelper.findRemaining(entry, plan, homeDir: home),
+        isEmpty,
+      );
     });
 
     test('jeu GOG hors dossier par défaut : dossier du jeu et préfixe', () async {
@@ -177,6 +185,109 @@ void main() {
       await UninstallHelper.execute(plan, homeDir: home);
       expect(Directory(installDir).existsSync(), false);
       expect(Directory(prefix).existsSync(), false);
+      expect(
+        await UninstallHelper.findRemaining(entry, plan, homeDir: home),
+        isEmpty,
+      );
+    });
+
+    test('signale un préfixe partagé restant (~/.wine)', () async {
+      final prefix = p.join(home, '.wine');
+      final exe = p.join(prefix, 'drive_c', 'Game', 'game.exe');
+      await file(exe);
+      final entry = AppEntry(
+        name: 'Game',
+        exec: "env WINEPREFIX='$prefix' wine '$exe'",
+        path: exe,
+        extension: 'exe',
+        handler: 'wine',
+      );
+      final plan = await UninstallHelper.planFor(entry, homeDir: home);
+      expect(plan.targets.any((t) => t.kind == 'prefix'), false);
+      await UninstallHelper.execute(plan, homeDir: home);
+      final remaining =
+          await UninstallHelper.findRemaining(entry, plan, homeDir: home);
+      expect(remaining.map((t) => t.path).toSet(), {p.normalize(prefix)});
+      expect(remaining.first.kind, 'prefix');
+    });
+
+    test('signale un raccourci .desktop Yalın restant', () async {
+      final launcher = p.join(
+        home,
+        '.local',
+        'share',
+        'applications',
+        'yalin-monapp.desktop',
+      );
+      await file(
+        launcher,
+        "[Desktop Entry]\nExec=sh -c 'steam -applaunch 10'\nX-Created-By=Yalin\n",
+      );
+      const entry = AppEntry(
+        name: 'MonApp',
+        exec: 'steam -applaunch 10',
+        path: 'steam:10',
+        extension: 'steam',
+        handler: 'steam',
+      );
+      final plan = await UninstallHelper.planFor(entry, homeDir: home);
+      expect(plan.isEmpty, true);
+      final remaining =
+          await UninstallHelper.findRemaining(entry, plan, homeDir: home);
+      expect(remaining.map((t) => t.path).toSet(), {p.normalize(launcher)});
+      expect(remaining.first.kind, 'launcher');
+    });
+
+    test('signale un dossier de jeu GOG hors dossier personnel', () async {
+      final external =
+          await Directory.systemTemp.createTemp('yalin_uninstall_ext_');
+      try {
+        final gameRoot = p.join(external.path, 'MonJeuGog');
+        final exe = p.join(gameRoot, 'bin', 'game.exe');
+        await file(exe);
+        await file(p.join(gameRoot, 'goggame-123.info'), '{}');
+        final data = p.join(home, '.local', 'share', 'yalin');
+        final prefix = p.join(data, 'prefixes', 'gog-123');
+        await dir(prefix);
+        final entry = AppEntry(
+          name: 'MonJeuGog',
+          exec: "env WINEPREFIX='$prefix' wine '$exe'",
+          path: exe,
+          extension: 'exe',
+          handler: 'wine',
+          keywords: 'Jeux gog MonJeuGog 123',
+        );
+        final plan = await UninstallHelper.planFor(entry, homeDir: home);
+        expect(plan.targets.map((t) => t.path).toSet(), {p.normalize(prefix)});
+        await UninstallHelper.execute(plan, homeDir: home);
+        final remaining =
+            await UninstallHelper.findRemaining(entry, plan, homeDir: home);
+        expect(remaining.map((t) => t.path).toSet(), {p.normalize(gameRoot)});
+        expect(remaining.first.kind, 'game');
+      } finally {
+        await external.delete(recursive: true);
+      }
+    });
+
+    test('signale le dossier parent restant après suppression d\'un exe isolé', () async {
+      final folder = p.join(home, 'Apps', 'MonJeu');
+      final exe = p.join(folder, 'MonJeu.exe');
+      await file(exe);
+      await file(p.join(folder, 'data.pak'));
+      final entry = AppEntry(
+        name: 'MonJeu',
+        exec: "wine '$exe'",
+        path: exe,
+        extension: 'exe',
+        handler: 'wine',
+      );
+      final plan = await UninstallHelper.planFor(entry, homeDir: home);
+      expect(plan.targets.map((t) => t.path).toSet(), {p.normalize(exe)});
+      await UninstallHelper.execute(plan, homeDir: home);
+      final remaining =
+          await UninstallHelper.findRemaining(entry, plan, homeDir: home);
+      expect(remaining.map((t) => t.path).toSet(), {p.normalize(folder)});
+      expect(remaining.first.kind, 'game');
     });
 
     test('Steam / Lutris virtuels : aucun fichier local supprimé', () async {

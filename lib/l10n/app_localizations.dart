@@ -3128,6 +3128,30 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Impossible de supprimer :\n{paths}\nL\'entrée est conservée dans la bibliothèque.'**
   String deleteForeverFailedBody(String paths);
+
+  /// No description provided for @deleteForeverKindLauncher.
+  ///
+  /// In fr, this message translates to:
+  /// **'Raccourci .desktop'**
+  String get deleteForeverKindLauncher;
+
+  /// No description provided for @deleteForeverCheckTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôle après suppression'**
+  String get deleteForeverCheckTitle;
+
+  /// No description provided for @deleteForeverCheckBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ces fichiers ou préfixes liés à l\'entrée sont encore présents :'**
+  String get deleteForeverCheckBody;
+
+  /// No description provided for @deleteForeverCheckHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ils n\'ont pas été supprimés automatiquement (dossier partagé, hors du dossier personnel ou élément non géré par Yalın). Tu peux les supprimer manuellement si tu n\'en as plus besoin.'**
+  String get deleteForeverCheckHint;
 }
 
 class _AppLocalizationsDelegate

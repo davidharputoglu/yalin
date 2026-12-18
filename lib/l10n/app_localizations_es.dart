@@ -1731,4 +1731,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String deleteForeverFailedBody(String paths) {
     return 'No se pudo eliminar:\n$paths\nLa entrada se conserva en la biblioteca.';
   }
+
+  @override
+  String get deleteForeverKindLauncher => 'Acceso directo .desktop';
+
+  @override
+  String get deleteForeverCheckTitle => 'Comprobación tras la eliminación';
+
+  @override
+  String get deleteForeverCheckBody =>
+      'Estos archivos o prefijos vinculados a la entrada siguen presentes:';
+
+  @override
+  String get deleteForeverCheckHint =>
+      'No se eliminaron automáticamente (carpeta compartida, fuera de tu carpeta personal o elemento no gestionado por Yalın). Puedes eliminarlos manualmente si ya no los necesitas.';
 }

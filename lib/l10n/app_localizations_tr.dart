@@ -1717,4 +1717,18 @@ class AppLocalizationsTr extends AppLocalizations {
   String deleteForeverFailedBody(String paths) {
     return 'Silinemedi:\n$paths\nGirdi kitaplıkta korunuyor.';
   }
+
+  @override
+  String get deleteForeverKindLauncher => '.desktop kısayolu';
+
+  @override
+  String get deleteForeverCheckTitle => 'Silme sonrası kontrol';
+
+  @override
+  String get deleteForeverCheckBody =>
+      'Girdiyle bağlantılı şu dosyalar veya önekler hâlâ mevcut:';
+
+  @override
+  String get deleteForeverCheckHint =>
+      'Otomatik olarak silinmediler (paylaşılan klasör, kişisel klasörün dışında veya Yalın tarafından yönetilmeyen öğe). Artık ihtiyacın yoksa bunları elle silebilirsin.';
 }

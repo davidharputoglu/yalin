@@ -860,5 +860,9 @@
   "deleteForeverKindFile": "File",
   "deleteForeverNoTargets": "Nessuna cartella di gioco o prefisso Wine trovato: verranno eliminati solo la voce della libreria e il suo banner.",
   "deleteForeverFailedTitle": "Eliminazione incompleta",
-  "deleteForeverFailedBody": "Impossibile eliminare:\n{paths}\nLa voce viene mantenuta nella libreria."
+  "deleteForeverFailedBody": "Impossibile eliminare:\n{paths}\nLa voce viene mantenuta nella libreria.",
+  "deleteForeverKindLauncher": "Scorciatoia .desktop",
+  "deleteForeverCheckTitle": "Controllo dopo l'eliminazione",
+  "deleteForeverCheckBody": "Questi file o prefissi collegati alla voce sono ancora presenti:",
+  "deleteForeverCheckHint": "Non sono stati eliminati automaticamente (cartella condivisa, fuori dalla cartella personale o elemento non gestito da Yalın). Puoi eliminarli manualmente se non ti servono più."
 }

@@ -1729,4 +1729,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String deleteForeverFailedBody(String paths) {
     return 'Impossibile eliminare:\n$paths\nLa voce viene mantenuta nella libreria.';
   }
+
+  @override
+  String get deleteForeverKindLauncher => 'Scorciatoia .desktop';
+
+  @override
+  String get deleteForeverCheckTitle => 'Controllo dopo l\'eliminazione';
+
+  @override
+  String get deleteForeverCheckBody =>
+      'Questi file o prefissi collegati alla voce sono ancora presenti:';
+
+  @override
+  String get deleteForeverCheckHint =>
+      'Non sono stati eliminati automaticamente (cartella condivisa, fuori dalla cartella personale o elemento non gestito da Yalın). Puoi eliminarli manualmente se non ti servono più.';
 }

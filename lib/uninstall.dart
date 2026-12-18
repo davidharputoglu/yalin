@@ -148,12 +148,10 @@ class UninstallHelper {
 
   /// Cherche la racine d'un jeu GOG (dossier contenant goggame-*.info) en
   /// remontant depuis l'exécutable.
-  static Future<String?> _findGogRoot(String src, String home) async {
+  static Future<String?> _findGogRoot(String src) async {
     var dir = p.dirname(p.normalize(src));
-    final h = p.normalize(home);
     for (var i = 0; i < 10; i++) {
-      final norm = p.normalize(dir);
-      if (!p.isWithin(h, norm) || p.equals(norm, h)) break;
+      if (dir.isEmpty || p.equals(dir, p.dirname(dir))) break;
       if (await _isDir(dir)) {
         try {
           await for (final ent in Directory(dir).list(followLinks: false)) {
@@ -311,7 +309,7 @@ class UninstallHelper {
           // Jeu GOG installé hors du dossier par défaut : racine repérée
           // par ses fichiers goggame-*.info.
           if (keywords.contains('gog')) {
-            final root = await _findGogRoot(n, home);
+            final root = await _findGogRoot(n);
             if (root != null) await addDir(gameDirs, root);
           }
           final isDir = await _isDir(n);
@@ -395,6 +393,167 @@ class UninstallHelper {
     }
     return failed;
   }
+
+  /// Contrôle après suppression : recherche les fichiers, dossiers ou
+  /// préfixes encore présents et liés à [entry] (cible du plan non
+  /// supprimée, préfixe partagé/hors Yalın, dossier externe, raccourci
+  /// .desktop créé par Yalın, bannière...).
+  static Future<List<DeleteTarget>> findRemaining(
+    AppEntry entry,
+    DeletePlan plan, {
+    String? homeDir,
+  }) async {
+    final home = homeDir ?? Platform.environment['HOME'] ?? '';
+    if (home.isEmpty) return const [];
+    final data = p.normalize(_dataOf(home));
+    final remaining = <String, DeleteTarget>{};
+
+    Future<void> checkPath(String path, String kind) async {
+      if (path.trim().isEmpty) return;
+      final n = p.normalize(path);
+      try {
+        final t = await FileSystemEntity.type(n, followLinks: false);
+        if (t != FileSystemEntityType.notFound) {
+          remaining.putIfAbsent(n, () => DeleteTarget(path: n, kind: kind));
+        }
+      } catch (_) {}
+    }
+
+    // 1. Cibles prévues par le plan (ne devraient plus exister).
+    for (final t in plan.targets) {
+      await checkPath(t.path, t.kind);
+    }
+
+    // 2. Préfixes Wine référencés dans la commande, même s'ils n'ont pas
+    // été supprimés automatiquement (préfixe partagé, ~/.wine, hors Yalın).
+    for (final raw in _execPrefixes(entry.exec)) {
+      final n = p.normalize(raw);
+      if (p.isAbsolute(n)) await checkPath(n, 'prefix');
+    }
+
+    // 3. Bannière (si sa suppression a échoué).
+    final banner = entry.bannerPath;
+    if (banner != null && banner.isNotEmpty) {
+      await checkPath(banner, 'file');
+    }
+
+    // 4. Raccourci .desktop créé par Yalın pour cette entrée.
+    try {
+      final safeName = entry.name
+          .replaceAll(RegExp(r'[^A-Za-z0-9_-]'), '_')
+          .toLowerCase();
+      final launcher = p.join(
+        home,
+        '.local',
+        'share',
+        'applications',
+        'yalin-$safeName.desktop',
+      );
+      final f = File(launcher);
+      if (await f.exists()) {
+        final content = await f.readAsString();
+        final src = entry.path ?? '';
+        if (content.contains('X-Created-By=Yalin') &&
+            (content.contains(entry.exec) ||
+                (src.isNotEmpty && content.contains(src)))) {
+          await checkPath(launcher, 'launcher');
+        }
+      }
+    } catch (_) {}
+
+    final src = (entry.path ?? '').trim();
+    final ext = (entry.extension ?? '').toLowerCase();
+    final keywords = (entry.keywords ?? '').toLowerCase();
+
+    // 5. Dossiers et préfixes connus liés à l'entrée.
+    if (src.startsWith('epic:')) {
+      final appName = src.substring('epic:'.length).trim();
+      if (appName.isNotEmpty) {
+        final safe = appName.replaceAll(RegExp(r'[^A-Za-z0-9_.-]'), '_');
+        await checkPath(
+          p.join(data, 'prefixes', 'apps', 'epic-$safe'),
+          'prefix',
+        );
+        final dir = await _epicInstallDir(appName, home) ??
+            p.join(data, 'epic', 'games', appName);
+        await checkPath(dir, 'game');
+      }
+    } else if (src.isNotEmpty &&
+        !src.startsWith('steam:') &&
+        !src.startsWith('lutris:') &&
+        !src.startsWith('http:') &&
+        !src.startsWith('https:')) {
+      final n = p.normalize(src);
+      if (keywords.contains('gog')) {
+        final root = await _findGogRoot(n);
+        if (root != null) await checkPath(root, 'game');
+      }
+      if (ext == 'sh') {
+        await checkPath(ShellLaunch.workDirFor(n, home: home), 'game');
+      }
+      if (ext == 'battlenet') {
+        await checkPath(p.join(data, 'battlenet'), 'data');
+      } else if (ext == 'ea') {
+        await checkPath(p.join(data, 'ea'), 'data');
+      }
+      if (ext != 'desktop' && p.isWithin(home, n)) {
+        await checkPath(n, 'file');
+      }
+      // Dossier parent dédié (hors dossier géré) encore présent après
+      // suppression du seul exécutable : on le signale s'il porte le nom
+      // de l'entrée et n'est pas un dossier partagé.
+      final parent = p.dirname(n);
+      String norm(String s) =>
+          s.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '');
+      final parentName = norm(p.basename(parent));
+      final entryName = norm(entry.name);
+      if (parentName.isNotEmpty &&
+          entryName.isNotEmpty &&
+          (parentName == entryName ||
+              parentName.contains(entryName) ||
+              entryName.contains(parentName)) &&
+          p.isWithin(home, parent) &&
+          isSafeTarget(parent, home)) {
+        await checkPath(parent, 'game');
+      }
+    }
+
+    // Garde les chemins les plus généraux (un dossier contient ses fichiers).
+    final list = remaining.values.toList()
+      ..sort((a, b) {
+        final byLength = a.path.length.compareTo(b.path.length);
+        return byLength != 0 ? byLength : a.path.compareTo(b.path);
+      });
+    final out = <DeleteTarget>[];
+    for (final t in list) {
+      if (out.any((o) => p.equals(o.path, t.path) || p.isWithin(o.path, t.path))) {
+        continue;
+      }
+      out.removeWhere((o) => p.isWithin(t.path, o.path));
+      out.add(t);
+    }
+    out.sort((a, b) => a.path.compareTo(b.path));
+    return out;
+  }
+}
+
+IconData _deleteKindIcon(String kind) {
+  return switch (kind) {
+    'prefix' => Icons.wine_bar_outlined,
+    'file' => Icons.insert_drive_file_outlined,
+    'launcher' => Icons.shortcut,
+    _ => Icons.folder_outlined,
+  };
+}
+
+String _deleteKindLabel(AppLocalizations l, String kind) {
+  return switch (kind) {
+    'prefix' => l.deleteForeverKindPrefix,
+    'data' => l.deleteForeverKindData,
+    'file' => l.deleteForeverKindFile,
+    'launcher' => l.deleteForeverKindLauncher,
+    _ => l.deleteForeverKindGame,
+  };
 }
 
 /// Confirme puis supprime définitivement [entries] : retire les entrées de
@@ -474,11 +633,7 @@ Future<bool> confirmPermanentDeleteEntries(
                             contentPadding: EdgeInsets.zero,
                             minLeadingWidth: 22,
                             leading: Icon(
-                              t.kind == 'prefix'
-                                  ? Icons.wine_bar_outlined
-                                  : t.kind == 'file'
-                                      ? Icons.insert_drive_file_outlined
-                                      : Icons.folder_outlined,
+                              _deleteKindIcon(t.kind),
                               size: 18,
                               color: YalinColors.danger,
                             ),
@@ -491,13 +646,7 @@ Future<bool> confirmPermanentDeleteEntries(
                               ),
                             ),
                             subtitle: Text(
-                              t.kind == 'prefix'
-                                  ? l.deleteForeverKindPrefix
-                                  : t.kind == 'data'
-                                      ? l.deleteForeverKindData
-                                      : t.kind == 'file'
-                                          ? l.deleteForeverKindFile
-                                          : l.deleteForeverKindGame,
+                              _deleteKindLabel(l, t.kind),
                               style: TextStyle(
                                 color: YalinColors.textSecondary,
                                 fontSize: 10.5,
@@ -582,5 +731,105 @@ Future<bool> confirmPermanentDeleteEntries(
   await AppDatabase.instance.deleteEntries(
     entries.map((e) => e.path).whereType<String>().toList(),
   );
+
+  // Contrôle après suppression : signale tout fichier, dossier ou préfixe
+  // encore présent et lié à l'entrée.
+  final remainingMap = <String, DeleteTarget>{};
+  for (var i = 0; i < entries.length; i++) {
+    final remaining =
+        await UninstallHelper.findRemaining(entries[i], plans[i]);
+    for (final t in remaining) {
+      remainingMap.putIfAbsent(t.path, () => t);
+    }
+  }
+  if (remainingMap.isNotEmpty && context.mounted) {
+    final remaining = remainingMap.values.toList()
+      ..sort((a, b) => a.path.compareTo(b.path));
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        final l = AppLocalizations.of(dialogContext)!;
+        return AlertDialog(
+          backgroundColor: YalinColors.container,
+          scrollable: true,
+          title: Text(
+            l.deleteForeverCheckTitle,
+            style: TextStyle(color: YalinColors.textPrimary),
+          ),
+          content: SizedBox(
+            width: 540,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l.deleteForeverCheckBody,
+                  style: TextStyle(
+                    color: YalinColors.textSecondary,
+                    fontSize: 13,
+                    height: 1.5,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxHeight: 230),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        for (final t in remaining)
+                          ListTile(
+                            dense: true,
+                            contentPadding: EdgeInsets.zero,
+                            minLeadingWidth: 22,
+                            leading: Icon(
+                              _deleteKindIcon(t.kind),
+                              size: 18,
+                              color: YalinColors.warning,
+                            ),
+                            title: Text(
+                              t.path,
+                              style: TextStyle(
+                                color: YalinColors.textPrimary,
+                                fontSize: 11.5,
+                                fontFamily: 'monospace',
+                              ),
+                            ),
+                            subtitle: Text(
+                              _deleteKindLabel(l, t.kind),
+                              style: TextStyle(
+                                color: YalinColors.textSecondary,
+                                fontSize: 10.5,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  l.deleteForeverCheckHint,
+                  style: TextStyle(
+                    color: YalinColors.textSecondary,
+                    fontSize: 11.5,
+                    height: 1.4,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(
+                'OK',
+                style: TextStyle(color: YalinColors.turquoise),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
   return true;
 }

@@ -1707,4 +1707,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String deleteForeverFailedBody(String paths) {
     return 'تعذّر الحذف:\n$paths\nتم الإبقاء على المدخل في المكتبة.';
   }
+
+  @override
+  String get deleteForeverKindLauncher => 'اختصار .desktop';
+
+  @override
+  String get deleteForeverCheckTitle => 'فحص بعد الحذف';
+
+  @override
+  String get deleteForeverCheckBody =>
+      'لا تزال هذه الملفات أو البادئات المرتبطة بالمدخل موجودة:';
+
+  @override
+  String get deleteForeverCheckHint =>
+      'لم يتم حذفها تلقائيًا (مجلد مشترك، خارج مجلدك الشخصي، أو عنصر غير مُدار بواسطة Yalın). يمكنك حذفها يدويًا إذا لم تعد بحاجة إليها.';
 }

@@ -1716,4 +1716,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String deleteForeverFailedBody(String paths) {
     return 'Could not delete:\n$paths\nThe entry is kept in the library.';
   }
+
+  @override
+  String get deleteForeverKindLauncher => 'Desktop shortcut (.desktop)';
+
+  @override
+  String get deleteForeverCheckTitle => 'Post-deletion check';
+
+  @override
+  String get deleteForeverCheckBody =>
+      'These files or prefixes linked to the entry are still present:';
+
+  @override
+  String get deleteForeverCheckHint =>
+      'They were not deleted automatically (shared folder, outside your home folder or item not managed by Yalın). You can delete them manually if you no longer need them.';
 }

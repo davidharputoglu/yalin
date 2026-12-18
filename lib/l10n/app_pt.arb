@@ -860,5 +860,9 @@
   "deleteForeverKindFile": "Ficheiro",
   "deleteForeverNoTargets": "Nenhuma pasta de jogo ou prefixo Wine encontrado: apenas a entrada da biblioteca e seu banner serão eliminados.",
   "deleteForeverFailedTitle": "Eliminação incompleta",
-  "deleteForeverFailedBody": "Não foi possível eliminar:\n{paths}\nA entrada é mantida na biblioteca."
+  "deleteForeverFailedBody": "Não foi possível eliminar:\n{paths}\nA entrada é mantida na biblioteca.",
+  "deleteForeverKindLauncher": "Atalho .desktop",
+  "deleteForeverCheckTitle": "Verificação após eliminação",
+  "deleteForeverCheckBody": "Estes ficheiros ou prefixos ligados à entrada ainda estão presentes:",
+  "deleteForeverCheckHint": "Não foram eliminados automaticamente (pasta partilhada, fora da sua pasta pessoal ou elemento não gerido pelo Yalın). Pode eliminá-los manualmente se já não precisar deles."
 }

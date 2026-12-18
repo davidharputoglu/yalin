@@ -1724,4 +1724,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String deleteForeverFailedBody(String paths) {
     return 'Não foi possível eliminar:\n$paths\nA entrada é mantida na biblioteca.';
   }
+
+  @override
+  String get deleteForeverKindLauncher => 'Atalho .desktop';
+
+  @override
+  String get deleteForeverCheckTitle => 'Verificação após eliminação';
+
+  @override
+  String get deleteForeverCheckBody =>
+      'Estes ficheiros ou prefixos ligados à entrada ainda estão presentes:';
+
+  @override
+  String get deleteForeverCheckHint =>
+      'Não foram eliminados automaticamente (pasta partilhada, fora da sua pasta pessoal ou elemento não gerido pelo Yalın). Pode eliminá-los manualmente se já não precisar deles.';
 }

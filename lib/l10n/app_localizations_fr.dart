@@ -1730,4 +1730,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String deleteForeverFailedBody(String paths) {
     return 'Impossible de supprimer :\n$paths\nL\'entrée est conservée dans la bibliothèque.';
   }
+
+  @override
+  String get deleteForeverKindLauncher => 'Raccourci .desktop';
+
+  @override
+  String get deleteForeverCheckTitle => 'Contrôle après suppression';
+
+  @override
+  String get deleteForeverCheckBody =>
+      'Ces fichiers ou préfixes liés à l\'entrée sont encore présents :';
+
+  @override
+  String get deleteForeverCheckHint =>
+      'Ils n\'ont pas été supprimés automatiquement (dossier partagé, hors du dossier personnel ou élément non géré par Yalın). Tu peux les supprimer manuellement si tu n\'en as plus besoin.';
 }

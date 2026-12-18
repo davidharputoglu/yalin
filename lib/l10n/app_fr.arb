@@ -923,5 +923,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "deleteForeverKindLauncher": "Raccourci .desktop",
+  "deleteForeverCheckTitle": "Contrôle après suppression",
+  "deleteForeverCheckBody": "Ces fichiers ou préfixes liés à l'entrée sont encore présents :",
+  "deleteForeverCheckHint": "Ils n'ont pas été supprimés automatiquement (dossier partagé, hors du dossier personnel ou élément non géré par Yalın). Tu peux les supprimer manuellement si tu n'en as plus besoin."
 }

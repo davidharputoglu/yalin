@@ -1,3 +1,9 @@
+yalin (0.1.11-1) unstable; urgency=low
+
+  * Ajoute un contrôle après la suppression définitive : signale les fichiers, dossiers ou préfixes Wine encore présents et liés à l'entrée (préfixe partagé, dossier externe, raccourci .desktop, bannière...).
+
+ -- HARPUTOGLU David Yilmaz <kasparof57@gmail.com>  Fri, 18 Dec 2026 00:00:00 +0000
+
 yalin (0.1.10-1) unstable; urgency=low
 
   * Ajoute l'option « Supprimer définitivement » : retire l'entrée de la bibliothèque et efface aussi le dossier du jeu et son préfixe Wine dédié.

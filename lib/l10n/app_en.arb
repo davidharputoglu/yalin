@@ -860,5 +860,9 @@
   "deleteForeverKindFile": "File",
   "deleteForeverNoTargets": "No game folder or Wine prefix found: only the library entry and its banner will be deleted.",
   "deleteForeverFailedTitle": "Deletion incomplete",
-  "deleteForeverFailedBody": "Could not delete:\n{paths}\nThe entry is kept in the library."
+  "deleteForeverFailedBody": "Could not delete:\n{paths}\nThe entry is kept in the library.",
+  "deleteForeverKindLauncher": "Desktop shortcut (.desktop)",
+  "deleteForeverCheckTitle": "Post-deletion check",
+  "deleteForeverCheckBody": "These files or prefixes linked to the entry are still present:",
+  "deleteForeverCheckHint": "They were not deleted automatically (shared folder, outside your home folder or item not managed by Yalın). You can delete them manually if you no longer need them."
 }
