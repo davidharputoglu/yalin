@@ -306,6 +306,67 @@ class EpicHelper {
     }
   }
 
+  /// Dossier des manifestes de l'application Epic Games Launcher (Windows
+  /// via Wine, ou Heroic qui réutilise le même dossier).
+  static String get launcherManifestsDir => p.join(
+        _home,
+        '.config',
+        'Epic',
+        'EpicGamesLauncher',
+        'Data',
+        'Manifests',
+      );
+
+  /// Jeux installés par l'Epic Games Launcher lui-même (fichiers .item).
+  /// Les manifestes illisibles ou sans dossier installé sont ignorés.
+  static Future<List<EpicInstalledGame>> installedGamesFromLauncher() async {
+    final dir = Directory(launcherManifestsDir);
+    if (!await dir.exists()) return const [];
+    final out = <EpicInstalledGame>[];
+    final seen = <String>{};
+    try {
+      await for (final e in dir.list(followLinks: false)) {
+        if (e is! File || !e.path.toLowerCase().endsWith('.item')) continue;
+        try {
+          final decoded = jsonDecode(await e.readAsString());
+          if (decoded is! Map) continue;
+          final appName = (decoded['AppName'] as String? ?? '').trim();
+          final title = (decoded['DisplayName'] as String? ?? '').trim();
+          final installLocation =
+              (decoded['InstallLocation'] as String? ?? '').trim();
+          if (appName.isEmpty || title.isEmpty || installLocation.isEmpty) {
+            continue;
+          }
+          if (!seen.add(appName)) continue;
+          if (!await Directory(installLocation).exists()) continue;
+          out.add(EpicInstalledGame(
+            appName: appName,
+            title: title,
+            installPath: installLocation,
+            executable: '',
+            platform: 'Windows',
+          ));
+        } catch (_) {}
+      }
+    } catch (_) {}
+    out.sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+    return out;
+  }
+
+  /// true si le dossier des manifestes Epic Launcher existe (permet de
+  /// savoir si l'absence de jeux est réelle ou si Epic n'est pas installé).
+  static Future<bool> launcherManifestsPresent() async {
+    try {
+      return await Directory(launcherManifestsDir).exists();
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Commande de lancement d'un jeu via le protocole du lanceur Epic.
+  static String launcherLaunchCommand(String appName) =>
+      "xdg-open 'com.epicgames.launcher://apps/$appName?action=launch&silent=true'";
+
   static String defaultPrefix(String appName) {
     final safe = appName.replaceAll(RegExp(r'[^A-Za-z0-9_.-]'), '_');
     return p.join(InstallerHelper.prefixesRoot, 'epic-$safe');

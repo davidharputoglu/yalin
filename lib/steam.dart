@@ -11,10 +11,16 @@ class SteamGame {
   final String appId;
   final String name;
   final String installDir;
+  /// StateFlags du manifeste Steam (4 = installé, 6 = mise à jour requise).
+  final int stateFlags;
+  /// true si Steam signale une mise à jour à télécharger pour ce jeu.
+  final bool updateRequired;
   const SteamGame({
     required this.appId,
     required this.name,
     required this.installDir,
+    this.stateFlags = 0,
+    this.updateRequired = false,
   });
 }
 
@@ -71,7 +77,22 @@ class SteamHelper {
         lower.contains('steam linux runtime')) {
       return null;
     }
-    return SteamGame(appId: appId, name: name, installDir: installDir);
+    final stateFlags = int.tryParse((fields['StateFlags'] ?? '').trim()) ?? 0;
+    // Bit 2 (valeur 2) : Steam a marqué le jeu « mise à jour requise ».
+    final updateRequired = (stateFlags & 2) != 0;
+    return SteamGame(
+      appId: appId,
+      name: name,
+      installDir: installDir,
+      stateFlags: stateFlags,
+      updateRequired: updateRequired,
+    );
+  }
+
+  /// Jeux installés indexés par identifiant Steam.
+  static Future<Map<String, SteamGame>> installedById() async {
+    final games = await installedGames();
+    return {for (final g in games) g.appId: g};
   }
 
   /// Jeux installés dans une bibliothèque Steam ([libraryPath]/steamapps).
@@ -128,6 +149,18 @@ class SteamHelper {
       (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
     );
     return games;
+  }
+
+  /// Un dossier Steam (ou au moins steamapps) est présent sur cette machine.
+  static Future<bool> isPresent() async {
+    for (final root in roots) {
+      try {
+        if (await Directory(p.join(root, 'steamapps')).exists()) return true;
+        final vdf = File(p.join(root, 'steamapps', 'libraryfolders.vdf'));
+        if (await vdf.exists()) return true;
+      } catch (_) {}
+    }
+    return false;
   }
 
   /// Commande de lancement d'un jeu Steam.

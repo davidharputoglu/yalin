@@ -1,5 +1,4 @@
 {
-  "@@locale": "fr",
   "cancel": "Annuler",
   "validate": "Valider",
   "close": "Fermer",
@@ -666,7 +665,7 @@
   },
   "archiveChooseTitle": "Choisis le programme à ajouter",
   "binaryDetected": "Binaire Linux détecté",
-  "settingsSectionExport": "Export",
+  "settingsSectionExport": "Export et import",
   "exportHint": "Exporte tes applications et la configuration de Yalın vers un disque externe formaté en système de fichiers Linux (ext4, ext3, btrfs, xfs…). Les disques NTFS, exFAT et FAT ne sont pas acceptés.",
   "exportAppsTitle": "Exporter les applications (jeux et utilitaires)",
   "exportAppsSubtitle": "Copie les fichiers des applications, la bibliothèque et les bannières vers un disque externe Linux.",
@@ -1006,5 +1005,176 @@
       }
     }
   },
-  "itchNoFileUrl": "Lien de téléchargement introuvable."
+  "itchNoFileUrl": "Lien de téléchargement introuvable.",
+  "settingsSectionUbisoft": "Ubisoft",
+  "ubisoftMenuOption": "Ubisoft Connect",
+  "ubisoftMenuSubtitle": "Installer ou ajouter le lanceur Ubisoft Connect",
+  "ubisoftInfoHint": "La connexion à ton compte Ubisoft se fait dans Ubisoft Connect. Yalın télécharge l'installeur officiel, l'installe avec Wine et ajoute le lanceur à la bibliothèque.",
+  "ubisoftInstalledStatus": "Ubisoft Connect est installé.",
+  "ubisoftNotInstalledStatus": "Ubisoft Connect n'est pas installé.",
+  "ubisoftInstallButton": "Installer Ubisoft Connect",
+  "ubisoftAddButton": "Ajouter Ubisoft Connect à la bibliothèque",
+  "ubisoftWebsiteButton": "Site officiel Ubisoft",
+  "ubisoftDownloading": "Téléchargement d'Ubisoft Connect…",
+  "ubisoftDownloadTitle": "Téléchargement d'Ubisoft Connect",
+  "ubisoftInstalling": "Installation d'Ubisoft Connect…",
+  "ubisoftInstallTitle": "Installation d'Ubisoft Connect",
+  "ubisoftDownloadFailed": "Téléchargement d'Ubisoft Connect impossible.",
+  "ubisoftInstallFailed": "Installation d'Ubisoft Connect impossible.",
+  "ubisoftAddedToLibrary": "Ubisoft Connect ajouté à la bibliothèque.",
+  "typeUbisoft": "Ubisoft Connect",
+  "originUbisoft": "Ubisoft",
+  "settingsSectionExtras": "Fonctions de jeu",
+  "extrasHint": "Active seulement les fonctions que tu veux utiliser. Elles sont désactivées par défaut.",
+  "featurePlaytimeTitle": "Suivi du temps de jeu",
+  "featurePlaytimeHint": "Enregistre la durée et la date du dernier lancement de chaque jeu.",
+  "featureSavesTitle": "Sauvegardes",
+  "featureSavesHint": "Sauvegarde et restaure les dossiers de sauvegarde des préfixes Wine.",
+  "featureGamepadTitle": "Manettes",
+  "featureGamepadHint": "Teste les boutons d'une manette et choisis un profil par jeu.",
+  "featurePerformanceTitle": "Performances",
+  "featurePerformanceHint": "Affiche les options MangoHud et GameMode par jeu.",
+  "featureGameUpdatesTitle": "Mises à jour des jeux",
+  "featureGameUpdatesHint": "Vérifie au démarrage les mises à jour Steam et Epic et les signale dans la bibliothèque.",
+  "featureSteamAutoTitle": "Jeux Steam automatiques",
+  "featureSteamAutoHint": "Ajoute les jeux Steam installés à la bibliothèque.",
+  "featureEpicAutoTitle": "Jeux Epic automatiques",
+  "featureEpicAutoHint": "Ajoute les jeux Epic installés à la bibliothèque.",
+  "featureSyncButton": "Synchroniser maintenant",
+  "featureSyncDone": "{count} jeu(x) ajouté(s) à la bibliothèque.",
+  "@featureSyncDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gameUpdateBadge": "Mise à jour disponible",
+  "checkGameUpdatesButton": "Vérifier les mises à jour des jeux",
+  "gameUpdatesNone": "Aucune mise à jour de jeu détectée.",
+  "gameUpdatesFound": "{count} jeu(x) avec une mise à jour disponible.",
+  "@gameUpdatesFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playtimeLabel": "Temps de jeu",
+  "playtimeNever": "Jamais lancé",
+  "playtimeDuration": "{hours} h {minutes} min",
+  "@playtimeDuration": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "playtimeLastLaunch": "Dernier lancement : {date}",
+  "@playtimeLastLaunch": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "savesButton": "Sauvegardes…",
+  "savesTitle": "Sauvegardes — {name}",
+  "@savesTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "savesIntro": "Choisis les dossiers à sauvegarder, puis crée une sauvegarde. Restaurer remet les fichiers sauvegardés à leur place.",
+  "savesNoPrefix": "Aucun préfixe Wine trouvé pour ce jeu.",
+  "savesNoCandidates": "Aucun dossier de sauvegarde trouvé dans ce préfixe.",
+  "savesSelectFolders": "Dossiers à sauvegarder",
+  "savesCreateBackup": "Créer une sauvegarde",
+  "savesBackupCreated": "Sauvegarde créée.",
+  "savesBackupFailed": "Sauvegarde impossible.",
+  "savesRestore": "Restaurer",
+  "savesRestoreConfirmTitle": "Restaurer la sauvegarde ?",
+  "savesRestoreConfirmBody": "Les fichiers actuels de ce jeu seront remplacés par la sauvegarde du {date}.",
+  "@savesRestoreConfirmBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "savesRestored": "Sauvegarde restaurée.",
+  "savesRestoreFailed": "Restauration impossible.",
+  "savesDelete": "Supprimer",
+  "savesDeleteConfirm": "Supprimer cette sauvegarde ?",
+  "savesNoBackups": "Aucune sauvegarde pour ce jeu.",
+  "savesBackupLabel": "{date}",
+  "@savesBackupLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gamepadTestButton": "Tester une manette",
+  "gamepadTestTitle": "Test de manette",
+  "gamepadNoDevice": "Aucune manette détectée. Branche une manette et réessaie.",
+  "gamepadPressButton": "Appuie sur les boutons et bouge les sticks.",
+  "gamepadButtons": "Boutons",
+  "gamepadAxes": "Axes",
+  "gamepadProfileSection": "Profil de manette",
+  "gamepadProfileAuto": "Automatique",
+  "gamepadProfileXbox": "Xbox",
+  "gamepadProfilePlaystation": "PlayStation",
+  "gamepadProfileNintendo": "Nintendo",
+  "gamepadProfileHint": "Le profil Nintendo échange les libellés des boutons A/B et X/Y.",
+  "perfMangoHud": "Afficher les performances (MangoHud)",
+  "perfGameMode": "Activer GameMode",
+  "perfMissingTools": "MangoHud ou GameMode n'est pas installé. Installe-le pour que l'option agisse.",
+  "perfHint": "Ces options sont appliquées au lancement du jeu.",
+  "themeNameLight": "Clair",
+  "bannerSizeLabel": "Taille des bannières",
+  "bannerSizeSmall": "Petite",
+  "bannerSizeNormal": "Normale",
+  "bannerSizeLarge": "Grande",
+  "quickAccentLabel": "Couleur d'accent",
+  "quickAccentHint": "Crée un thème personnalisé à partir du thème actuel avec cette couleur d'accent.",
+  "globalShortcutTitle": "Raccourci clavier global",
+  "globalShortcutHint": "Ouvre Yalın avec une touche, même quand une autre fenêtre est active (GNOME).",
+  "globalShortcutEnable": "Activer le raccourci clavier global",
+  "globalShortcutKeyLabel": "Touche",
+  "globalShortcutSaved": "Raccourci clavier enregistré.",
+  "globalShortcutFailed": "Impossible d'enregistrer le raccourci (gsettings ou GNOME indisponible).",
+  "importAppsTitle": "Importer des applications",
+  "importAppsSubtitle": "Importer un dossier Yalin-Applications-… créé sur un autre PC.",
+  "importAppsButton": "Importer des applications",
+  "importAppsDone": "{count} application(s) importée(s).",
+  "@importAppsDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importAppsNone": "Aucune application à importer dans ce dossier.",
+  "importAppsFailed": "Import impossible : dossier d'export invalide.",
+  "importConfigTitle": "Importer une configuration",
+  "importConfigSubtitle": "Importer un dossier Yalin-Config-… (réglages, bibliothèque).",
+  "importConfigButton": "Importer une configuration",
+  "importConfigConfirmTitle": "Importer la configuration ?",
+  "importConfigConfirmBody": "Les réglages et les entrées absentes de la bibliothèque seront ajoutés. Tes entrées actuelles ne sont pas supprimées.",
+  "importConfigDone": "Configuration importée : {count} entrée(s).",
+  "@importConfigDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importConfigFailed": "Import de la configuration impossible.",
+  "@@locale": "fr"
 }

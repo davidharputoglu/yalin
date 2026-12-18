@@ -1,3 +1,13 @@
+yalin (0.1.17-1) unstable; urgency=low
+
+  * Ajout de l'intégration Ubisoft Connect (installation avec Wine, ajout du lanceur).
+  * Jeux Steam et Epic installés ajoutés automatiquement à la bibliothèque (option dans Paramètres).
+  * Nouvelles fonctions activables dans Paramètres : temps de jeu, sauvegardes des préfixes Wine, test et profil de manette, options MangoHud/GameMode, vérification des mises à jour des jeux.
+  * Thème clair, taille des bannières et choix rapide de la couleur d'accent.
+  * Raccourci clavier global (GNOME) et import des applications/configuration exportées.
+
+ -- HARPUTOGLU David Yilmaz <kasparof57@gmail.com>  Fri, 18 Dec 2026 00:00:00 +0000
+
 yalin (0.1.16-1) unstable; urgency=low
 
   * Ajout de l'intégration itch.io : connexion par clé API, liste des jeux achetés avec recherche, téléchargement et installation.

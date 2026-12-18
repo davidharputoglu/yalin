@@ -1254,7 +1254,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get binaryDetected => 'Linux ikilisi algılandı';
 
   @override
-  String get settingsSectionExport => 'Dışa aktar';
+  String get settingsSectionExport => 'Dışa ve içe aktar';
 
   @override
   String get exportHint =>
@@ -1859,4 +1859,353 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get itchNoFileUrl => 'İndirme bağlantısı bulunamadı.';
+
+  @override
+  String get settingsSectionUbisoft => 'Ubisoft';
+
+  @override
+  String get ubisoftMenuOption => 'Ubisoft Connect';
+
+  @override
+  String get ubisoftMenuSubtitle =>
+      'Ubisoft Connect başlatıcısını kur veya ekle';
+
+  @override
+  String get ubisoftInfoHint =>
+      'Ubisoft hesabına giriş Ubisoft Connect içinde yapılır. Yalın resmî kurulum dosyasını indirir, Wine ile kurar ve başlatıcıyı kitaplığa ekler.';
+
+  @override
+  String get ubisoftInstalledStatus => 'Ubisoft Connect kurulu.';
+
+  @override
+  String get ubisoftNotInstalledStatus => 'Ubisoft Connect kurulu değil.';
+
+  @override
+  String get ubisoftInstallButton => 'Ubisoft Connect kur';
+
+  @override
+  String get ubisoftAddButton => 'Ubisoft Connect\'i kitaplığa ekle';
+
+  @override
+  String get ubisoftWebsiteButton => 'Ubisoft resmî sitesi';
+
+  @override
+  String get ubisoftDownloading => 'Ubisoft Connect indiriliyor…';
+
+  @override
+  String get ubisoftDownloadTitle => 'Ubisoft Connect indiriliyor';
+
+  @override
+  String get ubisoftInstalling => 'Ubisoft Connect kuruluyor…';
+
+  @override
+  String get ubisoftInstallTitle => 'Ubisoft Connect kuruluyor';
+
+  @override
+  String get ubisoftDownloadFailed => 'Ubisoft Connect indirilemedi.';
+
+  @override
+  String get ubisoftInstallFailed => 'Ubisoft Connect kurulamadı.';
+
+  @override
+  String get ubisoftAddedToLibrary => 'Ubisoft Connect kitaplığa eklendi.';
+
+  @override
+  String get typeUbisoft => 'Ubisoft Connect';
+
+  @override
+  String get originUbisoft => 'Ubisoft';
+
+  @override
+  String get settingsSectionExtras => 'Oyun özellikleri';
+
+  @override
+  String get extrasHint =>
+      'Yalnızca kullanmak istediğin özellikleri aç. Varsayılan olarak kapalıdır.';
+
+  @override
+  String get featurePlaytimeTitle => 'Oyun süresi takibi';
+
+  @override
+  String get featurePlaytimeHint =>
+      'Her oyunun süresini ve son başlatılma tarihini kaydeder.';
+
+  @override
+  String get featureSavesTitle => 'Kayıt yedekleri';
+
+  @override
+  String get featureSavesHint =>
+      'Wine öneklerindeki kayıt klasörlerini yedekler ve geri yükler.';
+
+  @override
+  String get featureGamepadTitle => 'Oyun kolları';
+
+  @override
+  String get featureGamepadHint =>
+      'Oyun kolu düğmelerini test et ve her oyun için profil seç.';
+
+  @override
+  String get featurePerformanceTitle => 'Performans';
+
+  @override
+  String get featurePerformanceHint =>
+      'Her oyun için MangoHud ve GameMode seçeneklerini gösterir.';
+
+  @override
+  String get featureGameUpdatesTitle => 'Oyun güncellemeleri';
+
+  @override
+  String get featureGameUpdatesHint =>
+      'Açılışta Steam ve Epic güncellemelerini denetler ve kitaplıkta gösterir.';
+
+  @override
+  String get featureSteamAutoTitle => 'Otomatik Steam oyunları';
+
+  @override
+  String get featureSteamAutoHint => 'Kurulu Steam oyunlarını kitaplığa ekler.';
+
+  @override
+  String get featureEpicAutoTitle => 'Otomatik Epic oyunları';
+
+  @override
+  String get featureEpicAutoHint => 'Kurulu Epic oyunlarını kitaplığa ekler.';
+
+  @override
+  String get featureSyncButton => 'Şimdi eşitle';
+
+  @override
+  String featureSyncDone(int count) {
+    return '$count oyun kitaplığa eklendi.';
+  }
+
+  @override
+  String get gameUpdateBadge => 'Güncelleme var';
+
+  @override
+  String get checkGameUpdatesButton => 'Oyun güncellemelerini denetle';
+
+  @override
+  String get gameUpdatesNone => 'Oyun güncellemesi bulunamadı.';
+
+  @override
+  String gameUpdatesFound(int count) {
+    return '$count oyun için güncelleme var.';
+  }
+
+  @override
+  String get playtimeLabel => 'Oyun süresi';
+
+  @override
+  String get playtimeNever => 'Hiç başlatılmadı';
+
+  @override
+  String playtimeDuration(int hours, int minutes) {
+    return '$hours sa $minutes dk';
+  }
+
+  @override
+  String playtimeLastLaunch(String date) {
+    return 'Son başlatma: $date';
+  }
+
+  @override
+  String get savesButton => 'Kayıtlar…';
+
+  @override
+  String savesTitle(String name) {
+    return 'Kayıtlar — $name';
+  }
+
+  @override
+  String get savesIntro =>
+      'Yedeklenecek klasörleri seç ve yedek oluştur. Geri yükle, kayıtlı dosyaları yerine koyar.';
+
+  @override
+  String get savesNoPrefix => 'Bu oyun için Wine öneki bulunamadı.';
+
+  @override
+  String get savesNoCandidates => 'Bu önekte kayıt klasörü bulunamadı.';
+
+  @override
+  String get savesSelectFolders => 'Yedeklenecek klasörler';
+
+  @override
+  String get savesCreateBackup => 'Yedek oluştur';
+
+  @override
+  String get savesBackupCreated => 'Yedek oluşturuldu.';
+
+  @override
+  String get savesBackupFailed => 'Yedekleme başarısız.';
+
+  @override
+  String get savesRestore => 'Geri yükle';
+
+  @override
+  String get savesRestoreConfirmTitle => 'Yedek geri yüklensin mi?';
+
+  @override
+  String savesRestoreConfirmBody(String date) {
+    return 'Bu oyunun mevcut dosyaları $date tarihli yedekle değiştirilecek.';
+  }
+
+  @override
+  String get savesRestored => 'Yedek geri yüklendi.';
+
+  @override
+  String get savesRestoreFailed => 'Geri yükleme başarısız.';
+
+  @override
+  String get savesDelete => 'Sil';
+
+  @override
+  String get savesDeleteConfirm => 'Bu yedek silinsin mi?';
+
+  @override
+  String get savesNoBackups => 'Bu oyun için yedek yok.';
+
+  @override
+  String savesBackupLabel(String date) {
+    return '$date';
+  }
+
+  @override
+  String get gamepadTestButton => 'Oyun kolu test et';
+
+  @override
+  String get gamepadTestTitle => 'Oyun kolu testi';
+
+  @override
+  String get gamepadNoDevice =>
+      'Oyun kolu bulunamadı. Bir oyun kolu tak ve tekrar dene.';
+
+  @override
+  String get gamepadPressButton => 'Düğmelere bas ve çubukları oynat.';
+
+  @override
+  String get gamepadButtons => 'Düğmeler';
+
+  @override
+  String get gamepadAxes => 'Eksenler';
+
+  @override
+  String get gamepadProfileSection => 'Oyun kolu profili';
+
+  @override
+  String get gamepadProfileAuto => 'Otomatik';
+
+  @override
+  String get gamepadProfileXbox => 'Xbox';
+
+  @override
+  String get gamepadProfilePlaystation => 'PlayStation';
+
+  @override
+  String get gamepadProfileNintendo => 'Nintendo';
+
+  @override
+  String get gamepadProfileHint =>
+      'Nintendo profili A/B ve X/Y düğme adlarını değiştirir.';
+
+  @override
+  String get perfMangoHud => 'Performansı göster (MangoHud)';
+
+  @override
+  String get perfGameMode => 'GameMode etkinleştir';
+
+  @override
+  String get perfMissingTools =>
+      'MangoHud veya GameMode kurulu değil. Seçeneğin işe yaraması için kur.';
+
+  @override
+  String get perfHint => 'Bu seçenekler oyun başlatılırken uygulanır.';
+
+  @override
+  String get themeNameLight => 'Açık';
+
+  @override
+  String get bannerSizeLabel => 'Afiş boyutu';
+
+  @override
+  String get bannerSizeSmall => 'Küçük';
+
+  @override
+  String get bannerSizeNormal => 'Normal';
+
+  @override
+  String get bannerSizeLarge => 'Büyük';
+
+  @override
+  String get quickAccentLabel => 'Vurgu rengi';
+
+  @override
+  String get quickAccentHint =>
+      'Geçerli temadan bu vurgu rengiyle özel bir tema oluşturur.';
+
+  @override
+  String get globalShortcutTitle => 'Genel klavye kısayolu';
+
+  @override
+  String get globalShortcutHint =>
+      'Başka bir pencere açıkken bile Yalın\'ı bir tuşla aç (GNOME).';
+
+  @override
+  String get globalShortcutEnable => 'Genel klavye kısayolunu etkinleştir';
+
+  @override
+  String get globalShortcutKeyLabel => 'Tuş';
+
+  @override
+  String get globalShortcutSaved => 'Klavye kısayolu kaydedildi.';
+
+  @override
+  String get globalShortcutFailed =>
+      'Kısayol kaydedilemedi (gsettings veya GNOME yok).';
+
+  @override
+  String get importAppsTitle => 'Uygulama içe aktar';
+
+  @override
+  String get importAppsSubtitle =>
+      'Başka bir PC\'de oluşturulmuş Yalin-Applications-… klasörünü içe aktar.';
+
+  @override
+  String get importAppsButton => 'Uygulama içe aktar';
+
+  @override
+  String importAppsDone(int count) {
+    return '$count uygulama içe aktarıldı.';
+  }
+
+  @override
+  String get importAppsNone => 'Bu klasörde içe aktarılacak uygulama yok.';
+
+  @override
+  String get importAppsFailed =>
+      'İçe aktarma başarısız: geçersiz dışa aktarma klasörü.';
+
+  @override
+  String get importConfigTitle => 'Yapılandırma içe aktar';
+
+  @override
+  String get importConfigSubtitle =>
+      'Yalin-Config-… klasörünü içe aktar (ayarlar, kitaplık).';
+
+  @override
+  String get importConfigButton => 'Yapılandırma içe aktar';
+
+  @override
+  String get importConfigConfirmTitle => 'Yapılandırma içe aktarılsın mı?';
+
+  @override
+  String get importConfigConfirmBody =>
+      'Ayarlar ve kitaplıkta eksik olan girişler eklenecek. Mevcut girişlerin silinmez.';
+
+  @override
+  String importConfigDone(int count) {
+    return 'Yapılandırma içe aktarıldı: $count giriş.';
+  }
+
+  @override
+  String get importConfigFailed => 'Yapılandırma içe aktarılamadı.';
 }

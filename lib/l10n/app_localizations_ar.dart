@@ -1250,7 +1250,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get binaryDetected => 'تم اكتشاف ملف تنفيذي لنظام Linux';
 
   @override
-  String get settingsSectionExport => 'تصدير';
+  String get settingsSectionExport => 'التصدير والاستيراد';
 
   @override
   String get exportHint =>
@@ -1848,4 +1848,348 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get itchNoFileUrl => 'لم يتم العثور على رابط التنزيل.';
+
+  @override
+  String get settingsSectionUbisoft => 'Ubisoft';
+
+  @override
+  String get ubisoftMenuOption => 'Ubisoft Connect';
+
+  @override
+  String get ubisoftMenuSubtitle => 'ثبّت مشغّل Ubisoft Connect أو أضفه';
+
+  @override
+  String get ubisoftInfoHint =>
+      'يتم تسجيل الدخول إلى حساب Ubisoft داخل Ubisoft Connect. ينزّل Yalın مثبّت البرنامج الرسمي، ويثبّته باستخدام Wine، ثم يضيف المشغّل إلى المكتبة.';
+
+  @override
+  String get ubisoftInstalledStatus => 'Ubisoft Connect مثبّت.';
+
+  @override
+  String get ubisoftNotInstalledStatus => 'Ubisoft Connect غير مثبّت.';
+
+  @override
+  String get ubisoftInstallButton => 'تثبيت Ubisoft Connect';
+
+  @override
+  String get ubisoftAddButton => 'إضافة Ubisoft Connect إلى المكتبة';
+
+  @override
+  String get ubisoftWebsiteButton => 'الموقع الرسمي لـ Ubisoft';
+
+  @override
+  String get ubisoftDownloading => 'جارٍ تنزيل Ubisoft Connect…';
+
+  @override
+  String get ubisoftDownloadTitle => 'تنزيل Ubisoft Connect';
+
+  @override
+  String get ubisoftInstalling => 'جارٍ تثبيت Ubisoft Connect…';
+
+  @override
+  String get ubisoftInstallTitle => 'تثبيت Ubisoft Connect';
+
+  @override
+  String get ubisoftDownloadFailed => 'تعذّر تنزيل Ubisoft Connect.';
+
+  @override
+  String get ubisoftInstallFailed => 'تعذّر تثبيت Ubisoft Connect.';
+
+  @override
+  String get ubisoftAddedToLibrary => 'تمت إضافة Ubisoft Connect إلى المكتبة.';
+
+  @override
+  String get typeUbisoft => 'Ubisoft Connect';
+
+  @override
+  String get originUbisoft => 'Ubisoft';
+
+  @override
+  String get settingsSectionExtras => 'خصائص اللعب';
+
+  @override
+  String get extrasHint =>
+      'فعّل فقط الخصائص التي تريد استخدامها. كلها معطّلة افتراضيًا.';
+
+  @override
+  String get featurePlaytimeTitle => 'تتبّع وقت اللعب';
+
+  @override
+  String get featurePlaytimeHint => 'يسجّل مدة كل لعبة وتاريخ آخر تشغيل لها.';
+
+  @override
+  String get featureSavesTitle => 'نسخ الحفظ';
+
+  @override
+  String get featureSavesHint => 'انسخ مجلدات الحفظ في بادئات Wine واسترجعها.';
+
+  @override
+  String get featureGamepadTitle => 'أذرع التحكم';
+
+  @override
+  String get featureGamepadHint =>
+      'اختبر أزرار ذراع التحكم واختر ملفًا لكل لعبة.';
+
+  @override
+  String get featurePerformanceTitle => 'الأداء';
+
+  @override
+  String get featurePerformanceHint =>
+      'يعرض خيارَي MangoHud وGameMode لكل لعبة.';
+
+  @override
+  String get featureGameUpdatesTitle => 'تحديثات الألعاب';
+
+  @override
+  String get featureGameUpdatesHint =>
+      'يتحقق عند البدء من تحديثات Steam وEpic ويظهرها في المكتبة.';
+
+  @override
+  String get featureSteamAutoTitle => 'ألعاب Steam تلقائيًا';
+
+  @override
+  String get featureSteamAutoHint => 'يضيف ألعاب Steam المثبّتة إلى المكتبة.';
+
+  @override
+  String get featureEpicAutoTitle => 'ألعاب Epic تلقائيًا';
+
+  @override
+  String get featureEpicAutoHint => 'يضيف ألعاب Epic المثبّتة إلى المكتبة.';
+
+  @override
+  String get featureSyncButton => 'مزامنة الآن';
+
+  @override
+  String featureSyncDone(int count) {
+    return 'أُضيف $count لعبة إلى المكتبة.';
+  }
+
+  @override
+  String get gameUpdateBadge => 'يتوفر تحديث';
+
+  @override
+  String get checkGameUpdatesButton => 'التحقق من تحديثات الألعاب';
+
+  @override
+  String get gameUpdatesNone => 'لم يُعثر على تحديثات للألعاب.';
+
+  @override
+  String gameUpdatesFound(int count) {
+    return '$count لعبة لديها تحديث متاح.';
+  }
+
+  @override
+  String get playtimeLabel => 'وقت اللعب';
+
+  @override
+  String get playtimeNever => 'لم تُشغَّل بعد';
+
+  @override
+  String playtimeDuration(int hours, int minutes) {
+    return '$hours س $minutes د';
+  }
+
+  @override
+  String playtimeLastLaunch(String date) {
+    return 'آخر تشغيل: $date';
+  }
+
+  @override
+  String get savesButton => 'الحفظ…';
+
+  @override
+  String savesTitle(String name) {
+    return 'الحفظ — $name';
+  }
+
+  @override
+  String get savesIntro =>
+      'اختر المجلدات المراد نسخها ثم أنشئ نسخة. الاسترجاع يعيد الملفات المحفوظة إلى مكانها.';
+
+  @override
+  String get savesNoPrefix => 'لم يُعثر على بادئة Wine لهذه اللعبة.';
+
+  @override
+  String get savesNoCandidates => 'لم يُعثر على مجلد حفظ في هذه البادئة.';
+
+  @override
+  String get savesSelectFolders => 'المجلدات المراد نسخها';
+
+  @override
+  String get savesCreateBackup => 'إنشاء نسخة';
+
+  @override
+  String get savesBackupCreated => 'تم إنشاء النسخة.';
+
+  @override
+  String get savesBackupFailed => 'تعذّر إنشاء النسخة.';
+
+  @override
+  String get savesRestore => 'استرجاع';
+
+  @override
+  String get savesRestoreConfirmTitle => 'استرجاع النسخة؟';
+
+  @override
+  String savesRestoreConfirmBody(String date) {
+    return 'ستُستبدل ملفات هذه اللعبة الحالية بالنسخة المؤرخة $date.';
+  }
+
+  @override
+  String get savesRestored => 'تم استرجاع النسخة.';
+
+  @override
+  String get savesRestoreFailed => 'تعذّر الاسترجاع.';
+
+  @override
+  String get savesDelete => 'حذف';
+
+  @override
+  String get savesDeleteConfirm => 'حذف هذه النسخة؟';
+
+  @override
+  String get savesNoBackups => 'لا توجد نسخ لهذه اللعبة.';
+
+  @override
+  String savesBackupLabel(String date) {
+    return '$date';
+  }
+
+  @override
+  String get gamepadTestButton => 'اختبار ذراع تحكم';
+
+  @override
+  String get gamepadTestTitle => 'اختبار ذراع التحكم';
+
+  @override
+  String get gamepadNoDevice =>
+      'لم يُعثر على ذراع تحكم. وصّل ذراعًا وحاول مرة أخرى.';
+
+  @override
+  String get gamepadPressButton => 'اضغط الأزرار وحرّك العصي.';
+
+  @override
+  String get gamepadButtons => 'الأزرار';
+
+  @override
+  String get gamepadAxes => 'المحاور';
+
+  @override
+  String get gamepadProfileSection => 'ملف ذراع التحكم';
+
+  @override
+  String get gamepadProfileAuto => 'تلقائي';
+
+  @override
+  String get gamepadProfileXbox => 'Xbox';
+
+  @override
+  String get gamepadProfilePlaystation => 'PlayStation';
+
+  @override
+  String get gamepadProfileNintendo => 'Nintendo';
+
+  @override
+  String get gamepadProfileHint =>
+      'ملف Nintendo يبدّل تسميات الأزرار A/B وX/Y.';
+
+  @override
+  String get perfMangoHud => 'إظهار الأداء (MangoHud)';
+
+  @override
+  String get perfGameMode => 'تفعيل GameMode';
+
+  @override
+  String get perfMissingTools =>
+      'MangoHud أو GameMode غير مثبّت. ثبّته ليعمل الخيار.';
+
+  @override
+  String get perfHint => 'تُطبَّق هذه الخيارات عند تشغيل اللعبة.';
+
+  @override
+  String get themeNameLight => 'فاتح';
+
+  @override
+  String get bannerSizeLabel => 'حجم اللافتات';
+
+  @override
+  String get bannerSizeSmall => 'صغير';
+
+  @override
+  String get bannerSizeNormal => 'عادي';
+
+  @override
+  String get bannerSizeLarge => 'كبير';
+
+  @override
+  String get quickAccentLabel => 'لون التمييز';
+
+  @override
+  String get quickAccentHint => 'ينشئ سمة مخصّصة من السمة الحالية بهذا اللون.';
+
+  @override
+  String get globalShortcutTitle => 'اختصار لوحة مفاتيح عام';
+
+  @override
+  String get globalShortcutHint =>
+      'افتح Yalın بمفتاح واحد حتى مع وجود نافذة أخرى نشطة (GNOME).';
+
+  @override
+  String get globalShortcutEnable => 'تفعيل اختصار لوحة المفاتيح العام';
+
+  @override
+  String get globalShortcutKeyLabel => 'المفتاح';
+
+  @override
+  String get globalShortcutSaved => 'تم حفظ اختصار لوحة المفاتيح.';
+
+  @override
+  String get globalShortcutFailed =>
+      'تعذّر حفظ الاختصار (gsettings أو GNOME غير متاح).';
+
+  @override
+  String get importAppsTitle => 'استيراد التطبيقات';
+
+  @override
+  String get importAppsSubtitle =>
+      'استورد مجلد Yalin-Applications-… أُنشئ على حاسوب آخر.';
+
+  @override
+  String get importAppsButton => 'استيراد التطبيقات';
+
+  @override
+  String importAppsDone(int count) {
+    return 'تم استيراد $count تطبيق.';
+  }
+
+  @override
+  String get importAppsNone => 'لا توجد تطبيقات للاستيراد في هذا المجلد.';
+
+  @override
+  String get importAppsFailed => 'تعذّر الاستيراد: مجلد تصدير غير صالح.';
+
+  @override
+  String get importConfigTitle => 'استيراد الإعدادات';
+
+  @override
+  String get importConfigSubtitle =>
+      'استورد مجلد Yalin-Config-… (الإعدادات والمكتبة).';
+
+  @override
+  String get importConfigButton => 'استيراد الإعدادات';
+
+  @override
+  String get importConfigConfirmTitle => 'استيراد الإعدادات؟';
+
+  @override
+  String get importConfigConfirmBody =>
+      'ستُضاف الإعدادات والمدخلات الناقصة في المكتبة. لا تُحذف مدخلاتك الحالية.';
+
+  @override
+  String importConfigDone(int count) {
+    return 'تم استيراد الإعدادات: $count مدخل.';
+  }
+
+  @override
+  String get importConfigFailed => 'تعذّر استيراد الإعدادات.';
 }

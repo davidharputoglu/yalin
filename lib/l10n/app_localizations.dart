@@ -2310,7 +2310,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsSectionExport.
   ///
   /// In fr, this message translates to:
-  /// **'Export'**
+  /// **'Export et import'**
   String get settingsSectionExport;
 
   /// No description provided for @exportHint.
@@ -3374,6 +3374,630 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Lien de téléchargement introuvable.'**
   String get itchNoFileUrl;
+
+  /// No description provided for @settingsSectionUbisoft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ubisoft'**
+  String get settingsSectionUbisoft;
+
+  /// No description provided for @ubisoftMenuOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ubisoft Connect'**
+  String get ubisoftMenuOption;
+
+  /// No description provided for @ubisoftMenuSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installer ou ajouter le lanceur Ubisoft Connect'**
+  String get ubisoftMenuSubtitle;
+
+  /// No description provided for @ubisoftInfoHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'La connexion à ton compte Ubisoft se fait dans Ubisoft Connect. Yalın télécharge l\'installeur officiel, l\'installe avec Wine et ajoute le lanceur à la bibliothèque.'**
+  String get ubisoftInfoHint;
+
+  /// No description provided for @ubisoftInstalledStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ubisoft Connect est installé.'**
+  String get ubisoftInstalledStatus;
+
+  /// No description provided for @ubisoftNotInstalledStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ubisoft Connect n\'est pas installé.'**
+  String get ubisoftNotInstalledStatus;
+
+  /// No description provided for @ubisoftInstallButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installer Ubisoft Connect'**
+  String get ubisoftInstallButton;
+
+  /// No description provided for @ubisoftAddButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter Ubisoft Connect à la bibliothèque'**
+  String get ubisoftAddButton;
+
+  /// No description provided for @ubisoftWebsiteButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Site officiel Ubisoft'**
+  String get ubisoftWebsiteButton;
+
+  /// No description provided for @ubisoftDownloading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargement d\'Ubisoft Connect…'**
+  String get ubisoftDownloading;
+
+  /// No description provided for @ubisoftDownloadTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargement d\'Ubisoft Connect'**
+  String get ubisoftDownloadTitle;
+
+  /// No description provided for @ubisoftInstalling.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installation d\'Ubisoft Connect…'**
+  String get ubisoftInstalling;
+
+  /// No description provided for @ubisoftInstallTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installation d\'Ubisoft Connect'**
+  String get ubisoftInstallTitle;
+
+  /// No description provided for @ubisoftDownloadFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargement d\'Ubisoft Connect impossible.'**
+  String get ubisoftDownloadFailed;
+
+  /// No description provided for @ubisoftInstallFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installation d\'Ubisoft Connect impossible.'**
+  String get ubisoftInstallFailed;
+
+  /// No description provided for @ubisoftAddedToLibrary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ubisoft Connect ajouté à la bibliothèque.'**
+  String get ubisoftAddedToLibrary;
+
+  /// No description provided for @typeUbisoft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ubisoft Connect'**
+  String get typeUbisoft;
+
+  /// No description provided for @originUbisoft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ubisoft'**
+  String get originUbisoft;
+
+  /// No description provided for @settingsSectionExtras.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fonctions de jeu'**
+  String get settingsSectionExtras;
+
+  /// No description provided for @extrasHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Active seulement les fonctions que tu veux utiliser. Elles sont désactivées par défaut.'**
+  String get extrasHint;
+
+  /// No description provided for @featurePlaytimeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivi du temps de jeu'**
+  String get featurePlaytimeTitle;
+
+  /// No description provided for @featurePlaytimeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistre la durée et la date du dernier lancement de chaque jeu.'**
+  String get featurePlaytimeHint;
+
+  /// No description provided for @featureSavesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegardes'**
+  String get featureSavesTitle;
+
+  /// No description provided for @featureSavesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde et restaure les dossiers de sauvegarde des préfixes Wine.'**
+  String get featureSavesHint;
+
+  /// No description provided for @featureGamepadTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Manettes'**
+  String get featureGamepadTitle;
+
+  /// No description provided for @featureGamepadHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Teste les boutons d\'une manette et choisis un profil par jeu.'**
+  String get featureGamepadHint;
+
+  /// No description provided for @featurePerformanceTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Performances'**
+  String get featurePerformanceTitle;
+
+  /// No description provided for @featurePerformanceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Affiche les options MangoHud et GameMode par jeu.'**
+  String get featurePerformanceHint;
+
+  /// No description provided for @featureGameUpdatesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mises à jour des jeux'**
+  String get featureGameUpdatesTitle;
+
+  /// No description provided for @featureGameUpdatesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifie au démarrage les mises à jour Steam et Epic et les signale dans la bibliothèque.'**
+  String get featureGameUpdatesHint;
+
+  /// No description provided for @featureSteamAutoTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeux Steam automatiques'**
+  String get featureSteamAutoTitle;
+
+  /// No description provided for @featureSteamAutoHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoute les jeux Steam installés à la bibliothèque.'**
+  String get featureSteamAutoHint;
+
+  /// No description provided for @featureEpicAutoTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeux Epic automatiques'**
+  String get featureEpicAutoTitle;
+
+  /// No description provided for @featureEpicAutoHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoute les jeux Epic installés à la bibliothèque.'**
+  String get featureEpicAutoHint;
+
+  /// No description provided for @featureSyncButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Synchroniser maintenant'**
+  String get featureSyncButton;
+
+  /// No description provided for @featureSyncDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} jeu(x) ajouté(s) à la bibliothèque.'**
+  String featureSyncDone(int count);
+
+  /// No description provided for @gameUpdateBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mise à jour disponible'**
+  String get gameUpdateBadge;
+
+  /// No description provided for @checkGameUpdatesButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier les mises à jour des jeux'**
+  String get checkGameUpdatesButton;
+
+  /// No description provided for @gameUpdatesNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune mise à jour de jeu détectée.'**
+  String get gameUpdatesNone;
+
+  /// No description provided for @gameUpdatesFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} jeu(x) avec une mise à jour disponible.'**
+  String gameUpdatesFound(int count);
+
+  /// No description provided for @playtimeLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Temps de jeu'**
+  String get playtimeLabel;
+
+  /// No description provided for @playtimeNever.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jamais lancé'**
+  String get playtimeNever;
+
+  /// No description provided for @playtimeDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String playtimeDuration(int hours, int minutes);
+
+  /// No description provided for @playtimeLastLaunch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernier lancement : {date}'**
+  String playtimeLastLaunch(String date);
+
+  /// No description provided for @savesButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegardes…'**
+  String get savesButton;
+
+  /// No description provided for @savesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegardes — {name}'**
+  String savesTitle(String name);
+
+  /// No description provided for @savesIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis les dossiers à sauvegarder, puis crée une sauvegarde. Restaurer remet les fichiers sauvegardés à leur place.'**
+  String get savesIntro;
+
+  /// No description provided for @savesNoPrefix.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun préfixe Wine trouvé pour ce jeu.'**
+  String get savesNoPrefix;
+
+  /// No description provided for @savesNoCandidates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun dossier de sauvegarde trouvé dans ce préfixe.'**
+  String get savesNoCandidates;
+
+  /// No description provided for @savesSelectFolders.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossiers à sauvegarder'**
+  String get savesSelectFolders;
+
+  /// No description provided for @savesCreateBackup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer une sauvegarde'**
+  String get savesCreateBackup;
+
+  /// No description provided for @savesBackupCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde créée.'**
+  String get savesBackupCreated;
+
+  /// No description provided for @savesBackupFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde impossible.'**
+  String get savesBackupFailed;
+
+  /// No description provided for @savesRestore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restaurer'**
+  String get savesRestore;
+
+  /// No description provided for @savesRestoreConfirmTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restaurer la sauvegarde ?'**
+  String get savesRestoreConfirmTitle;
+
+  /// No description provided for @savesRestoreConfirmBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les fichiers actuels de ce jeu seront remplacés par la sauvegarde du {date}.'**
+  String savesRestoreConfirmBody(String date);
+
+  /// No description provided for @savesRestored.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde restaurée.'**
+  String get savesRestored;
+
+  /// No description provided for @savesRestoreFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restauration impossible.'**
+  String get savesRestoreFailed;
+
+  /// No description provided for @savesDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get savesDelete;
+
+  /// No description provided for @savesDeleteConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette sauvegarde ?'**
+  String get savesDeleteConfirm;
+
+  /// No description provided for @savesNoBackups.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune sauvegarde pour ce jeu.'**
+  String get savesNoBackups;
+
+  /// No description provided for @savesBackupLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'{date}'**
+  String savesBackupLabel(String date);
+
+  /// No description provided for @gamepadTestButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tester une manette'**
+  String get gamepadTestButton;
+
+  /// No description provided for @gamepadTestTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Test de manette'**
+  String get gamepadTestTitle;
+
+  /// No description provided for @gamepadNoDevice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune manette détectée. Branche une manette et réessaie.'**
+  String get gamepadNoDevice;
+
+  /// No description provided for @gamepadPressButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appuie sur les boutons et bouge les sticks.'**
+  String get gamepadPressButton;
+
+  /// No description provided for @gamepadButtons.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boutons'**
+  String get gamepadButtons;
+
+  /// No description provided for @gamepadAxes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Axes'**
+  String get gamepadAxes;
+
+  /// No description provided for @gamepadProfileSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil de manette'**
+  String get gamepadProfileSection;
+
+  /// No description provided for @gamepadProfileAuto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Automatique'**
+  String get gamepadProfileAuto;
+
+  /// No description provided for @gamepadProfileXbox.
+  ///
+  /// In fr, this message translates to:
+  /// **'Xbox'**
+  String get gamepadProfileXbox;
+
+  /// No description provided for @gamepadProfilePlaystation.
+  ///
+  /// In fr, this message translates to:
+  /// **'PlayStation'**
+  String get gamepadProfilePlaystation;
+
+  /// No description provided for @gamepadProfileNintendo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nintendo'**
+  String get gamepadProfileNintendo;
+
+  /// No description provided for @gamepadProfileHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le profil Nintendo échange les libellés des boutons A/B et X/Y.'**
+  String get gamepadProfileHint;
+
+  /// No description provided for @perfMangoHud.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher les performances (MangoHud)'**
+  String get perfMangoHud;
+
+  /// No description provided for @perfGameMode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer GameMode'**
+  String get perfGameMode;
+
+  /// No description provided for @perfMissingTools.
+  ///
+  /// In fr, this message translates to:
+  /// **'MangoHud ou GameMode n\'est pas installé. Installe-le pour que l\'option agisse.'**
+  String get perfMissingTools;
+
+  /// No description provided for @perfHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ces options sont appliquées au lancement du jeu.'**
+  String get perfHint;
+
+  /// No description provided for @themeNameLight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clair'**
+  String get themeNameLight;
+
+  /// No description provided for @bannerSizeLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taille des bannières'**
+  String get bannerSizeLabel;
+
+  /// No description provided for @bannerSizeSmall.
+  ///
+  /// In fr, this message translates to:
+  /// **'Petite'**
+  String get bannerSizeSmall;
+
+  /// No description provided for @bannerSizeNormal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Normale'**
+  String get bannerSizeNormal;
+
+  /// No description provided for @bannerSizeLarge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Grande'**
+  String get bannerSizeLarge;
+
+  /// No description provided for @quickAccentLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couleur d\'accent'**
+  String get quickAccentLabel;
+
+  /// No description provided for @quickAccentHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Crée un thème personnalisé à partir du thème actuel avec cette couleur d\'accent.'**
+  String get quickAccentHint;
+
+  /// No description provided for @globalShortcutTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Raccourci clavier global'**
+  String get globalShortcutTitle;
+
+  /// No description provided for @globalShortcutHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvre Yalın avec une touche, même quand une autre fenêtre est active (GNOME).'**
+  String get globalShortcutHint;
+
+  /// No description provided for @globalShortcutEnable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer le raccourci clavier global'**
+  String get globalShortcutEnable;
+
+  /// No description provided for @globalShortcutKeyLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touche'**
+  String get globalShortcutKeyLabel;
+
+  /// No description provided for @globalShortcutSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Raccourci clavier enregistré.'**
+  String get globalShortcutSaved;
+
+  /// No description provided for @globalShortcutFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d\'enregistrer le raccourci (gsettings ou GNOME indisponible).'**
+  String get globalShortcutFailed;
+
+  /// No description provided for @importAppsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer des applications'**
+  String get importAppsTitle;
+
+  /// No description provided for @importAppsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer un dossier Yalin-Applications-… créé sur un autre PC.'**
+  String get importAppsSubtitle;
+
+  /// No description provided for @importAppsButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer des applications'**
+  String get importAppsButton;
+
+  /// No description provided for @importAppsDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} application(s) importée(s).'**
+  String importAppsDone(int count);
+
+  /// No description provided for @importAppsNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune application à importer dans ce dossier.'**
+  String get importAppsNone;
+
+  /// No description provided for @importAppsFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Import impossible : dossier d\'export invalide.'**
+  String get importAppsFailed;
+
+  /// No description provided for @importConfigTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer une configuration'**
+  String get importConfigTitle;
+
+  /// No description provided for @importConfigSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer un dossier Yalin-Config-… (réglages, bibliothèque).'**
+  String get importConfigSubtitle;
+
+  /// No description provided for @importConfigButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer une configuration'**
+  String get importConfigButton;
+
+  /// No description provided for @importConfigConfirmTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer la configuration ?'**
+  String get importConfigConfirmTitle;
+
+  /// No description provided for @importConfigConfirmBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les réglages et les entrées absentes de la bibliothèque seront ajoutés. Tes entrées actuelles ne sont pas supprimées.'**
+  String get importConfigConfirmBody;
+
+  /// No description provided for @importConfigDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Configuration importée : {count} entrée(s).'**
+  String importConfigDone(int count);
+
+  /// No description provided for @importConfigFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Import de la configuration impossible.'**
+  String get importConfigFailed;
 }
 
 class _AppLocalizationsDelegate

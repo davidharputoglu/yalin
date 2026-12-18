@@ -231,6 +231,38 @@ Future<void> applyEntryEdit(AppEntry entry, Map<String, Object?> result) async {
       );
     }
   }
+
+  // Options de performance et profil de manette (si activés dans
+  // Paramètres) : relit les options déjà enregistrées pour ne rien écraser.
+  final perfOptions = result['perfOptions'];
+  if (perfOptions is Map) {
+    final row = await AppDatabase.instance.getCategorization(path);
+    final latest = <String, Object?>{};
+    final raw = row?['options'];
+    if (raw is String && raw.isNotEmpty) {
+      try {
+        final decoded = jsonDecode(raw);
+        if (decoded is Map) latest.addAll(Map<String, Object?>.from(decoded));
+      } catch (_) {}
+    }
+    if (perfOptions['mangohud'] == true) {
+      latest[PerfHelper.mangohudKey] = true;
+    } else {
+      latest.remove(PerfHelper.mangohudKey);
+    }
+    if (perfOptions['gamemode'] == true) {
+      latest[PerfHelper.gamemodeKey] = true;
+    } else {
+      latest.remove(PerfHelper.gamemodeKey);
+    }
+    final profile = perfOptions['gamepadProfile'] as String? ?? 'auto';
+    if (profile != 'auto') {
+      latest[PerfHelper.gamepadKey] = profile;
+    } else {
+      latest.remove(PerfHelper.gamepadKey);
+    }
+    await AppDatabase.instance.updateEntryExtras(path, options: latest);
+  }
 }
 
 class _EditEntryDialog extends StatefulWidget {
@@ -266,6 +298,14 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
   late Map<String, Object?> _options; // Réglages de lancement (terminal, Ruffle)
   bool _optionsChanged = false;
   bool _askFile = false; // Demander un fichier à chaque lancement
+  // Fonctions activées dans Paramètres (désactivées par défaut).
+  bool _perfEnabled = false;
+  bool _gamepadEnabled = false;
+  bool _savesEnabled = false;
+  bool _mangohud = false;
+  bool _gamemode = false;
+  bool _perfMissing = false;
+  String _gamepadProfile = 'auto';
   final TextEditingController _bnGameController = TextEditingController();
   bool _busy = false;
   String? _message;
@@ -287,6 +327,38 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
     final saved = e.launchOptions;
     _options = (saved.isEmpty && e.extension == 'sh') ? ShellLaunch.guess(e.exec) : saved;
     _askFile = saved['askFile'] == true;
+    _mangohud = saved[PerfHelper.mangohudKey] == true;
+    _gamemode = saved[PerfHelper.gamemodeKey] == true;
+    _gamepadProfile = (saved[PerfHelper.gamepadKey] as String?) ?? 'auto';
+    _loadFeatureFlags();
+  }
+
+  Future<void> _loadFeatureFlags() async {
+    final db = AppDatabase.instance;
+    final perf = await db.getSetting('feature_performance') == 'true';
+    final pad = await db.getSetting('feature_gamepad') == 'true';
+    final saves = await db.getSetting('feature_saves') == 'true';
+    final missing = perf &&
+        await PerfHelper.anyMissing({
+          PerfHelper.mangohudKey: _mangohud,
+          PerfHelper.gamemodeKey: _gamemode,
+        });
+    if (!mounted) return;
+    setState(() {
+      _perfEnabled = perf;
+      _gamepadEnabled = pad;
+      _savesEnabled = saves;
+      _perfMissing = missing;
+    });
+  }
+
+  Future<void> _refreshPerfMissing() async {
+    if (!_perfEnabled) return;
+    final missing = await PerfHelper.anyMissing({
+      PerfHelper.mangohudKey: _mangohud,
+      PerfHelper.gamemodeKey: _gamemode,
+    });
+    if (mounted) setState(() => _perfMissing = missing);
   }
 
   @override
@@ -649,6 +721,80 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
                   ],
                 ),
               ],
+              if (_gamepadEnabled) ...[
+                const SizedBox(height: 14),
+                Text(l.gamepadProfileSection, style: sectionStyle),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  children: [
+                    for (final p in GamepadProfile.values)
+                      ChoiceChip(
+                        label: Text(
+                          GamepadProfile.label(p, l),
+                          style: const TextStyle(fontSize: 12),
+                        ),
+                        selected: _gamepadProfile == p,
+                        onSelected: (_) => setState(() => _gamepadProfile = p),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(l.gamepadProfileHint, style: greyStyle),
+              ],
+              if (_perfEnabled) ...[
+                const SizedBox(height: 14),
+                Text(l.featurePerformanceTitle, style: sectionStyle),
+                const SizedBox(height: 4),
+                SwitchListTile(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  activeThumbColor: YalinColors.turquoise,
+                  title: Text(
+                    l.perfMangoHud,
+                    style: TextStyle(color: YalinColors.textPrimary, fontSize: 13.5),
+                  ),
+                  value: _mangohud,
+                  onChanged: (v) async {
+                    setState(() => _mangohud = v);
+                    await _refreshPerfMissing();
+                  },
+                ),
+                SwitchListTile(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  activeThumbColor: YalinColors.turquoise,
+                  title: Text(
+                    l.perfGameMode,
+                    style: TextStyle(color: YalinColors.textPrimary, fontSize: 13.5),
+                  ),
+                  value: _gamemode,
+                  onChanged: (v) async {
+                    setState(() => _gamemode = v);
+                    await _refreshPerfMissing();
+                  },
+                ),
+                Text(l.perfHint, style: greyStyle),
+                if (_perfMissing) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    l.perfMissingTools,
+                    style: TextStyle(color: YalinColors.warning, fontSize: 11.5),
+                  ),
+                ],
+              ],
+              if (_savesEnabled) ...[
+                const SizedBox(height: 10),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    onPressed: () => showSavesDialog(context, widget.entry),
+                    icon: Icon(Icons.save_outlined, size: 17, color: YalinColors.turquoise),
+                    label: Text(l.savesButton, style: linkStyle),
+                  ),
+                ),
+              ],
               if (widget.entry.extension == 'swf' || widget.entry.extension == 'sh') ...[
                 const SizedBox(height: 18),
                 LaunchOptionsEditor(
@@ -771,6 +917,11 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
               'options': _options,
               'optionsChanged': _optionsChanged,
               'askFile': _askFile,
+              'perfOptions': <String, Object?>{
+                PerfHelper.mangohudKey: _mangohud,
+                PerfHelper.gamemodeKey: _gamemode,
+                PerfHelper.gamepadKey: _gamepadProfile,
+              },
             });
           },
           child: Text(l.save, style: TextStyle(color: YalinColors.turquoise)),

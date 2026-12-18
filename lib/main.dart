@@ -24,6 +24,14 @@ part 'steam_account.dart';
 part 'epic.dart';
 part 'itch.dart';
 part 'ea.dart';
+part 'ubisoft.dart';
+part 'auto_stores.dart';
+part 'game_updates.dart';
+part 'playtime.dart';
+part 'saves.dart';
+part 'gamepad.dart';
+part 'perf.dart';
+part 'global_shortcut.dart';
 part 'task_progress.dart';
 part 'battlenet.dart';
 part 'archive.dart';
@@ -54,7 +62,7 @@ const double kWindowHeight = 480;
 
 // À garder synchronisé manuellement avec la version dans pubspec.yaml
 // et yalin.spec à chaque bump de version.
-const String kYalinVersion = '0.1.16';
+const String kYalinVersion = '0.1.17';
 const String kYalinGithubRepo = 'davidharputoglu/yalin';
 
 // ---------------------------------------------------------------------------
@@ -2333,6 +2341,12 @@ class AppEntry {
   final String? handler; // wine, crossover, winezgui, dosbox, appimage...
   final String? runner; // Version de Wine privée (dossier), null = système
   final String? optionsJson; // Réglages de lancement (JSON) : terminal, Ruffle...
+  final String? autoStore; // 'steam' / 'epic' si ajouté automatiquement
+  final int playtimeSeconds; // Temps de jeu cumulé (secondes)
+  final String? lastLaunched; // Date ISO du dernier lancement
+  final int? runningPid; // PID du jeu en cours (suivi du temps)
+  final int? runningSince; // Début du lancement en cours (ms epoch)
+  final int? runningHeartbeat; // Dernier signe de vie du jeu (ms epoch)
 
   const AppEntry({
     this.id,
@@ -2351,6 +2365,12 @@ class AppEntry {
     this.handler,
     this.runner,
     this.optionsJson,
+    this.autoStore,
+    this.playtimeSeconds = 0,
+    this.lastLaunched,
+    this.runningPid,
+    this.runningSince,
+    this.runningHeartbeat,
   });
 
   Map<String, Object?> toMap() {
@@ -2384,6 +2404,12 @@ class AppEntry {
       handler: map['handler'] as String?,
       runner: map['runner'] as String?,
       optionsJson: map['options'] as String?,
+      autoStore: map['auto_store'] as String?,
+      playtimeSeconds: (map['playtime_seconds'] as num?)?.toInt() ?? 0,
+      lastLaunched: map['last_launched'] as String?,
+      runningPid: (map['running_pid'] as num?)?.toInt(),
+      runningSince: (map['running_since'] as num?)?.toInt(),
+      runningHeartbeat: (map['running_heartbeat'] as num?)?.toInt(),
     );
   }
 }
@@ -2406,6 +2432,7 @@ class EntryInfo {
       'steam' => l.typeSteamGame,
       'epic' => l.typeEpicGame,
       'ea' => l.typeEaApp,
+      'ubisoft' => l.typeUbisoft,
       'battlenet' => l.typeBattleNet,
       'desktop' => l.typeDesktopApp,
       _ => ext.isEmpty ? l.typeUnknown : '.${ext.toUpperCase()}',
@@ -2431,6 +2458,9 @@ class EntryInfo {
     }
     if (ext == 'ea' || key.contains('electronic arts')) {
       return l.originEa;
+    }
+    if (ext == 'ubisoft' || key.contains('ubisoft')) {
+      return l.originUbisoft;
     }
     if (ext == 'epic' || key.contains('epic')) {
       return l.originEpic;
@@ -2769,7 +2799,8 @@ class AppDatabase {
         // préférences (ex: clé API RAWG). onCreate ne s'exécute que sur
         // une base neuve : les bases existantes passent par onUpgrade,
         // cumulativement.
-        version: 7,
+        // v8 : jeux ajoutés automatiquement (Steam/Epic), temps de jeu.
+        version: 8,
         onCreate: (db, version) async {
           await _createAppsTable(db);
           await _createCategorizedFilesTable(db);
@@ -2794,6 +2825,19 @@ class AppDatabase {
           }
           if (oldVersion < 7) {
             await _addColumnIfMissing(db, 'categorized_files', 'options', 'TEXT');
+          }
+          if (oldVersion < 8) {
+            await _addColumnIfMissing(db, 'categorized_files', 'auto_store', 'TEXT');
+            await _addColumnIfMissing(
+              db,
+              'categorized_files',
+              'playtime_seconds',
+              'INTEGER NOT NULL DEFAULT 0',
+            );
+            await _addColumnIfMissing(db, 'categorized_files', 'last_launched', 'TEXT');
+            await _addColumnIfMissing(db, 'categorized_files', 'running_pid', 'INTEGER');
+            await _addColumnIfMissing(db, 'categorized_files', 'running_since', 'INTEGER');
+            await _addColumnIfMissing(db, 'categorized_files', 'running_heartbeat', 'INTEGER');
           }
         },
       ),
@@ -2876,7 +2920,13 @@ class AppDatabase {
         speed TEXT,
         banner_path TEXT,
         runner TEXT,
-        options TEXT
+        options TEXT,
+        auto_store TEXT,
+        playtime_seconds INTEGER NOT NULL DEFAULT 0,
+        last_launched TEXT,
+        running_pid INTEGER,
+        running_since INTEGER,
+        running_heartbeat INTEGER
       )
     ''');
     await db.execute(
@@ -2948,6 +2998,133 @@ class AppDatabase {
         'options': (options == null || options.isEmpty) ? null : jsonEncode(options),
       },
       conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  /// Ajoute une entrée créée automatiquement (Steam/Epic) seulement si
+  /// aucun élément n'existe déjà pour ce chemin : les réglages de
+  /// l'utilisateur ne sont jamais écrasés.
+  Future<bool> insertAutoEntryIfMissing({
+    required String path,
+    required String name,
+    required String exec,
+    required String comment,
+    required String keywords,
+    required String extension,
+    required String category,
+    required String subcategory,
+    required String handler,
+    String? icon,
+    String? bannerPath,
+    String? runner,
+    Map<String, Object?>? options,
+    required String autoStore,
+  }) async {
+    if (await getCategorization(path) != null) return false;
+    final db = await database;
+    final res = await db.insert(
+      'categorized_files',
+      {
+        'path': path,
+        'name': name,
+        'exec': exec,
+        'icon': icon,
+        'comment': comment,
+        'keywords': keywords,
+        'search_text': [name, comment, keywords].join(' ').toLowerCase(),
+        'extension': extension,
+        'category': category,
+        'subcategory': subcategory,
+        'handler': handler,
+        'added_at': DateTime.now().toIso8601String(),
+        'banner_path': bannerPath,
+        'runner': runner,
+        'options': (options == null || options.isEmpty) ? null : jsonEncode(options),
+        'auto_store': autoStore,
+      },
+      conflictAlgorithm: ConflictAlgorithm.ignore,
+    );
+    return res != 0;
+  }
+
+  /// Retire les entrées ajoutées automatiquement pour [store] (steam ou
+  /// epic) si leur jeu n'est plus installé. Les entrées ajoutées à la
+  /// main par l'utilisateur ne sont jamais touchées.
+  Future<int> removeMissingAutoEntries(String store, Set<String> keepPaths) async {
+    final db = await database;
+    final rows = await db.query(
+      'categorized_files',
+      columns: ['id', 'path'],
+      where: 'auto_store = ?',
+      whereArgs: [store],
+    );
+    var removed = 0;
+    for (final row in rows) {
+      final path = row['path'] as String? ?? '';
+      if (keepPaths.contains(path)) continue;
+      await db.delete('categorized_files', where: 'id = ?', whereArgs: [row['id']]);
+      removed++;
+    }
+    return removed;
+  }
+
+  /// Enregistre le début d'un lancement pour le suivi du temps de jeu.
+  Future<void> setLaunchState(
+    String path, {
+    required int pid,
+    required int sinceMs,
+    required int heartbeatMs,
+    required String lastLaunchedIso,
+  }) async {
+    final db = await database;
+    await db.update(
+      'categorized_files',
+      {
+        'running_pid': pid,
+        'running_since': sinceMs,
+        'running_heartbeat': heartbeatMs,
+        'last_launched': lastLaunchedIso,
+      },
+      where: 'path = ?',
+      whereArgs: [path],
+    );
+  }
+
+  /// Le jeu tourne toujours : met à jour son dernier signe de vie.
+  Future<void> touchLaunchHeartbeat(String path, int heartbeatMs) async {
+    final db = await database;
+    await db.update(
+      'categorized_files',
+      {'running_heartbeat': heartbeatMs},
+      where: 'path = ?',
+      whereArgs: [path],
+    );
+  }
+
+  /// Le jeu est terminé : ajoute la durée mesurée au temps de jeu cumulé
+  /// et efface l'état de lancement en cours.
+  Future<void> finishLaunch(String path, int addSeconds) async {
+    final db = await database;
+    final safe = addSeconds < 0 ? 0 : addSeconds;
+    await db.rawUpdate(
+      'UPDATE categorized_files SET playtime_seconds = '
+      'COALESCE(playtime_seconds, 0) + ?, running_pid = NULL, '
+      'running_since = NULL, running_heartbeat = NULL WHERE path = ?',
+      [safe, path],
+    );
+  }
+
+  Future<void> clearLaunchState(String path) async {
+    final db = await database;
+    await db.update(
+      'categorized_files',
+      {
+        'running_pid': null,
+        'running_since': null,
+        'running_heartbeat': null,
+      },
+      where: 'path = ?',
+      whereArgs: [path],
     );
   }
 
@@ -4283,6 +4460,12 @@ class _LauncherScreenState extends State<LauncherScreen> {
       // Bannières manquantes des jeux déjà installés (Steam, sans clé).
       // ignore: unawaited_futures
       _backfillMissingBanners();
+      // Suivi du temps de jeu (si activé) : reprend les lancements en cours.
+      // ignore: unawaited_futures
+      PlaytimeTracker.init();
+      // Jeux Steam/Epic automatiques et mises à jour des jeux (si activés).
+      // ignore: unawaited_futures
+      _syncAutoStoresAndUpdates();
       // Vérification (jamais installation automatique — sudo requis)
       // des mises à jour Wine/ScummVM.
       // ignore: unawaited_futures
@@ -4300,6 +4483,28 @@ class _LauncherScreenState extends State<LauncherScreen> {
         _isIndexing = false;
       });
     }
+  }
+
+  /// Synchronise les jeux Steam/Epic installés (si l'utilisateur a activé
+  /// ces fonctions dans Paramètres), puis vérifie les mises à jour des jeux
+  /// (si activé). Sans réglage activé, ne fait rien.
+  Future<void> _syncAutoStoresAndUpdates() async {
+    try {
+      final db = AppDatabase.instance;
+      final steamAuto = await db.getSetting('steam_auto') == 'true';
+      final epicAuto = await db.getSetting('epic_auto') == 'true';
+      if (steamAuto || epicAuto) {
+        final result = await AutoStoreSync.sync();
+        if ((result.added > 0 || result.removed > 0) && mounted) {
+          await _onQueryChanged(_searchController.text);
+        }
+      }
+      if (await db.getSetting('check_game_updates') == 'true') {
+        final entries = await AppDatabase.instance.listLibrary();
+        await GameUpdateChecker.checkInBackground(entries);
+        if (mounted) setState(() {});
+      }
+    } catch (_) {}
   }
 
   /// Vérifie silencieusement si une nouvelle version de Yalın est publiée
@@ -4455,10 +4660,16 @@ class _LauncherScreenState extends State<LauncherScreen> {
       if (picked == null || picked.isEmpty) return;
       exec = '$exec ${shellQuote(picked)}';
     }
+    // Options de performance / profil de manette : seulement si la
+    // fonction a été activée dans Paramètres.
+    if (await AppDatabase.instance.getSetting('feature_performance') == 'true') {
+      exec = await PerfHelper.wrapExecChecked(exec, entry.launchOptions);
+    }
     await _launchCommand(
       exec,
       workDir: _workDirFor(entry.extension, entry.path),
       label: entry.name,
+      entry: entry,
     );
   }
 
@@ -4467,18 +4678,24 @@ class _LauncherScreenState extends State<LauncherScreen> {
   /// travail — pour les fichiers importés, le dossier du fichier
   /// lui-même, afin que les scripts/jeux écrivent à côté d'eux plutôt
   /// que dans le dossier d'où Yalın a été démarré.
-  Future<void> _launchCommand(String exec, {String? workDir, String? label}) async {
+  Future<void> _launchCommand(
+    String exec, {
+    String? workDir,
+    String? label,
+    AppEntry? entry,
+  }) async {
     if (label != null && mounted) {
       _toast(AppLocalizations.of(context)!.launchingApp(label));
     }
     final diag = await LaunchDiagnostics.prepare();
     try {
       final dir = (workDir != null && Directory(workDir).existsSync()) ? workDir : null;
+      Process started;
       if (diag != null) {
         // Lancé via un petit script qui garde les premiers messages du
         // programme et son code de sortie : s'il s'arrête aussitôt, on peut
         // dire pourquoi au lieu de ne rien afficher.
-        await SystemHelper.hostStart(
+        started = await SystemHelper.hostStart(
           'sh',
           [diag.script, diag.log, diag.exit, exec],
           workingDirectory: dir,
@@ -4487,12 +4704,16 @@ class _LauncherScreenState extends State<LauncherScreen> {
         // ignore: unawaited_futures
         _watchLaunch(label ?? exec, diag.log, diag.exit);
       } else {
-        await SystemHelper.hostStart(
+        started = await SystemHelper.hostStart(
           'sh',
           ['-c', exec],
           workingDirectory: dir,
           mode: ProcessStartMode.detached,
         );
+      }
+      if (entry != null) {
+        // ignore: unawaited_futures
+        PlaytimeTracker.onLaunch(entry, started.pid);
       }
     } catch (_) {
       // Échec silencieux du lancement.
@@ -4582,6 +4803,9 @@ class _LauncherScreenState extends State<LauncherScreen> {
     final path = app.path;
     if (path == null) return;
     final l = AppLocalizations.of(context)!;
+    final savesEnabled =
+        await AppDatabase.instance.getSetting('feature_saves') == 'true';
+    if (!mounted) return;
     final itemStyle = TextStyle(color: YalinColors.textPrimary, fontSize: 13);
     final choice = await showMenu<String>(
       context: context,
@@ -4589,6 +4813,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
       position: RelativeRect.fromLTRB(position.dx, position.dy, position.dx, position.dy),
       items: [
         PopupMenuItem<String>(value: 'edit', child: Text(l.editMenuItem, style: itemStyle)),
+        if (savesEnabled)
+          PopupMenuItem<String>(value: 'saves', child: Text(l.savesButton, style: itemStyle)),
         PopupMenuItem<String>(value: 'folder', child: Text(l.openFolderButton, style: itemStyle)),
         PopupMenuItem<String>(
           value: 'delete',
@@ -4600,6 +4826,9 @@ class _LauncherScreenState extends State<LauncherScreen> {
     switch (choice) {
       case 'edit':
         await _showEditEntryDialog(app);
+        break;
+      case 'saves':
+        await showSavesDialog(context, app);
         break;
       case 'folder':
         try {
@@ -4619,32 +4848,40 @@ class _LauncherScreenState extends State<LauncherScreen> {
   }
 
   /// Vignette à gauche d'une ligne : bannière si elle existe, sinon icône.
+  /// La taille suit le réglage « Taille des bannières ».
   Widget _buildLeading(AppEntry app, String? iconPath) {
-    final banner = app.bannerPath;
-    Widget child;
-    if (banner != null && File(banner).existsSync()) {
-      child = ClipRRect(
-        borderRadius: BorderRadius.circular(6),
-        child: Image.file(
-          File(banner),
-          width: 56,
-          height: 32,
-          fit: BoxFit.cover,
-          errorBuilder: (c, e, s) => const SizedBox(width: 56, height: 32),
-        ),
-      );
-    } else {
-      child = Center(
-        child: SizedBox(
-          width: 28,
-          height: 28,
-          child: iconPath != null
-              ? Image.file(File(iconPath), fit: BoxFit.contain)
-              : Icon(Icons.apps, color: YalinColors.textSecondary, size: 22),
-        ),
-      );
-    }
-    return SizedBox(width: 56, height: 32, child: child);
+    return ValueListenableBuilder<double>(
+      valueListenable: appBannerScale,
+      builder: (context, scale, _) {
+        final w = 56.0 * scale;
+        final h = 32.0 * scale;
+        final banner = app.bannerPath;
+        Widget child;
+        if (banner != null && File(banner).existsSync()) {
+          child = ClipRRect(
+            borderRadius: BorderRadius.circular(6),
+            child: Image.file(
+              File(banner),
+              width: w,
+              height: h,
+              fit: BoxFit.cover,
+              errorBuilder: (c, e, s) => SizedBox(width: w, height: h),
+            ),
+          );
+        } else {
+          child = Center(
+            child: SizedBox(
+              width: 28 * scale,
+              height: 28 * scale,
+              child: iconPath != null
+                  ? Image.file(File(iconPath), fit: BoxFit.contain)
+                  : Icon(Icons.apps, color: YalinColors.textSecondary, size: 22 * scale),
+            ),
+          );
+        }
+        return SizedBox(width: w, height: h, child: child);
+      },
+    );
   }
 
   void _editSelected() {
@@ -4722,6 +4959,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
         builder: (_) => const SettingsScreen(),
       ),
     );
+    if (!mounted) return;
+    await _syncAutoStoresAndUpdates();
     if (mounted) await _onQueryChanged(_searchController.text);
   }
 
@@ -4816,6 +5055,13 @@ class _LauncherScreenState extends State<LauncherScreen> {
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.sports_esports_outlined, color: YalinColors.turquoise),
+              title: Text(l.ubisoftMenuOption, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.ubisoftMenuSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
+              onTap: () => Navigator.of(dialogContext).pop('ubisoft'),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
               leading: Icon(Icons.cloud_download_outlined, color: YalinColors.turquoise),
               title: Text(l.battlenetMenuOption, style: TextStyle(color: YalinColors.textPrimary)),
               subtitle: Text(l.battlenetMenuSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
@@ -4881,6 +5127,9 @@ class _LauncherScreenState extends State<LauncherScreen> {
       await _openItchGames();
     } else if (choice == 'ea') {
       await _installEaAppFromMenu();
+    } else if (choice == 'ubisoft') {
+      await installUbisoftConnect(context);
+      if (mounted) await _onQueryChanged(_searchController.text);
     } else if (choice == 'offline') {
       await importOfflineInstaller();
     } else if (choice == 'makeexec') {
@@ -7163,6 +7412,18 @@ class _LauncherScreenState extends State<LauncherScreen> {
                       ],
                     ),
                   ),
+                  if (GameUpdateChecker.hasUpdate(app.path))
+                    Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: Tooltip(
+                        message: AppLocalizations.of(context)!.gameUpdateBadge,
+                        child: Icon(
+                          Icons.system_update_alt,
+                          size: 17,
+                          color: YalinColors.warning,
+                        ),
+                      ),
+                    ),
                   if (isSelected) ...[
                     IconButton(
                       onPressed: _launchSelected,

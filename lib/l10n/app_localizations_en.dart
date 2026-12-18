@@ -1254,7 +1254,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get binaryDetected => 'Linux binary detected';
 
   @override
-  String get settingsSectionExport => 'Export';
+  String get settingsSectionExport => 'Export and import';
 
   @override
   String get exportHint =>
@@ -1860,4 +1860,353 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itchNoFileUrl => 'Download link not found.';
+
+  @override
+  String get settingsSectionUbisoft => 'Ubisoft';
+
+  @override
+  String get ubisoftMenuOption => 'Ubisoft Connect';
+
+  @override
+  String get ubisoftMenuSubtitle =>
+      'Install or add the Ubisoft Connect launcher';
+
+  @override
+  String get ubisoftInfoHint =>
+      'You sign in to your Ubisoft account inside Ubisoft Connect. Yalın downloads the official installer, installs it with Wine and adds the launcher to the library.';
+
+  @override
+  String get ubisoftInstalledStatus => 'Ubisoft Connect is installed.';
+
+  @override
+  String get ubisoftNotInstalledStatus => 'Ubisoft Connect is not installed.';
+
+  @override
+  String get ubisoftInstallButton => 'Install Ubisoft Connect';
+
+  @override
+  String get ubisoftAddButton => 'Add Ubisoft Connect to the library';
+
+  @override
+  String get ubisoftWebsiteButton => 'Ubisoft official website';
+
+  @override
+  String get ubisoftDownloading => 'Downloading Ubisoft Connect…';
+
+  @override
+  String get ubisoftDownloadTitle => 'Downloading Ubisoft Connect';
+
+  @override
+  String get ubisoftInstalling => 'Installing Ubisoft Connect…';
+
+  @override
+  String get ubisoftInstallTitle => 'Installing Ubisoft Connect';
+
+  @override
+  String get ubisoftDownloadFailed => 'Could not download Ubisoft Connect.';
+
+  @override
+  String get ubisoftInstallFailed => 'Could not install Ubisoft Connect.';
+
+  @override
+  String get ubisoftAddedToLibrary => 'Ubisoft Connect added to the library.';
+
+  @override
+  String get typeUbisoft => 'Ubisoft Connect';
+
+  @override
+  String get originUbisoft => 'Ubisoft';
+
+  @override
+  String get settingsSectionExtras => 'Game features';
+
+  @override
+  String get extrasHint =>
+      'Turn on only the features you want to use. They are off by default.';
+
+  @override
+  String get featurePlaytimeTitle => 'Playtime tracking';
+
+  @override
+  String get featurePlaytimeHint =>
+      'Records how long each game runs and when it was last launched.';
+
+  @override
+  String get featureSavesTitle => 'Save backups';
+
+  @override
+  String get featureSavesHint =>
+      'Back up and restore save folders in Wine prefixes.';
+
+  @override
+  String get featureGamepadTitle => 'Controllers';
+
+  @override
+  String get featureGamepadHint =>
+      'Test controller buttons and choose a profile per game.';
+
+  @override
+  String get featurePerformanceTitle => 'Performance';
+
+  @override
+  String get featurePerformanceHint =>
+      'Show MangoHud and GameMode options for each game.';
+
+  @override
+  String get featureGameUpdatesTitle => 'Game updates';
+
+  @override
+  String get featureGameUpdatesHint =>
+      'Check Steam and Epic updates at startup and show them in the library.';
+
+  @override
+  String get featureSteamAutoTitle => 'Automatic Steam games';
+
+  @override
+  String get featureSteamAutoHint =>
+      'Add installed Steam games to the library.';
+
+  @override
+  String get featureEpicAutoTitle => 'Automatic Epic games';
+
+  @override
+  String get featureEpicAutoHint => 'Add installed Epic games to the library.';
+
+  @override
+  String get featureSyncButton => 'Sync now';
+
+  @override
+  String featureSyncDone(int count) {
+    return '$count game(s) added to the library.';
+  }
+
+  @override
+  String get gameUpdateBadge => 'Update available';
+
+  @override
+  String get checkGameUpdatesButton => 'Check game updates';
+
+  @override
+  String get gameUpdatesNone => 'No game update found.';
+
+  @override
+  String gameUpdatesFound(int count) {
+    return '$count game(s) have an update available.';
+  }
+
+  @override
+  String get playtimeLabel => 'Playtime';
+
+  @override
+  String get playtimeNever => 'Never launched';
+
+  @override
+  String playtimeDuration(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String playtimeLastLaunch(String date) {
+    return 'Last launch: $date';
+  }
+
+  @override
+  String get savesButton => 'Saves…';
+
+  @override
+  String savesTitle(String name) {
+    return 'Saves — $name';
+  }
+
+  @override
+  String get savesIntro =>
+      'Choose the folders to back up, then create a backup. Restore puts the saved files back in place.';
+
+  @override
+  String get savesNoPrefix => 'No Wine prefix found for this game.';
+
+  @override
+  String get savesNoCandidates => 'No save folder found in this prefix.';
+
+  @override
+  String get savesSelectFolders => 'Folders to back up';
+
+  @override
+  String get savesCreateBackup => 'Create backup';
+
+  @override
+  String get savesBackupCreated => 'Backup created.';
+
+  @override
+  String get savesBackupFailed => 'Backup failed.';
+
+  @override
+  String get savesRestore => 'Restore';
+
+  @override
+  String get savesRestoreConfirmTitle => 'Restore backup?';
+
+  @override
+  String savesRestoreConfirmBody(String date) {
+    return 'The current files of this game will be replaced by the backup from $date.';
+  }
+
+  @override
+  String get savesRestored => 'Backup restored.';
+
+  @override
+  String get savesRestoreFailed => 'Restore failed.';
+
+  @override
+  String get savesDelete => 'Delete';
+
+  @override
+  String get savesDeleteConfirm => 'Delete this backup?';
+
+  @override
+  String get savesNoBackups => 'No backup for this game.';
+
+  @override
+  String savesBackupLabel(String date) {
+    return '$date';
+  }
+
+  @override
+  String get gamepadTestButton => 'Test a controller';
+
+  @override
+  String get gamepadTestTitle => 'Controller test';
+
+  @override
+  String get gamepadNoDevice =>
+      'No controller found. Plug in a controller and try again.';
+
+  @override
+  String get gamepadPressButton => 'Press the buttons and move the sticks.';
+
+  @override
+  String get gamepadButtons => 'Buttons';
+
+  @override
+  String get gamepadAxes => 'Axes';
+
+  @override
+  String get gamepadProfileSection => 'Controller profile';
+
+  @override
+  String get gamepadProfileAuto => 'Automatic';
+
+  @override
+  String get gamepadProfileXbox => 'Xbox';
+
+  @override
+  String get gamepadProfilePlaystation => 'PlayStation';
+
+  @override
+  String get gamepadProfileNintendo => 'Nintendo';
+
+  @override
+  String get gamepadProfileHint =>
+      'The Nintendo profile swaps the A/B and X/Y button labels.';
+
+  @override
+  String get perfMangoHud => 'Show performance (MangoHud)';
+
+  @override
+  String get perfGameMode => 'Enable GameMode';
+
+  @override
+  String get perfMissingTools =>
+      'MangoHud or GameMode is not installed. Install it for this option to take effect.';
+
+  @override
+  String get perfHint => 'These options are applied when the game starts.';
+
+  @override
+  String get themeNameLight => 'Light';
+
+  @override
+  String get bannerSizeLabel => 'Banner size';
+
+  @override
+  String get bannerSizeSmall => 'Small';
+
+  @override
+  String get bannerSizeNormal => 'Normal';
+
+  @override
+  String get bannerSizeLarge => 'Large';
+
+  @override
+  String get quickAccentLabel => 'Accent colour';
+
+  @override
+  String get quickAccentHint =>
+      'Creates a custom theme from the current theme with this accent colour.';
+
+  @override
+  String get globalShortcutTitle => 'Global keyboard shortcut';
+
+  @override
+  String get globalShortcutHint =>
+      'Open Yalın with one key, even when another window is active (GNOME).';
+
+  @override
+  String get globalShortcutEnable => 'Enable the global keyboard shortcut';
+
+  @override
+  String get globalShortcutKeyLabel => 'Key';
+
+  @override
+  String get globalShortcutSaved => 'Keyboard shortcut saved.';
+
+  @override
+  String get globalShortcutFailed =>
+      'Could not save the shortcut (gsettings or GNOME unavailable).';
+
+  @override
+  String get importAppsTitle => 'Import applications';
+
+  @override
+  String get importAppsSubtitle =>
+      'Import a Yalin-Applications-… folder created on another PC.';
+
+  @override
+  String get importAppsButton => 'Import applications';
+
+  @override
+  String importAppsDone(int count) {
+    return '$count application(s) imported.';
+  }
+
+  @override
+  String get importAppsNone => 'No application to import in this folder.';
+
+  @override
+  String get importAppsFailed => 'Import failed: invalid export folder.';
+
+  @override
+  String get importConfigTitle => 'Import configuration';
+
+  @override
+  String get importConfigSubtitle =>
+      'Import a Yalin-Config-… folder (settings, library).';
+
+  @override
+  String get importConfigButton => 'Import configuration';
+
+  @override
+  String get importConfigConfirmTitle => 'Import configuration?';
+
+  @override
+  String get importConfigConfirmBody =>
+      'Settings and library entries that are missing will be added. Your current entries are not removed.';
+
+  @override
+  String importConfigDone(int count) {
+    return 'Configuration imported: $count entry(ies).';
+  }
+
+  @override
+  String get importConfigFailed => 'Could not import configuration.';
 }

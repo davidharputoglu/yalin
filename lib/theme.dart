@@ -167,6 +167,21 @@ class YalinTheme {
     divider: Color(0xFF3F2A3B),
   );
 
+  static const YalinTheme light = YalinTheme(
+    id: 'light',
+    name: 'Clair',
+    background: Color(0xFFF4F7F8),
+    container: Color(0xFFFFFFFF),
+    surface: Color(0xFFE6ECEE),
+    accent: Color(0xFF0E9F92),
+    onAccent: Color(0xFFFFFFFF),
+    textPrimary: Color(0xFF16211F),
+    textSecondary: Color(0xFF5D6E6C),
+    divider: Color(0xFFD3DDE0),
+    danger: Color(0xFFD64545),
+    warning: Color(0xFFB26A00),
+  );
+
   static const List<YalinTheme> presets = [
     turquoise,
     aquamarine,
@@ -178,7 +193,11 @@ class YalinTheme {
     amber,
     ruby,
     rose,
+    light,
   ];
+
+  /// Vrai si le fond du thème est clair (texte et composants sombres).
+  bool get isLight => background.computeLuminance() > 0.45;
 
   /// Crée un thème personnalisé à partir de 4 couleurs choisies par
   /// l'utilisateur ; les autres teintes sont dérivées automatiquement.
@@ -261,9 +280,10 @@ class YalinTheme {
 
   /// Applique ce thème à l'ensemble des composants Material.
   ThemeData toThemeData() {
+    final brightness = isLight ? Brightness.light : Brightness.dark;
     final scheme = ColorScheme.fromSeed(
       seedColor: accent,
-      brightness: Brightness.dark,
+      brightness: brightness,
     ).copyWith(
       primary: accent,
       onPrimary: onAccent,
@@ -277,12 +297,14 @@ class YalinTheme {
       error: danger,
       onError: Colors.white,
     );
-    final baseText = ThemeData.dark().textTheme.apply(
+    final baseText = (isLight ? ThemeData.light() : ThemeData.dark())
+        .textTheme
+        .apply(
           bodyColor: textPrimary,
           displayColor: textPrimary,
         );
     return ThemeData(
-      brightness: Brightness.dark,
+      brightness: brightness,
       useMaterial3: true,
       colorScheme: scheme,
       scaffoldBackgroundColor: background,
@@ -439,13 +461,33 @@ class YalinTheme {
 final ValueNotifier<YalinTheme> appTheme =
     ValueNotifier<YalinTheme>(YalinTheme.turquoise);
 
+/// Échelle des bannières dans la liste et la bibliothèque (0.85, 1.0, 1.25).
+final ValueNotifier<double> appBannerScale = ValueNotifier<double>(1.0);
+
+/// Convertit le réglage 'banner_size' en échelle d'affichage.
+double bannerScaleFor(String? size) {
+  switch (size) {
+    case 'small':
+      return 0.85;
+    case 'large':
+      return 1.25;
+    default:
+      return 1.0;
+  }
+}
+
 /// Chargement, sélection et sauvegarde des thèmes (intégrés et
 /// personnalisés) dans la table `settings` de la base SQLite.
 class ThemeController {
   static const String _selectedKey = 'theme_id';
   static const String _customKey = 'custom_themes';
+  static const String _bannerSizeKey = 'banner_size';
 
   static List<YalinTheme> _customThemes = [];
+  static String _bannerSize = 'normal';
+
+  /// Taille enregistrée des bannières : 'small', 'normal' ou 'large'.
+  static String get bannerSize => _bannerSize;
 
   static List<YalinTheme> get customThemes => List.unmodifiable(_customThemes);
   static List<YalinTheme> get allThemes => [...YalinTheme.presets, ..._customThemes];
@@ -463,6 +505,42 @@ class ThemeController {
     _customThemes = _parseCustom(raw);
     final id = await db.getSetting(_selectedKey);
     appTheme.value = byId(id);
+    final size = await db.getSetting(_bannerSizeKey);
+    _bannerSize = _normalizeBannerSize(size);
+    appBannerScale.value = bannerScaleFor(_bannerSize);
+  }
+
+  static String _normalizeBannerSize(String? size) {
+    if (size == 'small' || size == 'large' || size == 'normal') return size!;
+    return 'normal';
+  }
+
+  /// Enregistre et applique la taille des bannières.
+  static Future<void> setBannerSize(String size) async {
+    _bannerSize = _normalizeBannerSize(size);
+    appBannerScale.value = bannerScaleFor(_bannerSize);
+    await AppDatabase.instance.setSetting(_bannerSizeKey, _bannerSize);
+  }
+
+  /// Applique une couleur d'accent rapide : met à jour le thème personnalisé
+  /// actif, ou crée un thème personnalisé à partir du thème intégré actif.
+  static Future<YalinTheme> applyAccent(Color accent, {String? name}) async {
+    final current = appTheme.value;
+    if (current.custom) {
+      final updated = current.copyWith(accent: accent);
+      await saveCustom(updated);
+      return updated;
+    }
+    final created = YalinTheme.createCustom(
+      id: 'custom-${DateTime.now().millisecondsSinceEpoch}',
+      name: name ?? 'Personnalisé ${colorToHex(accent)}',
+      background: current.background,
+      container: current.container,
+      accent: accent,
+      textPrimary: current.textPrimary,
+    );
+    await saveCustom(created);
+    return created;
   }
 
   static List<YalinTheme> _parseCustom(String? raw) {
@@ -535,6 +613,8 @@ String themeDisplayName(YalinTheme t, AppLocalizations l) {
       return l.themeNameRuby;
     case 'rose':
       return l.themeNameRose;
+    case 'light':
+      return l.themeNameLight;
     default:
       return t.name;
   }

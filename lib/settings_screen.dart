@@ -27,6 +27,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
   String? _epicAccount;
   String? _itchAccount;
   bool _eaInstalled = false;
+  bool _ubisoftInstalled = false;
+  // Fonctions activées par l'utilisateur (désactivées par défaut).
+  bool _steamAuto = false;
+  bool _epicAuto = false;
+  bool _featurePlaytime = false;
+  bool _featureSaves = false;
+  bool _featureGamepad = false;
+  bool _featurePerf = false;
+  bool _featureUpdates = false;
+  bool _syncingGames = false;
+  bool _shortcutSupported = false;
+  bool _shortcutEnabled = false;
+  String? _shortcutBinding;
   final TextEditingController _rawgController = TextEditingController();
   final TextEditingController _itchKeyController = TextEditingController();
 
@@ -59,6 +72,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _epicAccount = await EpicHelper.accountName();
     _itchAccount = await ItchHelper.accountName();
     _eaInstalled = (await EaHelper.findLauncherExe()) != null;
+    _ubisoftInstalled = (await UbisoftHelper.findLauncherExe()) != null;
+    _steamAuto = await db.getSetting('steam_auto') == 'true';
+    _epicAuto = await db.getSetting('epic_auto') == 'true';
+    _featurePlaytime = await db.getSetting('feature_playtime') == 'true';
+    _featureSaves = await db.getSetting('feature_saves') == 'true';
+    _featureGamepad = await db.getSetting('feature_gamepad') == 'true';
+    _featurePerf = await db.getSetting('feature_performance') == 'true';
+    _featureUpdates = await db.getSetting('check_game_updates') == 'true';
+    _shortcutSupported = await GlobalShortcutHelper.isSupported();
+    _shortcutEnabled =
+        _shortcutSupported && await GlobalShortcutHelper.isEnabled();
+    _shortcutBinding =
+        _shortcutEnabled ? await GlobalShortcutHelper.currentBinding() : null;
     if (mounted) setState(() => _loaded = true);
   }
 
@@ -177,6 +203,143 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _selectTheme(YalinTheme theme) async {
     await ThemeController.select(theme);
     if (mounted) setState(() {});
+  }
+
+  Future<void> _applyAccent(Color color) async {
+    final l = AppLocalizations.of(context)!;
+    await ThemeController.applyAccent(
+      color,
+      name: '${l.quickAccentLabel} ${colorToHex(color)}',
+    );
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _setBannerSize(String size) async {
+    await ThemeController.setBannerSize(size);
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _toggleGlobalShortcut(bool enable) async {
+    final l = AppLocalizations.of(context)!;
+    if (!_shortcutSupported) {
+      _toast(l.globalShortcutFailed);
+      return;
+    }
+    if (enable) {
+      final binding = _shortcutBinding ?? GlobalShortcutHelper.choices.first;
+      final ok = await GlobalShortcutHelper.apply(binding);
+      if (!mounted) return;
+      if (ok) {
+        setState(() {
+          _shortcutEnabled = true;
+          _shortcutBinding = binding;
+        });
+        _toast(l.globalShortcutSaved);
+      } else {
+        _toast(l.globalShortcutFailed);
+      }
+    } else {
+      await GlobalShortcutHelper.remove();
+      if (!mounted) return;
+      setState(() => _shortcutEnabled = false);
+    }
+  }
+
+  Future<void> _applyShortcut(String binding) async {
+    final l = AppLocalizations.of(context)!;
+    if (!_shortcutSupported) {
+      _toast(l.globalShortcutFailed);
+      return;
+    }
+    final ok = await GlobalShortcutHelper.apply(binding);
+    if (!mounted) return;
+    if (ok) {
+      setState(() {
+        _shortcutBinding = binding;
+        _shortcutEnabled = true;
+      });
+      _toast(l.globalShortcutSaved);
+    } else {
+      _toast(l.globalShortcutFailed);
+    }
+  }
+
+  Future<void> _syncGamesNow() async {
+    final l = AppLocalizations.of(context)!;
+    setState(() => _syncingGames = true);
+    final result = await AutoStoreSync.sync();
+    if (!mounted) return;
+    setState(() => _syncingGames = false);
+    _toast(l.featureSyncDone(result.added));
+  }
+
+  Future<void> _checkGameUpdatesNow() async {
+    final l = AppLocalizations.of(context)!;
+    final entries = await AppDatabase.instance.listLibrary();
+    final result = await GameUpdateChecker.checkNow(entries);
+    if (!mounted) return;
+    _toast(
+      result.isEmpty ? l.gameUpdatesNone : l.gameUpdatesFound(result.length),
+    );
+  }
+
+  Future<void> _importApplications() async {
+    final l = AppLocalizations.of(context)!;
+    final folder = await nativePick(context, folder: true);
+    if (folder == null || folder.isEmpty || !mounted) return;
+    final count = await ImportHelper.importApplications(folder);
+    if (!mounted) return;
+    if (count == null) {
+      _toast(l.importAppsFailed);
+      return;
+    }
+    if (count == 0) {
+      _toast(l.importAppsNone);
+      return;
+    }
+    _toast(l.importAppsDone(count));
+  }
+
+  Future<void> _importConfig() async {
+    final l = AppLocalizations.of(context)!;
+    final folder = await nativePick(context, folder: true);
+    if (folder == null || folder.isEmpty || !mounted) return;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: YalinColors.container,
+        scrollable: true,
+        title: Text(
+          l.importConfigConfirmTitle,
+          style: TextStyle(color: YalinColors.textPrimary),
+        ),
+        content: Text(
+          l.importConfigConfirmBody,
+          style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l.validate, style: TextStyle(color: YalinColors.turquoise)),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    final count = await ImportHelper.importConfig(folder);
+    if (!mounted) return;
+    if (count == null) {
+      _toast(l.importConfigFailed);
+      return;
+    }
+    await WindowController.loadSavedSettings();
+    await _load();
+    if (!mounted) return;
+    _toast(l.importConfigDone(count));
   }
 
   Future<void> _createTheme() async {
@@ -441,6 +604,56 @@ class _SettingsScreenState extends State<SettingsScreen> {
         icon: const Icon(Icons.palette_outlined, size: 18),
         label: Text(l.themeCreateButton),
       ),
+      _gap(22),
+      Text(l.quickAccentLabel, style: _sectionLabelStyle),
+      _gap(8),
+      Text(
+        l.quickAccentHint,
+        style: TextStyle(color: YalinColors.textSecondary, fontSize: 12.5, height: 1.4),
+      ),
+      _gap(8),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final c in kAccentSuggestions)
+            Tooltip(
+              message: colorToHex(c),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(20),
+                onTap: () => _applyAccent(c),
+                child: Container(
+                  width: 28,
+                  height: 28,
+                  decoration: BoxDecoration(
+                    color: c,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: YalinColors.divider),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+      _gap(22),
+      Text(l.bannerSizeLabel, style: _sectionLabelStyle),
+      _gap(8),
+      Wrap(
+        spacing: 8,
+        children: [
+          for (final s in [
+            ('small', l.bannerSizeSmall),
+            ('normal', l.bannerSizeNormal),
+            ('large', l.bannerSizeLarge),
+          ])
+            ChoiceChip(
+              showCheckmark: false,
+              label: Text(s.$2),
+              selected: ThemeController.bannerSize == s.$1,
+              onSelected: (_) => _setBannerSize(s.$1),
+            ),
+        ],
+      ),
     ]);
   }
 
@@ -492,6 +705,95 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
         ],
       ),
+      _gap(22),
+      Divider(color: YalinColors.divider, height: 1),
+      _gap(16),
+      _label(l.globalShortcutTitle),
+      Text(
+        l.globalShortcutHint,
+        style: TextStyle(color: YalinColors.textSecondary, fontSize: 12.5, height: 1.4),
+      ),
+      _switch(l.globalShortcutEnable, _shortcutEnabled, _toggleGlobalShortcut),
+      if (_shortcutEnabled) ...[
+        _gap(4),
+        _label(l.globalShortcutKeyLabel),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final b in GlobalShortcutHelper.choices)
+              ChoiceChip(
+                showCheckmark: false,
+                label: Text(GlobalShortcutHelper.displayLabel(b)),
+                selected:
+                    (_shortcutBinding ?? GlobalShortcutHelper.choices.first) == b,
+                onSelected: (_) => _applyShortcut(b),
+              ),
+          ],
+        ),
+      ],
+    ]);
+  }
+
+  Widget _extrasSection(AppLocalizations l) {
+    return _page(l.settingsSectionExtras, [
+      _hint(l.extrasHint),
+      _gap(8),
+      _switch(l.featureSteamAutoTitle, _steamAuto, (v) async {
+        setState(() => _steamAuto = v);
+        await AppDatabase.instance.setSetting('steam_auto', v ? 'true' : 'false');
+      }),
+      _hint(l.featureSteamAutoHint),
+      _switch(l.featureEpicAutoTitle, _epicAuto, (v) async {
+        setState(() => _epicAuto = v);
+        await AppDatabase.instance.setSetting('epic_auto', v ? 'true' : 'false');
+      }),
+      _hint(l.featureEpicAutoHint),
+      _gap(8),
+      OutlinedButton.icon(
+        onPressed: _syncingGames ? null : _syncGamesNow,
+        icon: const Icon(Icons.sync, size: 17),
+        label: Text(l.featureSyncButton),
+      ),
+      _gap(18),
+      Divider(color: YalinColors.divider, height: 1),
+      _gap(8),
+      _switch(l.featurePlaytimeTitle, _featurePlaytime, (v) async {
+        setState(() => _featurePlaytime = v);
+        await AppDatabase.instance.setSetting('feature_playtime', v ? 'true' : 'false');
+      }),
+      _hint(l.featurePlaytimeHint),
+      _switch(l.featureSavesTitle, _featureSaves, (v) async {
+        setState(() => _featureSaves = v);
+        await AppDatabase.instance.setSetting('feature_saves', v ? 'true' : 'false');
+      }),
+      _hint(l.featureSavesHint),
+      _switch(l.featureGamepadTitle, _featureGamepad, (v) async {
+        setState(() => _featureGamepad = v);
+        await AppDatabase.instance.setSetting('feature_gamepad', v ? 'true' : 'false');
+      }),
+      _hint(l.featureGamepadHint),
+      if (_featureGamepad)
+        _link(l.gamepadTestButton, () => showGamepadTestDialog(context)),
+      _switch(l.featurePerformanceTitle, _featurePerf, (v) async {
+        setState(() => _featurePerf = v);
+        await AppDatabase.instance.setSetting('feature_performance', v ? 'true' : 'false');
+      }),
+      _hint(l.featurePerformanceHint),
+      _switch(l.featureGameUpdatesTitle, _featureUpdates, (v) async {
+        setState(() => _featureUpdates = v);
+        if (!v) GameUpdateChecker.updates.value = <String>{};
+        await AppDatabase.instance.setSetting('check_game_updates', v ? 'true' : 'false');
+      }),
+      _hint(l.featureGameUpdatesHint),
+      if (_featureUpdates) ...[
+        _gap(8),
+        OutlinedButton.icon(
+          onPressed: _checkGameUpdatesNow,
+          icon: const Icon(Icons.system_update_alt, size: 17),
+          label: Text(l.checkGameUpdatesButton),
+        ),
+      ],
     ]);
   }
 
@@ -722,6 +1024,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
       _gap(10),
       _hint(l.exportConfigNote),
+      _gap(18),
+      Divider(color: YalinColors.divider, height: 1),
+      _gap(18),
+      _label(l.importAppsTitle),
+      Text(
+        l.importAppsSubtitle,
+        style: TextStyle(color: YalinColors.textSecondary, fontSize: 12.5, height: 1.4),
+      ),
+      _gap(8),
+      OutlinedButton.icon(
+        onPressed: _importApplications,
+        icon: const Icon(Icons.file_download_outlined, size: 18),
+        label: Text(l.importAppsButton),
+      ),
+      _gap(18),
+      _label(l.importConfigTitle),
+      Text(
+        l.importConfigSubtitle,
+        style: TextStyle(color: YalinColors.textSecondary, fontSize: 12.5, height: 1.4),
+      ),
+      _gap(8),
+      OutlinedButton.icon(
+        onPressed: _importConfig,
+        icon: const Icon(Icons.settings_backup_restore_outlined, size: 18),
+        label: Text(l.importConfigButton),
+      ),
     ]);
   }
 
@@ -1159,6 +1487,45 @@ class _SettingsScreenState extends State<SettingsScreen> {
     ]);
   }
 
+  Widget _ubisoftSection(AppLocalizations l) {
+    return _page(l.settingsSectionUbisoft, [
+      Text(
+        l.ubisoftInfoHint,
+        style: TextStyle(color: YalinColors.textSecondary, fontSize: 13, height: 1.5),
+      ),
+      _gap(12),
+      Text(
+        _ubisoftInstalled ? l.ubisoftInstalledStatus : l.ubisoftNotInstalledStatus,
+        style: TextStyle(color: YalinColors.textPrimary, fontSize: 14, fontWeight: FontWeight.w600),
+      ),
+      _gap(12),
+      Wrap(
+        spacing: 10,
+        runSpacing: 10,
+        children: [
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: YalinColors.turquoise,
+              foregroundColor: YalinColors.onAccent,
+              ),
+            onPressed: () async {
+              await installUbisoftConnect(context);
+              if (!mounted) return;
+              await _load();
+            },
+            child: Text(
+              _ubisoftInstalled ? l.ubisoftAddButton : l.ubisoftInstallButton,
+            ),
+          ),
+          OutlinedButton(
+            onPressed: () => SystemHelper.openUrl(UbisoftHelper.siteUrl),
+            child: Text(l.ubisoftWebsiteButton),
+          ),
+        ],
+      ),
+    ]);
+  }
+
   Widget _aboutSection(AppLocalizations l) {
     return _page(l.settingsSectionAbout, [
       Text(
@@ -1183,6 +1550,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       (Icons.tune, l.settingsSectionGeneral, () => _generalSection(l)),
       (Icons.palette_outlined, l.settingsSectionAppearance, () => _appearanceSection(l)),
       (Icons.play_circle_outline, l.settingsSectionLaunch, () => _launchSection(l)),
+      (Icons.auto_awesome_outlined, l.settingsSectionExtras, () => _extrasSection(l)),
       (Icons.collections_bookmark_outlined, l.settingsSectionLibrary, () => _librarySection(l)),
       (Icons.save_alt, l.settingsSectionExport, () => _exportSection(l)),
       (Icons.layers_outlined, l.settingsSectionWine, () => _wineSection(l)),
@@ -1193,6 +1561,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       (Icons.extension_outlined, l.settingsSectionEpic, () => _epicSection(l)),
       (Icons.storefront_outlined, l.settingsSectionItch, () => _itchSection(l)),
       (Icons.videogame_asset_outlined, l.settingsSectionEa, () => _eaSection(l)),
+      (Icons.sports_esports_outlined, l.settingsSectionUbisoft, () => _ubisoftSection(l)),
       (Icons.system_update_alt, l.settingsSectionUpdates, () => _updatesSection(l)),
       (Icons.info_outline, l.settingsSectionAbout, () => _aboutSection(l)),
     ];

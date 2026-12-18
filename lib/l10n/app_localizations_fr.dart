@@ -1264,7 +1264,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get binaryDetected => 'Binaire Linux détecté';
 
   @override
-  String get settingsSectionExport => 'Export';
+  String get settingsSectionExport => 'Export et import';
 
   @override
   String get exportHint =>
@@ -1874,4 +1874,361 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get itchNoFileUrl => 'Lien de téléchargement introuvable.';
+
+  @override
+  String get settingsSectionUbisoft => 'Ubisoft';
+
+  @override
+  String get ubisoftMenuOption => 'Ubisoft Connect';
+
+  @override
+  String get ubisoftMenuSubtitle =>
+      'Installer ou ajouter le lanceur Ubisoft Connect';
+
+  @override
+  String get ubisoftInfoHint =>
+      'La connexion à ton compte Ubisoft se fait dans Ubisoft Connect. Yalın télécharge l\'installeur officiel, l\'installe avec Wine et ajoute le lanceur à la bibliothèque.';
+
+  @override
+  String get ubisoftInstalledStatus => 'Ubisoft Connect est installé.';
+
+  @override
+  String get ubisoftNotInstalledStatus =>
+      'Ubisoft Connect n\'est pas installé.';
+
+  @override
+  String get ubisoftInstallButton => 'Installer Ubisoft Connect';
+
+  @override
+  String get ubisoftAddButton => 'Ajouter Ubisoft Connect à la bibliothèque';
+
+  @override
+  String get ubisoftWebsiteButton => 'Site officiel Ubisoft';
+
+  @override
+  String get ubisoftDownloading => 'Téléchargement d\'Ubisoft Connect…';
+
+  @override
+  String get ubisoftDownloadTitle => 'Téléchargement d\'Ubisoft Connect';
+
+  @override
+  String get ubisoftInstalling => 'Installation d\'Ubisoft Connect…';
+
+  @override
+  String get ubisoftInstallTitle => 'Installation d\'Ubisoft Connect';
+
+  @override
+  String get ubisoftDownloadFailed =>
+      'Téléchargement d\'Ubisoft Connect impossible.';
+
+  @override
+  String get ubisoftInstallFailed =>
+      'Installation d\'Ubisoft Connect impossible.';
+
+  @override
+  String get ubisoftAddedToLibrary =>
+      'Ubisoft Connect ajouté à la bibliothèque.';
+
+  @override
+  String get typeUbisoft => 'Ubisoft Connect';
+
+  @override
+  String get originUbisoft => 'Ubisoft';
+
+  @override
+  String get settingsSectionExtras => 'Fonctions de jeu';
+
+  @override
+  String get extrasHint =>
+      'Active seulement les fonctions que tu veux utiliser. Elles sont désactivées par défaut.';
+
+  @override
+  String get featurePlaytimeTitle => 'Suivi du temps de jeu';
+
+  @override
+  String get featurePlaytimeHint =>
+      'Enregistre la durée et la date du dernier lancement de chaque jeu.';
+
+  @override
+  String get featureSavesTitle => 'Sauvegardes';
+
+  @override
+  String get featureSavesHint =>
+      'Sauvegarde et restaure les dossiers de sauvegarde des préfixes Wine.';
+
+  @override
+  String get featureGamepadTitle => 'Manettes';
+
+  @override
+  String get featureGamepadHint =>
+      'Teste les boutons d\'une manette et choisis un profil par jeu.';
+
+  @override
+  String get featurePerformanceTitle => 'Performances';
+
+  @override
+  String get featurePerformanceHint =>
+      'Affiche les options MangoHud et GameMode par jeu.';
+
+  @override
+  String get featureGameUpdatesTitle => 'Mises à jour des jeux';
+
+  @override
+  String get featureGameUpdatesHint =>
+      'Vérifie au démarrage les mises à jour Steam et Epic et les signale dans la bibliothèque.';
+
+  @override
+  String get featureSteamAutoTitle => 'Jeux Steam automatiques';
+
+  @override
+  String get featureSteamAutoHint =>
+      'Ajoute les jeux Steam installés à la bibliothèque.';
+
+  @override
+  String get featureEpicAutoTitle => 'Jeux Epic automatiques';
+
+  @override
+  String get featureEpicAutoHint =>
+      'Ajoute les jeux Epic installés à la bibliothèque.';
+
+  @override
+  String get featureSyncButton => 'Synchroniser maintenant';
+
+  @override
+  String featureSyncDone(int count) {
+    return '$count jeu(x) ajouté(s) à la bibliothèque.';
+  }
+
+  @override
+  String get gameUpdateBadge => 'Mise à jour disponible';
+
+  @override
+  String get checkGameUpdatesButton => 'Vérifier les mises à jour des jeux';
+
+  @override
+  String get gameUpdatesNone => 'Aucune mise à jour de jeu détectée.';
+
+  @override
+  String gameUpdatesFound(int count) {
+    return '$count jeu(x) avec une mise à jour disponible.';
+  }
+
+  @override
+  String get playtimeLabel => 'Temps de jeu';
+
+  @override
+  String get playtimeNever => 'Jamais lancé';
+
+  @override
+  String playtimeDuration(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String playtimeLastLaunch(String date) {
+    return 'Dernier lancement : $date';
+  }
+
+  @override
+  String get savesButton => 'Sauvegardes…';
+
+  @override
+  String savesTitle(String name) {
+    return 'Sauvegardes — $name';
+  }
+
+  @override
+  String get savesIntro =>
+      'Choisis les dossiers à sauvegarder, puis crée une sauvegarde. Restaurer remet les fichiers sauvegardés à leur place.';
+
+  @override
+  String get savesNoPrefix => 'Aucun préfixe Wine trouvé pour ce jeu.';
+
+  @override
+  String get savesNoCandidates =>
+      'Aucun dossier de sauvegarde trouvé dans ce préfixe.';
+
+  @override
+  String get savesSelectFolders => 'Dossiers à sauvegarder';
+
+  @override
+  String get savesCreateBackup => 'Créer une sauvegarde';
+
+  @override
+  String get savesBackupCreated => 'Sauvegarde créée.';
+
+  @override
+  String get savesBackupFailed => 'Sauvegarde impossible.';
+
+  @override
+  String get savesRestore => 'Restaurer';
+
+  @override
+  String get savesRestoreConfirmTitle => 'Restaurer la sauvegarde ?';
+
+  @override
+  String savesRestoreConfirmBody(String date) {
+    return 'Les fichiers actuels de ce jeu seront remplacés par la sauvegarde du $date.';
+  }
+
+  @override
+  String get savesRestored => 'Sauvegarde restaurée.';
+
+  @override
+  String get savesRestoreFailed => 'Restauration impossible.';
+
+  @override
+  String get savesDelete => 'Supprimer';
+
+  @override
+  String get savesDeleteConfirm => 'Supprimer cette sauvegarde ?';
+
+  @override
+  String get savesNoBackups => 'Aucune sauvegarde pour ce jeu.';
+
+  @override
+  String savesBackupLabel(String date) {
+    return '$date';
+  }
+
+  @override
+  String get gamepadTestButton => 'Tester une manette';
+
+  @override
+  String get gamepadTestTitle => 'Test de manette';
+
+  @override
+  String get gamepadNoDevice =>
+      'Aucune manette détectée. Branche une manette et réessaie.';
+
+  @override
+  String get gamepadPressButton =>
+      'Appuie sur les boutons et bouge les sticks.';
+
+  @override
+  String get gamepadButtons => 'Boutons';
+
+  @override
+  String get gamepadAxes => 'Axes';
+
+  @override
+  String get gamepadProfileSection => 'Profil de manette';
+
+  @override
+  String get gamepadProfileAuto => 'Automatique';
+
+  @override
+  String get gamepadProfileXbox => 'Xbox';
+
+  @override
+  String get gamepadProfilePlaystation => 'PlayStation';
+
+  @override
+  String get gamepadProfileNintendo => 'Nintendo';
+
+  @override
+  String get gamepadProfileHint =>
+      'Le profil Nintendo échange les libellés des boutons A/B et X/Y.';
+
+  @override
+  String get perfMangoHud => 'Afficher les performances (MangoHud)';
+
+  @override
+  String get perfGameMode => 'Activer GameMode';
+
+  @override
+  String get perfMissingTools =>
+      'MangoHud ou GameMode n\'est pas installé. Installe-le pour que l\'option agisse.';
+
+  @override
+  String get perfHint => 'Ces options sont appliquées au lancement du jeu.';
+
+  @override
+  String get themeNameLight => 'Clair';
+
+  @override
+  String get bannerSizeLabel => 'Taille des bannières';
+
+  @override
+  String get bannerSizeSmall => 'Petite';
+
+  @override
+  String get bannerSizeNormal => 'Normale';
+
+  @override
+  String get bannerSizeLarge => 'Grande';
+
+  @override
+  String get quickAccentLabel => 'Couleur d\'accent';
+
+  @override
+  String get quickAccentHint =>
+      'Crée un thème personnalisé à partir du thème actuel avec cette couleur d\'accent.';
+
+  @override
+  String get globalShortcutTitle => 'Raccourci clavier global';
+
+  @override
+  String get globalShortcutHint =>
+      'Ouvre Yalın avec une touche, même quand une autre fenêtre est active (GNOME).';
+
+  @override
+  String get globalShortcutEnable => 'Activer le raccourci clavier global';
+
+  @override
+  String get globalShortcutKeyLabel => 'Touche';
+
+  @override
+  String get globalShortcutSaved => 'Raccourci clavier enregistré.';
+
+  @override
+  String get globalShortcutFailed =>
+      'Impossible d\'enregistrer le raccourci (gsettings ou GNOME indisponible).';
+
+  @override
+  String get importAppsTitle => 'Importer des applications';
+
+  @override
+  String get importAppsSubtitle =>
+      'Importer un dossier Yalin-Applications-… créé sur un autre PC.';
+
+  @override
+  String get importAppsButton => 'Importer des applications';
+
+  @override
+  String importAppsDone(int count) {
+    return '$count application(s) importée(s).';
+  }
+
+  @override
+  String get importAppsNone => 'Aucune application à importer dans ce dossier.';
+
+  @override
+  String get importAppsFailed =>
+      'Import impossible : dossier d\'export invalide.';
+
+  @override
+  String get importConfigTitle => 'Importer une configuration';
+
+  @override
+  String get importConfigSubtitle =>
+      'Importer un dossier Yalin-Config-… (réglages, bibliothèque).';
+
+  @override
+  String get importConfigButton => 'Importer une configuration';
+
+  @override
+  String get importConfigConfirmTitle => 'Importer la configuration ?';
+
+  @override
+  String get importConfigConfirmBody =>
+      'Les réglages et les entrées absentes de la bibliothèque seront ajoutés. Tes entrées actuelles ne sont pas supprimées.';
+
+  @override
+  String importConfigDone(int count) {
+    return 'Configuration importée : $count entrée(s).';
+  }
+
+  @override
+  String get importConfigFailed => 'Import de la configuration impossible.';
 }

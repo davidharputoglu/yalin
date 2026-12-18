@@ -571,3 +571,311 @@ class ExportHelper {
     }
   }
 }
+
+// ---------------------------------------------------------------------------
+// Import : applications et configuration exportées par ExportHelper.
+// L'import ne supprime et n'écrase jamais les entrées existantes.
+// ---------------------------------------------------------------------------
+
+class ImportHelper {
+  static const String appsManifestType = 'yalin-applications';
+  static const String configManifestType = 'yalin-config';
+
+  /// Lit le manifeste d'un dossier d'export ; retourne null si le dossier
+  /// n'est pas un export Yalın du type attendu.
+  static Future<Map<String, dynamic>?> readManifest(
+    String folder,
+    String expectedType,
+  ) async {
+    try {
+      final file = File(p.join(folder, 'manifest.json'));
+      if (!await file.exists()) return null;
+      final decoded = jsonDecode(await file.readAsString());
+      if (decoded is! Map) return null;
+      final map = Map<String, dynamic>.from(decoded);
+      if (map['type'] != expectedType) return null;
+      return map;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Nom de dossier sûr pour un élément importé.
+  static String safeEntryName(String name) {
+    final safe = name
+        .trim()
+        .toLowerCase()
+        .replaceAll(RegExp(r'[^a-z0-9._-]+'), '_')
+        .replaceAll(RegExp(r'^_+|_+$'), '');
+    if (safe.isEmpty || safe == '.' || safe == '..') return 'app';
+    if (safe.length > 60) return safe.substring(0, 60);
+    return safe;
+  }
+
+  /// Remplace les chemins de l'ancien PC par les nouveaux dans une commande.
+  static String rewriteExecPath(
+    String exec,
+    String oldPath,
+    String newPath,
+  ) {
+    if (oldPath.isEmpty || newPath.isEmpty || oldPath == newPath) return exec;
+    return exec.replaceAll(oldPath, newPath);
+  }
+
+  static Map<String, Object?>? _decodeOptions(Object? raw) {
+    if (raw == null) return null;
+    if (raw is Map) {
+      final out = <String, Object?>{};
+      raw.forEach((k, v) => out['$k'] = v);
+      return out.isEmpty ? null : out;
+    }
+    if (raw is String && raw.trim().isNotEmpty) {
+      try {
+        final decoded = jsonDecode(raw);
+        if (decoded is Map) {
+          final out = <String, Object?>{};
+          decoded.forEach((k, v) => out['$k'] = v);
+          return out.isEmpty ? null : out;
+        }
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  static Future<String?> _copyFileTo(
+    String src,
+    String dest,
+  ) async {
+    try {
+      final type = await FileSystemEntity.type(src, followLinks: false);
+      if (type == FileSystemEntityType.notFound) return null;
+      await Directory(p.dirname(dest)).create(recursive: true);
+      final res = await SystemHelper.hostRun('cp', ['-a', src, dest]);
+      if (res.exitCode != 0) return null;
+      return dest;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Importe les applications d'un dossier Yalin-Applications-…
+  /// Retourne le nombre d'entrées importées, ou null si le dossier est
+  /// invalide. Les entrées déjà présentes dans la bibliothèque sont
+  /// conservées telles quelles.
+  static Future<int?> importApplications(
+    String folder, {
+    String? homeDir,
+  }) async {
+    final manifest = await readManifest(folder, appsManifestType);
+    if (manifest == null) return null;
+    final home = homeDir ?? Platform.environment['HOME'] ?? '';
+    final root = p.join(home, '.local', 'share', 'yalin');
+    final importedRoot = p.join(root, 'imported');
+    final bannersDir = p.join(root, 'banners');
+    final iconsDir = p.join(root, 'icons');
+    final stamp = DateTime.now().millisecondsSinceEpoch;
+    final entries = manifest['entries'];
+    if (entries is! List) return 0;
+    var count = 0;
+    for (final raw in entries) {
+      if (raw is! Map) continue;
+      final item = Map<String, dynamic>.from(raw);
+      try {
+        final name = (item['name'] as String? ?? '').trim();
+        var path = (item['path'] as String? ?? '').trim();
+        var exec = (item['exec'] as String? ?? '').trim();
+        if (name.isEmpty || path.isEmpty || exec.isEmpty) continue;
+        if (await AppDatabase.instance.getCategorization(path) != null) {
+          continue;
+        }
+
+        // Fichiers exportés : copiés si le chemin d'origine n'existe pas ici.
+        final exportedFiles = (item['files'] as List? ?? const [])
+            .whereType<String>()
+            .where((f) => f.isNotEmpty)
+            .toList();
+        if (exportedFiles.isNotEmpty) {
+          final exists = await FileSystemEntity.type(
+            path,
+            followLinks: false,
+          ) != FileSystemEntityType.notFound;
+          if (!exists) {
+            final destDir = p.join(importedRoot, safeEntryName(name));
+            String? firstDest;
+            for (final rel in exportedFiles) {
+              final src = p.join(folder, rel);
+              final dest = p.join(destDir, p.basename(src));
+              final copied = await _copyFileTo(src, dest);
+              firstDest ??= copied;
+            }
+            if (firstDest != null) {
+              exec = rewriteExecPath(exec, path, firstDest);
+              path = firstDest;
+            }
+          }
+        }
+
+        // Bannière.
+        String? bannerPath;
+        final bannerRel = item['banner'] as String?;
+        if (bannerRel != null && bannerRel.isNotEmpty) {
+          final src = p.join(folder, bannerRel);
+          if (await File(src).exists()) {
+            final dest = p.join(
+              bannersDir,
+              'import-$stamp-$count${p.extension(src)}',
+            );
+            bannerPath = await _copyFileTo(src, dest);
+          }
+        }
+        if (bannerPath == null) {
+          final oldBanner = item['banner_path'] as String?;
+          if (oldBanner != null &&
+              oldBanner.isNotEmpty &&
+              await File(oldBanner).exists()) {
+            bannerPath = oldBanner;
+          }
+        }
+
+        // Icône.
+        String? icon;
+        final iconRel = item['icon_file'] as String?;
+        if (iconRel != null && iconRel.isNotEmpty) {
+          final src = p.join(folder, iconRel);
+          if (await File(src).exists()) {
+            final dest = p.join(
+              iconsDir,
+              'import-$stamp-$count${p.extension(src)}',
+            );
+            icon = await _copyFileTo(src, dest);
+          }
+        }
+        if (icon == null) icon = item['icon'] as String?;
+
+        final category = (item['category'] as String? ?? '').trim();
+        final extension = (item['extension'] as String? ?? '').trim();
+        final handler = (item['handler'] as String? ?? '').trim();
+        await AppDatabase.instance.saveCategorizedFile(
+          path: path,
+          name: name,
+          exec: exec,
+          comment: item['comment'] as String? ?? 'Jeux',
+          keywords: item['keywords'] as String? ?? '',
+          extension: extension.isEmpty ? 'desktop' : extension,
+          category: category.isEmpty ? 'Jeux' : category,
+          subcategory: item['subcategory'] as String? ?? '',
+          handler: handler.isEmpty ? 'native' : handler,
+          icon: icon,
+          speed: item['speed'] as String?,
+          bannerPath: bannerPath,
+          runner: item['runner'] as String?,
+          options: _decodeOptions(item['options']),
+        );
+        count++;
+      } catch (_) {
+        // Entrée invalide : on passe à la suivante.
+      }
+    }
+    return count;
+  }
+
+  static Future<void> _copyDirNoClobber(
+    String srcDir,
+    String destDir,
+  ) async {
+    try {
+      if (!await Directory(srcDir).exists()) return;
+      await Directory(destDir).create(recursive: true);
+      await SystemHelper.hostRun('cp', ['-an', '$srcDir/.', '$destDir/']);
+    } catch (_) {}
+  }
+
+  /// Importe une configuration exportée (Yalin-Config-…) : réglages
+  /// absents, entrées de bibliothèque absentes et dossier de données.
+  /// Retourne le nombre d'entrées de bibliothèque ajoutées, ou null si
+  /// le dossier est invalide.
+  static Future<int?> importConfig(
+    String folder, {
+    String? homeDir,
+  }) async {
+    final manifest = await readManifest(folder, configManifestType);
+    if (manifest == null) return null;
+    final home = homeDir ?? Platform.environment['HOME'] ?? '';
+    final dataDir = p.join(home, '.local', 'share', 'yalin');
+    var count = 0;
+    Database? exported;
+    try {
+      final dbFile = File(p.join(folder, 'database', 'yalin.db'));
+      if (await dbFile.exists()) {
+        exported = await databaseFactory.openDatabase(
+          dbFile.path,
+          options: OpenDatabaseOptions(
+            readOnly: true,
+            singleInstance: false,
+          ),
+        );
+        // Réglages : on n'écrase jamais ceux du PC courant.
+        try {
+          final settingRows = await exported.query('settings');
+          for (final row in settingRows) {
+            final key = row['key'] as String?;
+            final value = row['value'] as String?;
+            if (key == null || key.isEmpty) continue;
+            if (await AppDatabase.instance.getSetting(key) != null) continue;
+            await AppDatabase.instance.setSetting(key, value ?? '');
+          }
+        } catch (_) {}
+        // Bibliothèque : ajout uniquement des chemins absents.
+        try {
+          final rows = await exported.query('categorized_files');
+          for (final row in rows) {
+            final path = (row['path'] as String? ?? '').trim();
+            final name = (row['name'] as String? ?? '').trim();
+            final exec = (row['exec'] as String? ?? '').trim();
+            if (path.isEmpty || name.isEmpty || exec.isEmpty) continue;
+            if (await AppDatabase.instance.getCategorization(path) != null) {
+              continue;
+            }
+            try {
+              await AppDatabase.instance.saveCategorizedFile(
+                path: path,
+                name: name,
+                exec: exec,
+                comment: row['comment'] as String? ?? 'Jeux',
+                keywords: row['keywords'] as String? ?? '',
+                extension: row['extension'] as String? ?? 'desktop',
+                category: row['category'] as String? ?? 'Jeux',
+                subcategory: row['subcategory'] as String? ?? '',
+                handler: row['handler'] as String? ?? 'native',
+                icon: row['icon'] as String?,
+                speed: row['speed'] as String?,
+                bannerPath: row['banner_path'] as String?,
+                runner: row['runner'] as String?,
+                options: _decodeOptions(row['options']),
+              );
+              count++;
+            } catch (_) {}
+          }
+        } catch (_) {}
+      }
+
+      // Données (bannières, scripts, session GOG...) sans écraser.
+      await _copyDirNoClobber(p.join(folder, 'data'), dataDir);
+      // Raccourcis .desktop créés par Yalın.
+      final desktopSrc = p.join(folder, 'desktop-entries');
+      if (await Directory(desktopSrc).exists()) {
+        await _copyDirNoClobber(
+          desktopSrc,
+          p.join(home, '.local', 'share', 'applications'),
+        );
+      }
+      return count;
+    } catch (_) {
+      return null;
+    } finally {
+      try {
+        await exported?.close();
+      } catch (_) {}
+    }
+  }
+}

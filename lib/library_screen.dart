@@ -30,7 +30,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
     super.dispose();
   }
 
+  bool _savesEnabled = false;
+
   Future<void> _reload() async {
+    _savesEnabled =
+        await AppDatabase.instance.getSetting('feature_saves') == 'true';
     final list = await AppDatabase.instance.listLibrary();
     if (!mounted) return;
     setState(() {
@@ -103,16 +107,19 @@ class _LibraryScreenState extends State<LibraryScreen> {
   }
 
   Widget _thumb(AppEntry e) {
+    final scale = appBannerScale.value;
+    final w = 48.0 * scale;
+    final h = 28.0 * scale;
     final banner = e.bannerPath;
     if (banner != null && File(banner).existsSync()) {
       return ClipRRect(
         borderRadius: BorderRadius.circular(5),
         child: Image.file(
           File(banner),
-          width: 48,
-          height: 28,
+          width: w,
+          height: h,
           fit: BoxFit.cover,
-          errorBuilder: (c, err, s) => const SizedBox(width: 48, height: 28),
+          errorBuilder: (c, err, s) => SizedBox(width: w, height: h),
         ),
       );
     }
@@ -137,8 +144,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
       );
     }
     return SizedBox(
-      width: 48,
-      height: 28,
+      width: w,
+      height: h,
       child: Icon(Icons.apps, size: 20, color: YalinColors.textSecondary),
     );
   }
@@ -338,7 +345,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(color: YalinColors.textPrimary),
                                   ),
-                                  isThreeLine: true,
+                                  contentPadding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
                                   subtitle: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     mainAxisSize: MainAxisSize.min,
@@ -361,9 +368,61 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                           fontSize: 11,
                                         ),
                                       ),
+                                      if (PlaytimeTracker.summary(e, l) != null)
+                                        Text(
+                                          PlaytimeTracker.summary(e, l)!,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            color: YalinColors.textSecondary,
+                                            fontSize: 11,
+                                          ),
+                                        ),
+                                      if (GameUpdateChecker.hasUpdate(e.path))
+                                        Padding(
+                                          padding: const EdgeInsets.only(top: 2),
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Icon(
+                                                Icons.system_update_alt,
+                                                size: 13,
+                                                color: YalinColors.warning,
+                                              ),
+                                              const SizedBox(width: 4),
+                                              Text(
+                                                l.gameUpdateBadge,
+                                                style: TextStyle(
+                                                  color: YalinColors.warning,
+                                                  fontSize: 11,
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
                                     ],
                                   ),
-                                  trailing: Icon(Icons.edit_outlined, size: 18, color: YalinColors.textSecondary),
+                                  trailing: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      if (_savesEnabled)
+                                        IconButton(
+                                          tooltip: l.savesButton,
+                                          icon: Icon(
+                                            Icons.save_outlined,
+                                            size: 18,
+                                            color: YalinColors.textSecondary,
+                                          ),
+                                          onPressed: () => showSavesDialog(context, e),
+                                        ),
+                                      Icon(
+                                        Icons.edit_outlined,
+                                        size: 18,
+                                        color: YalinColors.textSecondary,
+                                      ),
+                                    ],
+                                  ),
                                   onTap: () => _edit(e),
                                 ),
                                 );
