@@ -2169,7 +2169,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get globalShortcutHint =>
-      'Apri Yalın con un tasto, anche quando un\'altra finestra è attiva (GNOME).';
+      'Apri Yalın con un tasto, anche quando un\'altra finestra è attiva. Configurato automaticamente su GNOME, KDE, XFCE, Cinnamon, MATE e LXQt.';
 
   @override
   String get globalShortcutEnable =>
@@ -2183,7 +2183,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get globalShortcutFailed =>
-      'Impossibile salvare la scorciatoia (gsettings o GNOME non disponibile).';
+      'Impossibile salvare la scorciatoia automaticamente. Aggiungi una scorciatoia a yalin nelle impostazioni del desktop.';
 
   @override
   String get importAppsTitle => 'Importa applicazioni';

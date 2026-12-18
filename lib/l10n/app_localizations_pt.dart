@@ -2162,7 +2162,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get globalShortcutHint =>
-      'Abre o Yalın com uma tecla, mesmo quando outra janela está ativa (GNOME).';
+      'Abre o Yalın com uma tecla, mesmo quando outra janela está ativa. Configurado automaticamente no GNOME, KDE, XFCE, Cinnamon, MATE e LXQt.';
 
   @override
   String get globalShortcutEnable => 'Ativar o atalho de teclado global';
@@ -2175,7 +2175,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get globalShortcutFailed =>
-      'Não foi possível guardar o atalho (gsettings ou GNOME indisponível).';
+      'Não foi possível guardar o atalho automaticamente. Adiciona um atalho para yalin nas definições do teu ambiente de trabalho.';
 
   @override
   String get importAppsTitle => 'Importar aplicações';

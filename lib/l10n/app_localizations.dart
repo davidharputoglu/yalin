@@ -3894,7 +3894,7 @@ abstract class AppLocalizations {
   /// No description provided for @globalShortcutHint.
   ///
   /// In fr, this message translates to:
-  /// **'Ouvre Yalın avec une touche, même quand une autre fenêtre est active (GNOME).'**
+  /// **'Ouvre Yalın avec une touche, même quand une autre fenêtre est active. Configuré automatiquement sur GNOME, KDE, XFCE, Cinnamon, MATE et LXQt.'**
   String get globalShortcutHint;
 
   /// No description provided for @globalShortcutEnable.
@@ -3918,7 +3918,7 @@ abstract class AppLocalizations {
   /// No description provided for @globalShortcutFailed.
   ///
   /// In fr, this message translates to:
-  /// **'Impossible d\'enregistrer le raccourci (gsettings ou GNOME indisponible).'**
+  /// **'Impossible d\'enregistrer le raccourci automatiquement. Ajoute un raccourci vers yalin dans les paramètres de ton bureau.'**
   String get globalShortcutFailed;
 
   /// No description provided for @importAppsTitle.

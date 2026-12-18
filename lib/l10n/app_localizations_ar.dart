@@ -2132,7 +2132,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get globalShortcutHint =>
-      'افتح Yalın بمفتاح واحد حتى مع وجود نافذة أخرى نشطة (GNOME).';
+      'افتح Yalın بمفتاح واحد حتى مع وجود نافذة أخرى نشطة. يُضبط تلقائيًا على GNOME وKDE وXFCE وCinnamon وMATE وLXQt.';
 
   @override
   String get globalShortcutEnable => 'تفعيل اختصار لوحة المفاتيح العام';
@@ -2145,7 +2145,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get globalShortcutFailed =>
-      'تعذّر حفظ الاختصار (gsettings أو GNOME غير متاح).';
+      'تعذّر حفظ الاختصار تلقائيًا. أضف اختصارًا إلى yalin في إعدادات سطح المكتب.';
 
   @override
   String get importAppsTitle => 'استيراد التطبيقات';

@@ -1,3 +1,10 @@
+yalin (0.1.18-1) unstable; urgency=low
+
+  * Le raccourci clavier global fonctionne sur GNOME, KDE, XFCE, Cinnamon, MATE et LXQt.
+  * Sur les autres bureaux, Yalın indique comment ajouter le raccourci manuellement.
+
+ -- HARPUTOGLU David Yilmaz <kasparof57@gmail.com>  Fri, 18 Dec 2026 00:00:00 +0000
+
 yalin (0.1.17-1) unstable; urgency=low
 
   * Ajout de l'intégration Ubisoft Connect (installation avec Wine, ajout du lanceur).

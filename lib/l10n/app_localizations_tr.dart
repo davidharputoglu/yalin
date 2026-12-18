@@ -2147,7 +2147,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get globalShortcutHint =>
-      'Başka bir pencere açıkken bile Yalın\'ı bir tuşla aç (GNOME).';
+      'Başka bir pencere açıkken bile Yalın\'ı bir tuşla aç. GNOME, KDE, XFCE, Cinnamon, MATE ve LXQt üzerinde otomatik ayarlanır.';
 
   @override
   String get globalShortcutEnable => 'Genel klavye kısayolunu etkinleştir';
@@ -2160,7 +2160,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get globalShortcutFailed =>
-      'Kısayol kaydedilemedi (gsettings veya GNOME yok).';
+      'Kısayol otomatik kaydedilemedi. Masaüstü ayarlarından yalin için bir kısayol ekle.';
 
   @override
   String get importAppsTitle => 'Uygulama içe aktar';

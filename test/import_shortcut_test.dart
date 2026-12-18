@@ -81,6 +81,24 @@ void main() {
       expect(GlobalShortcutHelper.displayLabel('<Super>space'), 'Super + Space');
     });
 
+    test('conversions de raccourci par bureau', () {
+      expect(GlobalShortcutHelper.kdeBinding('<Super>y'), 'Meta+Y');
+      expect(GlobalShortcutHelper.kdeBinding('<Ctrl><Alt>y'), 'Ctrl+Alt+Y');
+      expect(GlobalShortcutHelper.kdeBinding('<Super>space'), 'Meta+Space');
+      expect(GlobalShortcutHelper.lxqtBinding('<Super>y'), 'Meta%2BY');
+      expect(
+        GlobalShortcutHelper.lxqtBinding('<Ctrl><Alt>y'),
+        'Control%2BAlt%2BY',
+      );
+      expect(GlobalShortcutHelper.lxqtBinding('<Super>space'), 'Meta%2BSpace');
+      expect(GlobalShortcutHelper.xfceBinding('<Super>y'), '<Super>y');
+      expect(
+        GlobalShortcutHelper.xfceBinding('<Ctrl><Alt>y'),
+        '<Primary><Alt>y',
+      );
+      expect(GlobalShortcutHelper.xfceBinding('<Super>space'), '<Super>space');
+    });
+
     test('buildListValue et parseListValue', () {
       expect(GlobalShortcutHelper.buildListValue([]), '@as []');
       expect(

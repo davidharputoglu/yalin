@@ -2149,7 +2149,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get globalShortcutHint =>
-      'Open Yalın with one key, even when another window is active (GNOME).';
+      'Open Yalın with one key, even when another window is active. Set up automatically on GNOME, KDE, XFCE, Cinnamon, MATE and LXQt.';
 
   @override
   String get globalShortcutEnable => 'Enable the global keyboard shortcut';
@@ -2162,7 +2162,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get globalShortcutFailed =>
-      'Could not save the shortcut (gsettings or GNOME unavailable).';
+      'Could not save the shortcut automatically. Add a shortcut to yalin in your desktop settings.';
 
   @override
   String get importAppsTitle => 'Import applications';

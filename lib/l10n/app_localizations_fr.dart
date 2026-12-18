@@ -2170,7 +2170,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get globalShortcutHint =>
-      'Ouvre Yalın avec une touche, même quand une autre fenêtre est active (GNOME).';
+      'Ouvre Yalın avec une touche, même quand une autre fenêtre est active. Configuré automatiquement sur GNOME, KDE, XFCE, Cinnamon, MATE et LXQt.';
 
   @override
   String get globalShortcutEnable => 'Activer le raccourci clavier global';
@@ -2183,7 +2183,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get globalShortcutFailed =>
-      'Impossible d\'enregistrer le raccourci (gsettings ou GNOME indisponible).';
+      'Impossible d\'enregistrer le raccourci automatiquement. Ajoute un raccourci vers yalin dans les paramètres de ton bureau.';
 
   @override
   String get importAppsTitle => 'Importer des applications';
