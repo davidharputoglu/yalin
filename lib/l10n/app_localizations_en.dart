@@ -1065,4 +1065,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchImagesLabel => 'Search for images in the folder';
+
+  @override
+  String get labelFileType => 'File type';
+
+  @override
+  String get labelOrigin => 'Origin';
+
+  @override
+  String get typeShellScript => 'Shell script (.sh)';
+
+  @override
+  String get typeFlashSwf => 'Flash animation (.swf)';
+
+  @override
+  String get typeAppImage => 'AppImage application (.AppImage)';
+
+  @override
+  String get typeWindowsExe => 'Windows program (.exe)';
+
+  @override
+  String get typeDosProgram => 'MS-DOS program';
+
+  @override
+  String get typeQBasic => 'QBasic program (.bas)';
+
+  @override
+  String get typeLinuxBinary => 'Linux binary';
+
+  @override
+  String get typeLutrisGame => 'Lutris game';
+
+  @override
+  String get typeScummVmGame => 'ScummVM game';
+
+  @override
+  String get typeDesktopApp => 'Linux application (.desktop)';
+
+  @override
+  String get typeUnknown => 'File';
+
+  @override
+  String get originLocalFile => 'Local file';
+
+  @override
+  String get originLinux => 'Linux';
+
+  @override
+  String get originWindows => 'Windows';
+
+  @override
+  String get originWine => 'Wine';
+
+  @override
+  String get originDos => 'MS-DOS';
+
+  @override
+  String get originGogLinux => 'GOG · Native Linux';
+
+  @override
+  String get originGogWindows => 'GOG · Windows (Wine)';
+
+  @override
+  String get originUnknown => 'Unknown';
 }

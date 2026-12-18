@@ -131,6 +131,17 @@ class _LibraryScreenState extends State<LibraryScreen> {
       return [label, sub].where((s) => s.isNotEmpty).join(' · ');
     }
 
+    String typeOriginText(AppEntry e) {
+      final type = EntryInfo.typeLabel(l, e.extension);
+      final origin = EntryInfo.originLabel(
+        l,
+        extension: e.extension,
+        handler: e.handler,
+        keywords: e.keywords,
+      );
+      return '${l.labelFileType}: $type · ${l.labelOrigin}: $origin';
+    }
+
     return CallbackShortcuts(
       bindings: {
         const SingleActivator(LogicalKeyboardKey.escape): () =>
@@ -258,11 +269,30 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(color: Colors.white),
                                   ),
-                                  subtitle: Text(
-                                    categoryText(e),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(color: YalinColors.textSecondary, fontSize: 11.5),
+                                  isThreeLine: true,
+                                  subtitle: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        categoryText(e),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                          color: YalinColors.textSecondary,
+                                          fontSize: 11.5,
+                                        ),
+                                      ),
+                                      Text(
+                                        typeOriginText(e),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                          color: YalinColors.turquoise,
+                                          fontSize: 11,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                   trailing: const Icon(Icons.edit_outlined, size: 18, color: YalinColors.textSecondary),
                                   onTap: () => _edit(e),

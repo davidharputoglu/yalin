@@ -1066,4 +1066,67 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get searchImagesLabel => 'Klasörde resim ara';
+
+  @override
+  String get labelFileType => 'Dosya türü';
+
+  @override
+  String get labelOrigin => 'Kaynak';
+
+  @override
+  String get typeShellScript => 'Kabuk betiği (.sh)';
+
+  @override
+  String get typeFlashSwf => 'Flash animasyonu (.swf)';
+
+  @override
+  String get typeAppImage => 'AppImage uygulaması (.AppImage)';
+
+  @override
+  String get typeWindowsExe => 'Windows programı (.exe)';
+
+  @override
+  String get typeDosProgram => 'MS-DOS programı';
+
+  @override
+  String get typeQBasic => 'QBasic programı (.bas)';
+
+  @override
+  String get typeLinuxBinary => 'Linux ikili dosyası';
+
+  @override
+  String get typeLutrisGame => 'Lutris oyunu';
+
+  @override
+  String get typeScummVmGame => 'ScummVM oyunu';
+
+  @override
+  String get typeDesktopApp => 'Linux uygulaması (.desktop)';
+
+  @override
+  String get typeUnknown => 'Dosya';
+
+  @override
+  String get originLocalFile => 'Yerel dosya';
+
+  @override
+  String get originLinux => 'Linux';
+
+  @override
+  String get originWindows => 'Windows';
+
+  @override
+  String get originWine => 'Wine';
+
+  @override
+  String get originDos => 'MS-DOS';
+
+  @override
+  String get originGogLinux => 'GOG · yerel Linux';
+
+  @override
+  String get originGogWindows => 'GOG · Windows (Wine)';
+
+  @override
+  String get originUnknown => 'Bilinmiyor';
 }

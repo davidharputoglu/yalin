@@ -1075,4 +1075,67 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchImagesLabel => 'Buscar imágenes en la carpeta';
+
+  @override
+  String get labelFileType => 'Tipo de archivo';
+
+  @override
+  String get labelOrigin => 'Origen';
+
+  @override
+  String get typeShellScript => 'Script de shell (.sh)';
+
+  @override
+  String get typeFlashSwf => 'Animación Flash (.swf)';
+
+  @override
+  String get typeAppImage => 'Aplicación AppImage (.AppImage)';
+
+  @override
+  String get typeWindowsExe => 'Programa Windows (.exe)';
+
+  @override
+  String get typeDosProgram => 'Programa MS-DOS';
+
+  @override
+  String get typeQBasic => 'Programa QBasic (.bas)';
+
+  @override
+  String get typeLinuxBinary => 'Binario Linux';
+
+  @override
+  String get typeLutrisGame => 'Juego Lutris';
+
+  @override
+  String get typeScummVmGame => 'Juego ScummVM';
+
+  @override
+  String get typeDesktopApp => 'Aplicación Linux (.desktop)';
+
+  @override
+  String get typeUnknown => 'Archivo';
+
+  @override
+  String get originLocalFile => 'Archivo local';
+
+  @override
+  String get originLinux => 'Linux';
+
+  @override
+  String get originWindows => 'Windows';
+
+  @override
+  String get originWine => 'Wine';
+
+  @override
+  String get originDos => 'MS-DOS';
+
+  @override
+  String get originGogLinux => 'GOG · Linux nativo';
+
+  @override
+  String get originGogWindows => 'GOG · Windows (Wine)';
+
+  @override
+  String get originUnknown => 'Desconocido';
 }

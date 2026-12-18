@@ -2095,6 +2095,75 @@ class AppEntry {
   }
 }
 
+/// Type de fichier et origine d'un élément (GOG, Linux, Windows, Wine...),
+/// affichés à l'ajout et dans la bibliothèque.
+class EntryInfo {
+  static String typeLabel(AppLocalizations l, String? extension) {
+    final ext = (extension ?? '').toLowerCase();
+    return switch (ext) {
+      'sh' => l.typeShellScript,
+      'swf' => l.typeFlashSwf,
+      'appimage' => l.typeAppImage,
+      'exe' => l.typeWindowsExe,
+      'dos' || 'com' || 'bat' => l.typeDosProgram,
+      'bas' => l.typeQBasic,
+      'bin' => l.typeLinuxBinary,
+      'lutris' => l.typeLutrisGame,
+      'scummvm' => l.typeScummVmGame,
+      'desktop' => l.typeDesktopApp,
+      _ => ext.isEmpty ? l.typeUnknown : '.${ext.toUpperCase()}',
+    };
+  }
+
+  static String originLabel(
+    AppLocalizations l, {
+    String? extension,
+    String? handler,
+    String? keywords,
+  }) {
+    final ext = (extension ?? '').toLowerCase();
+    final key = (keywords ?? '').toLowerCase();
+    if (key.contains('gog')) {
+      return ext == 'bin' ? l.originGogLinux : l.originGogWindows;
+    }
+    final h = (handler ?? '').toLowerCase();
+    switch (h) {
+      case 'native':
+        return l.originLinux;
+      case 'shell':
+      case 'appimage':
+        return '${l.originLinux} · ${l.originLocalFile}';
+      case 'ruffle':
+        return '${l.originLocalFile} · Ruffle';
+      case 'wine':
+        return '${l.originWindows} · ${l.originWine}';
+      case 'crossover':
+        return '${l.originWindows} · ${l.handlerCrossOver}';
+      case 'winezgui':
+        return '${l.originWindows} · ${l.handlerWineZGUI}';
+      case 'dosbox':
+        return '${l.originDos} · DOSBox';
+      case 'lutris':
+        return 'Lutris';
+      case 'scummvm':
+        return 'ScummVM';
+      case 'desktop':
+        return '${l.originLinux} · .desktop';
+    }
+    if (ext == 'sh' ||
+        ext == 'appimage' ||
+        ext == 'bin' ||
+        ext == 'desktop') {
+      return '${l.originLinux} · ${l.originLocalFile}';
+    }
+    if (ext == 'exe' || ext == 'msi') return l.originWindows;
+    if (ext == 'dos' || ext == 'com' || ext == 'bat' || ext == 'bas') {
+      return '${l.originDos} · DOSBox';
+    }
+    return l.originUnknown;
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Scanner des fichiers .desktop
 // ---------------------------------------------------------------------------
@@ -2923,14 +2992,17 @@ class _CategorizeDialog extends StatefulWidget {
   final String? optionsKind; // 'sh' ou 'swf' : réglages de lancement affichés
   final Map<String, Object?> initialOptions;
   final List<String> nearbyImages; // Images du dossier proposées pour la bannière
+  final String? fileType, origin;
   const _CategorizeDialog({
     required this.suggestion,
     this.itemName,
     this.rawgApiKey,
     this.canIsolate = false,
     this.optionsKind,
-    this.initialOptions = const <String, Object?>{},
+    this.initialOptions = const <String, Object?> {},
     this.nearbyImages = const <String>[],
+    this.fileType,
+    this.origin,
   });
 
   @override
@@ -2999,6 +3071,35 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (widget.fileType != null || widget.origin != null) ...[
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF181818),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (widget.fileType != null)
+                      Text(
+                        '${l.labelFileType}: ${widget.fileType}',
+                        style: const TextStyle(color: Colors.white, fontSize: 12.5),
+                      ),
+                    if (widget.origin != null)
+                      Text(
+                        '${l.labelOrigin}: ${widget.origin}',
+                        style: const TextStyle(
+                          color: YalinColors.textSecondary,
+                          fontSize: 12.5,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
             Text(l.categoryLabel, style: const TextStyle(color: YalinColors.textSecondary)),
             const SizedBox(height: 8),
             Wrap(
@@ -4212,6 +4313,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
     final info = await _showCategorizeDialog(
       l.categorizeQuestion('${picked.name} (Lutris)'),
       itemName: picked.name,
+      fileType: EntryInfo.typeLabel(l, 'lutris'),
+      origin: EntryInfo.originLabel(l, extension: 'lutris', handler: 'lutris'),
     );
     if (info == null) return;
 
@@ -4278,6 +4381,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
     final info = await _showCategorizeDialog(
       l.scummvmCategorizeTitle,
       itemName: p.basename(folderPath),
+      fileType: EntryInfo.typeLabel(l, 'scummvm'),
+      origin: EntryInfo.originLabel(l, extension: 'scummvm', handler: 'scummvm'),
     );
     if (info == null) return;
 
@@ -4313,6 +4418,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
     final info = await _showCategorizeDialog(
       l.categorizeQuestion(picked.name),
       itemName: picked.name,
+      fileType: EntryInfo.typeLabel(l, 'desktop'),
+      origin: EntryInfo.originLabel(l, extension: 'desktop', handler: 'desktop'),
     );
     if (info == null) return;
 
@@ -4444,6 +4551,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
       l.swfDetected,
       itemName: p.basenameWithoutExtension(path),
       optionsKind: 'swf',
+      fileType: EntryInfo.typeLabel(l, 'swf'),
+      origin: EntryInfo.originLabel(l, extension: 'swf', handler: 'ruffle'),
     );
     if (info == null) return;
     final options = (info['options'] as Map<String, Object?>?) ?? <String, Object?>{};
@@ -4470,6 +4579,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
       l.appimageDetected,
       itemName: p.basenameWithoutExtension(path),
       canIsolate: true,
+      fileType: EntryInfo.typeLabel(l, 'appimage'),
+      origin: EntryInfo.originLabel(l, extension: 'appimage', handler: 'appimage'),
     );
     if (info == null) return;
     if (info['isolate'] == true) {
@@ -4508,6 +4619,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
       optionsKind: 'sh',
       initialOptions: defaults,
       nearbyImages: nearby,
+      fileType: EntryInfo.typeLabel(l, 'sh'),
+      origin: EntryInfo.originLabel(l, extension: 'sh', handler: 'shell'),
     );
     if (info == null) return;
     final options = (info['options'] as Map<String, Object?>?) ?? defaults;
@@ -4667,7 +4780,12 @@ class _LauncherScreenState extends State<LauncherScreen> {
 
     if (!mounted) return;
     final name = p.basenameWithoutExtension(path);
-    final info = await _showCategorizeDialog(l.qbasicDetected, itemName: name);
+    final info = await _showCategorizeDialog(
+      l.qbasicDetected,
+      itemName: name,
+      fileType: EntryInfo.typeLabel(l, 'bas'),
+      origin: EntryInfo.originLabel(l, extension: 'bas', handler: 'dosbox'),
+    );
     if (info == null) return;
 
     if (!mounted) return;
@@ -4701,7 +4819,12 @@ class _LauncherScreenState extends State<LauncherScreen> {
 
     if (!mounted) return;
     final name = p.basenameWithoutExtension(path);
-    final info = await _showCategorizeDialog(l.dosDetected, itemName: name);
+    final info = await _showCategorizeDialog(
+      l.dosDetected,
+      itemName: name,
+      fileType: EntryInfo.typeLabel(l, 'dos'),
+      origin: EntryInfo.originLabel(l, extension: 'dos', handler: 'dosbox'),
+    );
     if (info == null) return;
 
     if (!mounted) return;
@@ -4897,6 +5020,12 @@ class _LauncherScreenState extends State<LauncherScreen> {
       l.exeDetected(handlerLabel),
       itemName: p.basenameWithoutExtension(path),
       canIsolate: handlerName == 'wine',
+      fileType: EntryInfo.typeLabel(l, 'exe'),
+      origin: EntryInfo.originLabel(
+        l,
+        extension: 'exe',
+        handler: handlerName,
+      ),
     );
     if (info == null) return;
     if (handlerName == 'wine') {
@@ -5118,6 +5247,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
     String? optionsKind,
     Map<String, Object?>? initialOptions,
     List<String> nearbyImages = const <String>[],
+    String? fileType,
+    String? origin,
   }) async {
     final apiKey = await AppDatabase.instance.getSetting('rawg_api_key');
     if (!mounted) return null;
@@ -5131,6 +5262,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
         optionsKind: optionsKind,
         initialOptions: initialOptions ?? const <String, Object?> {},
         nearbyImages: nearbyImages,
+        fileType: fileType,
+        origin: origin,
       ),
     );
   }

@@ -2013,4 +2013,130 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   /// In fr, this message translates to:
   /// **'Chercher des images dans le dossier'**
   String get searchImagesLabel;
+
+  /// No description provided for @labelFileType.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type de fichier'**
+  String get labelFileType;
+
+  /// No description provided for @labelOrigin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Origine'**
+  String get labelOrigin;
+
+  /// No description provided for @typeShellScript.
+  ///
+  /// In fr, this message translates to:
+  /// **'Script shell (.sh)'**
+  String get typeShellScript;
+
+  /// No description provided for @typeFlashSwf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Animation Flash (.swf)'**
+  String get typeFlashSwf;
+
+  /// No description provided for @typeAppImage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Application AppImage (.AppImage)'**
+  String get typeAppImage;
+
+  /// No description provided for @typeWindowsExe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programme Windows (.exe)'**
+  String get typeWindowsExe;
+
+  /// No description provided for @typeDosProgram.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programme MS-DOS'**
+  String get typeDosProgram;
+
+  /// No description provided for @typeQBasic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programme QBasic (.bas)'**
+  String get typeQBasic;
+
+  /// No description provided for @typeLinuxBinary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Binaire Linux'**
+  String get typeLinuxBinary;
+
+  /// No description provided for @typeLutrisGame.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeu Lutris'**
+  String get typeLutrisGame;
+
+  /// No description provided for @typeScummVmGame.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeu ScummVM'**
+  String get typeScummVmGame;
+
+  /// No description provided for @typeDesktopApp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Application Linux (.desktop)'**
+  String get typeDesktopApp;
+
+  /// No description provided for @typeUnknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fichier'**
+  String get typeUnknown;
+
+  /// No description provided for @originLocalFile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fichier local'**
+  String get originLocalFile;
+
+  /// No description provided for @originLinux.
+  ///
+  /// In fr, this message translates to:
+  /// **'Linux'**
+  String get originLinux;
+
+  /// No description provided for @originWindows.
+  ///
+  /// In fr, this message translates to:
+  /// **'Windows'**
+  String get originWindows;
+
+  /// No description provided for @originWine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Wine'**
+  String get originWine;
+
+  /// No description provided for @originDos.
+  ///
+  /// In fr, this message translates to:
+  /// **'MS-DOS'**
+  String get originDos;
+
+  /// No description provided for @originGogLinux.
+  ///
+  /// In fr, this message translates to:
+  /// **'GOG · Linux natif'**
+  String get originGogLinux;
+
+  /// No description provided for @originGogWindows.
+  ///
+  /// In fr, this message translates to:
+  /// **'GOG · Windows (Wine)'**
+  String get originGogWindows;
+
+  /// No description provided for @originUnknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inconnue'**
+  String get originUnknown;
 }

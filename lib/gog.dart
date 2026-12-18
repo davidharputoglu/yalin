@@ -927,7 +927,14 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
         handler: 'native',
       );
     }
-    if (context.mounted) await _gogMessage(context, l.gogInstalled(game.title));
+    if (context.mounted) {
+      await _gogMessage(
+        context,
+        '${l.gogInstalled(game.title)}\n\n'
+        '${l.labelFileType}: ${EntryInfo.typeLabel(l, 'bin')}\n'
+        '${l.labelOrigin}: ${l.originGogLinux}',
+      );
+    }
     return;
   }
 
@@ -1058,5 +1065,12 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
       runner: runner?.folder,
     );
   }
-  if (context.mounted) await _gogMessage(context, l.gogInstalled(game.title));
+  if (context.mounted) {
+    await _gogMessage(
+      context,
+      '${l.gogInstalled(game.title)}\n\n'
+      '${l.labelFileType}: ${EntryInfo.typeLabel(l, 'exe')}\n'
+      '${l.labelOrigin}: ${l.originGogWindows}',
+    );
+  }
 }
