@@ -23,6 +23,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
   String? _dosbox; // DOSBox détecté (dosbox-staging, dosbox...), ou null
   bool _gogLoggedIn = false;
   String? _gogVersion;
+  SteamAccount? _steamAccount;
+  String? _epicAccount;
+  bool _eaInstalled = false;
   final TextEditingController _rawgController = TextEditingController();
 
   @override
@@ -49,6 +52,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _dosbox = await DosHelper.findDosbox();
     _gogLoggedIn = await GogHelper.isLoggedIn();
     _gogVersion = await GogHelper.installedVersion();
+    _steamAccount = await SteamAccountHelper.load();
+    _epicAccount = await EpicHelper.accountName();
+    _eaInstalled = (await EaHelper.findLauncherExe()) != null;
     if (mounted) setState(() => _loaded = true);
   }
 
@@ -922,6 +928,158 @@ class _SettingsScreenState extends State<SettingsScreen> {
     ]);
   }
 
+  Widget _steamSection(AppLocalizations l) {
+    final connected = _steamAccount != null;
+    return _page(l.settingsSectionSteam, [
+      Text(
+        l.steamAccountHint,
+        style: TextStyle(color: YalinColors.textSecondary, fontSize: 13, height: 1.5),
+      ),
+      _gap(12),
+      Text(
+        connected
+            ? l.steamAccountConnected(_steamAccount!.name)
+            : l.steamNotConnected,
+        style: TextStyle(color: YalinColors.textPrimary, fontSize: 14, fontWeight: FontWeight.w600),
+      ),
+      _gap(6),
+      _hint(l.steamProfilePublicHint),
+      _gap(12),
+      Wrap(
+        spacing: 10,
+        runSpacing: 10,
+        children: [
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: YalinColors.turquoise,
+              foregroundColor: YalinColors.onAccent,
+            ),
+            onPressed: () async {
+              final ok = await showSteamConnectDialog(context);
+              if (!mounted) return;
+              if (ok == true) _toast(l.steamConnectedToast);
+              await _load();
+            },
+            child: Text(l.steamConnectButton),
+          ),
+          if (connected)
+            OutlinedButton(
+              onPressed: () async {
+                await SteamAccountHelper.logout();
+                if (!mounted) return;
+                await _load();
+              },
+              child: Text(l.steamDisconnectButton),
+            ),
+          OutlinedButton(
+            onPressed: () => SystemHelper.openUrl(SteamAccountHelper.apiKeyPage),
+            child: Text(l.steamOpenApiKey),
+          ),
+        ],
+      ),
+      _gap(10),
+      _hint(l.steamMenuInAddHint),
+    ]);
+  }
+
+  Widget _epicSection(AppLocalizations l) {
+    final connected = _epicAccount != null;
+    return _page(l.settingsSectionEpic, [
+      Text(
+        l.epicAccountHint,
+        style: TextStyle(color: YalinColors.textSecondary, fontSize: 13, height: 1.5),
+      ),
+      _gap(12),
+      Text(
+        connected
+            ? l.epicConnected(_epicAccount!)
+            : l.epicNotConnected,
+        style: TextStyle(color: YalinColors.textPrimary, fontSize: 14, fontWeight: FontWeight.w600),
+      ),
+      _gap(12),
+      Wrap(
+        spacing: 10,
+        runSpacing: 10,
+        children: [
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: YalinColors.turquoise,
+              foregroundColor: YalinColors.onAccent,
+            ),
+            onPressed: () async {
+              final ok = await showEpicLoginDialog(context);
+              if (!mounted) return;
+              if (ok == true) _toast(l.epicConnectedToast);
+              await _load();
+            },
+            child: Text(l.epicLoginAction),
+          ),
+          if (connected)
+            OutlinedButton(
+              onPressed: () async {
+                await EpicHelper.logout();
+                if (!mounted) return;
+                await _load();
+              },
+              child: Text(l.epicLogout),
+            ),
+          OutlinedButton(
+            onPressed: () async {
+              if (_epicAccount == null) {
+                final ok = await showEpicLoginDialog(context);
+                if (ok != true || !mounted) return;
+              }
+              final game = await showEpicGamesDialog(context);
+              if (game == null || !mounted) return;
+              await installEpicGame(context, game);
+              await _load();
+            },
+            child: Text(l.epicGamesButton),
+          ),
+        ],
+      ),
+      _gap(10),
+      _hint(l.steamMenuInAddHint),
+    ]);
+  }
+
+  Widget _eaSection(AppLocalizations l) {
+    return _page(l.settingsSectionEa, [
+      Text(
+        l.eaInfoHint,
+        style: TextStyle(color: YalinColors.textSecondary, fontSize: 13, height: 1.5),
+      ),
+      _gap(12),
+      Text(
+        _eaInstalled ? l.eaInstalledStatus : l.eaNotInstalledStatus,
+        style: TextStyle(color: YalinColors.textPrimary, fontSize: 14, fontWeight: FontWeight.w600),
+      ),
+      _gap(12),
+      Wrap(
+        spacing: 10,
+        runSpacing: 10,
+        children: [
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: YalinColors.turquoise,
+              foregroundColor: YalinColors.onAccent,
+            ),
+            onPressed: () async {
+              await installEaApp(context);
+              if (!mounted) return;
+              await _load();
+            },
+            child: Text(_eaInstalled ? l.eaAddButton : l.eaInstallButton),
+          ),
+          OutlinedButton(
+            onPressed: () => SystemHelper.openUrl(EaHelper.eaSiteUrl),
+            child: Text(l.eaWebsiteButton),
+          ),
+        ],
+      ),
+    ]);
+  }
+
   Widget _aboutSection(AppLocalizations l) {
     return _page(l.settingsSectionAbout, [
       Text(
@@ -952,6 +1110,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
       (Icons.sports_esports_outlined, l.settingsSectionDos, () => _dosSection(l)),
       (Icons.cloud_outlined, l.settingsSectionOnline, () => _onlineSection(l)),
       (Icons.storefront_outlined, l.settingsSectionGog, () => _gogSection(l)),
+      (Icons.account_circle_outlined, l.settingsSectionSteam, () => _steamSection(l)),
+      (Icons.extension_outlined, l.settingsSectionEpic, () => _epicSection(l)),
+      (Icons.videogame_asset_outlined, l.settingsSectionEa, () => _eaSection(l)),
       (Icons.system_update_alt, l.settingsSectionUpdates, () => _updatesSection(l)),
       (Icons.info_outline, l.settingsSectionAbout, () => _aboutSection(l)),
     ];

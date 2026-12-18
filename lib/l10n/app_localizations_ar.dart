@@ -1430,4 +1430,238 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get themeNameRose => 'وردي';
+
+  @override
+  String get retry => 'إعادة المحاولة';
+
+  @override
+  String get settingsSectionSteam => 'Steam';
+
+  @override
+  String get settingsSectionEpic => 'Epic Games';
+
+  @override
+  String get settingsSectionEa => 'EA';
+
+  @override
+  String get typeEpicGame => 'لعبة Epic Games';
+
+  @override
+  String get typeEaApp => 'EA App';
+
+  @override
+  String get originEpic => 'Epic Games';
+
+  @override
+  String get originEa => 'EA';
+
+  @override
+  String get steamAccountMenuOption => 'ألعاب حسابي على Steam';
+
+  @override
+  String get steamAccountMenuSubtitle => 'عرض وإضافة ألعاب حسابك على Steam';
+
+  @override
+  String get steamAccountHint =>
+      'أدخل مفتاح API الخاص بـ Steam ومعرّف Steam (SteamID64 أو رابط الملف الشخصي أو الاسم المخصص) لعرض ألعاب حسابك.';
+
+  @override
+  String get steamApiKeyLabel => 'مفتاح API الخاص بـ Steam';
+
+  @override
+  String get steamIdLabel => 'معرّف Steam (SteamID64 أو رابط الملف الشخصي)';
+
+  @override
+  String get steamOpenApiKey => 'الحصول على مفتاح API لـ Steam';
+
+  @override
+  String get steamProfilePublicHint =>
+      'يجب أن يكون ملفك الشخصي على Steam عامًا (الخصوصية ← تفاصيل اللعبة: عام) حتى يتمكن Yalın من قراءة قائمة ألعابك.';
+
+  @override
+  String get steamConnectButton => 'ربط حساب Steam';
+
+  @override
+  String get steamDisconnectButton => 'قطع الاتصال';
+
+  @override
+  String steamAccountConnected(String name) {
+    return 'تم ربط حساب Steam: $name';
+  }
+
+  @override
+  String get steamConnectedToast => 'تم ربط حساب Steam.';
+
+  @override
+  String get steamNotConnected => 'لا يوجد حساب Steam مرتبط.';
+
+  @override
+  String get steamAccountConnectFailed =>
+      'تعذّر الاتصال بـ Steam. تحقق من مفتاح API والمعرّف.';
+
+  @override
+  String get steamAccountEmptyFields => 'أدخل مفتاح API ومعرّف Steam.';
+
+  @override
+  String get steamAccountPrivate =>
+      'قائمة الألعاب مخفية: اجعل ملفك الشخصي على Steam عامًا (تفاصيل اللعبة: عام).';
+
+  @override
+  String get steamAccountGamesTitle => 'ألعاب حسابي على Steam';
+
+  @override
+  String get steamAccountGamesEmpty =>
+      'لم يتم العثور على ألعاب في حساب Steam هذا.';
+
+  @override
+  String get steamGamesSearchHint => 'ابحث عن لعبة';
+
+  @override
+  String steamInstallOpened(String name) {
+    return 'تم فتح تثبيت «$name» في Steam.';
+  }
+
+  @override
+  String get steamMenuInAddHint =>
+      'تجد هذه الحسابات أيضًا في قائمة + بالمكتبة.';
+
+  @override
+  String get epicMenuOption => 'حساب Epic Games';
+
+  @override
+  String get epicMenuSubtitle => 'تسجيل الدخول وتثبيت ألعاب Epic Games';
+
+  @override
+  String get epicAccountHint =>
+      'اربط حساب Epic Games باستخدام Legendary (أداة مفتوحة المصدر). ينزّل Yalın أداة Legendary تلقائيًا ويثبّت الألعاب باستخدام Wine.';
+
+  @override
+  String epicConnected(String name) {
+    return 'تم ربط حساب Epic: $name';
+  }
+
+  @override
+  String get epicConnectedToast => 'تم ربط حساب Epic Games.';
+
+  @override
+  String get epicNotConnected => 'لا يوجد حساب Epic Games مرتبط.';
+
+  @override
+  String get epicLoginTitle => 'حساب Epic Games';
+
+  @override
+  String get epicLoginBody =>
+      'افتح صفحة تسجيل الدخول إلى Epic وسجّل الدخول، ثم انسخ قيمة «authorizationCode» الظاهرة والصقها هنا (يُقبل أيضًا ملف JSON الكامل).';
+
+  @override
+  String get epicLoginOpenPage => 'فتح صفحة تسجيل الدخول إلى Epic';
+
+  @override
+  String get epicLoginFieldLabel => 'رمز تفويض Epic';
+
+  @override
+  String get epicLoginAction => 'تسجيل الدخول';
+
+  @override
+  String get epicLoginFailed => 'تعذّر الاتصال بـ Epic. تحقق من الرمز الملصق.';
+
+  @override
+  String get epicLogout => 'قطع الاتصال';
+
+  @override
+  String get epicPreparing => 'جارٍ تجهيز Legendary…';
+
+  @override
+  String get epicLegendaryDownloading => 'جارٍ تنزيل Legendary (Epic Games)…';
+
+  @override
+  String get epicLegendaryFailed => 'تعذّر تنزيل Legendary لـ Epic Games.';
+
+  @override
+  String get epicLoggingIn => 'جارٍ تسجيل الدخول إلى حساب Epic…';
+
+  @override
+  String get epicGamesTitle => 'ألعاب حسابي على Epic';
+
+  @override
+  String get epicGamesLoading => 'جارٍ تحميل ألعاب Epic…';
+
+  @override
+  String get epicGamesLoadFailed => 'تعذّر تحميل ألعاب Epic. تحقق من اتصالك.';
+
+  @override
+  String get epicGamesEmpty => 'لم يتم العثور على ألعاب في حساب Epic هذا.';
+
+  @override
+  String get epicInstalled => 'مثبّتة';
+
+  @override
+  String get epicNotInstalled => 'غير مثبّتة';
+
+  @override
+  String epicDownloading(String name) {
+    return 'جارٍ تنزيل $name…';
+  }
+
+  @override
+  String epicInstallTitle(String name) {
+    return 'تثبيت $name';
+  }
+
+  @override
+  String get epicInstallFailed => 'فشل تثبيت لعبة Epic.';
+
+  @override
+  String epicInstalledMessage(String name) {
+    return 'تم تثبيت لعبة Epic: $name';
+  }
+
+  @override
+  String get epicGamesButton => 'عرض ألعاب Epic الخاصة بي';
+
+  @override
+  String get eaMenuOption => 'EA App (EA)';
+
+  @override
+  String get eaMenuSubtitle => 'تثبيت أو إضافة مشغّل EA App';
+
+  @override
+  String get eaInfoHint =>
+      'يتم تسجيل الدخول إلى حساب EA داخل EA App. ينزّل Yalın المثبّت الرسمي ويثبّته باستخدام Wine ويضيف المشغّل إلى المكتبة.';
+
+  @override
+  String get eaInstalledStatus => 'EA App مثبّتة.';
+
+  @override
+  String get eaNotInstalledStatus => 'EA App غير مثبّتة.';
+
+  @override
+  String get eaInstallButton => 'تثبيت EA App';
+
+  @override
+  String get eaAddButton => 'إضافة EA App إلى المكتبة';
+
+  @override
+  String get eaWebsiteButton => 'الموقع الرسمي لـ EA';
+
+  @override
+  String get eaDownloadTitle => 'تنزيل EA App';
+
+  @override
+  String get eaDownloading => 'جارٍ تنزيل مثبّت EA App…';
+
+  @override
+  String get eaDownloadFailed => 'تعذّر تنزيل EA App.';
+
+  @override
+  String get eaInstallTitle => 'تثبيت EA App';
+
+  @override
+  String get eaInstalling => 'جارٍ تثبيت EA App باستخدام Wine…';
+
+  @override
+  String get eaInstallFailed => 'تعذّر تثبيت EA App.';
+
+  @override
+  String get eaAddedToLibrary => 'تمت إضافة EA App إلى المكتبة.';
 }

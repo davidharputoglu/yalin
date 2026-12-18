@@ -19,6 +19,9 @@ part 'installer.dart';
 part 'launch_options.dart';
 part 'gog.dart';
 part 'steam.dart';
+part 'steam_account.dart';
+part 'epic.dart';
+part 'ea.dart';
 part 'task_progress.dart';
 part 'battlenet.dart';
 part 'archive.dart';
@@ -49,7 +52,7 @@ const double kWindowHeight = 480;
 
 // À garder synchronisé manuellement avec la version dans pubspec.yaml
 // et yalin.spec à chaque bump de version.
-const String kYalinVersion = '0.1.8';
+const String kYalinVersion = '0.1.9';
 const String kYalinGithubRepo = 'davidharputoglu/yalin';
 
 // ---------------------------------------------------------------------------
@@ -2226,6 +2229,8 @@ class EntryInfo {
       'lutris' => l.typeLutrisGame,
       'scummvm' => l.typeScummVmGame,
       'steam' => l.typeSteamGame,
+      'epic' => l.typeEpicGame,
+      'ea' => l.typeEaApp,
       'battlenet' => l.typeBattleNet,
       'desktop' => l.typeDesktopApp,
       _ => ext.isEmpty ? l.typeUnknown : '.${ext.toUpperCase()}',
@@ -2245,6 +2250,12 @@ class EntryInfo {
     }
     if (key.contains('gog')) {
       return ext == 'bin' ? l.originGogLinux : l.originGogWindows;
+    }
+    if (ext == 'ea' || key.contains('electronic arts')) {
+      return l.originEa;
+    }
+    if (ext == 'epic' || key.contains('epic')) {
+      return l.originEpic;
     }
     final h = (handler ?? '').toLowerCase();
     switch (h) {
@@ -2269,6 +2280,8 @@ class EntryInfo {
         return 'ScummVM';
       case 'steam':
         return 'Steam';
+      case 'epic':
+        return 'Epic Games';
       case 'desktop':
         return '${l.originLinux} · .desktop';
     }
@@ -2284,6 +2297,95 @@ class EntryInfo {
     }
     return l.originUnknown;
   }
+}
+
+/// Demande à l'utilisateur quel Wine utiliser (système ou version privée).
+/// Retourne null si aucun Wine n'est installé ou si l'utilisateur annule.
+Future<({String wineBin, InstalledRunner? runner})?> chooseWineRunner(
+  BuildContext context,
+) async {
+  final l = AppLocalizations.of(context)!;
+  final runners = await WineRunnerHelper.listInstalled();
+  final wineInstalled = await WineHelper.isWineInstalled();
+  final ids = <String>[
+    if (wineInstalled) 'wine',
+    for (final r in runners) 'runner:${r.folder}',
+  ];
+  if (ids.isEmpty) {
+    if (!context.mounted) return null;
+    final open = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: YalinColors.container,
+        scrollable: true,
+        title: Text(
+          l.wineRequiredTitle,
+          style: TextStyle(color: YalinColors.textPrimary),
+        ),
+        content: Text(
+          l.wineRequiredBody,
+          style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(
+              l.wineRunnersManage,
+              style: TextStyle(color: YalinColors.turquoise),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (open == true && context.mounted) {
+      await showDialog<void>(
+        context: context,
+        builder: (_) => const _WineRunnersDialog(),
+      );
+    }
+    return null;
+  }
+  var chosen = ids.first;
+  if (ids.length > 1) {
+    if (!context.mounted) return null;
+    final c = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => SimpleDialog(
+        backgroundColor: YalinColors.container,
+        title: Text(
+          l.wineRunnersTitle,
+          style: TextStyle(color: YalinColors.textPrimary, fontSize: 16),
+        ),
+        children: [
+          for (final id in ids)
+            SimpleDialogOption(
+              onPressed: () => Navigator.of(dialogContext).pop(id),
+              child: Text(
+                id == 'wine'
+                    ? l.wineRunnersSystem
+                    : id.substring('runner:'.length),
+                style: TextStyle(color: YalinColors.textPrimary, fontSize: 13),
+              ),
+            ),
+        ],
+      ),
+    );
+    if (c == null) return null;
+    chosen = c;
+  }
+  InstalledRunner? runner;
+  if (chosen.startsWith('runner:')) {
+    final folder = chosen.substring('runner:'.length);
+    for (final r in runners) {
+      if (r.folder == folder) runner = r;
+    }
+  }
+  final wineBin = runner != null ? p.join(runner.dir, 'bin', 'wine') : 'wine';
+  return (wineBin: wineBin, runner: runner);
 }
 
 // ---------------------------------------------------------------------------
@@ -4326,6 +4428,27 @@ class _LauncherScreenState extends State<LauncherScreen> {
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.account_circle_outlined, color: YalinColors.turquoise),
+              title: Text(l.steamAccountMenuOption, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.steamAccountMenuSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
+              onTap: () => Navigator.of(dialogContext).pop('steam_account'),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.extension_outlined, color: YalinColors.turquoise),
+              title: Text(l.epicMenuOption, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.epicMenuSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
+              onTap: () => Navigator.of(dialogContext).pop('epic'),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.videogame_asset_outlined, color: YalinColors.turquoise),
+              title: Text(l.eaMenuOption, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.eaMenuSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
+              onTap: () => Navigator.of(dialogContext).pop('ea'),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
               leading: Icon(Icons.cloud_download_outlined, color: YalinColors.turquoise),
               title: Text(l.battlenetMenuOption, style: TextStyle(color: YalinColors.textPrimary)),
               subtitle: Text(l.battlenetMenuSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
@@ -4383,6 +4506,12 @@ class _LauncherScreenState extends State<LauncherScreen> {
       await _pickSteamGame();
     } else if (choice == 'battlenet') {
       await _installBattleNet();
+    } else if (choice == 'steam_account') {
+      await _pickSteamAccountGame();
+    } else if (choice == 'epic') {
+      await _openEpicGames();
+    } else if (choice == 'ea') {
+      await _installEaAppFromMenu();
     } else if (choice == 'offline') {
       await importOfflineInstaller();
     } else if (choice == 'makeexec') {
@@ -4629,6 +4758,12 @@ class _LauncherScreenState extends State<LauncherScreen> {
     final l = AppLocalizations.of(context)!;
     final existing = await AppDatabase.instance.getCategorization(exe);
     if (existing != null) {
+      // L'ancienne bannière automatique (recherche Steam sur « Battle.net »)
+      // affichait une jaquette sans rapport : on la retire.
+      if (existing['banner_path'] != null) {
+        await AppDatabase.instance.updateEntryExtras(exe, clearBanner: true);
+        if (mounted) await _onQueryChanged(_searchController.text);
+      }
       await _launchCommand(existing['exec'] as String, label: 'Battle.net');
       return;
     }
@@ -4665,7 +4800,85 @@ class _LauncherScreenState extends State<LauncherScreen> {
       info: info,
       runner: runner?.folder,
       nameOverride: 'Battle.net',
+      autoBanner: false,
     );
+  }
+
+  /// Ajoute un jeu du compte Steam connecté à la bibliothèque.
+  Future<void> _pickSteamAccountGame() async {
+    final l = AppLocalizations.of(context)!;
+    if (!await SteamAccountHelper.isConnected()) {
+      if (!mounted) return;
+      final connected = await showSteamConnectDialog(context);
+      if (connected != true || !mounted) return;
+    }
+    final game = await showSteamAccountGamesDialog(context);
+    if (game == null || !mounted) return;
+    final installed = await SteamHelper.installedGames();
+    final isInstalled = installed.any((g) => g.appId == '${game.appId}');
+    if (!mounted) return;
+    final info = await _showCategorizeDialog(
+      l.categorizeQuestion(game.name),
+      itemName: game.name,
+      fileType: EntryInfo.typeLabel(l, 'steam'),
+      origin: EntryInfo.originLabel(l, extension: 'steam', handler: 'steam'),
+    );
+    if (info == null || !mounted) return;
+    final exec = await SteamHelper.launchCommand('${game.appId}');
+    if (isInstalled) {
+      await _saveAndLaunch(
+        path: 'steam:${game.appId}',
+        exec: exec,
+        extension: 'steam',
+        handler: 'steam',
+        info: info,
+        nameOverride: game.name,
+      );
+      return;
+    }
+    final category = info['category'] as String;
+    final subcategory = (info['subcategory'] as String?) ?? '';
+    final banner = await BannerHelper.download(
+          'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${game.appId}/header.jpg',
+          game.name,
+        ) ??
+        await BannerHelper.fromSteam(game.name);
+    await AppDatabase.instance.saveCategorizedFile(
+      path: 'steam:${game.appId}',
+      name: game.name,
+      exec: exec,
+      comment: subcategory.isNotEmpty
+          ? '$category · $subcategory'
+          : category,
+      keywords: '$category $subcategory steam',
+      extension: 'steam',
+      category: category,
+      subcategory: subcategory,
+      handler: 'steam',
+      bannerPath: banner,
+    );
+    await SystemHelper.openUrl('steam://install/${game.appId}');
+    if (!mounted) return;
+    _showSimpleMessage(l.steamInstallOpened(game.name));
+    await _onQueryChanged(_searchController.text);
+  }
+
+  /// Connexion Epic Games puis sélection d'un jeu du compte.
+  Future<void> _openEpicGames() async {
+    if (!await EpicHelper.isLoggedIn()) {
+      if (!mounted) return;
+      final ok = await showEpicLoginDialog(context);
+      if (ok != true || !mounted) return;
+    }
+    final game = await showEpicGamesDialog(context);
+    if (game == null || !mounted) return;
+    await installEpicGame(context, game);
+    if (mounted) await _onQueryChanged(_searchController.text);
+  }
+
+  Future<void> _installEaAppFromMenu() async {
+    await installEaApp(context);
+    if (mounted) await _onQueryChanged(_searchController.text);
   }
 
   /// Ajoute un jeu du catalogue Lutris à la bibliothèque et le lance
@@ -5301,6 +5514,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
     bool allowRawg = true,
   }) async {
     if ((await AppDatabase.instance.getSetting('auto_banner')) == 'false') return;
+    final lowerName = name.toLowerCase();
+    if (lowerName.contains('battle.net') || lowerName == 'ea app') return;
     final current = await AppDatabase.instance.getCategorization(path);
     if (current != null && current['banner_path'] != null) return;
     var banner = await BannerHelper.fromNearby(path, name);
@@ -5320,6 +5535,24 @@ class _LauncherScreenState extends State<LauncherScreen> {
   Future<void> _backfillMissingBanners() async {
     if (_bannerBackfillStarted) return;
     _bannerBackfillStarted = true;
+    // Corrige une fois les jaquettes Battle.net erronées (recherche Steam sur
+    // « Battle.net » qui affichait la pochette d'un autre jeu).
+    if ((await AppDatabase.instance.getSetting('battlenet_banner_fix')) != 'true') {
+      final entries = await AppDatabase.instance.search('');
+      for (final e in entries) {
+        final ext = (e.extension ?? '').toLowerCase();
+        if (ext == 'battlenet' &&
+            e.bannerPath != null &&
+            e.bannerPath!.isNotEmpty) {
+          await AppDatabase.instance.updateEntryExtras(
+            e.path ?? e.exec,
+            clearBanner: true,
+          );
+        }
+      }
+      await AppDatabase.instance.setSetting('battlenet_banner_fix', 'true');
+      if (mounted) await _onQueryChanged(_searchController.text);
+    }
     if ((await AppDatabase.instance.getSetting('auto_banner')) == 'false') {
       return;
     }
@@ -5327,6 +5560,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
     final candidates = all
         .where((e) =>
             e.category == 'Jeux' &&
+            e.extension != 'battlenet' &&
+            e.extension != 'ea' &&
             (e.bannerPath == null ||
                 e.bannerPath!.isEmpty ||
                 !File(e.bannerPath!).existsSync()))

@@ -777,5 +777,118 @@
   "themeNameAmethyst": "Améthyste",
   "themeNameAmber": "Ambre",
   "themeNameRuby": "Rubis",
-  "themeNameRose": "Rose"
+  "themeNameRose": "Rose",
+  "retry": "Réessayer",
+  "settingsSectionSteam": "Steam",
+  "settingsSectionEpic": "Epic Games",
+  "settingsSectionEa": "EA",
+  "typeEpicGame": "Jeu Epic Games",
+  "typeEaApp": "EA App",
+  "originEpic": "Epic Games",
+  "originEa": "EA",
+  "steamAccountMenuOption": "Jeux de mon compte Steam",
+  "steamAccountMenuSubtitle": "Voir et ajouter les jeux de ton compte Steam",
+  "steamAccountHint": "Entre ta clé API Steam et ton identifiant Steam (SteamID64, lien de profil ou nom personnalisé) pour retrouver les jeux de ton compte.",
+  "steamApiKeyLabel": "Clé API Steam",
+  "steamIdLabel": "Identifiant Steam (SteamID64 ou lien de profil)",
+  "steamOpenApiKey": "Obtenir une clé API Steam",
+  "steamProfilePublicHint": "Ton profil Steam doit être public (Confidentialité → Jeux : Public) pour que Yalın puisse lire la liste des jeux.",
+  "steamConnectButton": "Connecter le compte Steam",
+  "steamDisconnectButton": "Déconnecter",
+  "steamAccountConnected": "Compte Steam connecté : {name}",
+  "@steamAccountConnected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "steamConnectedToast": "Compte Steam connecté.",
+  "steamNotConnected": "Aucun compte Steam connecté.",
+  "steamAccountConnectFailed": "Connexion Steam impossible. Vérifie la clé API et l'identifiant.",
+  "steamAccountEmptyFields": "Renseigne la clé API et l'identifiant Steam.",
+  "steamAccountPrivate": "La liste des jeux est masquée : rends ton profil Steam public (Jeux : Public).",
+  "steamAccountGamesTitle": "Jeux de mon compte Steam",
+  "steamAccountGamesEmpty": "Aucun jeu trouvé sur ce compte Steam.",
+  "steamGamesSearchHint": "Rechercher un jeu",
+  "steamInstallOpened": "Installation de « {name} » ouverte dans Steam.",
+  "@steamInstallOpened": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "steamMenuInAddHint": "Retrouve aussi ces comptes dans le menu + de la bibliothèque.",
+  "epicMenuOption": "Compte Epic Games",
+  "epicMenuSubtitle": "Se connecter et installer des jeux Epic Games",
+  "epicAccountHint": "Connecte ton compte Epic Games avec Legendary (outil open source). Yalın télécharge Legendary automatiquement et installe les jeux avec Wine.",
+  "epicConnected": "Compte Epic connecté : {name}",
+  "@epicConnected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "epicConnectedToast": "Compte Epic Games connecté.",
+  "epicNotConnected": "Aucun compte Epic Games connecté.",
+  "epicLoginTitle": "Compte Epic Games",
+  "epicLoginBody": "Ouvre la page de connexion Epic, connecte-toi, puis copie la valeur de « authorizationCode » affichée et colle-la ici (le JSON complet est aussi accepté).",
+  "epicLoginOpenPage": "Ouvrir la page de connexion Epic",
+  "epicLoginFieldLabel": "Code d'autorisation Epic",
+  "epicLoginAction": "Se connecter",
+  "epicLoginFailed": "Connexion Epic impossible. Vérifie le code collé.",
+  "epicLogout": "Déconnecter",
+  "epicPreparing": "Préparation de Legendary…",
+  "epicLegendaryDownloading": "Téléchargement de Legendary (Epic Games)…",
+  "epicLegendaryFailed": "Impossible de télécharger Legendary pour Epic Games.",
+  "epicLoggingIn": "Connexion au compte Epic…",
+  "epicGamesTitle": "Jeux de mon compte Epic",
+  "epicGamesLoading": "Chargement des jeux Epic…",
+  "epicGamesLoadFailed": "Impossible de charger les jeux Epic. Vérifie ta connexion.",
+  "epicGamesEmpty": "Aucun jeu trouvé sur ce compte Epic.",
+  "epicInstalled": "Installé",
+  "epicNotInstalled": "Non installé",
+  "epicDownloading": "Téléchargement de {name}…",
+  "@epicDownloading": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "epicInstallTitle": "Installation de {name}",
+  "@epicInstallTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "epicInstallFailed": "L'installation du jeu Epic a échoué.",
+  "epicInstalledMessage": "Jeu Epic installé : {name}",
+  "@epicInstalledMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "epicGamesButton": "Voir mes jeux Epic",
+  "eaMenuOption": "EA App (EA)",
+  "eaMenuSubtitle": "Installer ou ajouter le lanceur EA App",
+  "eaInfoHint": "La connexion à ton compte EA se fait dans l'EA App. Yalın télécharge l'installeur officiel, l'installe avec Wine et ajoute le lanceur à la bibliothèque.",
+  "eaInstalledStatus": "EA App installée.",
+  "eaNotInstalledStatus": "EA App non installée.",
+  "eaInstallButton": "Installer l'EA App",
+  "eaAddButton": "Ajouter l'EA App à la bibliothèque",
+  "eaWebsiteButton": "Site officiel EA",
+  "eaDownloadTitle": "Téléchargement de l'EA App",
+  "eaDownloading": "Téléchargement de l'installateur EA App…",
+  "eaDownloadFailed": "Téléchargement de l'EA App impossible.",
+  "eaInstallTitle": "Installation de l'EA App",
+  "eaInstalling": "Installation de l'EA App avec Wine…",
+  "eaInstallFailed": "Installation de l'EA App impossible.",
+  "eaAddedToLibrary": "EA App ajoutée à la bibliothèque."
 }

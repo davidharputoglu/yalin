@@ -2630,6 +2630,432 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Rose'**
   String get themeNameRose;
+
+  /// No description provided for @retry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get retry;
+
+  /// No description provided for @settingsSectionSteam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Steam'**
+  String get settingsSectionSteam;
+
+  /// No description provided for @settingsSectionEpic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Epic Games'**
+  String get settingsSectionEpic;
+
+  /// No description provided for @settingsSectionEa.
+  ///
+  /// In fr, this message translates to:
+  /// **'EA'**
+  String get settingsSectionEa;
+
+  /// No description provided for @typeEpicGame.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeu Epic Games'**
+  String get typeEpicGame;
+
+  /// No description provided for @typeEaApp.
+  ///
+  /// In fr, this message translates to:
+  /// **'EA App'**
+  String get typeEaApp;
+
+  /// No description provided for @originEpic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Epic Games'**
+  String get originEpic;
+
+  /// No description provided for @originEa.
+  ///
+  /// In fr, this message translates to:
+  /// **'EA'**
+  String get originEa;
+
+  /// No description provided for @steamAccountMenuOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeux de mon compte Steam'**
+  String get steamAccountMenuOption;
+
+  /// No description provided for @steamAccountMenuSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir et ajouter les jeux de ton compte Steam'**
+  String get steamAccountMenuSubtitle;
+
+  /// No description provided for @steamAccountHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre ta clé API Steam et ton identifiant Steam (SteamID64, lien de profil ou nom personnalisé) pour retrouver les jeux de ton compte.'**
+  String get steamAccountHint;
+
+  /// No description provided for @steamApiKeyLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clé API Steam'**
+  String get steamApiKeyLabel;
+
+  /// No description provided for @steamIdLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identifiant Steam (SteamID64 ou lien de profil)'**
+  String get steamIdLabel;
+
+  /// No description provided for @steamOpenApiKey.
+  ///
+  /// In fr, this message translates to:
+  /// **'Obtenir une clé API Steam'**
+  String get steamOpenApiKey;
+
+  /// No description provided for @steamProfilePublicHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton profil Steam doit être public (Confidentialité → Jeux : Public) pour que Yalın puisse lire la liste des jeux.'**
+  String get steamProfilePublicHint;
+
+  /// No description provided for @steamConnectButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connecter le compte Steam'**
+  String get steamConnectButton;
+
+  /// No description provided for @steamDisconnectButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déconnecter'**
+  String get steamDisconnectButton;
+
+  /// No description provided for @steamAccountConnected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte Steam connecté : {name}'**
+  String steamAccountConnected(String name);
+
+  /// No description provided for @steamConnectedToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte Steam connecté.'**
+  String get steamConnectedToast;
+
+  /// No description provided for @steamNotConnected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun compte Steam connecté.'**
+  String get steamNotConnected;
+
+  /// No description provided for @steamAccountConnectFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion Steam impossible. Vérifie la clé API et l\'identifiant.'**
+  String get steamAccountConnectFailed;
+
+  /// No description provided for @steamAccountEmptyFields.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renseigne la clé API et l\'identifiant Steam.'**
+  String get steamAccountEmptyFields;
+
+  /// No description provided for @steamAccountPrivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'La liste des jeux est masquée : rends ton profil Steam public (Jeux : Public).'**
+  String get steamAccountPrivate;
+
+  /// No description provided for @steamAccountGamesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeux de mon compte Steam'**
+  String get steamAccountGamesTitle;
+
+  /// No description provided for @steamAccountGamesEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun jeu trouvé sur ce compte Steam.'**
+  String get steamAccountGamesEmpty;
+
+  /// No description provided for @steamGamesSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un jeu'**
+  String get steamGamesSearchHint;
+
+  /// No description provided for @steamInstallOpened.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installation de « {name} » ouverte dans Steam.'**
+  String steamInstallOpened(String name);
+
+  /// No description provided for @steamMenuInAddHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrouve aussi ces comptes dans le menu + de la bibliothèque.'**
+  String get steamMenuInAddHint;
+
+  /// No description provided for @epicMenuOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte Epic Games'**
+  String get epicMenuOption;
+
+  /// No description provided for @epicMenuSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter et installer des jeux Epic Games'**
+  String get epicMenuSubtitle;
+
+  /// No description provided for @epicAccountHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connecte ton compte Epic Games avec Legendary (outil open source). Yalın télécharge Legendary automatiquement et installe les jeux avec Wine.'**
+  String get epicAccountHint;
+
+  /// No description provided for @epicConnected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte Epic connecté : {name}'**
+  String epicConnected(String name);
+
+  /// No description provided for @epicConnectedToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte Epic Games connecté.'**
+  String get epicConnectedToast;
+
+  /// No description provided for @epicNotConnected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun compte Epic Games connecté.'**
+  String get epicNotConnected;
+
+  /// No description provided for @epicLoginTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte Epic Games'**
+  String get epicLoginTitle;
+
+  /// No description provided for @epicLoginBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvre la page de connexion Epic, connecte-toi, puis copie la valeur de « authorizationCode » affichée et colle-la ici (le JSON complet est aussi accepté).'**
+  String get epicLoginBody;
+
+  /// No description provided for @epicLoginOpenPage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir la page de connexion Epic'**
+  String get epicLoginOpenPage;
+
+  /// No description provided for @epicLoginFieldLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code d\'autorisation Epic'**
+  String get epicLoginFieldLabel;
+
+  /// No description provided for @epicLoginAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get epicLoginAction;
+
+  /// No description provided for @epicLoginFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion Epic impossible. Vérifie le code collé.'**
+  String get epicLoginFailed;
+
+  /// No description provided for @epicLogout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déconnecter'**
+  String get epicLogout;
+
+  /// No description provided for @epicPreparing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Préparation de Legendary…'**
+  String get epicPreparing;
+
+  /// No description provided for @epicLegendaryDownloading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargement de Legendary (Epic Games)…'**
+  String get epicLegendaryDownloading;
+
+  /// No description provided for @epicLegendaryFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de télécharger Legendary pour Epic Games.'**
+  String get epicLegendaryFailed;
+
+  /// No description provided for @epicLoggingIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion au compte Epic…'**
+  String get epicLoggingIn;
+
+  /// No description provided for @epicGamesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeux de mon compte Epic'**
+  String get epicGamesTitle;
+
+  /// No description provided for @epicGamesLoading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chargement des jeux Epic…'**
+  String get epicGamesLoading;
+
+  /// No description provided for @epicGamesLoadFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les jeux Epic. Vérifie ta connexion.'**
+  String get epicGamesLoadFailed;
+
+  /// No description provided for @epicGamesEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun jeu trouvé sur ce compte Epic.'**
+  String get epicGamesEmpty;
+
+  /// No description provided for @epicInstalled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installé'**
+  String get epicInstalled;
+
+  /// No description provided for @epicNotInstalled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non installé'**
+  String get epicNotInstalled;
+
+  /// No description provided for @epicDownloading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargement de {name}…'**
+  String epicDownloading(String name);
+
+  /// No description provided for @epicInstallTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installation de {name}'**
+  String epicInstallTitle(String name);
+
+  /// No description provided for @epicInstallFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'installation du jeu Epic a échoué.'**
+  String get epicInstallFailed;
+
+  /// No description provided for @epicInstalledMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeu Epic installé : {name}'**
+  String epicInstalledMessage(String name);
+
+  /// No description provided for @epicGamesButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir mes jeux Epic'**
+  String get epicGamesButton;
+
+  /// No description provided for @eaMenuOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'EA App (EA)'**
+  String get eaMenuOption;
+
+  /// No description provided for @eaMenuSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installer ou ajouter le lanceur EA App'**
+  String get eaMenuSubtitle;
+
+  /// No description provided for @eaInfoHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'La connexion à ton compte EA se fait dans l\'EA App. Yalın télécharge l\'installeur officiel, l\'installe avec Wine et ajoute le lanceur à la bibliothèque.'**
+  String get eaInfoHint;
+
+  /// No description provided for @eaInstalledStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'EA App installée.'**
+  String get eaInstalledStatus;
+
+  /// No description provided for @eaNotInstalledStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'EA App non installée.'**
+  String get eaNotInstalledStatus;
+
+  /// No description provided for @eaInstallButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installer l\'EA App'**
+  String get eaInstallButton;
+
+  /// No description provided for @eaAddButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter l\'EA App à la bibliothèque'**
+  String get eaAddButton;
+
+  /// No description provided for @eaWebsiteButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Site officiel EA'**
+  String get eaWebsiteButton;
+
+  /// No description provided for @eaDownloadTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargement de l\'EA App'**
+  String get eaDownloadTitle;
+
+  /// No description provided for @eaDownloading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargement de l\'installateur EA App…'**
+  String get eaDownloading;
+
+  /// No description provided for @eaDownloadFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargement de l\'EA App impossible.'**
+  String get eaDownloadFailed;
+
+  /// No description provided for @eaInstallTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installation de l\'EA App'**
+  String get eaInstallTitle;
+
+  /// No description provided for @eaInstalling.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installation de l\'EA App avec Wine…'**
+  String get eaInstalling;
+
+  /// No description provided for @eaInstallFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installation de l\'EA App impossible.'**
+  String get eaInstallFailed;
+
+  /// No description provided for @eaAddedToLibrary.
+  ///
+  /// In fr, this message translates to:
+  /// **'EA App ajoutée à la bibliothèque.'**
+  String get eaAddedToLibrary;
 }
 
 class _AppLocalizationsDelegate

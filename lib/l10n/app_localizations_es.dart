@@ -1448,4 +1448,244 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get themeNameRose => 'Rosa';
+
+  @override
+  String get retry => 'Reintentar';
+
+  @override
+  String get settingsSectionSteam => 'Steam';
+
+  @override
+  String get settingsSectionEpic => 'Epic Games';
+
+  @override
+  String get settingsSectionEa => 'EA';
+
+  @override
+  String get typeEpicGame => 'Juego de Epic Games';
+
+  @override
+  String get typeEaApp => 'EA App';
+
+  @override
+  String get originEpic => 'Epic Games';
+
+  @override
+  String get originEa => 'EA';
+
+  @override
+  String get steamAccountMenuOption => 'Juegos de mi cuenta de Steam';
+
+  @override
+  String get steamAccountMenuSubtitle =>
+      'Ver y añadir los juegos de tu cuenta de Steam';
+
+  @override
+  String get steamAccountHint =>
+      'Introduce tu clave API de Steam y tu identificador de Steam (SteamID64, enlace de perfil o nombre personalizado) para cargar los juegos de tu cuenta.';
+
+  @override
+  String get steamApiKeyLabel => 'Clave API de Steam';
+
+  @override
+  String get steamIdLabel => 'ID de Steam (SteamID64 o enlace de perfil)';
+
+  @override
+  String get steamOpenApiKey => 'Obtener una clave API de Steam';
+
+  @override
+  String get steamProfilePublicHint =>
+      'Tu perfil de Steam debe ser público (Privacidad → Detalles de juego: Público) para que Yalın pueda leer tu lista de juegos.';
+
+  @override
+  String get steamConnectButton => 'Conectar cuenta de Steam';
+
+  @override
+  String get steamDisconnectButton => 'Desconectar';
+
+  @override
+  String steamAccountConnected(String name) {
+    return 'Cuenta de Steam conectada: $name';
+  }
+
+  @override
+  String get steamConnectedToast => 'Cuenta de Steam conectada.';
+
+  @override
+  String get steamNotConnected => 'Ninguna cuenta de Steam conectada.';
+
+  @override
+  String get steamAccountConnectFailed =>
+      'No se pudo conectar con Steam. Comprueba la clave API y el ID.';
+
+  @override
+  String get steamAccountEmptyFields =>
+      'Introduce la clave API y el ID de Steam.';
+
+  @override
+  String get steamAccountPrivate =>
+      'La lista de juegos está oculta: haz tu perfil de Steam público (Detalles de juego: Público).';
+
+  @override
+  String get steamAccountGamesTitle => 'Juegos de mi cuenta de Steam';
+
+  @override
+  String get steamAccountGamesEmpty =>
+      'No se encontraron juegos en esta cuenta de Steam.';
+
+  @override
+  String get steamGamesSearchHint => 'Buscar un juego';
+
+  @override
+  String steamInstallOpened(String name) {
+    return 'Instalación de «$name» abierta en Steam.';
+  }
+
+  @override
+  String get steamMenuInAddHint =>
+      'También encontrarás estas cuentas en el menú + de la biblioteca.';
+
+  @override
+  String get epicMenuOption => 'Cuenta de Epic Games';
+
+  @override
+  String get epicMenuSubtitle => 'Conectarse e instalar juegos de Epic Games';
+
+  @override
+  String get epicAccountHint =>
+      'Conecta tu cuenta de Epic Games con Legendary (herramienta de código abierto). Yalın descarga Legendary automáticamente e instala los juegos con Wine.';
+
+  @override
+  String epicConnected(String name) {
+    return 'Cuenta de Epic conectada: $name';
+  }
+
+  @override
+  String get epicConnectedToast => 'Cuenta de Epic Games conectada.';
+
+  @override
+  String get epicNotConnected => 'Ninguna cuenta de Epic Games conectada.';
+
+  @override
+  String get epicLoginTitle => 'Cuenta de Epic Games';
+
+  @override
+  String get epicLoginBody =>
+      'Abre la página de inicio de sesión de Epic, inicia sesión, copia el valor de «authorizationCode» que aparece y pégalo aquí (también se acepta el JSON completo).';
+
+  @override
+  String get epicLoginOpenPage => 'Abrir la página de inicio de sesión de Epic';
+
+  @override
+  String get epicLoginFieldLabel => 'Código de autorización de Epic';
+
+  @override
+  String get epicLoginAction => 'Conectarse';
+
+  @override
+  String get epicLoginFailed =>
+      'No se pudo conectar con Epic. Comprueba el código pegado.';
+
+  @override
+  String get epicLogout => 'Desconectar';
+
+  @override
+  String get epicPreparing => 'Preparando Legendary…';
+
+  @override
+  String get epicLegendaryDownloading => 'Descargando Legendary (Epic Games)…';
+
+  @override
+  String get epicLegendaryFailed =>
+      'No se pudo descargar Legendary para Epic Games.';
+
+  @override
+  String get epicLoggingIn => 'Iniciando sesión en Epic…';
+
+  @override
+  String get epicGamesTitle => 'Juegos de mi cuenta de Epic';
+
+  @override
+  String get epicGamesLoading => 'Cargando juegos de Epic…';
+
+  @override
+  String get epicGamesLoadFailed =>
+      'No se pudieron cargar los juegos de Epic. Comprueba tu conexión.';
+
+  @override
+  String get epicGamesEmpty =>
+      'No se encontraron juegos en esta cuenta de Epic.';
+
+  @override
+  String get epicInstalled => 'Instalado';
+
+  @override
+  String get epicNotInstalled => 'No instalado';
+
+  @override
+  String epicDownloading(String name) {
+    return 'Descargando $name…';
+  }
+
+  @override
+  String epicInstallTitle(String name) {
+    return 'Instalando $name';
+  }
+
+  @override
+  String get epicInstallFailed => 'Falló la instalación del juego de Epic.';
+
+  @override
+  String epicInstalledMessage(String name) {
+    return 'Juego de Epic instalado: $name';
+  }
+
+  @override
+  String get epicGamesButton => 'Ver mis juegos de Epic';
+
+  @override
+  String get eaMenuOption => 'EA App (EA)';
+
+  @override
+  String get eaMenuSubtitle => 'Instalar o añadir el lanzador EA App';
+
+  @override
+  String get eaInfoHint =>
+      'El inicio de sesión en tu cuenta de EA se hace en la EA App. Yalın descarga el instalador oficial, lo instala con Wine y añade el lanzador a la biblioteca.';
+
+  @override
+  String get eaInstalledStatus => 'EA App instalada.';
+
+  @override
+  String get eaNotInstalledStatus => 'EA App no instalada.';
+
+  @override
+  String get eaInstallButton => 'Instalar EA App';
+
+  @override
+  String get eaAddButton => 'Añadir EA App a la biblioteca';
+
+  @override
+  String get eaWebsiteButton => 'Sitio oficial de EA';
+
+  @override
+  String get eaDownloadTitle => 'Descargando EA App';
+
+  @override
+  String get eaDownloading => 'Descargando el instalador de EA App…';
+
+  @override
+  String get eaDownloadFailed => 'No se pudo descargar EA App.';
+
+  @override
+  String get eaInstallTitle => 'Instalando EA App';
+
+  @override
+  String get eaInstalling => 'Instalando EA App con Wine…';
+
+  @override
+  String get eaInstallFailed => 'No se pudo instalar EA App.';
+
+  @override
+  String get eaAddedToLibrary => 'EA App añadida a la biblioteca.';
 }

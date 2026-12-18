@@ -1437,4 +1437,241 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get themeNameRose => 'Pembe';
+
+  @override
+  String get retry => 'Tekrar dene';
+
+  @override
+  String get settingsSectionSteam => 'Steam';
+
+  @override
+  String get settingsSectionEpic => 'Epic Games';
+
+  @override
+  String get settingsSectionEa => 'EA';
+
+  @override
+  String get typeEpicGame => 'Epic Games oyunu';
+
+  @override
+  String get typeEaApp => 'EA App';
+
+  @override
+  String get originEpic => 'Epic Games';
+
+  @override
+  String get originEa => 'EA';
+
+  @override
+  String get steamAccountMenuOption => 'Steam hesabımdaki oyunlar';
+
+  @override
+  String get steamAccountMenuSubtitle =>
+      'Steam hesabındaki oyunları gör ve ekle';
+
+  @override
+  String get steamAccountHint =>
+      'Hesabındaki oyunları yüklemek için Steam API anahtarını ve Steam kimliğini (SteamID64, profil bağlantısı veya özel ad) gir.';
+
+  @override
+  String get steamApiKeyLabel => 'Steam API anahtarı';
+
+  @override
+  String get steamIdLabel => 'Steam kimliği (SteamID64 veya profil bağlantısı)';
+
+  @override
+  String get steamOpenApiKey => 'Steam API anahtarı al';
+
+  @override
+  String get steamProfilePublicHint =>
+      'Yalın\'ın oyun listeni okuyabilmesi için Steam profilin herkese açık olmalı (Gizlilik → Oyun ayrıntıları: Herkese açık).';
+
+  @override
+  String get steamConnectButton => 'Steam hesabını bağla';
+
+  @override
+  String get steamDisconnectButton => 'Bağlantıyı kes';
+
+  @override
+  String steamAccountConnected(String name) {
+    return 'Steam hesabı bağlı: $name';
+  }
+
+  @override
+  String get steamConnectedToast => 'Steam hesabı bağlandı.';
+
+  @override
+  String get steamNotConnected => 'Bağlı Steam hesabı yok.';
+
+  @override
+  String get steamAccountConnectFailed =>
+      'Steam\'e bağlanılamadı. API anahtarını ve kimliği kontrol et.';
+
+  @override
+  String get steamAccountEmptyFields =>
+      'API anahtarını ve Steam kimliğini gir.';
+
+  @override
+  String get steamAccountPrivate =>
+      'Oyun listesi gizli: Steam profilini herkese açık yap (Oyun ayrıntıları: Herkese açık).';
+
+  @override
+  String get steamAccountGamesTitle => 'Steam hesabımdaki oyunlar';
+
+  @override
+  String get steamAccountGamesEmpty => 'Bu Steam hesabında oyun bulunamadı.';
+
+  @override
+  String get steamGamesSearchHint => 'Oyun ara';
+
+  @override
+  String steamInstallOpened(String name) {
+    return '\"$name\" kurulumu Steam\'de açıldı.';
+  }
+
+  @override
+  String get steamMenuInAddHint =>
+      'Bu hesapları kütüphanedeki + menüsünde de bulabilirsin.';
+
+  @override
+  String get epicMenuOption => 'Epic Games hesabı';
+
+  @override
+  String get epicMenuSubtitle => 'Epic Games hesabına bağlan ve oyun kur';
+
+  @override
+  String get epicAccountHint =>
+      'Epic Games hesabını Legendary (açık kaynak araç) ile bağla. Yalın, Legendary\'yi otomatik indirir ve oyunları Wine ile kurar.';
+
+  @override
+  String epicConnected(String name) {
+    return 'Epic hesabı bağlı: $name';
+  }
+
+  @override
+  String get epicConnectedToast => 'Epic Games hesabı bağlandı.';
+
+  @override
+  String get epicNotConnected => 'Bağlı Epic Games hesabı yok.';
+
+  @override
+  String get epicLoginTitle => 'Epic Games hesabı';
+
+  @override
+  String get epicLoginBody =>
+      'Epic giriş sayfasını aç, giriş yap, ardından gösterilen \"authorizationCode\" değerini kopyalayıp buraya yapıştır (tam JSON da kabul edilir).';
+
+  @override
+  String get epicLoginOpenPage => 'Epic giriş sayfasını aç';
+
+  @override
+  String get epicLoginFieldLabel => 'Epic yetkilendirme kodu';
+
+  @override
+  String get epicLoginAction => 'Bağlan';
+
+  @override
+  String get epicLoginFailed =>
+      'Epic\'e bağlanılamadı. Yapıştırılan kodu kontrol et.';
+
+  @override
+  String get epicLogout => 'Bağlantıyı kes';
+
+  @override
+  String get epicPreparing => 'Legendary hazırlanıyor…';
+
+  @override
+  String get epicLegendaryDownloading => 'Legendary (Epic Games) indiriliyor…';
+
+  @override
+  String get epicLegendaryFailed => 'Epic Games için Legendary indirilemedi.';
+
+  @override
+  String get epicLoggingIn => 'Epic hesabına giriş yapılıyor…';
+
+  @override
+  String get epicGamesTitle => 'Epic hesabımdaki oyunlar';
+
+  @override
+  String get epicGamesLoading => 'Epic oyunları yükleniyor…';
+
+  @override
+  String get epicGamesLoadFailed =>
+      'Epic oyunları yüklenemedi. Bağlantını kontrol et.';
+
+  @override
+  String get epicGamesEmpty => 'Bu Epic hesabında oyun bulunamadı.';
+
+  @override
+  String get epicInstalled => 'Kurulu';
+
+  @override
+  String get epicNotInstalled => 'Kurulu değil';
+
+  @override
+  String epicDownloading(String name) {
+    return '$name indiriliyor…';
+  }
+
+  @override
+  String epicInstallTitle(String name) {
+    return '$name kuruluyor';
+  }
+
+  @override
+  String get epicInstallFailed => 'Epic oyunu kurulamadı.';
+
+  @override
+  String epicInstalledMessage(String name) {
+    return 'Epic oyunu kuruldu: $name';
+  }
+
+  @override
+  String get epicGamesButton => 'Epic oyunlarımı gör';
+
+  @override
+  String get eaMenuOption => 'EA App (EA)';
+
+  @override
+  String get eaMenuSubtitle => 'EA App başlatıcısını kur veya ekle';
+
+  @override
+  String get eaInfoHint =>
+      'EA hesabına giriş EA App içinde yapılır. Yalın resmi kurulum dosyasını indirir, Wine ile kurar ve başlatıcıyı kütüphaneye ekler.';
+
+  @override
+  String get eaInstalledStatus => 'EA App kurulu.';
+
+  @override
+  String get eaNotInstalledStatus => 'EA App kurulu değil.';
+
+  @override
+  String get eaInstallButton => 'EA App kur';
+
+  @override
+  String get eaAddButton => 'EA App\'i kütüphaneye ekle';
+
+  @override
+  String get eaWebsiteButton => 'Resmi EA sitesi';
+
+  @override
+  String get eaDownloadTitle => 'EA App indiriliyor';
+
+  @override
+  String get eaDownloading => 'EA App kurulum dosyası indiriliyor…';
+
+  @override
+  String get eaDownloadFailed => 'EA App indirilemedi.';
+
+  @override
+  String get eaInstallTitle => 'EA App kuruluyor';
+
+  @override
+  String get eaInstalling => 'EA App Wine ile kuruluyor…';
+
+  @override
+  String get eaInstallFailed => 'EA App kurulamadı.';
+
+  @override
+  String get eaAddedToLibrary => 'EA App kütüphaneye eklendi.';
 }
