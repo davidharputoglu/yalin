@@ -1,0 +1,878 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get validate => 'Confirm';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get install => 'Install';
+
+  @override
+  String get later => 'Later';
+
+  @override
+  String get update => 'Update';
+
+  @override
+  String get searchHint => 'Search for an application or command...';
+
+  @override
+  String get noResults => 'No results';
+
+  @override
+  String get settingsTooltip => 'Settings (Ctrl+,)';
+
+  @override
+  String get addAppTooltip => 'Add an application (Ctrl+O)';
+
+  @override
+  String get noCategory => 'No category';
+
+  @override
+  String indexingError(String error) {
+    return 'Indexing error: $error';
+  }
+
+  @override
+  String get installedAppTitle => 'Already installed application';
+
+  @override
+  String get searchPlaceholder => 'Search...';
+
+  @override
+  String get noAppFound => 'No application found';
+
+  @override
+  String get lutrisGameTitle => 'Game via Lutris';
+
+  @override
+  String get lutrisSearchHint => 'Game name (online Lutris catalog)...';
+
+  @override
+  String get typeToSearchLutris => 'Type a name then press Enter to search';
+
+  @override
+  String get noLutrisGameFound => 'No game found';
+
+  @override
+  String get categoryLabel => 'Category';
+
+  @override
+  String get categoryGames => 'Games';
+
+  @override
+  String get categoryUtility => 'Utility';
+
+  @override
+  String get rawgSearching => 'Looking up genre (RAWG)...';
+
+  @override
+  String get rawgSuggestedGenre => 'Suggested genre (RAWG)';
+
+  @override
+  String get rawgUnreachable => 'RAWG unreachable or invalid key.';
+
+  @override
+  String get checkMyKey => 'Check my key';
+
+  @override
+  String get subcategoryLabel => 'Subcategory (optional)';
+
+  @override
+  String get createDesktopEntryLabel => 'Add to applications menu (.desktop)';
+
+  @override
+  String get createBundleLabel => 'Create an exportable bundle (to share)';
+
+  @override
+  String get newYalinVersionTitle => 'New Yalın version';
+
+  @override
+  String newYalinVersionBody(String version, String current) {
+    return 'Yalın $version is available (you have $current).\n\nDownload and install now in a terminal?';
+  }
+
+  @override
+  String get updatesAvailableTitle => 'Updates available';
+
+  @override
+  String updatesAvailableBody(String list) {
+    return 'Update available for: $list.\n\nRun the update now in a terminal (you\'ll be asked for your password)?';
+  }
+
+  @override
+  String get yalinUpdateOpened => 'Terminal opened for the update.';
+
+  @override
+  String get yalinUpdateNoPackageOrTerminal =>
+      'No package available for your distribution, or no graphical terminal found.';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get autoCategorizationSection => 'AUTOMATIC CATEGORIZATION';
+
+  @override
+  String get rawgExplanation =>
+      'Optional — lets Yalın automatically suggest category/genre via the public RAWG database (video games). Free key at rawg.io/apidocs.\nYalın only queries RAWG online when you add a game, never in the background.';
+
+  @override
+  String get rawgApiKeyLabel => 'RAWG API key';
+
+  @override
+  String get aboutSection => 'ABOUT';
+
+  @override
+  String yalinVersionLabel(String version) {
+    return 'Yalın — version $version';
+  }
+
+  @override
+  String get aboutBody =>
+      'Developed by HARPUTOGLU David Yilmaz, AI-assisted.\nGPLv3 license — see the LICENSE file.\nContact: kasparof57@gmail.com';
+
+  @override
+  String yalinUpToDate(String version) {
+    return 'Yalın is up to date ($version).';
+  }
+
+  @override
+  String get checkForUpdatesButton => 'Check for updates';
+
+  @override
+  String get addToYalinTitle => 'Add to Yalın';
+
+  @override
+  String get browseFileOption => 'Browse for a file';
+
+  @override
+  String get browseFileSubtitle => '.swf, .exe, .appimage, .sh...';
+
+  @override
+  String get installedAppOption => 'Already installed application';
+
+  @override
+  String get installedAppSubtitle => 'Choose from apps detected on this system';
+
+  @override
+  String get scummvmGameOption => 'ScummVM game';
+
+  @override
+  String get scummvmGameSubtitle => 'Folder of a classic point-and-click game';
+
+  @override
+  String get lutrisGameOption => 'Game via Lutris';
+
+  @override
+  String get lutrisGameSubtitle =>
+      'Lutris community catalog (installation delegated to Lutris)';
+
+  @override
+  String alreadyAddedMessage(String name) {
+    return '$name is already in your library.';
+  }
+
+  @override
+  String addedSearchToLaunch(String name) {
+    return '$name added — search for it to launch it.';
+  }
+
+  @override
+  String categorizeQuestion(String name) {
+    return '$name — which category?';
+  }
+
+  @override
+  String get lutrisNotInstalledTitle => 'Lutris not installed';
+
+  @override
+  String get lutrisNotInstalledBody =>
+      'Lutris is required to install games from its community catalog. Lutris itself handles the installation (its own script engine, not reimplemented by Yalın).';
+
+  @override
+  String get classicInstallOption => 'Classic installation';
+
+  @override
+  String get viaFlatpakOption => 'Via Flatpak';
+
+  @override
+  String get lutrisTerminalOpened =>
+      'Terminal opened. Once Lutris is installed, redo adding a Lutris game.';
+
+  @override
+  String get noTerminalFound => 'No graphical terminal found on this system.';
+
+  @override
+  String get scummvmNotInstalledTitle => 'ScummVM not installed';
+
+  @override
+  String get scummvmNotInstalledBody =>
+      'ScummVM is required to launch this type of game. Install it now (official Fedora repositories, in a terminal where you\'ll see every command)?';
+
+  @override
+  String get scummvmCategorizeTitle => 'ScummVM game — which category?';
+
+  @override
+  String get scummvmTerminalOpened =>
+      'Terminal opened. Once installation is done, redo adding the ScummVM game.';
+
+  @override
+  String get windowsFilesystemBlocked =>
+      'This file is on a Windows-formatted disk (NTFS/exFAT/FAT). Linux permissions (execution, Wine prefixes) don\'t work correctly there.\n\nYalın can\'t handle this file while it stays on this disk — move it to an ext4 or btrfs partition, or reformat this disk to a Linux filesystem.';
+
+  @override
+  String get windowsFilesystemBlockedFolder =>
+      'This folder is on a Windows-formatted disk (NTFS/exFAT/FAT). Move it to an ext4 or btrfs partition.';
+
+  @override
+  String unsupportedFileType(String ext) {
+    return 'File type not supported yet (.$ext).';
+  }
+
+  @override
+  String get ruffleNotInstalledMessage =>
+      'Ruffle is not installed (or not in PATH). Install it from https://ruffle.rs then try again.';
+
+  @override
+  String get ruffleDownloading =>
+      'Ruffle isn\'t installed yet — downloading now (may take a moment depending on your connection)...';
+
+  @override
+  String get ruffleInstallFailed =>
+      'Couldn\'t install Ruffle automatically (no network?). Install it manually from https://ruffle.rs then try again.';
+
+  @override
+  String get swfDetected =>
+      'Flash file (.swf) detected. Choose its category and Ruffle settings.';
+
+  @override
+  String get appimageDetected =>
+      'AppImage detected — make it executable and launch?';
+
+  @override
+  String get shDetected =>
+      'Script (.sh) detected. Choose its category and how to launch it.';
+
+  @override
+  String exeDetected(String handler) {
+    return 'Windows file (.exe) detected — open with $handler?';
+  }
+
+  @override
+  String get handlerWine => 'Wine';
+
+  @override
+  String get handlerCrossOver => 'CrossOver';
+
+  @override
+  String get handlerWineZGUI => 'WineZGUI';
+
+  @override
+  String get directLaunch => 'Direct launch';
+
+  @override
+  String get alreadyInstalledOnSystem => 'Already installed on this system';
+
+  @override
+  String get dedicatedPrefixGui => 'Dedicated prefix + graphical interface';
+
+  @override
+  String get whichToolTitle => 'Open with which tool?';
+
+  @override
+  String get wineHqNotYetAvailableTitle =>
+      'WineHQ repository not yet available';
+
+  @override
+  String wineHqFallbackBody(String versions, String target) {
+    return 'WineHQ doesn\'t have a repository for your exact version yet.\n\nVersions available from WineHQ: $versions\n\nUse \"$target\" instead (may work but isn\'t guaranteed)? Otherwise cancel and try again once WineHQ has published yours.';
+  }
+
+  @override
+  String get cancelIWait => 'Cancel, I\'ll wait';
+
+  @override
+  String useAnywayButton(String target) {
+    return 'Use $target anyway';
+  }
+
+  @override
+  String get warningTitle => 'Warning';
+
+  @override
+  String get wineRiskBody =>
+      'Installing WineHQ adds a third-party repository to your system and installs packages that aren\'t provided by Fedora. In rare cases, this can cause package conflicts or instability.\n\nYalın runs the commands in a visible terminal, under your own password — but this installation is done AT YOUR OWN RISK. Neither Yalın nor its author are responsible for any issues caused by WineHQ itself.';
+
+  @override
+  String get understoodContinue => 'Understood, continue';
+
+  @override
+  String get wineNotDetectedTitle => 'Wine not detected';
+
+  @override
+  String get stableRecommended => 'Stable (recommended)';
+
+  @override
+  String get nativePackageSubtitle => 'Your distribution\'s native package';
+
+  @override
+  String get stagingOption => 'Staging';
+
+  @override
+  String get stagingSubtitle => 'WineHQ repository, extra patches';
+
+  @override
+  String get develOption => 'Devel';
+
+  @override
+  String get develSubtitle => 'WineHQ repository, development version';
+
+  @override
+  String get winezguiSubtitle =>
+      'Wine + graphical interface, dedicated prefix per game';
+
+  @override
+  String get wineInstallOpened =>
+      'Terminal opened for the installation. Once done, relaunch this .exe file to run it with Wine.';
+
+  @override
+  String get wineNoRepoNetworkError =>
+      'Couldn\'t reach the WineHQ server to check available versions (no network?). Try again later.';
+
+  @override
+  String get installWineZguiTitle => 'Install WineZGUI';
+
+  @override
+  String get classicInstallRecommended => 'Classic installation (recommended)';
+
+  @override
+  String get fromGithubSources => 'From GitHub sources — no Flatpak';
+
+  @override
+  String get flatpakVersionOption => 'Flatpak version';
+
+  @override
+  String get viaFlathub =>
+      'Via Flathub — runtime shared with other Flatpak apps';
+
+  @override
+  String get bothOption => 'Both';
+
+  @override
+  String get bothSubtitle => 'Installs both versions in parallel';
+
+  @override
+  String get wineZguiInstallOpened =>
+      'Terminal opened for the installation. Once done, relaunch this .exe file.';
+
+  @override
+  String get afterLaunchSection => 'AFTER LAUNCHING AN APPLICATION';
+
+  @override
+  String get afterLaunchStay => 'Stay open';
+
+  @override
+  String get afterLaunchHide => 'Hide the window';
+
+  @override
+  String get afterLaunchQuit => 'Quit Yalın';
+
+  @override
+  String get afterLaunchHint =>
+      '\"Hide\" keeps Yalın running in the background: launch it again (menu or shortcut) to bring the window back. Escape quits Yalın, except in \"Hide\" mode.';
+
+  @override
+  String get dosboxNotInstalledTitle => 'DOSBox not installed';
+
+  @override
+  String get dosboxNotInstalledBody =>
+      'DOSBox is required to run MS-DOS games. Install it now (in a terminal where you\'ll see every command)?';
+
+  @override
+  String get dosboxTerminalOpened =>
+      'Terminal opened. Once DOSBox is installed, redo adding the game.';
+
+  @override
+  String get dosDetected => 'MS-DOS game detected — run it with DOSBox?';
+
+  @override
+  String get dosSpeedTitle => 'Game speed';
+
+  @override
+  String get dosSpeedAuto => 'Automatic';
+
+  @override
+  String get dosSpeedSlow => 'Slow (≈ 286)';
+
+  @override
+  String get dosSpeedNormal => 'Normal (≈ 386)';
+
+  @override
+  String get dosSpeedFast => 'Fast (≈ 486)';
+
+  @override
+  String get dosSpeedMax => 'Maximum';
+
+  @override
+  String get dosSpeedHint =>
+      'In game: Ctrl+F11 slows down, Ctrl+F12 speeds up.';
+
+  @override
+  String editEntryTitle(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String get editEntryTooltip => 'Edit (F2)';
+
+  @override
+  String get bannerSection => 'IMAGE / BANNER';
+
+  @override
+  String get bannerNone => 'No image';
+
+  @override
+  String get bannerChange => 'Choose an image…';
+
+  @override
+  String get bannerAuto => 'Automatic (RAWG)';
+
+  @override
+  String get bannerRemove => 'Remove image';
+
+  @override
+  String get bannerAutoNeedsKey => 'Add your RAWG key in Settings first.';
+
+  @override
+  String get bannerAutoNotFound => 'No image found for this name.';
+
+  @override
+  String get speedSection => 'SPEED (DOSBOX)';
+
+  @override
+  String get rawgCredit => 'Data and images: RAWG';
+
+  @override
+  String get isolateDataLabel =>
+      'Keep data in the application\'s folder (not on the main disk)';
+
+  @override
+  String get wineRunnersSection => 'WINE VERSIONS';
+
+  @override
+  String get wineRunnersManage => 'Manage Wine versions…';
+
+  @override
+  String get wineRunnersTitle => 'Wine versions';
+
+  @override
+  String get wineRunnersHint =>
+      'Private Wine versions, installed without root in ~/.local/share/yalin/wine (several hundred MB each). You choose which one to use for each application.';
+
+  @override
+  String get wineRunnersInstalled => 'INSTALLED';
+
+  @override
+  String get wineRunnersAvailable => 'AVAILABLE ONLINE';
+
+  @override
+  String get wineRunnersNoneInstalled => 'No private version installed.';
+
+  @override
+  String get wineRunnersFetching => 'Looking for available versions...';
+
+  @override
+  String get wineRunnersFetchFailed =>
+      'Couldn\'t fetch the list (no network, or GitHub limit reached). Try again later.';
+
+  @override
+  String get wineRunnersInstalledBadge => 'Installed';
+
+  @override
+  String wineRunnersDownloading(int percent) {
+    return 'Downloading… $percent%';
+  }
+
+  @override
+  String get wineRunnersVerifying => 'Verifying…';
+
+  @override
+  String get wineRunnersExtracting => 'Extracting…';
+
+  @override
+  String wineRunnersInstallFailed(String name) {
+    return 'Installing $name failed.';
+  }
+
+  @override
+  String get wineRunnersDeleteTooltip => 'Delete this version';
+
+  @override
+  String get wineRunnersSystem => 'System Wine';
+
+  @override
+  String get wineRunnerChoiceSubtitle => 'Yalın private version';
+
+  @override
+  String get wineVersionSection => 'WINE VERSION';
+
+  @override
+  String get makeExecOption => 'Make a folder\'s files executable';
+
+  @override
+  String get makeExecSubtitle =>
+      'Binaries and scripts of an unpacked Linux game';
+
+  @override
+  String get makeExecNone => 'No files to make executable in this folder.';
+
+  @override
+  String get makeExecConfirmTitle => 'Make executable?';
+
+  @override
+  String makeExecConfirmBody(int count, String list) {
+    return '$count file(s) will be made executable (binaries and scripts):\n\n$list';
+  }
+
+  @override
+  String get makeExecApply => 'Make executable';
+
+  @override
+  String makeExecDone(int count) {
+    return '$count file(s) made executable.';
+  }
+
+  @override
+  String get pickFileTitle => 'Choose a file';
+
+  @override
+  String get pickFileAccept => 'Open';
+
+  @override
+  String get pickFolderTitle => 'Choose a folder';
+
+  @override
+  String get pickFolderAccept => 'Choose';
+
+  @override
+  String get windowMinimize => 'Minimize';
+
+  @override
+  String get windowMaximize => 'Maximize / restore';
+
+  @override
+  String launchingApp(String name) {
+    return 'Launching $name…';
+  }
+
+  @override
+  String get settingsSectionGeneral => 'General';
+
+  @override
+  String get settingsSectionWindow => 'Window';
+
+  @override
+  String get settingsSectionLibrary => 'Library';
+
+  @override
+  String get settingsSectionWine => 'Wine';
+
+  @override
+  String get settingsSectionOnline => 'Online categorization';
+
+  @override
+  String get settingsSectionUpdates => 'Updates';
+
+  @override
+  String get settingsSectionAbout => 'About';
+
+  @override
+  String get languageLabel => 'Language';
+
+  @override
+  String get languageSystem => 'System language';
+
+  @override
+  String get windowStyleLabel => 'Window style';
+
+  @override
+  String get windowStyleNormal => 'Normal window (title bar)';
+
+  @override
+  String get windowStyleFrameless => 'Borderless (launcher style)';
+
+  @override
+  String get windowStyleHint =>
+      'The normal window can be minimized, maximized, closed and resized like any other application. Borderless mode shows its own buttons at the top right; resize it by dragging its edges.';
+
+  @override
+  String get libraryManageButton => 'Manage my library…';
+
+  @override
+  String get libraryHint =>
+      'Rename, recategorize, edit the launch command or delete applications and games.';
+
+  @override
+  String get openDataFolder => 'Open Yalın\'s data folder';
+
+  @override
+  String get autoBannerToggle => 'Fetch banners automatically (RAWG)';
+
+  @override
+  String get rawgKeySaved => 'Key saved.';
+
+  @override
+  String get checkUpdatesOnStart => 'Check for updates at startup';
+
+  @override
+  String get libraryTitle => 'My library';
+
+  @override
+  String get librarySearchHint => 'Filter by name or category...';
+
+  @override
+  String get libraryEmpty =>
+      'Your library is empty. Add applications with \"+\".';
+
+  @override
+  String libraryCount(int count) {
+    return '$count item(s)';
+  }
+
+  @override
+  String get selectAll => 'Select all';
+
+  @override
+  String selectedCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get bulkCategoryButton => 'Change category…';
+
+  @override
+  String bulkCategoryTitle(int count) {
+    return 'Change the category of $count item(s)';
+  }
+
+  @override
+  String get deleteButton => 'Delete';
+
+  @override
+  String get deleteEntriesTitle => 'Remove from library?';
+
+  @override
+  String deleteEntriesBody(int count) {
+    return '$count item(s) will be removed from Yalın. The files themselves are not deleted.';
+  }
+
+  @override
+  String deleteOneBody(String name) {
+    return '$name will be removed from Yalın. The files themselves are not deleted.';
+  }
+
+  @override
+  String get editNameLabel => 'Name';
+
+  @override
+  String get editCommandLabel => 'Launch command';
+
+  @override
+  String get editCommandHint =>
+      'Advanced: only change it if you know what you\'re doing.';
+
+  @override
+  String get openFolderButton => 'Open folder';
+
+  @override
+  String get editMenuItem => 'Edit…';
+
+  @override
+  String get settingsSectionDos => 'DOS and QBasic';
+
+  @override
+  String get qbasicDetected =>
+      'QBasic program (.bas) detected — run it with DOSBox?';
+
+  @override
+  String get qbasicNeedExeTitle => 'QBASIC.EXE required';
+
+  @override
+  String get qbasicNeedExeBody =>
+      'To run a QBasic program, Yalın needs your copy of QBASIC.EXE (included with MS-DOS 5/6.22 and Windows 95/98). It will be copied into Yalın\'s data folder, only once.';
+
+  @override
+  String get qbasicPickExe => 'Choose QBASIC.EXE…';
+
+  @override
+  String get qbasicBadFile => 'This file is not QBASIC.EXE (nor QB.EXE).';
+
+  @override
+  String qbasicShortName(String name) {
+    return 'The name \"$name\" doesn\'t work for DOS (8 characters maximum before the extension, no spaces). Rename the file (for example GORILLAS.BAS) and try again.';
+  }
+
+  @override
+  String get qbasicPathLabel => 'QBASIC.EXE in use';
+
+  @override
+  String get qbasicNotSet => 'Not set';
+
+  @override
+  String get qbasicRemove => 'Remove';
+
+  @override
+  String get qbasicHint =>
+      'QBasic is Microsoft\'s old programming language for MS-DOS. To run a QBasic game (a .bas file), Yalın needs the QBASIC.EXE program, which Microsoft does not allow to be distributed. If you have a copy (MS-DOS 5/6.22, Windows 95/98…), click “Choose QBASIC.EXE…”: Yalın copies it into its own folder and uses it for all your .bas games. When a program ends, QBasic returns to its editor: just close the DOSBox window. Don\'t play QBasic games? You can ignore this page.';
+
+  @override
+  String get installerMenuOption => 'Install a Windows program';
+
+  @override
+  String get installerMenuSubtitle => 'Setup files .exe or .msi (via Wine)';
+
+  @override
+  String get installerLooksTitle => 'Installer program?';
+
+  @override
+  String installerLooksBody(String name) {
+    return '\"$name\" looks like an installer. Do you want to install it (Yalın will then find the installed program to add it to your library) or run it as is?';
+  }
+
+  @override
+  String get installerRunAsIs => 'Run as is';
+
+  @override
+  String get wineRequiredTitle => 'Wine required';
+
+  @override
+  String get wineRequiredBody =>
+      'Wine is required to install Windows programs. Download a Wine version without root (“Manage Wine versions”), or install Wine with your distribution\'s package manager.';
+
+  @override
+  String get installerPrefixTitle => 'Where to install the program?';
+
+  @override
+  String get installerPrefixBody =>
+      'Yalın creates a Wine environment dedicated to this program (several hundred MB). You can place it on another disk to avoid filling the main disk.';
+
+  @override
+  String get installerPrefixDefault => 'Yalın\'s default folder';
+
+  @override
+  String get installerPrefixChoose => 'Choose another folder…';
+
+  @override
+  String get installerWaitTitle => 'Installing…';
+
+  @override
+  String get installerWaitBody =>
+      'Finish the installation in the window that just opened. Yalın will then continue on its own. (The first start may take a moment: Wine is preparing its environment.)';
+
+  @override
+  String get installerStopWaiting => 'Stop waiting';
+
+  @override
+  String get installerFoundTitle => 'Installed programs';
+
+  @override
+  String get installerFoundBody =>
+      'Choose the programs to add to your library:';
+
+  @override
+  String installerNothingFound(String path) {
+    return 'No new program detected in the Wine environment:\n$path\n\nIf the installation succeeded, add its .exe with “Browse for a file”.';
+  }
+
+  @override
+  String get installerAddSelected => 'Add';
+
+  @override
+  String installerAdded(int count) {
+    return '$count program(s) added.';
+  }
+
+  @override
+  String get optShellSection => 'SCRIPT LAUNCH';
+
+  @override
+  String get optTerminalShow => 'Show a terminal';
+
+  @override
+  String get optTerminalInDir => 'Open the terminal in the program\'s folder';
+
+  @override
+  String get optRuffleSection => 'RUFFLE SETTINGS';
+
+  @override
+  String get optQuality => 'Image quality';
+
+  @override
+  String get optQualityLow => 'Low';
+
+  @override
+  String get optQualityMedium => 'Medium';
+
+  @override
+  String get optQualityHigh => 'High';
+
+  @override
+  String get optQualityBest => 'Best';
+
+  @override
+  String get optFullscreen => 'Fullscreen';
+
+  @override
+  String get optNoGui => 'Hide Ruffle\'s menu bar';
+
+  @override
+  String get optGraphics => 'Graphics rendering';
+
+  @override
+  String get optGraphicsHint => 'If the game doesn\'t open, try “OpenGL”.';
+
+  @override
+  String get optFrameRate => 'Game speed (frames per second)';
+
+  @override
+  String get optFrameRateHint =>
+      'Leave empty to keep the game\'s original speed. The lower the number, the slower the game.';
+
+  @override
+  String get launchFailedTitle => 'The program stopped';
+
+  @override
+  String launchFailedBody(String name, int code) {
+    return '$name stopped right after starting (code $code). Here is what it printed:';
+  }
+
+  @override
+  String get launchNoOutput => '(the program printed no message)';
+
+  @override
+  String get settingsSectionLaunch => 'Program launching';
+
+  @override
+  String get shDefaultsTitle => 'Scripts (.sh)';
+
+  @override
+  String get shDefaultsHint =>
+      'Settings applied by default when you add a script. You can also choose them script by script, when adding or later with “Edit”.';
+}

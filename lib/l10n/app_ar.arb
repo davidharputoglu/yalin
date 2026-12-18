@@ -1,0 +1,467 @@
+{
+  "@@locale": "ar",
+  "cancel": "إلغاء",
+  "validate": "تأكيد",
+  "close": "إغلاق",
+  "save": "حفظ",
+  "install": "تثبيت",
+  "later": "لاحقًا",
+  "update": "تحديث",
+  "searchHint": "ابحث عن تطبيق أو أمر...",
+  "noResults": "لا توجد نتائج",
+  "settingsTooltip": "الإعدادات (Ctrl+,)",
+  "addAppTooltip": "إضافة تطبيق (Ctrl+O)",
+  "noCategory": "بدون فئة",
+  "indexingError": "خطأ في الفهرسة: {error}",
+  "@indexingError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "installedAppTitle": "تطبيق مثبّت مسبقًا",
+  "searchPlaceholder": "بحث...",
+  "noAppFound": "لم يتم العثور على أي تطبيق",
+  "lutrisGameTitle": "لعبة عبر Lutris",
+  "lutrisSearchHint": "اسم اللعبة (كتالوج Lutris على الإنترنت)...",
+  "typeToSearchLutris": "اكتب اسمًا ثم اضغط Enter للبحث",
+  "noLutrisGameFound": "لم يتم العثور على أي لعبة",
+  "categoryLabel": "الفئة",
+  "categoryGames": "ألعاب",
+  "categoryUtility": "أدوات",
+  "rawgSearching": "جارٍ البحث عن النوع (RAWG)...",
+  "rawgSuggestedGenre": "النوع المقترح (RAWG)",
+  "rawgUnreachable": "تعذّر الوصول إلى RAWG أو أن المفتاح غير صالح.",
+  "checkMyKey": "التحقق من مفتاحي",
+  "subcategoryLabel": "الفئة الفرعية (اختياري)",
+  "createDesktopEntryLabel": "إضافة إلى قائمة التطبيقات (.desktop)",
+  "createBundleLabel": "إنشاء حزمة قابلة للتصدير (للمشاركة)",
+  "newYalinVersionTitle": "إصدار جديد من Yalın",
+  "newYalinVersionBody": "الإصدار {version} من Yalın متاح (لديك {current}).\n\nهل تريد تنزيله وتثبيته الآن في الطرفية؟",
+  "@newYalinVersionBody": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "updatesAvailableTitle": "تحديثات متاحة",
+  "updatesAvailableBody": "يتوفر تحديث لـ: {list}.\n\nهل تريد تشغيل التحديث الآن في الطرفية (ستُطلب منك كلمة المرور)؟",
+  "@updatesAvailableBody": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "yalinUpdateOpened": "فُتحت الطرفية للتحديث.",
+  "yalinUpdateNoPackageOrTerminal": "لا توجد حزمة متاحة لتوزيعتك، أو لم يتم العثور على طرفية رسومية.",
+  "settingsTitle": "الإعدادات",
+  "autoCategorizationSection": "التصنيف التلقائي",
+  "rawgExplanation": "اختياري — يتيح لـ Yalın اقتراح الفئة/النوع تلقائيًا عبر قاعدة بيانات RAWG العامة (ألعاب الفيديو). مفتاح مجاني على rawg.io/apidocs.\nلا يتصل Yalın بـ RAWG عبر الإنترنت إلا عند إضافة لعبة، ولا يفعل ذلك أبدًا في الخلفية.",
+  "rawgApiKeyLabel": "مفتاح RAWG API",
+  "aboutSection": "حول",
+  "yalinVersionLabel": "Yalın — الإصدار {version}",
+  "@yalinVersionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutBody": "طوّره HARPUTOGLU David Yilmaz بمساعدة الذكاء الاصطناعي.\nرخصة GPLv3 — راجع ملف LICENSE.\nللتواصل: kasparof57@gmail.com",
+  "yalinUpToDate": "Yalın محدَّث ({version}).",
+  "@yalinUpToDate": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "checkForUpdatesButton": "التحقق من التحديثات",
+  "addToYalinTitle": "إضافة إلى Yalın",
+  "browseFileOption": "استعراض ملف",
+  "browseFileSubtitle": ".swf, .exe, .appimage, .sh...",
+  "installedAppOption": "تطبيق مثبّت مسبقًا",
+  "installedAppSubtitle": "اختر من التطبيقات المكتشفة على هذا النظام",
+  "scummvmGameOption": "لعبة ScummVM",
+  "scummvmGameSubtitle": "مجلد لعبة مغامرات كلاسيكية (point-and-click)",
+  "lutrisGameOption": "لعبة عبر Lutris",
+  "lutrisGameSubtitle": "كتالوج مجتمع Lutris (التثبيت يتولاه Lutris)",
+  "alreadyAddedMessage": "{name} موجود بالفعل في مكتبتك.",
+  "@alreadyAddedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addedSearchToLaunch": "تمت إضافة {name} — ابحث عنه لتشغيله.",
+  "@addedSearchToLaunch": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categorizeQuestion": "{name} — في أي فئة؟",
+  "@categorizeQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lutrisNotInstalledTitle": "Lutris غير مثبّت",
+  "lutrisNotInstalledBody": "يلزم Lutris لتثبيت الألعاب من كتالوج مجتمعه. يتولى Lutris نفسه عملية التثبيت (محرك سكربتات خاص به، لم يُعِد Yalın تنفيذه).",
+  "classicInstallOption": "تثبيت كلاسيكي",
+  "viaFlatpakOption": "عبر Flatpak",
+  "lutrisTerminalOpened": "فُتحت الطرفية. بعد تثبيت Lutris، أعد إضافة لعبة Lutris.",
+  "noTerminalFound": "لم يتم العثور على طرفية رسومية على هذا النظام.",
+  "scummvmNotInstalledTitle": "ScummVM غير مثبّت",
+  "scummvmNotInstalledBody": "يلزم ScummVM لتشغيل هذا النوع من الألعاب. هل تريد تثبيته الآن (من مستودعات Fedora الرسمية، في طرفية سترى فيها كل أمر)؟",
+  "scummvmCategorizeTitle": "لعبة ScummVM — في أي فئة؟",
+  "scummvmTerminalOpened": "فُتحت الطرفية. بعد انتهاء التثبيت، أعد إضافة لعبة ScummVM.",
+  "windowsFilesystemBlocked": "هذا الملف موجود على قرص بتنسيق Windows (NTFS/exFAT/FAT). أذونات Linux (التنفيذ، بادئات Wine) لا تعمل هناك بشكل صحيح.\n\nلا يستطيع Yalın التعامل مع هذا الملف ما دام على هذا القرص — انقله إلى قسم ext4 أو btrfs، أو أعد تهيئة هذا القرص بنظام ملفات Linux.",
+  "windowsFilesystemBlockedFolder": "هذا المجلد موجود على قرص بتنسيق Windows (NTFS/exFAT/FAT). انقله إلى قسم ext4 أو btrfs.",
+  "unsupportedFileType": "نوع الملف غير مدعوم بعد (.{ext}).",
+  "@unsupportedFileType": {
+    "placeholders": {
+      "ext": {
+        "type": "String"
+      }
+    }
+  },
+  "ruffleNotInstalledMessage": "Ruffle غير مثبّت (أو ليس في PATH). ثبّته من https://ruffle.rs ثم حاول مجددًا.",
+  "ruffleDownloading": "Ruffle غير مثبّت بعد — جارٍ التنزيل الآن (قد يستغرق لحظة حسب اتصالك)...",
+  "ruffleInstallFailed": "تعذّر تثبيت Ruffle تلقائيًا (لا يوجد اتصال بالشبكة؟). ثبّته يدويًا من https://ruffle.rs ثم حاول مجددًا.",
+  "swfDetected": "تم اكتشاف ملف Flash (.swf). اختر فئته وإعدادات Ruffle.",
+  "appimageDetected": "تم اكتشاف AppImage — هل تريد جعله قابلًا للتنفيذ وتشغيله؟",
+  "shDetected": "تم اكتشاف سكربت (.sh). اختر فئته وطريقة تشغيله.",
+  "exeDetected": "تم اكتشاف ملف Windows (.exe) — هل تريد فتحه باستخدام {handler}؟",
+  "@exeDetected": {
+    "placeholders": {
+      "handler": {
+        "type": "String"
+      }
+    }
+  },
+  "handlerWine": "Wine",
+  "handlerCrossOver": "CrossOver",
+  "handlerWineZGUI": "WineZGUI",
+  "directLaunch": "تشغيل مباشر",
+  "alreadyInstalledOnSystem": "مثبّت مسبقًا على هذا النظام",
+  "dedicatedPrefixGui": "بادئة مخصصة + واجهة رسومية",
+  "whichToolTitle": "افتح بأي أداة؟",
+  "wineHqNotYetAvailableTitle": "مستودع WineHQ غير متاح بعد",
+  "wineHqFallbackBody": "ليس لدى WineHQ مستودع لإصدارك بالتحديد بعد.\n\nالإصدارات المتاحة لدى WineHQ: {versions}\n\nهل تريد استخدام «{target}» بدلًا منه (قد يعمل لكن دون ضمان)؟ وإلا فألغِ وحاول مجددًا عندما ينشر WineHQ إصدارك.",
+  "@wineHqFallbackBody": {
+    "placeholders": {
+      "versions": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelIWait": "إلغاء، سأنتظر",
+  "useAnywayButton": "استخدام {target} على أي حال",
+  "@useAnywayButton": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "warningTitle": "تحذير",
+  "wineRiskBody": "يضيف تثبيت WineHQ مستودعًا من طرف ثالث إلى نظامك ويثبّت حزمًا لا توفرها Fedora. في حالات نادرة قد يسبب ذلك تعارضات في الحزم أو عدم استقرار.\n\nينفّذ Yalın الأوامر في طرفية ظاهرة وبكلمة المرور الخاصة بك — لكن هذا التثبيت يتم على مسؤوليتك الخاصة. لا Yalın ولا مؤلفه مسؤولان عن أي مشكلات يسببها WineHQ نفسه.",
+  "understoodContinue": "فهمت، تابع",
+  "wineNotDetectedTitle": "لم يتم اكتشاف Wine",
+  "stableRecommended": "مستقر (موصى به)",
+  "nativePackageSubtitle": "الحزمة الأصلية لتوزيعتك",
+  "stagingOption": "Staging",
+  "stagingSubtitle": "مستودع WineHQ، رقع إضافية",
+  "develOption": "Devel",
+  "develSubtitle": "مستودع WineHQ، إصدار قيد التطوير",
+  "winezguiSubtitle": "Wine + واجهة رسومية، بادئة مخصصة لكل لعبة",
+  "wineInstallOpened": "فُتحت الطرفية للتثبيت. عند الانتهاء، أعد تشغيل ملف .exe هذا لتشغيله باستخدام Wine.",
+  "wineNoRepoNetworkError": "تعذّر الوصول إلى خادم WineHQ للتحقق من الإصدارات المتاحة (لا يوجد اتصال بالشبكة؟). حاول مجددًا لاحقًا.",
+  "installWineZguiTitle": "تثبيت WineZGUI",
+  "classicInstallRecommended": "تثبيت كلاسيكي (موصى به)",
+  "fromGithubSources": "من مصادر GitHub — بدون Flatpak",
+  "flatpakVersionOption": "إصدار Flatpak",
+  "viaFlathub": "عبر Flathub — بيئة تشغيل مشتركة مع تطبيقات Flatpak الأخرى",
+  "bothOption": "كلاهما",
+  "bothSubtitle": "يثبّت الإصدارين معًا",
+  "wineZguiInstallOpened": "فُتحت الطرفية للتثبيت. عند الانتهاء، أعد تشغيل ملف .exe هذا.",
+  "afterLaunchSection": "بعد تشغيل التطبيق",
+  "afterLaunchStay": "البقاء مفتوحًا",
+  "afterLaunchHide": "إخفاء النافذة",
+  "afterLaunchQuit": "إغلاق Yalın",
+  "afterLaunchHint": "«الإخفاء» يُبقي Yalın يعمل في الخلفية: شغّله مجددًا (من القائمة أو باختصار) لإظهار النافذة. يغلق Esc تطبيق Yalın، إلا في وضع «الإخفاء».",
+  "dosboxNotInstalledTitle": "DOSBox غير مثبّت",
+  "dosboxNotInstalledBody": "يلزم DOSBox لتشغيل ألعاب MS-DOS. هل تريد تثبيته الآن (في طرفية سترى فيها كل أمر)؟",
+  "dosboxTerminalOpened": "فُتحت الطرفية. بعد تثبيت DOSBox، أعد إضافة اللعبة.",
+  "dosDetected": "تم اكتشاف لعبة MS-DOS — هل تريد تشغيلها باستخدام DOSBox؟",
+  "dosSpeedTitle": "سرعة اللعبة",
+  "dosSpeedAuto": "تلقائي",
+  "dosSpeedSlow": "بطيء (≈ 286)",
+  "dosSpeedNormal": "عادي (≈ 386)",
+  "dosSpeedFast": "سريع (≈ 486)",
+  "dosSpeedMax": "الحد الأقصى",
+  "dosSpeedHint": "أثناء اللعب: Ctrl+F11 يبطّئ، Ctrl+F12 يسرّع.",
+  "editEntryTitle": "تعديل {name}",
+  "@editEntryTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editEntryTooltip": "تعديل (F2)",
+  "bannerSection": "الصورة / اللافتة",
+  "bannerNone": "لا توجد صورة",
+  "bannerChange": "اختر صورة…",
+  "bannerAuto": "تلقائي (RAWG)",
+  "bannerRemove": "إزالة الصورة",
+  "bannerAutoNeedsKey": "أضف مفتاح RAWG في الإعدادات أولًا.",
+  "bannerAutoNotFound": "لم يتم العثور على صورة لهذا الاسم.",
+  "speedSection": "السرعة (DOSBOX)",
+  "rawgCredit": "البيانات والصور: RAWG",
+  "isolateDataLabel": "الاحتفاظ بالبيانات في مجلد التطبيق (وليس على القرص الرئيسي)",
+  "wineRunnersSection": "إصدارات Wine",
+  "wineRunnersManage": "إدارة إصدارات Wine…",
+  "wineRunnersTitle": "إصدارات Wine",
+  "wineRunnersHint": "إصدارات Wine خاصة، تُثبَّت بدون صلاحيات root في ~/.local/share/yalin/wine (عدة مئات من الميغابايت لكل منها). أنت من يختار أيّها يُستخدم لكل تطبيق.",
+  "wineRunnersInstalled": "المثبّتة",
+  "wineRunnersAvailable": "المتاحة على الإنترنت",
+  "wineRunnersNoneInstalled": "لا توجد إصدارات خاصة مثبّتة.",
+  "wineRunnersFetching": "جارٍ البحث عن الإصدارات المتاحة...",
+  "wineRunnersFetchFailed": "تعذّر جلب القائمة (لا يوجد اتصال بالشبكة، أو تم بلوغ حدّ GitHub). حاول مجددًا لاحقًا.",
+  "wineRunnersInstalledBadge": "مثبّت",
+  "wineRunnersDownloading": "جارٍ التنزيل… {percent}%",
+  "@wineRunnersDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "wineRunnersVerifying": "جارٍ التحقق…",
+  "wineRunnersExtracting": "جارٍ الاستخراج…",
+  "wineRunnersInstallFailed": "فشل تثبيت {name}.",
+  "@wineRunnersInstallFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wineRunnersDeleteTooltip": "حذف هذا الإصدار",
+  "wineRunnersSystem": "Wine الخاص بالنظام",
+  "wineRunnerChoiceSubtitle": "إصدار خاص بـ Yalın",
+  "wineVersionSection": "إصدار Wine",
+  "makeExecOption": "جعل ملفات مجلد قابلة للتنفيذ",
+  "makeExecSubtitle": "الملفات الثنائية والسكربتات للعبة Linux مفكوكة الضغط",
+  "makeExecNone": "لا توجد ملفات يلزم جعلها قابلة للتنفيذ في هذا المجلد.",
+  "makeExecConfirmTitle": "جعلها قابلة للتنفيذ؟",
+  "makeExecConfirmBody": "سيتم جعل {count} ملف(ات) قابلة للتنفيذ (ملفات ثنائية وسكربتات):\n\n{list}",
+  "@makeExecConfirmBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "makeExecApply": "جعلها قابلة للتنفيذ",
+  "makeExecDone": "تم جعل {count} ملف(ات) قابلة للتنفيذ.",
+  "@makeExecDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pickFileTitle": "اختيار ملف",
+  "pickFileAccept": "فتح",
+  "pickFolderTitle": "اختيار مجلد",
+  "pickFolderAccept": "اختيار",
+  "windowMinimize": "تصغير",
+  "windowMaximize": "تكبير / استعادة",
+  "launchingApp": "جارٍ تشغيل {name}…",
+  "@launchingApp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSectionGeneral": "عام",
+  "settingsSectionWindow": "النافذة",
+  "settingsSectionLibrary": "المكتبة",
+  "settingsSectionWine": "Wine",
+  "settingsSectionOnline": "التصنيف عبر الإنترنت",
+  "settingsSectionUpdates": "التحديثات",
+  "settingsSectionAbout": "حول",
+  "languageLabel": "اللغة",
+  "languageSystem": "لغة النظام",
+  "windowStyleLabel": "نمط النافذة",
+  "windowStyleNormal": "نافذة عادية (شريط عنوان)",
+  "windowStyleFrameless": "بلا إطار (نمط المشغّل)",
+  "windowStyleHint": "النافذة العادية تُصغَّر وتُكبَّر وتُغلق ويُغيَّر حجمها مثل أي تطبيق آخر. وضع بلا إطار يعرض أزراره الخاصة أعلى اليمين؛ غيّر حجمه بسحب حوافه.",
+  "libraryManageButton": "إدارة مكتبتي…",
+  "libraryHint": "أعد التسمية، غيّر الفئة، عدّل أمر التشغيل، أو احذف تطبيقات وألعابًا.",
+  "openDataFolder": "فتح مجلد بيانات Yalın",
+  "autoBannerToggle": "جلب اللافتات تلقائيًا (RAWG)",
+  "rawgKeySaved": "تم حفظ المفتاح.",
+  "checkUpdatesOnStart": "التحقق من التحديثات عند التشغيل",
+  "libraryTitle": "مكتبتي",
+  "librarySearchHint": "التصفية بالاسم أو الفئة...",
+  "libraryEmpty": "مكتبتك فارغة. أضف تطبيقات عبر «+».",
+  "libraryCount": "{count} عنصر",
+  "@libraryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectAll": "تحديد الكل",
+  "selectedCount": "تم تحديد {count}",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkCategoryButton": "تغيير الفئة…",
+  "bulkCategoryTitle": "تغيير فئة {count} عنصر",
+  "@bulkCategoryTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteButton": "حذف",
+  "deleteEntriesTitle": "الإزالة من المكتبة؟",
+  "deleteEntriesBody": "ستتم إزالة {count} عنصر من Yalın. لا تُحذف الملفات نفسها.",
+  "@deleteEntriesBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteOneBody": "ستتم إزالة {name} من Yalın. لا تُحذف الملفات نفسها.",
+  "@deleteOneBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editNameLabel": "الاسم",
+  "editCommandLabel": "أمر التشغيل",
+  "editCommandHint": "متقدم: لا تعدّله إلا إذا كنت تعرف ما تفعله.",
+  "openFolderButton": "فتح المجلد",
+  "editMenuItem": "تعديل…",
+  "settingsSectionDos": "DOS وQBasic",
+  "qbasicDetected": "تم اكتشاف برنامج QBasic (.bas) — هل تريد تشغيله باستخدام DOSBox؟",
+  "qbasicNeedExeTitle": "QBASIC.EXE مطلوب",
+  "qbasicNeedExeBody": "لتشغيل برنامج QBasic، يحتاج Yalın إلى نسختك من QBASIC.EXE (المرفقة مع MS-DOS 5/6.22 وWindows 95/98). ستُنسخ إلى مجلد بيانات Yalın مرة واحدة فقط.",
+  "qbasicPickExe": "اختر QBASIC.EXE…",
+  "qbasicBadFile": "هذا الملف ليس QBASIC.EXE (ولا QB.EXE).",
+  "qbasicShortName": "الاسم «{name}» لا يناسب DOS (8 أحرف كحد أقصى قبل الامتداد، بدون مسافات). أعد تسمية الملف (مثلًا GORILLAS.BAS) ثم حاول مجددًا.",
+  "@qbasicShortName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "qbasicPathLabel": "QBASIC.EXE المستخدم",
+  "qbasicNotSet": "غير محدد",
+  "qbasicRemove": "إزالة",
+  "qbasicHint": "QBasic هي لغة البرمجة القديمة من Microsoft لنظام MS-DOS. لتشغيل لعبة QBasic (ملف .bas)، يحتاج Yalın إلى برنامج QBASIC.EXE الذي لا تسمح Microsoft بتوزيعه. إذا كانت لديك نسخة (MS-DOS 5/6.22، Windows 95/98…)، فانقر «اختر QBASIC.EXE…»: ينسخها Yalın إلى مجلده الخاص ويستخدمها لجميع ألعاب .bas لديك. عند انتهاء البرنامج يعود QBasic إلى محرره: أغلق نافذة DOSBox ببساطة. لا تلعب ألعاب QBasic؟ يمكنك تجاهل هذه الصفحة.",
+  "installerMenuOption": "تثبيت برنامج Windows",
+  "installerMenuSubtitle": "ملفات تثبيت .exe أو .msi (عبر Wine)",
+  "installerLooksTitle": "برنامج تثبيت؟",
+  "installerLooksBody": "يبدو أن «{name}» برنامج تثبيت. هل تريد تثبيته (سيعثر Yalın لاحقًا على البرنامج المثبَّت ليضيفه إلى مكتبتك) أم تشغيله كما هو؟",
+  "@installerLooksBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "installerRunAsIs": "تشغيله كما هو",
+  "wineRequiredTitle": "Wine مطلوب",
+  "wineRequiredBody": "يلزم Wine لتثبيت برامج Windows. نزّل إصدارًا من Wine بدون صلاحيات root («إدارة إصدارات Wine»)، أو ثبّت Wine عبر مدير الحزم في توزيعتك.",
+  "installerPrefixTitle": "أين تريد تثبيت البرنامج؟",
+  "installerPrefixBody": "ينشئ Yalın بيئة Wine مخصصة لهذا البرنامج (عدة مئات من الميغابايت). يمكنك وضعها على قرص آخر لتجنّب إثقال القرص الرئيسي.",
+  "installerPrefixDefault": "المجلد الافتراضي لـ Yalın",
+  "installerPrefixChoose": "اختيار مجلد آخر…",
+  "installerWaitTitle": "جارٍ التثبيت…",
+  "installerWaitBody": "أنهِ التثبيت في النافذة التي فُتحت للتو. سيتابع Yalın بعدها تلقائيًا. (قد يستغرق التشغيل الأول لحظة: Wine يجهّز بيئته.)",
+  "installerStopWaiting": "التوقف عن الانتظار",
+  "installerFoundTitle": "البرامج المثبَّتة",
+  "installerFoundBody": "اختر البرامج التي تريد إضافتها إلى مكتبتك:",
+  "installerNothingFound": "لم يتم اكتشاف أي برنامج جديد في بيئة Wine:\n{path}\n\nإذا نجح التثبيت، فأضف ملف .exe الخاص به عبر «استعراض ملف».",
+  "@installerNothingFound": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "installerAddSelected": "إضافة",
+  "installerAdded": "تمت إضافة {count} برنامج(برامج).",
+  "@installerAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "optShellSection": "تشغيل السكربت",
+  "optTerminalShow": "إظهار طرفية",
+  "optTerminalInDir": "فتح الطرفية في مجلد البرنامج",
+  "optRuffleSection": "إعدادات RUFFLE",
+  "optQuality": "جودة الصورة",
+  "optQualityLow": "منخفضة",
+  "optQualityMedium": "متوسطة",
+  "optQualityHigh": "عالية",
+  "optQualityBest": "الأفضل",
+  "optFullscreen": "ملء الشاشة",
+  "optNoGui": "إخفاء شريط قوائم Ruffle",
+  "optGraphics": "العرض الرسومي",
+  "optGraphicsHint": "إذا لم تفتح اللعبة، جرّب «OpenGL».",
+  "optFrameRate": "سرعة اللعبة (إطارات في الثانية)",
+  "optFrameRateHint": "اتركه فارغًا للاحتفاظ بسرعة اللعبة الأصلية. كلما قلّ الرقم أصبحت اللعبة أبطأ.",
+  "launchFailedTitle": "توقف البرنامج",
+  "launchFailedBody": "توقف {name} مباشرة بعد التشغيل (الرمز {code}). هذا ما عرضه:",
+  "@launchFailedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "launchNoOutput": "(لم يعرض البرنامج أي رسالة)",
+  "settingsSectionLaunch": "تشغيل البرامج",
+  "shDefaultsTitle": "السكربتات (.sh)",
+  "shDefaultsHint": "إعدادات تُطبَّق افتراضيًا عند إضافة سكربت. يمكنك أيضًا اختيارها لكل سكربت على حدة، عند الإضافة أو لاحقًا عبر «تعديل»."
+}

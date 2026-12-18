@@ -1,0 +1,618 @@
+part of 'main.dart';
+
+// ---------------------------------------------------------------------------
+// Édition libre d'un élément de la bibliothèque : nom, catégorie,
+// sous-catégorie, commande de lancement, image, version de Wine, vitesse
+// DOS, ouverture du dossier et suppression.
+// ---------------------------------------------------------------------------
+
+/// Ouvre le dialogue "Modifier" et applique les changements. Retourne true
+/// si quelque chose a changé (ou si l'élément a été supprimé), pour que
+/// l'appelant rafraîchisse sa liste.
+Future<bool> showEditEntryDialog(BuildContext context, AppEntry entry) async {
+  final key = await AppDatabase.instance.getSetting('rawg_api_key');
+  final runners = await WineRunnerHelper.listInstalled();
+  if (!context.mounted) return false;
+  final result = await showDialog<Map<String, Object?>>(
+    context: context,
+    builder: (dialogContext) => _EditEntryDialog(
+      entry: entry,
+      rawgConfigured: key != null && key.trim().isNotEmpty,
+      installedRunners: runners,
+      pickImage: () async {
+        try {
+          final src = await nativePick(dialogContext, folder: false);
+          if (src == null || src.isEmpty) return null;
+          return await BannerHelper.importFile(src, entry.name);
+        } catch (_) {
+          return null;
+        }
+      },
+      autoBanner: () => BannerHelper.fromRawg(entry.name, key),
+    ),
+  );
+  if (result == null) return false;
+  if (result['deleted'] == true) return true;
+  await applyEntryEdit(entry, result);
+  return true;
+}
+
+/// Demande confirmation puis retire [entries] de la bibliothèque (les
+/// fichiers eux-mêmes ne sont jamais supprimés). Retourne true si fait.
+Future<bool> confirmDeleteEntries(
+  BuildContext context,
+  List<AppEntry> entries,
+) async {
+  if (entries.isEmpty) return false;
+  final l = AppLocalizations.of(context)!;
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      backgroundColor: YalinColors.container,
+      scrollable: true,
+      title: Text(l.deleteEntriesTitle, style: const TextStyle(color: Colors.white)),
+      content: Text(
+        entries.length == 1
+            ? l.deleteOneBody(entries.first.name)
+            : l.deleteEntriesBody(entries.length),
+        style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: Text(l.cancel),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          child: Text(l.deleteButton, style: const TextStyle(color: Colors.redAccent)),
+        ),
+      ],
+    ),
+  );
+  if (ok != true) return false;
+
+  for (final e in entries) {
+    final banner = e.bannerPath;
+    if (banner != null) {
+      try {
+        File(banner).deleteSync();
+      } catch (_) {}
+    }
+  }
+  await AppDatabase.instance.deleteEntries(
+    entries.map((e) => e.path).whereType<String>().toList(),
+  );
+  return true;
+}
+
+/// Enregistre dans la base les modifications faites dans le dialogue.
+Future<void> applyEntryEdit(AppEntry entry, Map<String, Object?> result) async {
+  final path = entry.path;
+  if (path == null) return;
+
+  final newName = ((result['name'] as String?) ?? entry.name).trim();
+  final category = (result['category'] as String?) ?? (entry.category ?? 'Jeux');
+  final subcategory = ((result['subcategory'] as String?) ?? '').trim();
+  final execText = ((result['exec'] as String?) ?? entry.exec).trim();
+  final execEdited = execText.isNotEmpty && execText != entry.exec;
+
+  await AppDatabase.instance.updateEntryFields(
+    entry,
+    name: newName.isEmpty ? entry.name : newName,
+    category: category,
+    subcategory: subcategory,
+    exec: execText.isEmpty ? entry.exec : execText,
+  );
+
+  // Image de bannière.
+  final newBanner = result['bannerPath'] as String?;
+  final speed = result['speed'] as String?;
+  final clear = result['clearBanner'] == true && newBanner == null;
+  await AppDatabase.instance.updateEntryExtras(
+    path,
+    speed: speed,
+    bannerPath: newBanner,
+    clearBanner: clear,
+  );
+  final old = entry.bannerPath;
+  if (old != null && (clear || (newBanner != null && newBanner != old))) {
+    try {
+      File(old).deleteSync();
+    } catch (_) {}
+  }
+
+  // Vitesse DOS : la config DOSBox du jeu est réécrite.
+  if ((entry.extension == 'dos' || entry.extension == 'bas') &&
+      speed != null &&
+      speed != entry.speed) {
+    final isQBasic = entry.extension == 'bas';
+    final qExe = isQBasic ? await QBasicHelper.installedExeName() : null;
+    // Programme QBasic sans QBASIC.EXE enregistré : rien à réécrire.
+    if (!isQBasic || qExe != null) {
+      await DosHelper.writeConfig(
+        gameDir: p.dirname(path),
+        exeName: p.basename(path),
+        speed: speed,
+        confName: entry.name,
+        qbasicDir: isQBasic ? QBasicHelper.dirPath : null,
+        qbasicExe: qExe,
+      );
+    }
+  }
+
+  // Réglages de lancement changés (terminal d'un script, réglages Ruffle) :
+  // la commande est reconstruite — sauf si l'utilisateur a modifié la
+  // commande lui-même dans le même enregistrement.
+  final newOptions = result['options'];
+  if (!execEdited &&
+      result['optionsChanged'] == true &&
+      newOptions is Map &&
+      (entry.extension == 'swf' || entry.extension == 'sh')) {
+    final opts = Map<String, Object?>.from(newOptions);
+    String? rebuilt;
+    if (entry.extension == 'swf') {
+      final ruffle = await RuffleLaunch.resolveCommand();
+      if (ruffle != null) rebuilt = RuffleLaunch.buildExec(ruffle, path, opts);
+    } else {
+      final terminal = await SystemHelper.findTerminalEmulator();
+      // Script lancé via l'enveloppe d'isolation : on la garde.
+      final safe = p.basenameWithoutExtension(path).replaceAll(RegExp(r'[^a-zA-Z0-9_-]'), '_');
+      final wrapper = p.join(
+        Platform.environment['HOME'] ?? '',
+        '.local',
+        'share',
+        'yalin',
+        'launchers',
+        '$safe.sh',
+      );
+      final usesWrapper = entry.exec.contains(wrapper);
+      rebuilt = ShellLaunch.buildExec(
+        usesWrapper ? wrapper : path,
+        opts,
+        terminal,
+        workDir: p.dirname(path),
+      );
+    }
+    await AppDatabase.instance.updateEntryExtras(path, exec: rebuilt, options: opts);
+  }
+
+  // Version de Wine changée : la commande est reconstruite (en gardant
+  // l'isolation du préfixe) — sauf si l'utilisateur a modifié la commande
+  // lui-même dans le même enregistrement : sa commande a priorité.
+  if (!execEdited && entry.handler == 'wine' && result['runnerChanged'] == true) {
+    final folder = result['runner'] as String?;
+    final isolated = entry.exec.contains('.yalin/wineprefix');
+    // Préfixe personnalisé (programme installé par Yalın, ou dossier choisi) :
+    // conservé tel quel. Le préfixe par défaut d'une version de Wine
+    // (un dossier directement sous prefixes/) change avec la version.
+    var keptPrefix = RegExp(r"WINEPREFIX='([^']*)'").firstMatch(entry.exec)?.group(1);
+    if (keptPrefix != null && p.dirname(keptPrefix) == WineRunnerHelper.prefixesPath) {
+      keptPrefix = null;
+    }
+    String? newExec;
+    if (folder == null) {
+      newExec = WineRunnerHelper.systemExec(path, isolated: isolated, prefix: keptPrefix);
+    } else {
+      final r = await WineRunnerHelper.findInstalled(folder);
+      if (r != null) {
+        newExec = WineRunnerHelper.execFor(
+          runner: r,
+          path: path,
+          isolated: isolated,
+          prefix: keptPrefix,
+        );
+      }
+    }
+    if (newExec != null) {
+      await AppDatabase.instance.updateEntryExtras(
+        path,
+        exec: newExec,
+        runner: folder,
+        updateRunner: true,
+      );
+    }
+  }
+}
+
+class _EditEntryDialog extends StatefulWidget {
+  final AppEntry entry;
+  final bool rawgConfigured;
+  final Future<String?> Function() pickImage;
+  final Future<String?> Function() autoBanner;
+  final List<InstalledRunner> installedRunners;
+  const _EditEntryDialog({
+    required this.entry,
+    required this.rawgConfigured,
+    required this.pickImage,
+    required this.autoBanner,
+    required this.installedRunners,
+  });
+
+  @override
+  State<_EditEntryDialog> createState() => _EditEntryDialogState();
+}
+
+class _EditEntryDialogState extends State<_EditEntryDialog> {
+  late final TextEditingController _nameController;
+  late final TextEditingController _subcategoryController;
+  late final TextEditingController _execController;
+  late String _category;
+  String? _bannerPath;
+  bool _clearBanner = false;
+  String? _speed;
+  String? _runner; // Version privée de Wine (dossier), null = système
+  bool _runnerChanged = false;
+  late Map<String, Object?> _options; // Réglages de lancement (terminal, Ruffle)
+  bool _optionsChanged = false;
+  bool _busy = false;
+  String? _message;
+  // Copies créées pendant cette session d'édition (pour nettoyer celles
+  // qui ne sont finalement pas retenues).
+  final List<String> _created = [];
+
+  @override
+  void initState() {
+    super.initState();
+    final e = widget.entry;
+    _nameController = TextEditingController(text: e.name);
+    _subcategoryController = TextEditingController(text: e.subcategory ?? '');
+    _execController = TextEditingController(text: e.exec);
+    _category = (e.category != null && e.category!.isNotEmpty) ? e.category! : 'Jeux';
+    _bannerPath = e.bannerPath;
+    _speed = e.speed ?? 'auto';
+    _runner = e.runner;
+    final saved = e.launchOptions;
+    _options = (saved.isEmpty && e.extension == 'sh') ? ShellLaunch.guess(e.exec) : saved;
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _subcategoryController.dispose();
+    _execController.dispose();
+    super.dispose();
+  }
+
+  void _cleanup(String? keep) {
+    for (final f in _created) {
+      if (f != keep) {
+        try {
+          File(f).deleteSync();
+        } catch (_) {}
+      }
+    }
+  }
+
+  Future<void> _choose() async {
+    setState(() {
+      _busy = true;
+      _message = null;
+    });
+    final path = await widget.pickImage();
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      if (path != null) {
+        _created.add(path);
+        _bannerPath = path;
+        _clearBanner = false;
+      }
+    });
+  }
+
+  Future<void> _auto() async {
+    final l = AppLocalizations.of(context)!;
+    if (!widget.rawgConfigured) {
+      setState(() => _message = l.bannerAutoNeedsKey);
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _message = null;
+    });
+    final path = await widget.autoBanner();
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      if (path != null) {
+        _created.add(path);
+        _bannerPath = path;
+        _clearBanner = false;
+      } else {
+        _message = l.bannerAutoNotFound;
+      }
+    });
+  }
+
+  /// Dossier à ouvrir : le dossier du fichier importé (ou le dossier
+  /// lui-même), ou null si l'élément n'a pas de chemin réel.
+  String? _folderToOpen() {
+    final path = widget.entry.path;
+    if (path == null || path.isEmpty) return null;
+    try {
+      if (FileSystemEntity.isDirectorySync(path)) return path;
+      if (File(path).existsSync()) return p.dirname(path);
+    } catch (_) {}
+    return null;
+  }
+
+  Future<void> _delete() async {
+    final done = await confirmDeleteEntries(context, [widget.entry]);
+    if (!done || !mounted) return;
+    _cleanup(null);
+    Navigator.of(context).pop(<String, Object?>{'deleted': true});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final banner = _bannerPath;
+    final hasBanner = banner != null && File(banner).existsSync();
+    final isDos = widget.entry.extension == 'dos' || widget.entry.extension == 'bas';
+    final isWine = widget.entry.handler == 'wine';
+    final folder = _folderToOpen();
+    const sectionStyle = TextStyle(
+      color: YalinColors.turquoise,
+      fontSize: 11,
+      fontWeight: FontWeight.w700,
+      letterSpacing: 0.8,
+    );
+    const linkStyle = TextStyle(color: YalinColors.turquoise, fontSize: 12.5);
+    const greyStyle = TextStyle(color: YalinColors.textSecondary, fontSize: 11.5);
+    final speeds = <(String, String)>[
+      ('auto', l.dosSpeedAuto),
+      ('slow', l.dosSpeedSlow),
+      ('normal', l.dosSpeedNormal),
+      ('fast', l.dosSpeedFast),
+      ('max', l.dosSpeedMax),
+    ];
+    final categories = <String>['Jeux', 'Utilitaire'];
+    if (!categories.contains(_category)) categories.add(_category);
+    String categoryLabel(String c) => c == 'Jeux'
+        ? l.categoryGames
+        : c == 'Utilitaire'
+            ? l.categoryUtility
+            : c;
+
+    return AlertDialog(
+      backgroundColor: YalinColors.container,
+      title: Text(
+        l.editEntryTitle(widget.entry.name),
+        style: const TextStyle(color: Colors.white, fontSize: 15),
+      ),
+      content: SizedBox(
+        width: 440,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TextField(
+                controller: _nameController,
+                style: const TextStyle(color: Colors.white),
+                decoration: InputDecoration(
+                  labelText: l.editNameLabel,
+                  labelStyle: const TextStyle(color: YalinColors.textSecondary),
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(l.categoryLabel, style: const TextStyle(color: YalinColors.textSecondary)),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final c in categories)
+                    ChoiceChip(
+                      label: Text(categoryLabel(c)),
+                      selected: _category == c,
+                      onSelected: (_) => setState(() => _category = c),
+                    ),
+                ],
+              ),
+              TextField(
+                controller: _subcategoryController,
+                style: const TextStyle(color: Colors.white),
+                decoration: InputDecoration(
+                  labelText: l.subcategoryLabel,
+                  labelStyle: const TextStyle(color: YalinColors.textSecondary),
+                ),
+              ),
+              const SizedBox(height: 18),
+              Text(l.bannerSection, style: sectionStyle),
+              const SizedBox(height: 8),
+              Container(
+                height: 100,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF181818),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: hasBanner
+                    ? Image.file(
+                        File(banner),
+                        fit: BoxFit.cover,
+                        errorBuilder: (c, e, s) => const SizedBox.shrink(),
+                      )
+                    : Center(
+                        child: Text(
+                          l.bannerNone,
+                          style: const TextStyle(color: YalinColors.textSecondary, fontSize: 12),
+                        ),
+                      ),
+              ),
+              const SizedBox(height: 6),
+              if (_busy)
+                const LinearProgressIndicator(color: YalinColors.turquoise, minHeight: 2),
+              Wrap(
+                spacing: 4,
+                children: [
+                  TextButton(
+                    onPressed: _busy ? null : _choose,
+                    child: Text(l.bannerChange, style: linkStyle),
+                  ),
+                  TextButton(
+                    onPressed: _busy ? null : _auto,
+                    child: Text(l.bannerAuto, style: linkStyle),
+                  ),
+                  if (hasBanner)
+                    TextButton(
+                      onPressed: _busy
+                          ? null
+                          : () => setState(() {
+                                _bannerPath = null;
+                                _clearBanner = true;
+                              }),
+                      child: Text(
+                        l.bannerRemove,
+                        style: const TextStyle(color: YalinColors.textSecondary, fontSize: 12.5),
+                      ),
+                    ),
+                ],
+              ),
+              if (_message != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Text(
+                    _message!,
+                    style: const TextStyle(color: Colors.orangeAccent, fontSize: 11.5),
+                  ),
+                ),
+              if (widget.rawgConfigured)
+                TextButton(
+                  onPressed: () => SystemHelper.openUrl(RawgHelper.siteUrl),
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    minimumSize: const Size(0, 0),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  child: Text(
+                    l.rawgCredit,
+                    style: const TextStyle(color: YalinColors.textSecondary, fontSize: 11),
+                  ),
+                ),
+              if (isDos) ...[
+                const SizedBox(height: 14),
+                Text(l.speedSection, style: sectionStyle),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final o in speeds)
+                      ChoiceChip(
+                        label: Text(o.$2, style: const TextStyle(fontSize: 12)),
+                        selected: _speed == o.$1,
+                        onSelected: (_) => setState(() => _speed = o.$1),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(l.dosSpeedHint, style: greyStyle),
+              ],
+              if (isWine && widget.installedRunners.isNotEmpty) ...[
+                const SizedBox(height: 14),
+                Text(l.wineVersionSection, style: sectionStyle),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  children: [
+                    ChoiceChip(
+                      label: Text(l.wineRunnersSystem, style: const TextStyle(fontSize: 12)),
+                      selected: _runner == null,
+                      onSelected: (_) => setState(() {
+                        _runner = null;
+                        _runnerChanged = true;
+                      }),
+                    ),
+                    for (final r in widget.installedRunners)
+                      ChoiceChip(
+                        label: Text(r.label, style: const TextStyle(fontSize: 12)),
+                        selected: _runner == r.folder,
+                        onSelected: (_) => setState(() {
+                          _runner = r.folder;
+                          _runnerChanged = true;
+                        }),
+                      ),
+                  ],
+                ),
+              ],
+              if (widget.entry.extension == 'swf' || widget.entry.extension == 'sh') ...[
+                const SizedBox(height: 18),
+                LaunchOptionsEditor(
+                  kind: widget.entry.extension!,
+                  initial: _options,
+                  onChanged: (o) {
+                    _options = o;
+                    _optionsChanged = true;
+                  },
+                ),
+              ],
+              const SizedBox(height: 18),
+              Text(l.editCommandLabel, style: sectionStyle),
+              const SizedBox(height: 6),
+              TextField(
+                controller: _execController,
+                minLines: 1,
+                maxLines: 4,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 12,
+                  fontFamily: 'monospace',
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(l.editCommandHint, style: greyStyle),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 4,
+                children: [
+                  if (folder != null)
+                    TextButton(
+                      onPressed: () => SystemHelper.openUrl(folder),
+                      child: Text(l.openFolderButton, style: linkStyle),
+                    ),
+                  TextButton(
+                    onPressed: _delete,
+                    child: Text(
+                      l.deleteButton,
+                      style: const TextStyle(color: Colors.redAccent, fontSize: 12.5),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () {
+            _cleanup(null);
+            Navigator.of(context).pop();
+          },
+          child: Text(l.cancel),
+        ),
+        TextButton(
+          onPressed: () {
+            _cleanup(_bannerPath);
+            Navigator.of(context).pop(<String, Object?>{
+              'name': _nameController.text,
+              'category': _category,
+              'subcategory': _subcategoryController.text,
+              'exec': _execController.text,
+              'bannerPath': _bannerPath,
+              'clearBanner': _clearBanner,
+              'speed': isDos ? _speed : null,
+              'runner': _runner,
+              'runnerChanged': _runnerChanged,
+              'options': _options,
+              'optionsChanged': _optionsChanged,
+            });
+          },
+          child: Text(l.save, style: const TextStyle(color: YalinColors.turquoise)),
+        ),
+      ],
+    );
+  }
+}

@@ -1,0 +1,377 @@
+{
+  "@@locale": "tr",
+  "cancel": "İptal",
+  "validate": "Onayla",
+  "close": "Kapat",
+  "save": "Kaydet",
+  "install": "Kur",
+  "later": "Daha sonra",
+  "update": "Güncelle",
+  "searchHint": "Bir uygulama veya komut ara...",
+  "noResults": "Sonuç yok",
+  "settingsTooltip": "Ayarlar (Ctrl+,)",
+  "addAppTooltip": "Uygulama ekle (Ctrl+O)",
+  "noCategory": "Kategorisiz",
+  "indexingError": "Dizinleme hatası: {error}",
+  "@indexingError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "installedAppTitle": "Zaten yüklü uygulama",
+  "searchPlaceholder": "Ara...",
+  "noAppFound": "Uygulama bulunamadı",
+  "lutrisGameTitle": "Lutris ile oyun",
+  "lutrisSearchHint": "Oyun adı (çevrimiçi Lutris kataloğu)...",
+  "typeToSearchLutris": "Bir ad yaz, aramak için Enter'a bas",
+  "noLutrisGameFound": "Oyun bulunamadı",
+  "categoryLabel": "Kategori",
+  "categoryGames": "Oyunlar",
+  "categoryUtility": "Yardımcı program",
+  "rawgSearching": "Tür aranıyor (RAWG)...",
+  "rawgSuggestedGenre": "Önerilen tür (RAWG)",
+  "rawgUnreachable": "RAWG'a ulaşılamıyor veya anahtar geçersiz.",
+  "checkMyKey": "Anahtarımı kontrol et",
+  "subcategoryLabel": "Alt kategori (isteğe bağlı)",
+  "createDesktopEntryLabel": "Uygulama menüsüne ekle (.desktop)",
+  "createBundleLabel": "Dışa aktarılabilir paket oluştur (paylaşmak için)",
+  "newYalinVersionTitle": "Yalın'ın yeni sürümü",
+  "newYalinVersionBody": "Yalın {version} sürümü mevcut (sende {current} var).\n\nŞimdi bir terminalde indirilip kurulsun mu?",
+  "@newYalinVersionBody": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "updatesAvailableTitle": "Güncellemeler mevcut",
+  "updatesAvailableBody": "Şunlar için güncelleme mevcut: {list}.\n\nGüncelleme şimdi bir terminalde başlatılsın mı (parolan istenecek)?",
+  "@updatesAvailableBody": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "yalinUpdateOpened": "Güncelleme için terminal açıldı.",
+  "yalinUpdateNoPackageOrTerminal": "Dağıtımın için uygun paket yok veya grafik terminal bulunamadı.",
+  "settingsTitle": "Ayarlar",
+  "autoCategorizationSection": "OTOMATİK KATEGORİLENDİRME",
+  "rawgExplanation": "İsteğe bağlı — Yalın'ın, herkese açık RAWG (video oyunları) veri tabanı üzerinden kategori/tür önermesini sağlar. Ücretsiz anahtar: rawg.io/apidocs.\nYalın, RAWG'a yalnızca bir oyun eklediğinde internetten bağlanır, asla arka planda değil.",
+  "rawgApiKeyLabel": "RAWG API anahtarı",
+  "aboutSection": "HAKKINDA",
+  "yalinVersionLabel": "Yalın — sürüm {version}",
+  "@yalinVersionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutBody": "HARPUTOGLU David Yilmaz tarafından yapay zekâ desteğiyle geliştirildi.\nGPLv3 lisansı — LICENSE dosyasına bak.\nİletişim: kasparof57@gmail.com",
+  "yalinUpToDate": "Yalın güncel ({version}).",
+  "@yalinUpToDate": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "checkForUpdatesButton": "Güncellemeleri denetle",
+  "addToYalinTitle": "Yalın'a ekle",
+  "browseFileOption": "Dosya seç",
+  "browseFileSubtitle": ".swf, .exe, .appimage, .sh...",
+  "installedAppOption": "Zaten yüklü uygulama",
+  "installedAppSubtitle": "Bu sistemde algılanan uygulamalardan seç",
+  "scummvmGameOption": "ScummVM oyunu",
+  "scummvmGameSubtitle": "Klasik bir point-and-click oyununun klasörü",
+  "lutrisGameOption": "Lutris ile oyun",
+  "lutrisGameSubtitle": "Lutris topluluk kataloğu (kurulum Lutris'e devredilir)",
+  "alreadyAddedMessage": "{name} zaten kitaplığında.",
+  "@alreadyAddedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addedSearchToLaunch": "{name} eklendi — başlatmak için ara.",
+  "@addedSearchToLaunch": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categorizeQuestion": "{name} — hangi kategoride?",
+  "@categorizeQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lutrisNotInstalledTitle": "Lutris yüklü değil",
+  "lutrisNotInstalledBody": "Topluluk kataloğundan oyun kurmak için Lutris gerekli. Kurulumu Lutris'in kendisi yapar (kendi betik motoru, Yalın tarafından yeniden yazılmadı).",
+  "classicInstallOption": "Klasik kurulum",
+  "viaFlatpakOption": "Flatpak ile",
+  "lutrisTerminalOpened": "Terminal açıldı. Lutris kurulduktan sonra Lutris oyunu eklemeyi yeniden dene.",
+  "noTerminalFound": "Bu sistemde grafik terminal bulunamadı.",
+  "scummvmNotInstalledTitle": "ScummVM yüklü değil",
+  "scummvmNotInstalledBody": "Bu tür oyunları başlatmak için ScummVM gerekli. Şimdi kurulsun mu (resmî Fedora depoları, her komutu göreceğin bir terminalde)?",
+  "scummvmCategorizeTitle": "ScummVM oyunu — hangi kategoride?",
+  "scummvmTerminalOpened": "Terminal açıldı. Kurulum bittikten sonra ScummVM oyununu eklemeyi yeniden dene.",
+  "windowsFilesystemBlocked": "Bu dosya Windows biçimli bir diskte (NTFS/exFAT/FAT). Linux izinleri (çalıştırma, Wine önekleri) orada düzgün çalışmaz.\n\nYalın, bu dosya bu diskteyken onu yönetemez — dosyayı ext4 veya btrfs bir bölüme taşı ya da bu diski Linux dosya sistemiyle yeniden biçimlendir.",
+  "windowsFilesystemBlockedFolder": "Bu klasör Windows biçimli bir diskte (NTFS/exFAT/FAT). Onu ext4 veya btrfs bir bölüme taşı.",
+  "unsupportedFileType": "Dosya türü henüz desteklenmiyor (.{ext}).",
+  "@unsupportedFileType": {
+    "placeholders": {
+      "ext": {
+        "type": "String"
+      }
+    }
+  },
+  "ruffleNotInstalledMessage": "Ruffle yüklü değil (veya PATH içinde değil). https://ruffle.rs adresinden kur, sonra yeniden dene.",
+  "ruffleDownloading": "Ruffle henüz yüklü değil — indiriliyor (bağlantına göre biraz sürebilir)...",
+  "ruffleInstallFailed": "Ruffle otomatik olarak kurulamadı (ağ yok mu?). https://ruffle.rs adresinden elle kur, sonra yeniden dene.",
+  "swfDetected": "Flash dosyası (.swf) algılandı. Kategorisini ve Ruffle ayarlarını seç.",
+  "appimageDetected": "AppImage algılandı — çalıştırılabilir yapılıp başlatılsın mı?",
+  "shDetected": "Betik (.sh) algılandı. Kategorisini ve nasıl başlatılacağını seç.",
+  "exeDetected": "Windows dosyası (.exe) algılandı — {handler} ile açılsın mı?",
+  "@exeDetected": {
+    "placeholders": {
+      "handler": {
+        "type": "String"
+      }
+    }
+  },
+  "handlerWine": "Wine",
+  "handlerCrossOver": "CrossOver",
+  "handlerWineZGUI": "WineZGUI",
+  "directLaunch": "Doğrudan başlatma",
+  "alreadyInstalledOnSystem": "Bu sistemde zaten yüklü",
+  "dedicatedPrefixGui": "Özel önek + grafik arayüz",
+  "whichToolTitle": "Hangi araçla açılsın?",
+  "wineHqNotYetAvailableTitle": "WineHQ deposu henüz mevcut değil",
+  "wineHqFallbackBody": "WineHQ'nun tam sürümün için henüz bir deposu yok.\n\nWineHQ'daki mevcut sürümler: {versions}\n\nBunun yerine \"{target}\" kullanılsın mı (çalışabilir ama garanti değil)? Aksi halde iptal et ve WineHQ seninkini yayımlayınca yeniden dene.",
+  "@wineHqFallbackBody": {
+    "placeholders": {
+      "versions": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelIWait": "İptal, bekleyeceğim",
+  "useAnywayButton": "Yine de {target} kullan",
+  "@useAnywayButton": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "warningTitle": "Uyarı",
+  "wineRiskBody": "WineHQ kurulumu, sisteme üçüncü taraf bir depo ekler ve Fedora tarafından sağlanmayan paketler yükler. Nadiren paket çakışmalarına veya kararsızlığa yol açabilir.\n\nYalın komutları görünür bir terminalde, kendi parolanla çalıştırır — ancak bu kurulum KENDİ SORUMLULUĞUNDADIR. Ne Yalın ne de yazarı, WineHQ'nun kendisinin yol açabileceği sorunlardan sorumlu değildir.",
+  "understoodContinue": "Anladım, devam et",
+  "wineNotDetectedTitle": "Wine algılanmadı",
+  "stableRecommended": "Kararlı (önerilir)",
+  "nativePackageSubtitle": "Dağıtımının yerel paketi",
+  "stagingOption": "Staging",
+  "stagingSubtitle": "WineHQ deposu, ek yamalar",
+  "develOption": "Devel",
+  "develSubtitle": "WineHQ deposu, geliştirme sürümü",
+  "winezguiSubtitle": "Wine + grafik arayüz, oyun başına özel önek",
+  "wineInstallOpened": "Kurulum için terminal açıldı. Bittiğinde Wine ile çalıştırmak için bu .exe dosyasını yeniden başlat.",
+  "wineNoRepoNetworkError": "Mevcut sürümleri denetlemek için WineHQ sunucusuna ulaşılamadı (ağ yok mu?). Daha sonra yeniden dene.",
+  "installWineZguiTitle": "WineZGUI'yi kur",
+  "classicInstallRecommended": "Klasik kurulum (önerilir)",
+  "fromGithubSources": "GitHub kaynaklarından — Flatpak yok",
+  "flatpakVersionOption": "Flatpak sürümü",
+  "viaFlathub": "Flathub ile — diğer Flatpak uygulamalarıyla paylaşılan çalışma zamanı",
+  "bothOption": "İkisi de",
+  "bothSubtitle": "İki sürümü birlikte kurar",
+  "wineZguiInstallOpened": "Kurulum için terminal açıldı. Bittiğinde bu .exe dosyasını yeniden başlat.",
+  "afterLaunchSection": "BİR UYGULAMA BAŞLATILDIKTAN SONRA",
+  "afterLaunchStay": "Açık kal",
+  "afterLaunchHide": "Pencereyi gizle",
+  "afterLaunchQuit": "Yalın'dan çık",
+  "afterLaunchHint": "“Gizle”, Yalın'ı arka planda çalışır tutar: pencereyi yeniden göstermek için onu yeniden başlat (menü veya kısayol). Esc, “Gizle” modu dışında Yalın'dan çıkar.",
+  "dosboxNotInstalledTitle": "DOSBox yüklü değil",
+  "dosboxNotInstalledBody": "MS-DOS oyunlarını başlatmak için DOSBox gerekli. Şimdi kurulsun mu (her komutu göreceğin bir terminalde)?",
+  "dosboxTerminalOpened": "Terminal açıldı. DOSBox kurulduktan sonra oyunu eklemeyi yeniden dene.",
+  "dosDetected": "MS-DOS oyunu algılandı — DOSBox ile başlatılsın mı?",
+  "dosSpeedTitle": "Oyun hızı",
+  "dosSpeedAuto": "Otomatik",
+  "dosSpeedSlow": "Yavaş (≈ 286)",
+  "dosSpeedNormal": "Normal (≈ 386)",
+  "dosSpeedFast": "Hızlı (≈ 486)",
+  "dosSpeedMax": "Maksimum",
+  "dosSpeedHint": "Oyunda: Ctrl+F11 yavaşlatır, Ctrl+F12 hızlandırır.",
+  "editEntryTitle": "{name} öğesini düzenle",
+  "@editEntryTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editEntryTooltip": "Düzenle (F2)",
+  "bannerSection": "GÖRSEL / BANNER",
+  "bannerNone": "Görsel yok",
+  "bannerChange": "Görsel seç…",
+  "bannerAuto": "Otomatik (RAWG)",
+  "bannerRemove": "Görseli kaldır",
+  "bannerAutoNeedsKey": "Önce Ayarlar'a RAWG anahtarını ekle.",
+  "bannerAutoNotFound": "Bu ad için görsel bulunamadı.",
+  "speedSection": "HIZ (DOSBOX)",
+  "rawgCredit": "Veriler ve görseller: RAWG",
+  "isolateDataLabel": "Verileri uygulamanın klasöründe tut (ana diskte değil)",
+
+  "wineRunnersSection": "WINE SÜRÜMLERİ",
+  "wineRunnersManage": "Wine sürümlerini yönet…",
+  "wineRunnersTitle": "Wine sürümleri",
+  "wineRunnersHint": "Root yetkisi olmadan ~/.local/share/yalin/wine içine kurulan özel Wine sürümleri (her biri birkaç yüz MB). Her uygulama için hangisini kullanacağını sen seçersin.",
+  "wineRunnersInstalled": "KURULU",
+  "wineRunnersAvailable": "ÇEVRİMİÇİ MEVCUT",
+  "wineRunnersNoneInstalled": "Kurulu özel sürüm yok.",
+  "wineRunnersFetching": "Mevcut sürümler aranıyor...",
+  "wineRunnersFetchFailed": "Liste alınamadı (ağ yok veya GitHub sınırına ulaşıldı). Daha sonra yeniden dene.",
+  "wineRunnersInstalledBadge": "Kurulu",
+  "wineRunnersDownloading": "İndiriliyor… %{percent}",
+  "@wineRunnersDownloading": { "placeholders": { "percent": { "type": "int" } } },
+  "wineRunnersVerifying": "Doğrulanıyor…",
+  "wineRunnersExtracting": "Çıkarılıyor…",
+  "wineRunnersInstallFailed": "{name} kurulumu başarısız oldu.",
+  "@wineRunnersInstallFailed": { "placeholders": { "name": { "type": "String" } } },
+  "wineRunnersDeleteTooltip": "Bu sürümü sil",
+  "wineRunnersSystem": "Sistemin Wine'ı",
+  "wineRunnerChoiceSubtitle": "Yalın'ın özel sürümü",
+  "wineVersionSection": "WINE SÜRÜMÜ",
+  "makeExecOption": "Bir klasördeki dosyaları çalıştırılabilir yap",
+  "makeExecSubtitle": "Arşivden çıkarılmış bir Linux oyununun ikili dosyaları ve betikleri",
+  "makeExecNone": "Bu klasörde çalıştırılabilir yapılacak dosya yok.",
+  "makeExecConfirmTitle": "Çalıştırılabilir yapılsın mı?",
+  "makeExecConfirmBody": "{count} dosya çalıştırılabilir yapılacak (ikili dosyalar ve betikler):\n\n{list}",
+  "@makeExecConfirmBody": { "placeholders": { "count": { "type": "int" }, "list": { "type": "String" } } },
+  "makeExecApply": "Çalıştırılabilir yap",
+  "makeExecDone": "{count} dosya çalıştırılabilir yapıldı.",
+  "@makeExecDone": { "placeholders": { "count": { "type": "int" } } },
+
+  "pickFileTitle": "Dosya seç",
+  "pickFileAccept": "Aç",
+  "pickFolderTitle": "Klasör seç",
+  "pickFolderAccept": "Seç",
+  "windowMinimize": "Küçült",
+  "windowMaximize": "Büyüt / geri yükle",
+  "launchingApp": "{name} başlatılıyor…",
+  "@launchingApp": { "placeholders": { "name": { "type": "String" } } },
+
+  "settingsSectionGeneral": "Genel",
+  "settingsSectionWindow": "Pencere",
+  "settingsSectionLibrary": "Kitaplık",
+  "settingsSectionWine": "Wine",
+  "settingsSectionOnline": "Çevrimiçi kategorilendirme",
+  "settingsSectionUpdates": "Güncellemeler",
+  "settingsSectionAbout": "Hakkında",
+  "languageLabel": "Dil",
+  "languageSystem": "Sistem dili",
+  "windowStyleLabel": "Pencere stili",
+  "windowStyleNormal": "Normal pencere (başlık çubuğu)",
+  "windowStyleFrameless": "Çerçevesiz (başlatıcı stili)",
+  "windowStyleHint": "Normal pencere, diğer uygulamalar gibi küçültülür, büyütülür, kapatılır ve yeniden boyutlandırılır. Çerçevesiz modda kendi düğmeleri sağ üstte görünür; kenarlarından sürükleyerek yeniden boyutlandır.",
+  "libraryManageButton": "Kitaplığımı yönet…",
+  "libraryHint": "Yeniden adlandır, kategori değiştir, başlatma komutunu düzenle veya uygulama ve oyunları sil.",
+  "openDataFolder": "Yalın veri klasörünü aç",
+  "autoBannerToggle": "Bannerları otomatik al (RAWG)",
+  "rawgKeySaved": "Anahtar kaydedildi.",
+  "checkUpdatesOnStart": "Başlangıçta güncellemeleri denetle",
+  "libraryTitle": "Kitaplığım",
+  "librarySearchHint": "Ada veya kategoriye göre filtrele...",
+  "libraryEmpty": "Kitaplığın boş. «+» ile uygulama ekle.",
+  "libraryCount": "{count} öğe",
+  "@libraryCount": { "placeholders": { "count": { "type": "int" } } },
+  "selectAll": "Tümünü seç",
+  "selectedCount": "{count} seçili",
+  "@selectedCount": { "placeholders": { "count": { "type": "int" } } },
+  "bulkCategoryButton": "Kategoriyi değiştir…",
+  "bulkCategoryTitle": "{count} öğenin kategorisini değiştir",
+  "@bulkCategoryTitle": { "placeholders": { "count": { "type": "int" } } },
+  "deleteButton": "Sil",
+  "deleteEntriesTitle": "Kitaplıktan kaldırılsın mı?",
+  "deleteEntriesBody": "{count} öğe Yalın'dan kaldırılacak. Dosyaların kendisi silinmez.",
+  "@deleteEntriesBody": { "placeholders": { "count": { "type": "int" } } },
+  "deleteOneBody": "{name} Yalın'dan kaldırılacak. Dosyaların kendisi silinmez.",
+  "@deleteOneBody": { "placeholders": { "name": { "type": "String" } } },
+  "editNameLabel": "Ad",
+  "editCommandLabel": "Başlatma komutu",
+  "editCommandHint": "Gelişmiş: yalnızca ne yaptığını biliyorsan değiştir.",
+  "openFolderButton": "Klasörü aç",
+  "editMenuItem": "Düzenle…",
+
+  "settingsSectionDos": "DOS ve QBasic",
+  "qbasicDetected": "QBasic programı (.bas) algılandı — DOSBox ile başlatılsın mı?",
+  "qbasicNeedExeTitle": "QBASIC.EXE gerekli",
+  "qbasicNeedExeBody": "Bir QBasic programını çalıştırmak için Yalın'ın QBASIC.EXE kopyana ihtiyacı var (MS-DOS 5/6.22 ve Windows 95/98 ile gelir). Yalın'ın veri klasörüne yalnızca bir kez kopyalanır.",
+  "qbasicPickExe": "QBASIC.EXE seç…",
+  "qbasicBadFile": "Bu dosya QBASIC.EXE (ya da QB.EXE) değil.",
+  "qbasicShortName": "«{name}» adı DOS için uygun değil (uzantıdan önce en fazla 8 karakter, boşluk yok). Dosyayı yeniden adlandır (örneğin GORILLAS.BAS) ve tekrar dene.",
+  "@qbasicShortName": { "placeholders": { "name": { "type": "String" } } },
+  "qbasicPathLabel": "Kullanılan QBASIC.EXE",
+  "qbasicNotSet": "Tanımlı değil",
+  "qbasicRemove": "Kaldır",
+  "qbasicHint": "QBasic, Microsoft'un MS-DOS için eski programlama dilidir. Bir QBasic oyununu (.bas dosyası) çalıştırmak için Yalın'ın QBASIC.EXE programına ihtiyacı var; Microsoft bunun dağıtılmasına izin vermez. Bir kopyan varsa (MS-DOS 5/6.22, Windows 95/98…) «QBASIC.EXE seç…» düğmesine tıkla: Yalın onu kendi klasörüne kopyalar ve tüm .bas oyunların için kullanır. Bir program bittiğinde QBasic düzenleyicisine döner: DOSBox penceresini kapatman yeterli. QBasic oyunları oynamıyor musun? Bu sayfayı yok sayabilirsin.",
+
+  "installerMenuOption": "Windows programı kur",
+  "installerMenuSubtitle": "Kurulum dosyaları .exe veya .msi (Wine ile)",
+  "installerLooksTitle": "Kurulum programı mı?",
+  "installerLooksBody": "«{name}» bir kurulum programına benziyor. Kurmak ister misin (Yalın daha sonra kurulan programı bulup kitaplığına ekler) yoksa olduğu gibi mi çalıştırılsın?",
+  "@installerLooksBody": { "placeholders": { "name": { "type": "String" } } },
+  "installerRunAsIs": "Olduğu gibi çalıştır",
+  "wineRequiredTitle": "Wine gerekli",
+  "wineRequiredBody": "Windows programlarını kurmak için Wine gerekli. Root yetkisi olmadan bir Wine sürümü indir («Wine sürümlerini yönet») veya dağıtımının paket yöneticisiyle Wine kur.",
+  "installerPrefixTitle": "Program nereye kurulsun?",
+  "installerPrefixBody": "Yalın bu program için özel bir Wine ortamı oluşturur (birkaç yüz MB). Ana diski doldurmamak için başka bir diske koyabilirsin.",
+  "installerPrefixDefault": "Yalın'ın varsayılan klasörü",
+  "installerPrefixChoose": "Başka klasör seç…",
+  "installerWaitTitle": "Kuruluyor…",
+  "installerWaitBody": "Az önce açılan pencerede kurulumu tamamla. Yalın sonra kendiliğinden devam eder. (İlk başlatma biraz sürebilir: Wine ortamını hazırlıyor.)",
+  "installerStopWaiting": "Beklemeyi bırak",
+  "installerFoundTitle": "Kurulan programlar",
+  "installerFoundBody": "Kitaplığına eklenecek programları seç:",
+  "installerNothingFound": "Wine ortamında yeni program algılanmadı:\n{path}\n\nKurulum başarılıysa .exe dosyasını «Dosya seç» ile ekle.",
+  "@installerNothingFound": { "placeholders": { "path": { "type": "String" } } },
+  "installerAddSelected": "Ekle",
+  "installerAdded": "{count} program eklendi.",
+  "@installerAdded": { "placeholders": { "count": { "type": "int" } } },
+
+  "optShellSection": "BETİK BAŞLATMA",
+  "optTerminalShow": "Terminal göster",
+  "optTerminalInDir": "Terminali programın klasöründe aç",
+  "optRuffleSection": "RUFFLE AYARLARI",
+  "optQuality": "Görüntü kalitesi",
+  "optQualityLow": "Düşük",
+  "optQualityMedium": "Orta",
+  "optQualityHigh": "Yüksek",
+  "optQualityBest": "En iyi",
+  "optFullscreen": "Tam ekran",
+  "optNoGui": "Ruffle menü çubuğunu gizle",
+  "optGraphics": "Grafik işleme",
+  "optGraphicsHint": "Oyun açılmazsa «OpenGL» dene.",
+  "optFrameRate": "Oyun hızı (saniyedeki kare)",
+  "optFrameRateHint": "Oyunun özgün hızını korumak için boş bırak. Sayı ne kadar düşükse oyun o kadar yavaş olur.",
+  "launchFailedTitle": "Program durdu",
+  "launchFailedBody": "{name} başladıktan hemen sonra durdu (kod {code}). Şunları yazdırdı:",
+  "@launchFailedBody": { "placeholders": { "name": { "type": "String" }, "code": { "type": "int" } } },
+  "launchNoOutput": "(program hiçbir mesaj yazdırmadı)",
+  "settingsSectionLaunch": "Programları başlatma",
+  "shDefaultsTitle": "Betikler (.sh)",
+  "shDefaultsHint": "Bir betik eklediğinde varsayılan olarak uygulanan ayarlar. Bunları betik betik de seçebilirsin: eklerken veya sonra «Düzenle» ile."
+}

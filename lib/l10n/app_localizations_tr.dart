@@ -1,0 +1,879 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Turkish (`tr`).
+class AppLocalizationsTr extends AppLocalizations {
+  AppLocalizationsTr([String locale = 'tr']) : super(locale);
+
+  @override
+  String get cancel => 'İptal';
+
+  @override
+  String get validate => 'Onayla';
+
+  @override
+  String get close => 'Kapat';
+
+  @override
+  String get save => 'Kaydet';
+
+  @override
+  String get install => 'Kur';
+
+  @override
+  String get later => 'Daha sonra';
+
+  @override
+  String get update => 'Güncelle';
+
+  @override
+  String get searchHint => 'Bir uygulama veya komut ara...';
+
+  @override
+  String get noResults => 'Sonuç yok';
+
+  @override
+  String get settingsTooltip => 'Ayarlar (Ctrl+,)';
+
+  @override
+  String get addAppTooltip => 'Uygulama ekle (Ctrl+O)';
+
+  @override
+  String get noCategory => 'Kategorisiz';
+
+  @override
+  String indexingError(String error) {
+    return 'Dizinleme hatası: $error';
+  }
+
+  @override
+  String get installedAppTitle => 'Zaten yüklü uygulama';
+
+  @override
+  String get searchPlaceholder => 'Ara...';
+
+  @override
+  String get noAppFound => 'Uygulama bulunamadı';
+
+  @override
+  String get lutrisGameTitle => 'Lutris ile oyun';
+
+  @override
+  String get lutrisSearchHint => 'Oyun adı (çevrimiçi Lutris kataloğu)...';
+
+  @override
+  String get typeToSearchLutris => 'Bir ad yaz, aramak için Enter\'a bas';
+
+  @override
+  String get noLutrisGameFound => 'Oyun bulunamadı';
+
+  @override
+  String get categoryLabel => 'Kategori';
+
+  @override
+  String get categoryGames => 'Oyunlar';
+
+  @override
+  String get categoryUtility => 'Yardımcı program';
+
+  @override
+  String get rawgSearching => 'Tür aranıyor (RAWG)...';
+
+  @override
+  String get rawgSuggestedGenre => 'Önerilen tür (RAWG)';
+
+  @override
+  String get rawgUnreachable => 'RAWG\'a ulaşılamıyor veya anahtar geçersiz.';
+
+  @override
+  String get checkMyKey => 'Anahtarımı kontrol et';
+
+  @override
+  String get subcategoryLabel => 'Alt kategori (isteğe bağlı)';
+
+  @override
+  String get createDesktopEntryLabel => 'Uygulama menüsüne ekle (.desktop)';
+
+  @override
+  String get createBundleLabel =>
+      'Dışa aktarılabilir paket oluştur (paylaşmak için)';
+
+  @override
+  String get newYalinVersionTitle => 'Yalın\'ın yeni sürümü';
+
+  @override
+  String newYalinVersionBody(String version, String current) {
+    return 'Yalın $version sürümü mevcut (sende $current var).\n\nŞimdi bir terminalde indirilip kurulsun mu?';
+  }
+
+  @override
+  String get updatesAvailableTitle => 'Güncellemeler mevcut';
+
+  @override
+  String updatesAvailableBody(String list) {
+    return 'Şunlar için güncelleme mevcut: $list.\n\nGüncelleme şimdi bir terminalde başlatılsın mı (parolan istenecek)?';
+  }
+
+  @override
+  String get yalinUpdateOpened => 'Güncelleme için terminal açıldı.';
+
+  @override
+  String get yalinUpdateNoPackageOrTerminal =>
+      'Dağıtımın için uygun paket yok veya grafik terminal bulunamadı.';
+
+  @override
+  String get settingsTitle => 'Ayarlar';
+
+  @override
+  String get autoCategorizationSection => 'OTOMATİK KATEGORİLENDİRME';
+
+  @override
+  String get rawgExplanation =>
+      'İsteğe bağlı — Yalın\'ın, herkese açık RAWG (video oyunları) veri tabanı üzerinden kategori/tür önermesini sağlar. Ücretsiz anahtar: rawg.io/apidocs.\nYalın, RAWG\'a yalnızca bir oyun eklediğinde internetten bağlanır, asla arka planda değil.';
+
+  @override
+  String get rawgApiKeyLabel => 'RAWG API anahtarı';
+
+  @override
+  String get aboutSection => 'HAKKINDA';
+
+  @override
+  String yalinVersionLabel(String version) {
+    return 'Yalın — sürüm $version';
+  }
+
+  @override
+  String get aboutBody =>
+      'HARPUTOGLU David Yilmaz tarafından yapay zekâ desteğiyle geliştirildi.\nGPLv3 lisansı — LICENSE dosyasına bak.\nİletişim: kasparof57@gmail.com';
+
+  @override
+  String yalinUpToDate(String version) {
+    return 'Yalın güncel ($version).';
+  }
+
+  @override
+  String get checkForUpdatesButton => 'Güncellemeleri denetle';
+
+  @override
+  String get addToYalinTitle => 'Yalın\'a ekle';
+
+  @override
+  String get browseFileOption => 'Dosya seç';
+
+  @override
+  String get browseFileSubtitle => '.swf, .exe, .appimage, .sh...';
+
+  @override
+  String get installedAppOption => 'Zaten yüklü uygulama';
+
+  @override
+  String get installedAppSubtitle => 'Bu sistemde algılanan uygulamalardan seç';
+
+  @override
+  String get scummvmGameOption => 'ScummVM oyunu';
+
+  @override
+  String get scummvmGameSubtitle =>
+      'Klasik bir point-and-click oyununun klasörü';
+
+  @override
+  String get lutrisGameOption => 'Lutris ile oyun';
+
+  @override
+  String get lutrisGameSubtitle =>
+      'Lutris topluluk kataloğu (kurulum Lutris\'e devredilir)';
+
+  @override
+  String alreadyAddedMessage(String name) {
+    return '$name zaten kitaplığında.';
+  }
+
+  @override
+  String addedSearchToLaunch(String name) {
+    return '$name eklendi — başlatmak için ara.';
+  }
+
+  @override
+  String categorizeQuestion(String name) {
+    return '$name — hangi kategoride?';
+  }
+
+  @override
+  String get lutrisNotInstalledTitle => 'Lutris yüklü değil';
+
+  @override
+  String get lutrisNotInstalledBody =>
+      'Topluluk kataloğundan oyun kurmak için Lutris gerekli. Kurulumu Lutris\'in kendisi yapar (kendi betik motoru, Yalın tarafından yeniden yazılmadı).';
+
+  @override
+  String get classicInstallOption => 'Klasik kurulum';
+
+  @override
+  String get viaFlatpakOption => 'Flatpak ile';
+
+  @override
+  String get lutrisTerminalOpened =>
+      'Terminal açıldı. Lutris kurulduktan sonra Lutris oyunu eklemeyi yeniden dene.';
+
+  @override
+  String get noTerminalFound => 'Bu sistemde grafik terminal bulunamadı.';
+
+  @override
+  String get scummvmNotInstalledTitle => 'ScummVM yüklü değil';
+
+  @override
+  String get scummvmNotInstalledBody =>
+      'Bu tür oyunları başlatmak için ScummVM gerekli. Şimdi kurulsun mu (resmî Fedora depoları, her komutu göreceğin bir terminalde)?';
+
+  @override
+  String get scummvmCategorizeTitle => 'ScummVM oyunu — hangi kategoride?';
+
+  @override
+  String get scummvmTerminalOpened =>
+      'Terminal açıldı. Kurulum bittikten sonra ScummVM oyununu eklemeyi yeniden dene.';
+
+  @override
+  String get windowsFilesystemBlocked =>
+      'Bu dosya Windows biçimli bir diskte (NTFS/exFAT/FAT). Linux izinleri (çalıştırma, Wine önekleri) orada düzgün çalışmaz.\n\nYalın, bu dosya bu diskteyken onu yönetemez — dosyayı ext4 veya btrfs bir bölüme taşı ya da bu diski Linux dosya sistemiyle yeniden biçimlendir.';
+
+  @override
+  String get windowsFilesystemBlockedFolder =>
+      'Bu klasör Windows biçimli bir diskte (NTFS/exFAT/FAT). Onu ext4 veya btrfs bir bölüme taşı.';
+
+  @override
+  String unsupportedFileType(String ext) {
+    return 'Dosya türü henüz desteklenmiyor (.$ext).';
+  }
+
+  @override
+  String get ruffleNotInstalledMessage =>
+      'Ruffle yüklü değil (veya PATH içinde değil). https://ruffle.rs adresinden kur, sonra yeniden dene.';
+
+  @override
+  String get ruffleDownloading =>
+      'Ruffle henüz yüklü değil — indiriliyor (bağlantına göre biraz sürebilir)...';
+
+  @override
+  String get ruffleInstallFailed =>
+      'Ruffle otomatik olarak kurulamadı (ağ yok mu?). https://ruffle.rs adresinden elle kur, sonra yeniden dene.';
+
+  @override
+  String get swfDetected =>
+      'Flash dosyası (.swf) algılandı. Kategorisini ve Ruffle ayarlarını seç.';
+
+  @override
+  String get appimageDetected =>
+      'AppImage algılandı — çalıştırılabilir yapılıp başlatılsın mı?';
+
+  @override
+  String get shDetected =>
+      'Betik (.sh) algılandı. Kategorisini ve nasıl başlatılacağını seç.';
+
+  @override
+  String exeDetected(String handler) {
+    return 'Windows dosyası (.exe) algılandı — $handler ile açılsın mı?';
+  }
+
+  @override
+  String get handlerWine => 'Wine';
+
+  @override
+  String get handlerCrossOver => 'CrossOver';
+
+  @override
+  String get handlerWineZGUI => 'WineZGUI';
+
+  @override
+  String get directLaunch => 'Doğrudan başlatma';
+
+  @override
+  String get alreadyInstalledOnSystem => 'Bu sistemde zaten yüklü';
+
+  @override
+  String get dedicatedPrefixGui => 'Özel önek + grafik arayüz';
+
+  @override
+  String get whichToolTitle => 'Hangi araçla açılsın?';
+
+  @override
+  String get wineHqNotYetAvailableTitle => 'WineHQ deposu henüz mevcut değil';
+
+  @override
+  String wineHqFallbackBody(String versions, String target) {
+    return 'WineHQ\'nun tam sürümün için henüz bir deposu yok.\n\nWineHQ\'daki mevcut sürümler: $versions\n\nBunun yerine \"$target\" kullanılsın mı (çalışabilir ama garanti değil)? Aksi halde iptal et ve WineHQ seninkini yayımlayınca yeniden dene.';
+  }
+
+  @override
+  String get cancelIWait => 'İptal, bekleyeceğim';
+
+  @override
+  String useAnywayButton(String target) {
+    return 'Yine de $target kullan';
+  }
+
+  @override
+  String get warningTitle => 'Uyarı';
+
+  @override
+  String get wineRiskBody =>
+      'WineHQ kurulumu, sisteme üçüncü taraf bir depo ekler ve Fedora tarafından sağlanmayan paketler yükler. Nadiren paket çakışmalarına veya kararsızlığa yol açabilir.\n\nYalın komutları görünür bir terminalde, kendi parolanla çalıştırır — ancak bu kurulum KENDİ SORUMLULUĞUNDADIR. Ne Yalın ne de yazarı, WineHQ\'nun kendisinin yol açabileceği sorunlardan sorumlu değildir.';
+
+  @override
+  String get understoodContinue => 'Anladım, devam et';
+
+  @override
+  String get wineNotDetectedTitle => 'Wine algılanmadı';
+
+  @override
+  String get stableRecommended => 'Kararlı (önerilir)';
+
+  @override
+  String get nativePackageSubtitle => 'Dağıtımının yerel paketi';
+
+  @override
+  String get stagingOption => 'Staging';
+
+  @override
+  String get stagingSubtitle => 'WineHQ deposu, ek yamalar';
+
+  @override
+  String get develOption => 'Devel';
+
+  @override
+  String get develSubtitle => 'WineHQ deposu, geliştirme sürümü';
+
+  @override
+  String get winezguiSubtitle => 'Wine + grafik arayüz, oyun başına özel önek';
+
+  @override
+  String get wineInstallOpened =>
+      'Kurulum için terminal açıldı. Bittiğinde Wine ile çalıştırmak için bu .exe dosyasını yeniden başlat.';
+
+  @override
+  String get wineNoRepoNetworkError =>
+      'Mevcut sürümleri denetlemek için WineHQ sunucusuna ulaşılamadı (ağ yok mu?). Daha sonra yeniden dene.';
+
+  @override
+  String get installWineZguiTitle => 'WineZGUI\'yi kur';
+
+  @override
+  String get classicInstallRecommended => 'Klasik kurulum (önerilir)';
+
+  @override
+  String get fromGithubSources => 'GitHub kaynaklarından — Flatpak yok';
+
+  @override
+  String get flatpakVersionOption => 'Flatpak sürümü';
+
+  @override
+  String get viaFlathub =>
+      'Flathub ile — diğer Flatpak uygulamalarıyla paylaşılan çalışma zamanı';
+
+  @override
+  String get bothOption => 'İkisi de';
+
+  @override
+  String get bothSubtitle => 'İki sürümü birlikte kurar';
+
+  @override
+  String get wineZguiInstallOpened =>
+      'Kurulum için terminal açıldı. Bittiğinde bu .exe dosyasını yeniden başlat.';
+
+  @override
+  String get afterLaunchSection => 'BİR UYGULAMA BAŞLATILDIKTAN SONRA';
+
+  @override
+  String get afterLaunchStay => 'Açık kal';
+
+  @override
+  String get afterLaunchHide => 'Pencereyi gizle';
+
+  @override
+  String get afterLaunchQuit => 'Yalın\'dan çık';
+
+  @override
+  String get afterLaunchHint =>
+      '“Gizle”, Yalın\'ı arka planda çalışır tutar: pencereyi yeniden göstermek için onu yeniden başlat (menü veya kısayol). Esc, “Gizle” modu dışında Yalın\'dan çıkar.';
+
+  @override
+  String get dosboxNotInstalledTitle => 'DOSBox yüklü değil';
+
+  @override
+  String get dosboxNotInstalledBody =>
+      'MS-DOS oyunlarını başlatmak için DOSBox gerekli. Şimdi kurulsun mu (her komutu göreceğin bir terminalde)?';
+
+  @override
+  String get dosboxTerminalOpened =>
+      'Terminal açıldı. DOSBox kurulduktan sonra oyunu eklemeyi yeniden dene.';
+
+  @override
+  String get dosDetected =>
+      'MS-DOS oyunu algılandı — DOSBox ile başlatılsın mı?';
+
+  @override
+  String get dosSpeedTitle => 'Oyun hızı';
+
+  @override
+  String get dosSpeedAuto => 'Otomatik';
+
+  @override
+  String get dosSpeedSlow => 'Yavaş (≈ 286)';
+
+  @override
+  String get dosSpeedNormal => 'Normal (≈ 386)';
+
+  @override
+  String get dosSpeedFast => 'Hızlı (≈ 486)';
+
+  @override
+  String get dosSpeedMax => 'Maksimum';
+
+  @override
+  String get dosSpeedHint =>
+      'Oyunda: Ctrl+F11 yavaşlatır, Ctrl+F12 hızlandırır.';
+
+  @override
+  String editEntryTitle(String name) {
+    return '$name öğesini düzenle';
+  }
+
+  @override
+  String get editEntryTooltip => 'Düzenle (F2)';
+
+  @override
+  String get bannerSection => 'GÖRSEL / BANNER';
+
+  @override
+  String get bannerNone => 'Görsel yok';
+
+  @override
+  String get bannerChange => 'Görsel seç…';
+
+  @override
+  String get bannerAuto => 'Otomatik (RAWG)';
+
+  @override
+  String get bannerRemove => 'Görseli kaldır';
+
+  @override
+  String get bannerAutoNeedsKey => 'Önce Ayarlar\'a RAWG anahtarını ekle.';
+
+  @override
+  String get bannerAutoNotFound => 'Bu ad için görsel bulunamadı.';
+
+  @override
+  String get speedSection => 'HIZ (DOSBOX)';
+
+  @override
+  String get rawgCredit => 'Veriler ve görseller: RAWG';
+
+  @override
+  String get isolateDataLabel =>
+      'Verileri uygulamanın klasöründe tut (ana diskte değil)';
+
+  @override
+  String get wineRunnersSection => 'WINE SÜRÜMLERİ';
+
+  @override
+  String get wineRunnersManage => 'Wine sürümlerini yönet…';
+
+  @override
+  String get wineRunnersTitle => 'Wine sürümleri';
+
+  @override
+  String get wineRunnersHint =>
+      'Root yetkisi olmadan ~/.local/share/yalin/wine içine kurulan özel Wine sürümleri (her biri birkaç yüz MB). Her uygulama için hangisini kullanacağını sen seçersin.';
+
+  @override
+  String get wineRunnersInstalled => 'KURULU';
+
+  @override
+  String get wineRunnersAvailable => 'ÇEVRİMİÇİ MEVCUT';
+
+  @override
+  String get wineRunnersNoneInstalled => 'Kurulu özel sürüm yok.';
+
+  @override
+  String get wineRunnersFetching => 'Mevcut sürümler aranıyor...';
+
+  @override
+  String get wineRunnersFetchFailed =>
+      'Liste alınamadı (ağ yok veya GitHub sınırına ulaşıldı). Daha sonra yeniden dene.';
+
+  @override
+  String get wineRunnersInstalledBadge => 'Kurulu';
+
+  @override
+  String wineRunnersDownloading(int percent) {
+    return 'İndiriliyor… %$percent';
+  }
+
+  @override
+  String get wineRunnersVerifying => 'Doğrulanıyor…';
+
+  @override
+  String get wineRunnersExtracting => 'Çıkarılıyor…';
+
+  @override
+  String wineRunnersInstallFailed(String name) {
+    return '$name kurulumu başarısız oldu.';
+  }
+
+  @override
+  String get wineRunnersDeleteTooltip => 'Bu sürümü sil';
+
+  @override
+  String get wineRunnersSystem => 'Sistemin Wine\'ı';
+
+  @override
+  String get wineRunnerChoiceSubtitle => 'Yalın\'ın özel sürümü';
+
+  @override
+  String get wineVersionSection => 'WINE SÜRÜMÜ';
+
+  @override
+  String get makeExecOption => 'Bir klasördeki dosyaları çalıştırılabilir yap';
+
+  @override
+  String get makeExecSubtitle =>
+      'Arşivden çıkarılmış bir Linux oyununun ikili dosyaları ve betikleri';
+
+  @override
+  String get makeExecNone =>
+      'Bu klasörde çalıştırılabilir yapılacak dosya yok.';
+
+  @override
+  String get makeExecConfirmTitle => 'Çalıştırılabilir yapılsın mı?';
+
+  @override
+  String makeExecConfirmBody(int count, String list) {
+    return '$count dosya çalıştırılabilir yapılacak (ikili dosyalar ve betikler):\n\n$list';
+  }
+
+  @override
+  String get makeExecApply => 'Çalıştırılabilir yap';
+
+  @override
+  String makeExecDone(int count) {
+    return '$count dosya çalıştırılabilir yapıldı.';
+  }
+
+  @override
+  String get pickFileTitle => 'Dosya seç';
+
+  @override
+  String get pickFileAccept => 'Aç';
+
+  @override
+  String get pickFolderTitle => 'Klasör seç';
+
+  @override
+  String get pickFolderAccept => 'Seç';
+
+  @override
+  String get windowMinimize => 'Küçült';
+
+  @override
+  String get windowMaximize => 'Büyüt / geri yükle';
+
+  @override
+  String launchingApp(String name) {
+    return '$name başlatılıyor…';
+  }
+
+  @override
+  String get settingsSectionGeneral => 'Genel';
+
+  @override
+  String get settingsSectionWindow => 'Pencere';
+
+  @override
+  String get settingsSectionLibrary => 'Kitaplık';
+
+  @override
+  String get settingsSectionWine => 'Wine';
+
+  @override
+  String get settingsSectionOnline => 'Çevrimiçi kategorilendirme';
+
+  @override
+  String get settingsSectionUpdates => 'Güncellemeler';
+
+  @override
+  String get settingsSectionAbout => 'Hakkında';
+
+  @override
+  String get languageLabel => 'Dil';
+
+  @override
+  String get languageSystem => 'Sistem dili';
+
+  @override
+  String get windowStyleLabel => 'Pencere stili';
+
+  @override
+  String get windowStyleNormal => 'Normal pencere (başlık çubuğu)';
+
+  @override
+  String get windowStyleFrameless => 'Çerçevesiz (başlatıcı stili)';
+
+  @override
+  String get windowStyleHint =>
+      'Normal pencere, diğer uygulamalar gibi küçültülür, büyütülür, kapatılır ve yeniden boyutlandırılır. Çerçevesiz modda kendi düğmeleri sağ üstte görünür; kenarlarından sürükleyerek yeniden boyutlandır.';
+
+  @override
+  String get libraryManageButton => 'Kitaplığımı yönet…';
+
+  @override
+  String get libraryHint =>
+      'Yeniden adlandır, kategori değiştir, başlatma komutunu düzenle veya uygulama ve oyunları sil.';
+
+  @override
+  String get openDataFolder => 'Yalın veri klasörünü aç';
+
+  @override
+  String get autoBannerToggle => 'Bannerları otomatik al (RAWG)';
+
+  @override
+  String get rawgKeySaved => 'Anahtar kaydedildi.';
+
+  @override
+  String get checkUpdatesOnStart => 'Başlangıçta güncellemeleri denetle';
+
+  @override
+  String get libraryTitle => 'Kitaplığım';
+
+  @override
+  String get librarySearchHint => 'Ada veya kategoriye göre filtrele...';
+
+  @override
+  String get libraryEmpty => 'Kitaplığın boş. «+» ile uygulama ekle.';
+
+  @override
+  String libraryCount(int count) {
+    return '$count öğe';
+  }
+
+  @override
+  String get selectAll => 'Tümünü seç';
+
+  @override
+  String selectedCount(int count) {
+    return '$count seçili';
+  }
+
+  @override
+  String get bulkCategoryButton => 'Kategoriyi değiştir…';
+
+  @override
+  String bulkCategoryTitle(int count) {
+    return '$count öğenin kategorisini değiştir';
+  }
+
+  @override
+  String get deleteButton => 'Sil';
+
+  @override
+  String get deleteEntriesTitle => 'Kitaplıktan kaldırılsın mı?';
+
+  @override
+  String deleteEntriesBody(int count) {
+    return '$count öğe Yalın\'dan kaldırılacak. Dosyaların kendisi silinmez.';
+  }
+
+  @override
+  String deleteOneBody(String name) {
+    return '$name Yalın\'dan kaldırılacak. Dosyaların kendisi silinmez.';
+  }
+
+  @override
+  String get editNameLabel => 'Ad';
+
+  @override
+  String get editCommandLabel => 'Başlatma komutu';
+
+  @override
+  String get editCommandHint =>
+      'Gelişmiş: yalnızca ne yaptığını biliyorsan değiştir.';
+
+  @override
+  String get openFolderButton => 'Klasörü aç';
+
+  @override
+  String get editMenuItem => 'Düzenle…';
+
+  @override
+  String get settingsSectionDos => 'DOS ve QBasic';
+
+  @override
+  String get qbasicDetected =>
+      'QBasic programı (.bas) algılandı — DOSBox ile başlatılsın mı?';
+
+  @override
+  String get qbasicNeedExeTitle => 'QBASIC.EXE gerekli';
+
+  @override
+  String get qbasicNeedExeBody =>
+      'Bir QBasic programını çalıştırmak için Yalın\'ın QBASIC.EXE kopyana ihtiyacı var (MS-DOS 5/6.22 ve Windows 95/98 ile gelir). Yalın\'ın veri klasörüne yalnızca bir kez kopyalanır.';
+
+  @override
+  String get qbasicPickExe => 'QBASIC.EXE seç…';
+
+  @override
+  String get qbasicBadFile => 'Bu dosya QBASIC.EXE (ya da QB.EXE) değil.';
+
+  @override
+  String qbasicShortName(String name) {
+    return '«$name» adı DOS için uygun değil (uzantıdan önce en fazla 8 karakter, boşluk yok). Dosyayı yeniden adlandır (örneğin GORILLAS.BAS) ve tekrar dene.';
+  }
+
+  @override
+  String get qbasicPathLabel => 'Kullanılan QBASIC.EXE';
+
+  @override
+  String get qbasicNotSet => 'Tanımlı değil';
+
+  @override
+  String get qbasicRemove => 'Kaldır';
+
+  @override
+  String get qbasicHint =>
+      'QBasic, Microsoft\'un MS-DOS için eski programlama dilidir. Bir QBasic oyununu (.bas dosyası) çalıştırmak için Yalın\'ın QBASIC.EXE programına ihtiyacı var; Microsoft bunun dağıtılmasına izin vermez. Bir kopyan varsa (MS-DOS 5/6.22, Windows 95/98…) «QBASIC.EXE seç…» düğmesine tıkla: Yalın onu kendi klasörüne kopyalar ve tüm .bas oyunların için kullanır. Bir program bittiğinde QBasic düzenleyicisine döner: DOSBox penceresini kapatman yeterli. QBasic oyunları oynamıyor musun? Bu sayfayı yok sayabilirsin.';
+
+  @override
+  String get installerMenuOption => 'Windows programı kur';
+
+  @override
+  String get installerMenuSubtitle =>
+      'Kurulum dosyaları .exe veya .msi (Wine ile)';
+
+  @override
+  String get installerLooksTitle => 'Kurulum programı mı?';
+
+  @override
+  String installerLooksBody(String name) {
+    return '«$name» bir kurulum programına benziyor. Kurmak ister misin (Yalın daha sonra kurulan programı bulup kitaplığına ekler) yoksa olduğu gibi mi çalıştırılsın?';
+  }
+
+  @override
+  String get installerRunAsIs => 'Olduğu gibi çalıştır';
+
+  @override
+  String get wineRequiredTitle => 'Wine gerekli';
+
+  @override
+  String get wineRequiredBody =>
+      'Windows programlarını kurmak için Wine gerekli. Root yetkisi olmadan bir Wine sürümü indir («Wine sürümlerini yönet») veya dağıtımının paket yöneticisiyle Wine kur.';
+
+  @override
+  String get installerPrefixTitle => 'Program nereye kurulsun?';
+
+  @override
+  String get installerPrefixBody =>
+      'Yalın bu program için özel bir Wine ortamı oluşturur (birkaç yüz MB). Ana diski doldurmamak için başka bir diske koyabilirsin.';
+
+  @override
+  String get installerPrefixDefault => 'Yalın\'ın varsayılan klasörü';
+
+  @override
+  String get installerPrefixChoose => 'Başka klasör seç…';
+
+  @override
+  String get installerWaitTitle => 'Kuruluyor…';
+
+  @override
+  String get installerWaitBody =>
+      'Az önce açılan pencerede kurulumu tamamla. Yalın sonra kendiliğinden devam eder. (İlk başlatma biraz sürebilir: Wine ortamını hazırlıyor.)';
+
+  @override
+  String get installerStopWaiting => 'Beklemeyi bırak';
+
+  @override
+  String get installerFoundTitle => 'Kurulan programlar';
+
+  @override
+  String get installerFoundBody => 'Kitaplığına eklenecek programları seç:';
+
+  @override
+  String installerNothingFound(String path) {
+    return 'Wine ortamında yeni program algılanmadı:\n$path\n\nKurulum başarılıysa .exe dosyasını «Dosya seç» ile ekle.';
+  }
+
+  @override
+  String get installerAddSelected => 'Ekle';
+
+  @override
+  String installerAdded(int count) {
+    return '$count program eklendi.';
+  }
+
+  @override
+  String get optShellSection => 'BETİK BAŞLATMA';
+
+  @override
+  String get optTerminalShow => 'Terminal göster';
+
+  @override
+  String get optTerminalInDir => 'Terminali programın klasöründe aç';
+
+  @override
+  String get optRuffleSection => 'RUFFLE AYARLARI';
+
+  @override
+  String get optQuality => 'Görüntü kalitesi';
+
+  @override
+  String get optQualityLow => 'Düşük';
+
+  @override
+  String get optQualityMedium => 'Orta';
+
+  @override
+  String get optQualityHigh => 'Yüksek';
+
+  @override
+  String get optQualityBest => 'En iyi';
+
+  @override
+  String get optFullscreen => 'Tam ekran';
+
+  @override
+  String get optNoGui => 'Ruffle menü çubuğunu gizle';
+
+  @override
+  String get optGraphics => 'Grafik işleme';
+
+  @override
+  String get optGraphicsHint => 'Oyun açılmazsa «OpenGL» dene.';
+
+  @override
+  String get optFrameRate => 'Oyun hızı (saniyedeki kare)';
+
+  @override
+  String get optFrameRateHint =>
+      'Oyunun özgün hızını korumak için boş bırak. Sayı ne kadar düşükse oyun o kadar yavaş olur.';
+
+  @override
+  String get launchFailedTitle => 'Program durdu';
+
+  @override
+  String launchFailedBody(String name, int code) {
+    return '$name başladıktan hemen sonra durdu (kod $code). Şunları yazdırdı:';
+  }
+
+  @override
+  String get launchNoOutput => '(program hiçbir mesaj yazdırmadı)';
+
+  @override
+  String get settingsSectionLaunch => 'Programları başlatma';
+
+  @override
+  String get shDefaultsTitle => 'Betikler (.sh)';
+
+  @override
+  String get shDefaultsHint =>
+      'Bir betik eklediğinde varsayılan olarak uygulanan ayarlar. Bunları betik betik de seçebilirsin: eklerken veya sonra «Düzenle» ile.';
+}

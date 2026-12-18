@@ -1,0 +1,16 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Yalın
+GenericName=Application Launcher
+GenericName[fr]=Lanceur d'applications
+Comment=Fast, minimal Linux application launcher
+Comment[fr]=Launcher d'applications ultra-rapide et épuré
+Exec=/opt/yalin/yalin %F
+Icon=yalin
+Terminal=false
+Categories=Utility;System;
+MimeType=application/x-ms-dos-executable;application/x-msdos-program;application/vnd.microsoft.portable-executable;application/x-dosexec;application/x-msdownload;application/x-bat;application/vnd.appimage;application/x-iso9660-appimage;application/x-shockwave-flash;application/x-msi;
+Keywords=launcher;search;apps;run;lanceur;recherche;
+StartupNotify=false
+NoDisplay=false

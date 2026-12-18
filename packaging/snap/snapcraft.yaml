@@ -1,0 +1,47 @@
+name: yalin
+version: '0.1.0'
+summary: Launcher d'applications Linux ultra-rapide et épuré
+description: |
+  Yalın est un lanceur d'applications minimaliste inspiré de
+  Rofi / Albert / Spotlight, avec indexation SQLite, recherche
+  instantanée, et prise en charge de fichiers .swf (Ruffle),
+  .appimage, .exe (Wine/CrossOver/WineZGUI), .sh et jeux via
+  Lutris/ScummVM.
+
+  Développé par HARPUTOGLU David Yilmaz, aidé par l'IA. Licence GPLv3.
+
+# "classic" (non confiné) est nécessaire : Yalın installe des paquets
+# système (dnf/apt/pacman), lance des terminaux, et exécute des
+# fichiers choisis librement par l'utilisateur — incompatible avec le
+# confinement "strict" par défaut de Snap. Un paquet "classic" doit
+# être manuellement approuvé par Canonical avant publication sur le
+# Snap Store (ce n'est pas automatique).
+confinement: classic
+base: core22
+
+apps:
+  yalin:
+    command: usr/bin/yalin
+    desktop: usr/share/applications/yalin.desktop
+
+parts:
+  yalin:
+    plugin: dump
+    # Suppose que 'flutter build linux --release' a déjà été exécuté
+    # avant 'snapcraft' — copie simplement le bundle obtenu.
+    source: ../../build/linux/x64/release/bundle
+    organize:
+      '*': usr/bin/
+    stage-packages:
+      - libgtk-3-0
+      - libsqlite3-0
+
+  desktop-file:
+    plugin: dump
+    source: ../..
+    organize:
+      yalin.desktop: usr/share/applications/yalin.desktop
+      assets/icons/app_icon.png: usr/share/icons/hicolor/256x256/apps/yalin.png
+    stage:
+      - usr/share/applications/yalin.desktop
+      - usr/share/icons/hicolor/256x256/apps/yalin.png

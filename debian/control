@@ -1,0 +1,19 @@
+Source: yalin
+Section: utils
+Priority: optional
+Maintainer: HARPUTOGLU David Yilmaz <kasparof57@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/davidharputoglu/yalin
+
+Package: yalin
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}, libgtk-3-0, libsqlite3-0
+Description: Launcher d'applications Linux ultra-rapide et épuré
+ Yalın est un lanceur d'applications minimaliste inspiré de
+ Rofi / Albert / Spotlight, avec indexation SQLite, recherche
+ instantanée, et prise en charge de fichiers .swf (Ruffle),
+ .appimage, .exe (Wine/CrossOver) et .sh.
+ .
+ Développé par HARPUTOGLU David Yilmaz, aidé par l'IA.
+ Licence GPLv3.

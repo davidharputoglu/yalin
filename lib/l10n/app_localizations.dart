@@ -1,0 +1,1696 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_ar.dart';
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_it.dart';
+import 'app_localizations_pt.dart';
+import 'app_localizations_tr.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations? of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('en'),
+    Locale('es'),
+    Locale('fr'),
+    Locale('it'),
+    Locale('pt'),
+    Locale('tr')
+  ];
+
+  /// No description provided for @cancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get cancel;
+
+  /// No description provided for @validate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider'**
+  String get validate;
+
+  /// No description provided for @close.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer'**
+  String get close;
+
+  /// No description provided for @save.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get save;
+
+  /// No description provided for @install.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installer'**
+  String get install;
+
+  /// No description provided for @later.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus tard'**
+  String get later;
+
+  /// No description provided for @update.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre à jour'**
+  String get update;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une application ou une commande...'**
+  String get searchHint;
+
+  /// No description provided for @noResults.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun résultat'**
+  String get noResults;
+
+  /// No description provided for @settingsTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paramètres (Ctrl+,)'**
+  String get settingsTooltip;
+
+  /// No description provided for @addAppTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une application (Ctrl+O)'**
+  String get addAppTooltip;
+
+  /// No description provided for @noCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans catégorie'**
+  String get noCategory;
+
+  /// No description provided for @indexingError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur d\'indexation : {error}'**
+  String indexingError(String error);
+
+  /// No description provided for @installedAppTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Application déjà installée'**
+  String get installedAppTitle;
+
+  /// No description provided for @searchPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher...'**
+  String get searchPlaceholder;
+
+  /// No description provided for @noAppFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune application trouvée'**
+  String get noAppFound;
+
+  /// No description provided for @lutrisGameTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeu via Lutris'**
+  String get lutrisGameTitle;
+
+  /// No description provided for @lutrisSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du jeu (catalogue Lutris en ligne)...'**
+  String get lutrisSearchHint;
+
+  /// No description provided for @typeToSearchLutris.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tape un nom puis Entrée pour chercher'**
+  String get typeToSearchLutris;
+
+  /// No description provided for @noLutrisGameFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun jeu trouvé'**
+  String get noLutrisGameFound;
+
+  /// No description provided for @categoryLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get categoryLabel;
+
+  /// No description provided for @categoryGames.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeux'**
+  String get categoryGames;
+
+  /// No description provided for @categoryUtility.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilitaire'**
+  String get categoryUtility;
+
+  /// No description provided for @rawgSearching.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recherche du genre (RAWG)...'**
+  String get rawgSearching;
+
+  /// No description provided for @rawgSuggestedGenre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Genre suggéré (RAWG)'**
+  String get rawgSuggestedGenre;
+
+  /// No description provided for @rawgUnreachable.
+  ///
+  /// In fr, this message translates to:
+  /// **'RAWG injoignable ou clé invalide.'**
+  String get rawgUnreachable;
+
+  /// No description provided for @checkMyKey.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier ma clé'**
+  String get checkMyKey;
+
+  /// No description provided for @subcategoryLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sous-catégorie (optionnel)'**
+  String get subcategoryLabel;
+
+  /// No description provided for @createDesktopEntryLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter au menu applications (.desktop)'**
+  String get createDesktopEntryLabel;
+
+  /// No description provided for @createBundleLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un bundle exportable (à partager)'**
+  String get createBundleLabel;
+
+  /// No description provided for @newYalinVersionTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle version de Yalın'**
+  String get newYalinVersionTitle;
+
+  /// No description provided for @newYalinVersionBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Yalın {version} est disponible (tu as {current}).\n\nTélécharger et installer maintenant dans un terminal ?'**
+  String newYalinVersionBody(String version, String current);
+
+  /// No description provided for @updatesAvailableTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mises à jour disponibles'**
+  String get updatesAvailableTitle;
+
+  /// No description provided for @updatesAvailableBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mise à jour disponible pour : {list}.\n\nLancer la mise à jour maintenant dans un terminal (ton mot de passe te sera demandé) ?'**
+  String updatesAvailableBody(String list);
+
+  /// No description provided for @yalinUpdateOpened.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminal ouvert pour la mise à jour.'**
+  String get yalinUpdateOpened;
+
+  /// No description provided for @yalinUpdateNoPackageOrTerminal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de paquet disponible pour ta distribution, ou aucun terminal graphique trouvé.'**
+  String get yalinUpdateNoPackageOrTerminal;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paramètres'**
+  String get settingsTitle;
+
+  /// No description provided for @autoCategorizationSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'CATÉGORISATION AUTOMATIQUE'**
+  String get autoCategorizationSection;
+
+  /// No description provided for @rawgExplanation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Optionnel — permet à Yalın de suggérer catégorie/genre automatiquement via la base de données publique RAWG (jeux vidéo). Clé gratuite sur rawg.io/apidocs.\nYalın interroge RAWG sur internet uniquement quand tu ajoutes un jeu, jamais en arrière-plan.'**
+  String get rawgExplanation;
+
+  /// No description provided for @rawgApiKeyLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clé API RAWG'**
+  String get rawgApiKeyLabel;
+
+  /// No description provided for @aboutSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'À PROPOS'**
+  String get aboutSection;
+
+  /// No description provided for @yalinVersionLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Yalın — version {version}'**
+  String yalinVersionLabel(String version);
+
+  /// No description provided for @aboutBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Développé par HARPUTOGLU David Yilmaz, aidé par l\'IA.\nLicence GPLv3 — voir le fichier LICENSE.\nContact : kasparof57@gmail.com'**
+  String get aboutBody;
+
+  /// No description provided for @yalinUpToDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Yalın est à jour ({version}).'**
+  String yalinUpToDate(String version);
+
+  /// No description provided for @checkForUpdatesButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier les mises à jour'**
+  String get checkForUpdatesButton;
+
+  /// No description provided for @addToYalinTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter à Yalın'**
+  String get addToYalinTitle;
+
+  /// No description provided for @browseFileOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parcourir un fichier'**
+  String get browseFileOption;
+
+  /// No description provided for @browseFileSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'.swf, .exe, .appimage, .sh...'**
+  String get browseFileSubtitle;
+
+  /// No description provided for @installedAppOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Application déjà installée'**
+  String get installedAppOption;
+
+  /// No description provided for @installedAppSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir dans les apps détectées sur ce système'**
+  String get installedAppSubtitle;
+
+  /// No description provided for @scummvmGameOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeu ScummVM'**
+  String get scummvmGameOption;
+
+  /// No description provided for @scummvmGameSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossier d\'un jeu point-and-click classique'**
+  String get scummvmGameSubtitle;
+
+  /// No description provided for @lutrisGameOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeu via Lutris'**
+  String get lutrisGameOption;
+
+  /// No description provided for @lutrisGameSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catalogue communautaire Lutris (installation déléguée à Lutris)'**
+  String get lutrisGameSubtitle;
+
+  /// No description provided for @alreadyAddedMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} est déjà dans ta bibliothèque.'**
+  String alreadyAddedMessage(String name);
+
+  /// No description provided for @addedSearchToLaunch.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} ajouté — cherche-le pour le lancer.'**
+  String addedSearchToLaunch(String name);
+
+  /// No description provided for @categorizeQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} — dans quelle catégorie ?'**
+  String categorizeQuestion(String name);
+
+  /// No description provided for @lutrisNotInstalledTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lutris non installé'**
+  String get lutrisNotInstalledTitle;
+
+  /// No description provided for @lutrisNotInstalledBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lutris est nécessaire pour installer des jeux depuis son catalogue communautaire. C\'est Lutris lui-même qui gère l\'installation (moteur de scripts propre, non réimplémenté par Yalın).'**
+  String get lutrisNotInstalledBody;
+
+  /// No description provided for @classicInstallOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installation classique'**
+  String get classicInstallOption;
+
+  /// No description provided for @viaFlatpakOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Via Flatpak'**
+  String get viaFlatpakOption;
+
+  /// No description provided for @lutrisTerminalOpened.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminal ouvert. Une fois Lutris installé, relance l\'ajout d\'un jeu Lutris.'**
+  String get lutrisTerminalOpened;
+
+  /// No description provided for @noTerminalFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun terminal graphique trouvé sur ce système.'**
+  String get noTerminalFound;
+
+  /// No description provided for @scummvmNotInstalledTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'ScummVM non installé'**
+  String get scummvmNotInstalledTitle;
+
+  /// No description provided for @scummvmNotInstalledBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'ScummVM est nécessaire pour lancer ce type de jeu. L\'installer maintenant (dépôts Fedora officiels, dans un terminal où tu verras chaque commande) ?'**
+  String get scummvmNotInstalledBody;
+
+  /// No description provided for @scummvmCategorizeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeu ScummVM — dans quelle catégorie ?'**
+  String get scummvmCategorizeTitle;
+
+  /// No description provided for @scummvmTerminalOpened.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminal ouvert. Une fois l\'installation terminée, relance l\'ajout du jeu ScummVM.'**
+  String get scummvmTerminalOpened;
+
+  /// No description provided for @windowsFilesystemBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce fichier est sur un disque au format Windows (NTFS/exFAT/FAT). Les permissions Linux (exécution, préfixes Wine) n\'y fonctionnent pas correctement.\n\nYalın ne peut pas gérer ce fichier tant qu\'il est sur ce disque — déplace-le vers une partition en ext4 ou btrfs, ou reformate ce disque en système de fichiers Linux.'**
+  String get windowsFilesystemBlocked;
+
+  /// No description provided for @windowsFilesystemBlockedFolder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce dossier est sur un disque au format Windows (NTFS/exFAT/FAT). Déplace-le vers une partition ext4 ou btrfs.'**
+  String get windowsFilesystemBlockedFolder;
+
+  /// No description provided for @unsupportedFileType.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type de fichier non pris en charge pour l\'instant (.{ext}).'**
+  String unsupportedFileType(String ext);
+
+  /// No description provided for @ruffleNotInstalledMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ruffle n\'est pas installé (ou pas dans le PATH). Installe-le depuis https://ruffle.rs puis réessaie.'**
+  String get ruffleNotInstalledMessage;
+
+  /// No description provided for @ruffleDownloading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ruffle n\'est pas encore installé — téléchargement en cours (peut prendre un instant selon ta connexion)...'**
+  String get ruffleDownloading;
+
+  /// No description provided for @ruffleInstallFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d\'installer Ruffle automatiquement (pas de réseau ?). Installe-le manuellement depuis https://ruffle.rs puis réessaie.'**
+  String get ruffleInstallFailed;
+
+  /// No description provided for @swfDetected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fichier Flash (.swf) détecté. Choisis sa catégorie et ses réglages Ruffle.'**
+  String get swfDetected;
+
+  /// No description provided for @appimageDetected.
+  ///
+  /// In fr, this message translates to:
+  /// **'AppImage détectée — rendre exécutable et lancer ?'**
+  String get appimageDetected;
+
+  /// No description provided for @shDetected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Script (.sh) détecté. Choisis sa catégorie et comment le lancer.'**
+  String get shDetected;
+
+  /// No description provided for @exeDetected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fichier Windows (.exe) détecté — ouvrir avec {handler} ?'**
+  String exeDetected(String handler);
+
+  /// No description provided for @handlerWine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Wine'**
+  String get handlerWine;
+
+  /// No description provided for @handlerCrossOver.
+  ///
+  /// In fr, this message translates to:
+  /// **'CrossOver'**
+  String get handlerCrossOver;
+
+  /// No description provided for @handlerWineZGUI.
+  ///
+  /// In fr, this message translates to:
+  /// **'WineZGUI'**
+  String get handlerWineZGUI;
+
+  /// No description provided for @directLaunch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lancement direct'**
+  String get directLaunch;
+
+  /// No description provided for @alreadyInstalledOnSystem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà installé sur ce système'**
+  String get alreadyInstalledOnSystem;
+
+  /// No description provided for @dedicatedPrefixGui.
+  ///
+  /// In fr, this message translates to:
+  /// **'Préfixe dédié + interface graphique'**
+  String get dedicatedPrefixGui;
+
+  /// No description provided for @whichToolTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir avec quel outil ?'**
+  String get whichToolTitle;
+
+  /// No description provided for @wineHqNotYetAvailableTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépôt WineHQ pas encore disponible'**
+  String get wineHqNotYetAvailableTitle;
+
+  /// No description provided for @wineHqFallbackBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'WineHQ n\'a pas encore de dépôt pour ta version exacte.\n\nVersions disponibles chez WineHQ : {versions}\n\nUtiliser \"{target}\" à la place (peut fonctionner mais non garanti) ? Sinon annule et réessaie quand WineHQ aura publié la tienne.'**
+  String wineHqFallbackBody(String versions, String target);
+
+  /// No description provided for @cancelIWait.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler, j\'attends'**
+  String get cancelIWait;
+
+  /// No description provided for @useAnywayButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utiliser {target} quand même'**
+  String useAnywayButton(String target);
+
+  /// No description provided for @warningTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avertissement'**
+  String get warningTitle;
+
+  /// No description provided for @wineRiskBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'installation de WineHQ ajoute un dépôt tiers à votre système et installe des paquets qui ne sont pas fournis par Fedora. Dans de rares cas, cela peut entraîner des conflits de paquets ou de l\'instabilité.\n\nYalın exécute les commandes dans un terminal visible, sous ton propre mot de passe — mais cette installation se fait À TES RISQUES ET PÉRILS. Ni Yalın ni son auteur ne sont responsables d\'éventuels problèmes causés par WineHQ lui-même.'**
+  String get wineRiskBody;
+
+  /// No description provided for @understoodContinue.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'ai compris, continuer'**
+  String get understoodContinue;
+
+  /// No description provided for @wineNotDetectedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Wine non détecté'**
+  String get wineNotDetectedTitle;
+
+  /// No description provided for @stableRecommended.
+  ///
+  /// In fr, this message translates to:
+  /// **'Stable (recommandé)'**
+  String get stableRecommended;
+
+  /// No description provided for @nativePackageSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paquet natif de ta distribution'**
+  String get nativePackageSubtitle;
+
+  /// No description provided for @stagingOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Staging'**
+  String get stagingOption;
+
+  /// No description provided for @stagingSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépôt WineHQ, patchs supplémentaires'**
+  String get stagingSubtitle;
+
+  /// No description provided for @develOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Devel'**
+  String get develOption;
+
+  /// No description provided for @develSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépôt WineHQ, version en développement'**
+  String get develSubtitle;
+
+  /// No description provided for @winezguiSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Wine + interface graphique, préfixe dédié par jeu'**
+  String get winezguiSubtitle;
+
+  /// No description provided for @wineInstallOpened.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminal ouvert pour l\'installation. Une fois terminée, relance ce fichier .exe pour le lancer avec Wine.'**
+  String get wineInstallOpened;
+
+  /// No description provided for @wineNoRepoNetworkError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de joindre le serveur WineHQ pour vérifier les versions disponibles (pas de réseau ?). Réessaie plus tard.'**
+  String get wineNoRepoNetworkError;
+
+  /// No description provided for @installWineZguiTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installer WineZGUI'**
+  String get installWineZguiTitle;
+
+  /// No description provided for @classicInstallRecommended.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installation classique (recommandé)'**
+  String get classicInstallRecommended;
+
+  /// No description provided for @fromGithubSources.
+  ///
+  /// In fr, this message translates to:
+  /// **'Depuis les sources GitHub — pas de Flatpak'**
+  String get fromGithubSources;
+
+  /// No description provided for @flatpakVersionOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Version Flatpak'**
+  String get flatpakVersionOption;
+
+  /// No description provided for @viaFlathub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Via Flathub — runtime partagé avec d\'autres apps Flatpak'**
+  String get viaFlathub;
+
+  /// No description provided for @bothOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les deux'**
+  String get bothOption;
+
+  /// No description provided for @bothSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installe les deux versions en parallèle'**
+  String get bothSubtitle;
+
+  /// No description provided for @wineZguiInstallOpened.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminal ouvert pour l\'installation. Une fois terminée, relance ce fichier .exe.'**
+  String get wineZguiInstallOpened;
+
+  /// No description provided for @afterLaunchSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'APRÈS LE LANCEMENT D\'UNE APPLICATION'**
+  String get afterLaunchSection;
+
+  /// No description provided for @afterLaunchStay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rester ouvert'**
+  String get afterLaunchStay;
+
+  /// No description provided for @afterLaunchHide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer la fenêtre'**
+  String get afterLaunchHide;
+
+  /// No description provided for @afterLaunchQuit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quitter Yalın'**
+  String get afterLaunchQuit;
+
+  /// No description provided for @afterLaunchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'« Masquer » garde Yalın actif en arrière-plan : relance-le (menu ou raccourci) pour réafficher la fenêtre. Échap quitte Yalın, sauf en mode « Masquer ».'**
+  String get afterLaunchHint;
+
+  /// No description provided for @dosboxNotInstalledTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'DOSBox non installé'**
+  String get dosboxNotInstalledTitle;
+
+  /// No description provided for @dosboxNotInstalledBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'DOSBox est nécessaire pour lancer les jeux MS-DOS. L\'installer maintenant (dans un terminal où tu verras chaque commande) ?'**
+  String get dosboxNotInstalledBody;
+
+  /// No description provided for @dosboxTerminalOpened.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminal ouvert. Une fois DOSBox installé, relance l\'ajout du jeu.'**
+  String get dosboxTerminalOpened;
+
+  /// No description provided for @dosDetected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeu MS-DOS détecté — le lancer avec DOSBox ?'**
+  String get dosDetected;
+
+  /// No description provided for @dosSpeedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vitesse du jeu'**
+  String get dosSpeedTitle;
+
+  /// No description provided for @dosSpeedAuto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Automatique'**
+  String get dosSpeedAuto;
+
+  /// No description provided for @dosSpeedSlow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lent (≈ 286)'**
+  String get dosSpeedSlow;
+
+  /// No description provided for @dosSpeedNormal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Normal (≈ 386)'**
+  String get dosSpeedNormal;
+
+  /// No description provided for @dosSpeedFast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rapide (≈ 486)'**
+  String get dosSpeedFast;
+
+  /// No description provided for @dosSpeedMax.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maximum'**
+  String get dosSpeedMax;
+
+  /// No description provided for @dosSpeedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'En jeu : Ctrl+F11 ralentit, Ctrl+F12 accélère.'**
+  String get dosSpeedHint;
+
+  /// No description provided for @editEntryTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier {name}'**
+  String editEntryTitle(String name);
+
+  /// No description provided for @editEntryTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier (F2)'**
+  String get editEntryTooltip;
+
+  /// No description provided for @bannerSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'IMAGE / BANNIÈRE'**
+  String get bannerSection;
+
+  /// No description provided for @bannerNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune image'**
+  String get bannerNone;
+
+  /// No description provided for @bannerChange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir une image…'**
+  String get bannerChange;
+
+  /// No description provided for @bannerAuto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Automatique (RAWG)'**
+  String get bannerAuto;
+
+  /// No description provided for @bannerRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer l\'image'**
+  String get bannerRemove;
+
+  /// No description provided for @bannerAutoNeedsKey.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoute d\'abord ta clé RAWG dans Paramètres.'**
+  String get bannerAutoNeedsKey;
+
+  /// No description provided for @bannerAutoNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune image trouvée pour ce nom.'**
+  String get bannerAutoNotFound;
+
+  /// No description provided for @speedSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'VITESSE (DOSBOX)'**
+  String get speedSection;
+
+  /// No description provided for @rawgCredit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Données et images : RAWG'**
+  String get rawgCredit;
+
+  /// No description provided for @isolateDataLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Garder les données dans le dossier de l\'application (pas sur le disque principal)'**
+  String get isolateDataLabel;
+
+  /// No description provided for @wineRunnersSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'VERSIONS DE WINE'**
+  String get wineRunnersSection;
+
+  /// No description provided for @wineRunnersManage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gérer les versions de Wine…'**
+  String get wineRunnersManage;
+
+  /// No description provided for @wineRunnersTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versions de Wine'**
+  String get wineRunnersTitle;
+
+  /// No description provided for @wineRunnersHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versions privées de Wine, installées sans droits root dans ~/.local/share/yalin/wine (plusieurs centaines de Mo chacune). Tu choisis laquelle utiliser pour chaque application.'**
+  String get wineRunnersHint;
+
+  /// No description provided for @wineRunnersInstalled.
+  ///
+  /// In fr, this message translates to:
+  /// **'INSTALLÉES'**
+  String get wineRunnersInstalled;
+
+  /// No description provided for @wineRunnersAvailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'DISPONIBLES EN LIGNE'**
+  String get wineRunnersAvailable;
+
+  /// No description provided for @wineRunnersNoneInstalled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune version privée installée.'**
+  String get wineRunnersNoneInstalled;
+
+  /// No description provided for @wineRunnersFetching.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recherche des versions disponibles...'**
+  String get wineRunnersFetching;
+
+  /// No description provided for @wineRunnersFetchFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de récupérer la liste (pas de réseau, ou limite GitHub atteinte). Réessaie plus tard.'**
+  String get wineRunnersFetchFailed;
+
+  /// No description provided for @wineRunnersInstalledBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installée'**
+  String get wineRunnersInstalledBadge;
+
+  /// No description provided for @wineRunnersDownloading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargement… {percent} %'**
+  String wineRunnersDownloading(int percent);
+
+  /// No description provided for @wineRunnersVerifying.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérification…'**
+  String get wineRunnersVerifying;
+
+  /// No description provided for @wineRunnersExtracting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Extraction…'**
+  String get wineRunnersExtracting;
+
+  /// No description provided for @wineRunnersInstallFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échec de l\'installation de {name}.'**
+  String wineRunnersInstallFailed(String name);
+
+  /// No description provided for @wineRunnersDeleteTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette version'**
+  String get wineRunnersDeleteTooltip;
+
+  /// No description provided for @wineRunnersSystem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Wine du système'**
+  String get wineRunnersSystem;
+
+  /// No description provided for @wineRunnerChoiceSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Version privée de Yalın'**
+  String get wineRunnerChoiceSubtitle;
+
+  /// No description provided for @wineVersionSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'VERSION DE WINE'**
+  String get wineVersionSection;
+
+  /// No description provided for @makeExecOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendre exécutables les fichiers d\'un dossier'**
+  String get makeExecOption;
+
+  /// No description provided for @makeExecSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Binaires et scripts d\'un jeu Linux décompressé'**
+  String get makeExecSubtitle;
+
+  /// No description provided for @makeExecNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun fichier à rendre exécutable dans ce dossier.'**
+  String get makeExecNone;
+
+  /// No description provided for @makeExecConfirmTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendre exécutables ?'**
+  String get makeExecConfirmTitle;
+
+  /// No description provided for @makeExecConfirmBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} fichier(s) seront rendus exécutables (binaires et scripts) :\n\n{list}'**
+  String makeExecConfirmBody(int count, String list);
+
+  /// No description provided for @makeExecApply.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendre exécutables'**
+  String get makeExecApply;
+
+  /// No description provided for @makeExecDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} fichier(s) rendus exécutables.'**
+  String makeExecDone(int count);
+
+  /// No description provided for @pickFileTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir un fichier'**
+  String get pickFileTitle;
+
+  /// No description provided for @pickFileAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir'**
+  String get pickFileAccept;
+
+  /// No description provided for @pickFolderTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir un dossier'**
+  String get pickFolderTitle;
+
+  /// No description provided for @pickFolderAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir'**
+  String get pickFolderAccept;
+
+  /// No description provided for @windowMinimize.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réduire'**
+  String get windowMinimize;
+
+  /// No description provided for @windowMaximize.
+  ///
+  /// In fr, this message translates to:
+  /// **'Agrandir / restaurer'**
+  String get windowMaximize;
+
+  /// No description provided for @launchingApp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lancement de {name}…'**
+  String launchingApp(String name);
+
+  /// No description provided for @settingsSectionGeneral.
+  ///
+  /// In fr, this message translates to:
+  /// **'Général'**
+  String get settingsSectionGeneral;
+
+  /// No description provided for @settingsSectionWindow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fenêtre'**
+  String get settingsSectionWindow;
+
+  /// No description provided for @settingsSectionLibrary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bibliothèque'**
+  String get settingsSectionLibrary;
+
+  /// No description provided for @settingsSectionWine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Wine'**
+  String get settingsSectionWine;
+
+  /// No description provided for @settingsSectionOnline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorisation en ligne'**
+  String get settingsSectionOnline;
+
+  /// No description provided for @settingsSectionUpdates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mises à jour'**
+  String get settingsSectionUpdates;
+
+  /// No description provided for @settingsSectionAbout.
+  ///
+  /// In fr, this message translates to:
+  /// **'À propos'**
+  String get settingsSectionAbout;
+
+  /// No description provided for @languageLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue'**
+  String get languageLabel;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue du système'**
+  String get languageSystem;
+
+  /// No description provided for @windowStyleLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Style de fenêtre'**
+  String get windowStyleLabel;
+
+  /// No description provided for @windowStyleNormal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fenêtre normale (barre de titre)'**
+  String get windowStyleNormal;
+
+  /// No description provided for @windowStyleFrameless.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans bordure (style lanceur)'**
+  String get windowStyleFrameless;
+
+  /// No description provided for @windowStyleHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'La fenêtre normale se réduit, s\'agrandit, se ferme et se redimensionne comme n\'importe quelle application. Le mode sans bordure affiche ses propres boutons en haut à droite ; redimensionne-le en tirant sur ses bords.'**
+  String get windowStyleHint;
+
+  /// No description provided for @libraryManageButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gérer ma bibliothèque…'**
+  String get libraryManageButton;
+
+  /// No description provided for @libraryHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renomme, change de catégorie, modifie la commande de lancement ou supprime des applications et des jeux.'**
+  String get libraryHint;
+
+  /// No description provided for @openDataFolder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir le dossier de données de Yalın'**
+  String get openDataFolder;
+
+  /// No description provided for @autoBannerToggle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récupérer automatiquement les bannières (RAWG)'**
+  String get autoBannerToggle;
+
+  /// No description provided for @rawgKeySaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clé enregistrée.'**
+  String get rawgKeySaved;
+
+  /// No description provided for @checkUpdatesOnStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier les mises à jour au démarrage'**
+  String get checkUpdatesOnStart;
+
+  /// No description provided for @libraryTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma bibliothèque'**
+  String get libraryTitle;
+
+  /// No description provided for @librarySearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Filtrer par nom ou catégorie...'**
+  String get librarySearchHint;
+
+  /// No description provided for @libraryEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta bibliothèque est vide. Ajoute des applications avec « + ».'**
+  String get libraryEmpty;
+
+  /// No description provided for @libraryCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} élément(s)'**
+  String libraryCount(int count);
+
+  /// No description provided for @selectAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout sélectionner'**
+  String get selectAll;
+
+  /// No description provided for @selectedCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} sélectionné(s)'**
+  String selectedCount(int count);
+
+  /// No description provided for @bulkCategoryButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer la catégorie…'**
+  String get bulkCategoryButton;
+
+  /// No description provided for @bulkCategoryTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer la catégorie de {count} élément(s)'**
+  String bulkCategoryTitle(int count);
+
+  /// No description provided for @deleteButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get deleteButton;
+
+  /// No description provided for @deleteEntriesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer de la bibliothèque ?'**
+  String get deleteEntriesTitle;
+
+  /// No description provided for @deleteEntriesBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} élément(s) seront retirés de Yalın. Les fichiers eux-mêmes ne sont pas supprimés.'**
+  String deleteEntriesBody(int count);
+
+  /// No description provided for @deleteOneBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} sera retiré de Yalın. Les fichiers eux-mêmes ne sont pas supprimés.'**
+  String deleteOneBody(String name);
+
+  /// No description provided for @editNameLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get editNameLabel;
+
+  /// No description provided for @editCommandLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande de lancement'**
+  String get editCommandLabel;
+
+  /// No description provided for @editCommandHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avancé : ne la modifie que si tu sais ce que tu fais.'**
+  String get editCommandHint;
+
+  /// No description provided for @openFolderButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir le dossier'**
+  String get openFolderButton;
+
+  /// No description provided for @editMenuItem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier…'**
+  String get editMenuItem;
+
+  /// No description provided for @settingsSectionDos.
+  ///
+  /// In fr, this message translates to:
+  /// **'DOS et QBasic'**
+  String get settingsSectionDos;
+
+  /// No description provided for @qbasicDetected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programme QBasic (.bas) détecté — le lancer avec DOSBox ?'**
+  String get qbasicDetected;
+
+  /// No description provided for @qbasicNeedExeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'QBASIC.EXE requis'**
+  String get qbasicNeedExeTitle;
+
+  /// No description provided for @qbasicNeedExeBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour lancer un programme QBasic, Yalın a besoin de ton exemplaire de QBASIC.EXE (fourni avec MS-DOS 5/6.22 et Windows 95/98). Il sera copié dans le dossier de données de Yalın, une seule fois.'**
+  String get qbasicNeedExeBody;
+
+  /// No description provided for @qbasicPickExe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir QBASIC.EXE…'**
+  String get qbasicPickExe;
+
+  /// No description provided for @qbasicBadFile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce fichier n\'est pas QBASIC.EXE (ni QB.EXE).'**
+  String get qbasicBadFile;
+
+  /// No description provided for @qbasicShortName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le nom « {name} » ne convient pas à DOS (8 caractères maximum avant l\'extension, sans espaces). Renomme le fichier (par exemple GORILLAS.BAS) puis réessaie.'**
+  String qbasicShortName(String name);
+
+  /// No description provided for @qbasicPathLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'QBASIC.EXE utilisé'**
+  String get qbasicPathLabel;
+
+  /// No description provided for @qbasicNotSet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non défini'**
+  String get qbasicNotSet;
+
+  /// No description provided for @qbasicRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer'**
+  String get qbasicRemove;
+
+  /// No description provided for @qbasicHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'QBasic est l\'ancien langage de programmation de Microsoft pour MS-DOS. Pour lancer un jeu QBasic (fichier .bas), Yalın a besoin du programme QBASIC.EXE, que Microsoft ne permet pas de distribuer. Si tu en as un exemplaire (MS-DOS 5/6.22, Windows 95/98…), clique sur « Choisir QBASIC.EXE… » : Yalın le copie chez lui et s\'en servira pour tous tes jeux .bas. À la fin d\'un programme, QBasic revient à son éditeur : ferme alors la fenêtre DOSBox. Tu ne joues pas à des jeux QBasic ? Tu peux ignorer cette page.'**
+  String get qbasicHint;
+
+  /// No description provided for @installerMenuOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installer un programme Windows'**
+  String get installerMenuOption;
+
+  /// No description provided for @installerMenuSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fichiers d\'installation .exe ou .msi (via Wine)'**
+  String get installerMenuSubtitle;
+
+  /// No description provided for @installerLooksTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programme d\'installation ?'**
+  String get installerLooksTitle;
+
+  /// No description provided for @installerLooksBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {name} » ressemble à un programme d\'installation. Veux-tu l\'installer (Yalın retrouvera ensuite le programme installé pour l\'ajouter à ta bibliothèque) ou le lancer tel quel ?'**
+  String installerLooksBody(String name);
+
+  /// No description provided for @installerRunAsIs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lancer tel quel'**
+  String get installerRunAsIs;
+
+  /// No description provided for @wineRequiredTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Wine requis'**
+  String get wineRequiredTitle;
+
+  /// No description provided for @wineRequiredBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Wine est nécessaire pour installer des programmes Windows. Télécharge une version de Wine sans droits root (« Gérer les versions de Wine »), ou installe Wine avec le gestionnaire de paquets de ta distribution.'**
+  String get wineRequiredBody;
+
+  /// No description provided for @installerPrefixTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Où installer le programme ?'**
+  String get installerPrefixTitle;
+
+  /// No description provided for @installerPrefixBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Yalın crée un environnement Wine dédié à ce programme (plusieurs centaines de Mo). Tu peux le placer sur un autre disque pour ne pas alourdir le disque principal.'**
+  String get installerPrefixBody;
+
+  /// No description provided for @installerPrefixDefault.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossier par défaut de Yalın'**
+  String get installerPrefixDefault;
+
+  /// No description provided for @installerPrefixChoose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir un autre dossier…'**
+  String get installerPrefixChoose;
+
+  /// No description provided for @installerWaitTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installation en cours…'**
+  String get installerWaitTitle;
+
+  /// No description provided for @installerWaitBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Termine l\'installation dans la fenêtre qui vient de s\'ouvrir. Yalın continue ensuite tout seul. (Le premier lancement peut prendre un moment : Wine prépare son environnement.)'**
+  String get installerWaitBody;
+
+  /// No description provided for @installerStopWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ne plus attendre'**
+  String get installerStopWaiting;
+
+  /// No description provided for @installerFoundTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programmes installés'**
+  String get installerFoundTitle;
+
+  /// No description provided for @installerFoundBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis les programmes à ajouter à ta bibliothèque :'**
+  String get installerFoundBody;
+
+  /// No description provided for @installerNothingFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun nouveau programme détecté dans l\'environnement Wine :\n{path}\n\nSi l\'installation a réussi, ajoute son .exe avec « Parcourir un fichier ».'**
+  String installerNothingFound(String path);
+
+  /// No description provided for @installerAddSelected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get installerAddSelected;
+
+  /// No description provided for @installerAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} programme(s) ajouté(s).'**
+  String installerAdded(int count);
+
+  /// No description provided for @optShellSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'LANCEMENT DU SCRIPT'**
+  String get optShellSection;
+
+  /// No description provided for @optTerminalShow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher un terminal'**
+  String get optTerminalShow;
+
+  /// No description provided for @optTerminalInDir.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir le terminal dans le dossier du programme'**
+  String get optTerminalInDir;
+
+  /// No description provided for @optRuffleSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'RÉGLAGES RUFFLE'**
+  String get optRuffleSection;
+
+  /// No description provided for @optQuality.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qualité d\'image'**
+  String get optQuality;
+
+  /// No description provided for @optQualityLow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Basse'**
+  String get optQualityLow;
+
+  /// No description provided for @optQualityMedium.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyenne'**
+  String get optQualityMedium;
+
+  /// No description provided for @optQualityHigh.
+  ///
+  /// In fr, this message translates to:
+  /// **'Haute'**
+  String get optQualityHigh;
+
+  /// No description provided for @optQualityBest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maximale'**
+  String get optQualityBest;
+
+  /// No description provided for @optFullscreen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plein écran'**
+  String get optFullscreen;
+
+  /// No description provided for @optNoGui.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer la barre de menus de Ruffle'**
+  String get optNoGui;
+
+  /// No description provided for @optGraphics.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendu graphique'**
+  String get optGraphics;
+
+  /// No description provided for @optGraphicsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si le jeu ne s\'ouvre pas, essaie « OpenGL ».'**
+  String get optGraphicsHint;
+
+  /// No description provided for @optFrameRate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vitesse du jeu (images par seconde)'**
+  String get optFrameRate;
+
+  /// No description provided for @optFrameRateHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Laisse vide pour garder la vitesse d\'origine du jeu. Plus le nombre est bas, plus le jeu est lent.'**
+  String get optFrameRateHint;
+
+  /// No description provided for @launchFailedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le programme s\'est arrêté'**
+  String get launchFailedTitle;
+
+  /// No description provided for @launchFailedBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} s\'est arrêté juste après son lancement (code {code}). Voici ce qu\'il a affiché :'**
+  String launchFailedBody(String name, int code);
+
+  /// No description provided for @launchNoOutput.
+  ///
+  /// In fr, this message translates to:
+  /// **'(le programme n\'a affiché aucun message)'**
+  String get launchNoOutput;
+
+  /// No description provided for @settingsSectionLaunch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lancement des programmes'**
+  String get settingsSectionLaunch;
+
+  /// No description provided for @shDefaultsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scripts (.sh)'**
+  String get shDefaultsTitle;
+
+  /// No description provided for @shDefaultsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglages appliqués par défaut quand tu ajoutes un script. Tu peux aussi les choisir script par script, à l\'ajout ou plus tard avec « Modifier ».'**
+  String get shDefaultsHint;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) => <String>[
+        'ar',
+        'en',
+        'es',
+        'fr',
+        'it',
+        'pt',
+        'tr'
+      ].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'pt':
+      return AppLocalizationsPt();
+    case 'tr':
+      return AppLocalizationsTr();
+  }
+
+  throw FlutterError(
+      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
+}

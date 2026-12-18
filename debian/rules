@@ -1,0 +1,20 @@
+#!/usr/bin/make -f
+# Suppose que 'flutter build linux --release' a déjà été exécuté avant
+# 'dpkg-buildpackage' — ce fichier copie simplement le bundle obtenu,
+# comme yalin.spec le fait pour le RPM.
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	# Rien à compiler ici : le build Flutter est fait en amont.
+
+override_dh_auto_install:
+	install -d debian/yalin/opt/yalin
+	cp -r build/linux/x64/release/bundle/* debian/yalin/opt/yalin/
+	install -d debian/yalin/usr/bin
+	ln -sf /opt/yalin/yalin debian/yalin/usr/bin/yalin
+	install -d debian/yalin/usr/share/applications
+	install -m 644 yalin.desktop debian/yalin/usr/share/applications/yalin.desktop
+	install -d debian/yalin/usr/share/icons/hicolor/256x256/apps
+	install -m 644 assets/icons/app_icon.png debian/yalin/usr/share/icons/hicolor/256x256/apps/yalin.png
