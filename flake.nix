@@ -9,15 +9,15 @@
       pkgs = import nixpkgs { inherit system; };
       inherit (pkgs) lib;
 
-      version = "0.2.0";
+      version = "0.2.1";
       pname = "yalin";
 
-      # Bundle Flutter précompilé publié dans la release GitHub v0.2.0.
+      # Bundle Flutter précompilé publié dans la release GitHub v0.2.1.
       # Pour une nouvelle version : change version et le hash (nix-prefetch-url
       # ou `nix hash convert --hash-algo sha256 --to sri`).
       src = pkgs.fetchurl {
         url = "https://github.com/davidharputoglu/yalin/releases/download/v${version}/yalin-linux-x64.tar.gz";
-        hash = "sha256-q7Y5n2X0u9JBjvwbsCqT/9h86Vn5p6u0NrubhIJdQsU=";
+        hash = "sha256-UB/lVLRpdsk3f0U4VPdt9y7cQHvnmsAQ6HxGmW1SB08=";
       };
 
       runtimeLibs = with pkgs; [

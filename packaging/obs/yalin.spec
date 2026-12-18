@@ -4,7 +4,7 @@
 # (x86_64). Le fichier tar.gz est récupéré par OBS depuis Source0.
 #
 Name:           yalin
-Version:        0.2.0
+Version:        0.2.1
 Release:        1
 Summary:        Fast, minimal Linux application and game launcher
 License:        GPL-3.0-or-later
@@ -59,7 +59,7 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &> /dev/null || :
 %{_datadir}/icons/hicolor/256x256/apps/yalin.png
 
 %changelog
-* Fri Dec 18 2026 HARPUTOGLU David Yilmaz <kasparof57@gmail.com> - 0.2.0-1
-- Release 0.2.0.
+* Fri Dec 18 2026 HARPUTOGLU David Yilmaz <kasparof57@gmail.com> - 0.2.1-1
+- Release 0.2.1.
 * Fri Dec 18 2026 HARPUTOGLU David Yilmaz <kasparof57@gmail.com> - 0.1.19-1
 - Release 0.1.19.

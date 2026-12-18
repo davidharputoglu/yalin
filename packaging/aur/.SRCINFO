@@ -1,6 +1,6 @@
 pkgbase = yalin
 	pkgdesc = Fast, minimal Linux application and game launcher (Flutter/GTK)
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/davidharputoglu/yalin
 	arch = x86_64
@@ -18,9 +18,9 @@ pkgbase = yalin
 	provides = yalin
 	conflicts = yalin
 	options = !strip
-	source = yalin-0.2.0.tar.gz::https://github.com/davidharputoglu/yalin/releases/download/v0.2.0/yalin-linux-x64.tar.gz
+	source = yalin-0.2.1.tar.gz::https://github.com/davidharputoglu/yalin/releases/download/v0.2.1/yalin-linux-x64.tar.gz
 	source = yalin.desktop
-	sha256sums = abb6399f65f4bbd2418efc1bb02a93ffd87ce959f9a7abb436bb9b84825d42c5
+	sha256sums = 501fe554b46976c9377f453854f76df72edc407be79ac010e87c46996d52074f
 	sha256sums = 272e250972ad3429c53755fee04639ee22639a25b49bbae2799cdae95f55ad5a
 
 pkgname = yalin
