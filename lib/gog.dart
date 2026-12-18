@@ -36,8 +36,12 @@ class GogHelper {
       '&redirect_uri=https%3A%2F%2Fembed.gog.com%2Fon_login_success%3Forigin%3Dclient'
       '&response_type=code&layout=galaxy';
 
-  static String _assetName() {
-    if (Abi.current() == Abi.linuxArm64) return 'gogdl_linux_arm64';
+  static Future<String> _assetName() async {
+    try {
+      final res = await Process.run('uname', ['-m']);
+      final arch = (res.stdout as String? ?? '').trim().toLowerCase();
+      if (arch == 'aarch64' || arch == 'arm64') return 'gogdl_linux_arm64';
+    } catch (_) {}
     return 'gogdl_linux_x86_64';
   }
 
@@ -61,9 +65,10 @@ class GogHelper {
           final data = jsonDecode(body) as Map<String, dynamic>;
           final tag = (data['tag_name'] as String? ?? '').trim();
           final assets = data['assets'] as List<dynamic>? ?? const [];
+          final asset = await _assetName();
           String? url;
           for (final a in assets) {
-            if (a is Map && a['name'] == _assetName()) {
+            if (a is Map && a['name'] == asset) {
               url = a['browser_download_url'] as String?;
             }
           }

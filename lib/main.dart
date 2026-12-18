@@ -3938,7 +3938,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
       await _pickLutrisGame();
     } else if (choice == 'gog') {
       final game = await showGogGamesDialog(context);
-      if (game != null && mounted) {
+      if (game != null && context.mounted) {
         await installGogGame(context, game);
         await _onQueryChanged(_searchController.text);
       }
@@ -3994,6 +3994,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
 
   Future<void> _pickLutrisGame() async {
     if (!await _ensureLutrisInstalled()) return;
+    if (!mounted) return;
     final picked = await showDialog<LutrisGame>(
       context: context,
       builder: (dialogContext) => const _LutrisGamePickerDialog(),
@@ -4064,6 +4065,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
       return;
     }
 
+    if (!mounted) return;
     final folderPath = await nativePick(context, folder: true);
     if (folderPath == null || folderPath.isEmpty) return;
 
