@@ -906,4 +906,114 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get lutrisOnlineSubtitle => 'Instalar ou iniciar via Lutris';
+
+  @override
+  String get settingsSectionGog => 'GOG.com';
+
+  @override
+  String get gogHint => 'Liga a tua conta GOG para ver e instalar os teus jogos. O Yalın descarrega e atualiza o gogdl sozinho, sem pacotes do sistema.';
+
+  @override
+  String get gogLoginButton => 'Iniciar sessão na GOG';
+
+  @override
+  String get gogLogoutButton => 'Terminar sessão';
+
+  @override
+  String get gogLoggedIn => 'Sessão iniciada na GOG';
+
+  @override
+  String get gogNotLoggedIn => 'Sem sessão na GOG';
+
+  @override
+  String get gogLoginTitle => 'Início de sessão na GOG';
+
+  @override
+  String get gogLoginBody => '1. O navegador abre a página de início de sessão da GOG.\n2. Depois de iniciares sessão, copia o endereço da página (contém code=...) ou apenas o código.\n3. Cola-o abaixo e confirma.';
+
+  @override
+  String get gogLoginFieldLabel => 'Código ou endereço de retorno';
+
+  @override
+  String get gogLoginAction => 'Confirmar início de sessão';
+
+  @override
+  String get gogLoginFailed => 'Não foi possível iniciar sessão na GOG. Verifica o código e tenta de novo.';
+
+  @override
+  String get gogGamesButton => 'Os meus jogos GOG';
+
+  @override
+  String get gogGamesTitle => 'Os meus jogos GOG';
+
+  @override
+  String get gogGamesEmpty => 'Nenhum jogo encontrado nesta conta GOG.';
+
+  @override
+  String get gogGamesLoading => 'A carregar os teus jogos GOG…';
+
+  @override
+  String get gogGamesError => 'Não foi possível obter a lista de jogos GOG (sessão ou rede).';
+
+  @override
+  String get gogRetry => 'Tentar de novo';
+
+  @override
+  String get gogMenuOption => 'Jogo GOG.com';
+
+  @override
+  String get gogMenuSubtitle => 'Descarregar e instalar um jogo da tua conta GOG';
+
+  @override
+  String gogInstallTitle(String name) {
+    return 'Instalar $name';
+  }
+
+  @override
+  String get gogInstallBody => 'Escolhe onde descarregar e instalar o jogo.';
+
+  @override
+  String get gogInstallDefault => 'Pasta predefinida do Yalın';
+
+  @override
+  String get gogInstallChoose => 'Escolher outra pasta…';
+
+  @override
+  String gogDownloading(String name) {
+    return 'A descarregar e instalar $name…';
+  }
+
+  @override
+  String gogDownloadFailed(String name) {
+    return 'Falha ao descarregar $name.';
+  }
+
+  @override
+  String gogNoExe(String path) {
+    return 'Jogo descarregado em $path, mas não foi encontrado nenhum programa .exe.';
+  }
+
+  @override
+  String gogInstalled(String name) {
+    return '$name adicionado à biblioteca.';
+  }
+
+  @override
+  String get gogGogdlMissing => 'Não foi possível descarregar o gogdl (sem rede?).';
+
+  @override
+  String get gogSearchHint => 'Procurar um jogo';
+
+  @override
+  String gogVersionLabel(String version) {
+    return 'gogdl $version';
+  }
+
+  @override
+  String yalinUpdateReady(String version) {
+    return 'A atualização $version está pronta. Instala-se sozinha na próxima vez que iniciares o Yalın.';
+  }
+
+  @override
+  String get yalinAutoUpdateHint => 'O Yalın atualiza-se sozinho em segundo plano, sem palavra-passe. A nova versão fica ativa no próximo arranque.';
 }

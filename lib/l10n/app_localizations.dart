@@ -1725,4 +1725,196 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       'an issue with the localizations generation tool. Please file an issue '
       'on GitHub with a reproducible sample app and the gen-l10n configuration '
       'that was used.');
+
+  /// No description provided for @settingsSectionGog.
+  ///
+  /// In fr, this message translates to:
+  /// **'GOG.com'**
+  String get settingsSectionGog;
+
+  /// No description provided for @gogHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connecte ton compte GOG pour voir tes jeux et les installer. Yalın télécharge et met à jour gogdl tout seul, sans paquet système.'**
+  String get gogHint;
+
+  /// No description provided for @gogLoginButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter à GOG'**
+  String get gogLoginButton;
+
+  /// No description provided for @gogLogoutButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter'**
+  String get gogLogoutButton;
+
+  /// No description provided for @gogLoggedIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connecté à GOG'**
+  String get gogLoggedIn;
+
+  /// No description provided for @gogNotLoggedIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non connecté à GOG'**
+  String get gogNotLoggedIn;
+
+  /// No description provided for @gogLoginTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion à GOG'**
+  String get gogLoginTitle;
+
+  /// No description provided for @gogLoginBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'1. Ton navigateur s\'ouvre sur la page de connexion GOG.\n2. Après la connexion, copie l\'adresse de la page (elle contient code=...) ou seulement le code.\n3. Colle-la ci-dessous puis valide.'**
+  String get gogLoginBody;
+
+  /// No description provided for @gogLoginFieldLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code ou adresse de retour'**
+  String get gogLoginFieldLabel;
+
+  /// No description provided for @gogLoginAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider la connexion'**
+  String get gogLoginAction;
+
+  /// No description provided for @gogLoginFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion GOG impossible. Vérifie le code et réessaie.'**
+  String get gogLoginFailed;
+
+  /// No description provided for @gogGamesButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes jeux GOG'**
+  String get gogGamesButton;
+
+  /// No description provided for @gogGamesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes jeux GOG'**
+  String get gogGamesTitle;
+
+  /// No description provided for @gogGamesEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun jeu trouvé sur ce compte GOG.'**
+  String get gogGamesEmpty;
+
+  /// No description provided for @gogGamesLoading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chargement de tes jeux GOG…'**
+  String get gogGamesLoading;
+
+  /// No description provided for @gogGamesError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de récupérer la liste des jeux GOG (connexion ou réseau).'**
+  String get gogGamesError;
+
+  /// No description provided for @gogRetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get gogRetry;
+
+  /// No description provided for @gogMenuOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeu GOG.com'**
+  String get gogMenuOption;
+
+  /// No description provided for @gogMenuSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Télécharger et installer un jeu de ton compte GOG'**
+  String get gogMenuSubtitle;
+
+  /// No description provided for @gogInstallTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installer {name}'**
+  String gogInstallTitle(String name);
+
+  /// No description provided for @gogInstallBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis où télécharger et installer le jeu.'**
+  String get gogInstallBody;
+
+  /// No description provided for @gogInstallDefault.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossier par défaut de Yalın'**
+  String get gogInstallDefault;
+
+  /// No description provided for @gogInstallChoose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir un autre dossier…'**
+  String get gogInstallChoose;
+
+  /// No description provided for @gogDownloading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargement et installation de {name}…'**
+  String gogDownloading(String name);
+
+  /// No description provided for @gogDownloadFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échec du téléchargement de {name}.'**
+  String gogDownloadFailed(String name);
+
+  /// No description provided for @gogNoExe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeu téléchargé dans {path}, mais aucun programme .exe trouvé.'**
+  String gogNoExe(String path);
+
+  /// No description provided for @gogInstalled.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} ajouté à la bibliothèque.'**
+  String gogInstalled(String name);
+
+  /// No description provided for @gogGogdlMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de télécharger gogdl (pas de réseau ?).'**
+  String get gogGogdlMissing;
+
+  /// No description provided for @gogSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un jeu'**
+  String get gogSearchHint;
+
+  /// No description provided for @gogVersionLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'gogdl {version}'**
+  String gogVersionLabel(String version);
+
+  /// No description provided for @yalinUpdateReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mise à jour {version} prête. Elle s\'installera toute seule au prochain lancement de Yalın.'**
+  String yalinUpdateReady(String version);
+
+  /// No description provided for @yalinAutoUpdateHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Yalın se met à jour tout seul en arrière-plan, sans mot de passe. La nouvelle version s\'active au prochain lancement.'**
+  String get yalinAutoUpdateHint;
 }

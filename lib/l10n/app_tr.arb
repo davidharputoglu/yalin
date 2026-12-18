@@ -234,7 +234,6 @@
   "speedSection": "HIZ (DOSBOX)",
   "rawgCredit": "Veriler ve görseller: RAWG",
   "isolateDataLabel": "Verileri uygulamanın klasöründe tut (ana diskte değil)",
-
   "wineRunnersSection": "WINE SÜRÜMLERİ",
   "wineRunnersManage": "Wine sürümlerini yönet…",
   "wineRunnersTitle": "Wine sürümleri",
@@ -246,11 +245,23 @@
   "wineRunnersFetchFailed": "Liste alınamadı (ağ yok veya GitHub sınırına ulaşıldı). Daha sonra yeniden dene.",
   "wineRunnersInstalledBadge": "Kurulu",
   "wineRunnersDownloading": "İndiriliyor… %{percent}",
-  "@wineRunnersDownloading": { "placeholders": { "percent": { "type": "int" } } },
+  "@wineRunnersDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "wineRunnersVerifying": "Doğrulanıyor…",
   "wineRunnersExtracting": "Çıkarılıyor…",
   "wineRunnersInstallFailed": "{name} kurulumu başarısız oldu.",
-  "@wineRunnersInstallFailed": { "placeholders": { "name": { "type": "String" } } },
+  "@wineRunnersInstallFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "wineRunnersDeleteTooltip": "Bu sürümü sil",
   "wineRunnersSystem": "Sistemin Wine'ı",
   "wineRunnerChoiceSubtitle": "Yalın'ın özel sürümü",
@@ -260,11 +271,25 @@
   "makeExecNone": "Bu klasörde çalıştırılabilir yapılacak dosya yok.",
   "makeExecConfirmTitle": "Çalıştırılabilir yapılsın mı?",
   "makeExecConfirmBody": "{count} dosya çalıştırılabilir yapılacak (ikili dosyalar ve betikler):\n\n{list}",
-  "@makeExecConfirmBody": { "placeholders": { "count": { "type": "int" }, "list": { "type": "String" } } },
+  "@makeExecConfirmBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "list": {
+        "type": "String"
+      }
+    }
+  },
   "makeExecApply": "Çalıştırılabilir yap",
   "makeExecDone": "{count} dosya çalıştırılabilir yapıldı.",
-  "@makeExecDone": { "placeholders": { "count": { "type": "int" } } },
-
+  "@makeExecDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pickFileTitle": "Dosya seç",
   "pickFileAccept": "Aç",
   "pickFolderTitle": "Klasör seç",
@@ -272,8 +297,13 @@
   "windowMinimize": "Küçült",
   "windowMaximize": "Büyüt / geri yükle",
   "launchingApp": "{name} başlatılıyor…",
-  "@launchingApp": { "placeholders": { "name": { "type": "String" } } },
-
+  "@launchingApp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "settingsSectionGeneral": "Genel",
   "settingsSectionWindow": "Pencere",
   "settingsSectionLibrary": "Kitaplık",
@@ -297,25 +327,54 @@
   "librarySearchHint": "Ada veya kategoriye göre filtrele...",
   "libraryEmpty": "Kitaplığın boş. «+» ile uygulama ekle.",
   "libraryCount": "{count} öğe",
-  "@libraryCount": { "placeholders": { "count": { "type": "int" } } },
+  "@libraryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "selectAll": "Tümünü seç",
   "selectedCount": "{count} seçili",
-  "@selectedCount": { "placeholders": { "count": { "type": "int" } } },
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "bulkCategoryButton": "Kategoriyi değiştir…",
   "bulkCategoryTitle": "{count} öğenin kategorisini değiştir",
-  "@bulkCategoryTitle": { "placeholders": { "count": { "type": "int" } } },
+  "@bulkCategoryTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "deleteButton": "Sil",
   "deleteEntriesTitle": "Kitaplıktan kaldırılsın mı?",
   "deleteEntriesBody": "{count} öğe Yalın'dan kaldırılacak. Dosyaların kendisi silinmez.",
-  "@deleteEntriesBody": { "placeholders": { "count": { "type": "int" } } },
+  "@deleteEntriesBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "deleteOneBody": "{name} Yalın'dan kaldırılacak. Dosyaların kendisi silinmez.",
-  "@deleteOneBody": { "placeholders": { "name": { "type": "String" } } },
+  "@deleteOneBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "editNameLabel": "Ad",
   "editCommandLabel": "Başlatma komutu",
   "editCommandHint": "Gelişmiş: yalnızca ne yaptığını biliyorsan değiştir.",
   "openFolderButton": "Klasörü aç",
   "editMenuItem": "Düzenle…",
-
   "settingsSectionDos": "DOS ve QBasic",
   "qbasicDetected": "QBasic programı (.bas) algılandı — DOSBox ile başlatılsın mı?",
   "qbasicNeedExeTitle": "QBASIC.EXE gerekli",
@@ -323,17 +382,28 @@
   "qbasicPickExe": "QBASIC.EXE seç…",
   "qbasicBadFile": "Bu dosya QBASIC.EXE (ya da QB.EXE) değil.",
   "qbasicShortName": "«{name}» adı DOS için uygun değil (uzantıdan önce en fazla 8 karakter, boşluk yok). Dosyayı yeniden adlandır (örneğin GORILLAS.BAS) ve tekrar dene.",
-  "@qbasicShortName": { "placeholders": { "name": { "type": "String" } } },
+  "@qbasicShortName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "qbasicPathLabel": "Kullanılan QBASIC.EXE",
   "qbasicNotSet": "Tanımlı değil",
   "qbasicRemove": "Kaldır",
   "qbasicHint": "QBasic, Microsoft'un MS-DOS için eski programlama dilidir. Bir QBasic oyununu (.bas dosyası) çalıştırmak için Yalın'ın QBASIC.EXE programına ihtiyacı var; Microsoft bunun dağıtılmasına izin vermez. Bir kopyan varsa (MS-DOS 5/6.22, Windows 95/98…) «QBASIC.EXE seç…» düğmesine tıkla: Yalın onu kendi klasörüne kopyalar ve tüm .bas oyunların için kullanır. Bir program bittiğinde QBasic düzenleyicisine döner: DOSBox penceresini kapatman yeterli. QBasic oyunları oynamıyor musun? Bu sayfayı yok sayabilirsin.",
-
   "installerMenuOption": "Windows programı kur",
   "installerMenuSubtitle": "Kurulum dosyaları .exe veya .msi (Wine ile)",
   "installerLooksTitle": "Kurulum programı mı?",
   "installerLooksBody": "«{name}» bir kurulum programına benziyor. Kurmak ister misin (Yalın daha sonra kurulan programı bulup kitaplığına ekler) yoksa olduğu gibi mi çalıştırılsın?",
-  "@installerLooksBody": { "placeholders": { "name": { "type": "String" } } },
+  "@installerLooksBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "installerRunAsIs": "Olduğu gibi çalıştır",
   "wineRequiredTitle": "Wine gerekli",
   "wineRequiredBody": "Windows programlarını kurmak için Wine gerekli. Root yetkisi olmadan bir Wine sürümü indir («Wine sürümlerini yönet») veya dağıtımının paket yöneticisiyle Wine kur.",
@@ -347,11 +417,22 @@
   "installerFoundTitle": "Kurulan programlar",
   "installerFoundBody": "Kitaplığına eklenecek programları seç:",
   "installerNothingFound": "Wine ortamında yeni program algılanmadı:\n{path}\n\nKurulum başarılıysa .exe dosyasını «Dosya seç» ile ekle.",
-  "@installerNothingFound": { "placeholders": { "path": { "type": "String" } } },
+  "@installerNothingFound": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
   "installerAddSelected": "Ekle",
   "installerAdded": "{count} program eklendi.",
-  "@installerAdded": { "placeholders": { "count": { "type": "int" } } },
-
+  "@installerAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "optShellSection": "BETİK BAŞLATMA",
   "optTerminalShow": "Terminal göster",
   "optTerminalInDir": "Terminali programın klasöründe aç",
@@ -369,7 +450,16 @@
   "optFrameRateHint": "Oyunun özgün hızını korumak için boş bırak. Sayı ne kadar düşükse oyun o kadar yavaş olur.",
   "launchFailedTitle": "Program durdu",
   "launchFailedBody": "{name} başladıktan hemen sonra durdu (kod {code}). Şunları yazdırdı:",
-  "@launchFailedBody": { "placeholders": { "name": { "type": "String" }, "code": { "type": "int" } } },
+  "@launchFailedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "code": {
+        "type": "int"
+      }
+    }
+  },
   "launchNoOutput": "(program hiçbir mesaj yazdırmadı)",
   "settingsSectionLaunch": "Programları başlatma",
   "shDefaultsTitle": "Betikler (.sh)",
@@ -381,5 +471,86 @@
   "battleNetGameLabel": "Oyun kodu (ör. WoW, D3)",
   "battleNetAddArg": "Bağımsız değişkeni başlatmaya ekle",
   "lutrisOnlineSection": "Lutris (çevrimiçi)",
-  "lutrisOnlineSubtitle": "Lutris ile yükle veya başlat"
+  "lutrisOnlineSubtitle": "Lutris ile yükle veya başlat",
+  "settingsSectionGog": "GOG.com",
+  "gogHint": "Oyunlarını görmek ve kurmak için GOG hesabını bağla. Yalın, gogdl'yi sistem paketi olmadan kendisi indirir ve günceller.",
+  "gogLoginButton": "GOG'a giriş yap",
+  "gogLogoutButton": "Çıkış yap",
+  "gogLoggedIn": "GOG'a giriş yapıldı",
+  "gogNotLoggedIn": "GOG'a giriş yapılmadı",
+  "gogLoginTitle": "GOG girişi",
+  "gogLoginBody": "1. Tarayıcın GOG giriş sayfasını açar.\n2. Giriş yaptıktan sonra sayfanın adresini (code=... içerir) veya yalnızca kodu kopyala.\n3. Aşağıya yapıştır ve onayla.",
+  "gogLoginFieldLabel": "Kod veya dönüş adresi",
+  "gogLoginAction": "Girişi onayla",
+  "gogLoginFailed": "GOG'a giriş yapılamadı. Kodu kontrol edip yeniden dene.",
+  "gogGamesButton": "GOG oyunlarım",
+  "gogGamesTitle": "GOG oyunlarım",
+  "gogGamesEmpty": "Bu GOG hesabında oyun bulunamadı.",
+  "gogGamesLoading": "GOG oyunların yükleniyor…",
+  "gogGamesError": "GOG oyun listesi alınamadı (giriş veya ağ).",
+  "gogRetry": "Yeniden dene",
+  "gogMenuOption": "GOG.com oyunu",
+  "gogMenuSubtitle": "GOG hesabından bir oyun indir ve kur",
+  "gogInstallTitle": "{name} oyununu kur",
+  "@gogInstallTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gogInstallBody": "Oyunun indirilip kurulacağı yeri seç.",
+  "gogInstallDefault": "Yalın varsayılan klasörü",
+  "gogInstallChoose": "Başka bir klasör seç…",
+  "gogDownloading": "{name} indiriliyor ve kuruluyor…",
+  "@gogDownloading": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gogDownloadFailed": "{name} indirilemedi.",
+  "@gogDownloadFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gogNoExe": "Oyun {path} klasörüne indirildi, ancak .exe programı bulunamadı.",
+  "@gogNoExe": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "gogInstalled": "{name} kitaplığa eklendi.",
+  "@gogInstalled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gogGogdlMissing": "gogdl indirilemedi (ağ yok mu?).",
+  "gogSearchHint": "Oyun ara",
+  "gogVersionLabel": "gogdl {version}",
+  "@gogVersionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "yalinUpdateReady": "{version} güncellemesi hazır. Yalın bir sonraki açılışta kendiliğinden güncellenecek.",
+  "@yalinUpdateReady": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "yalinAutoUpdateHint": "Yalın arka planda kendini günceller, parola gerekmez. Yeni sürüm bir sonraki açılışta etkin olur."
 }

@@ -902,4 +902,114 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get lutrisOnlineSubtitle => 'Lutris ile yükle veya başlat';
+
+  @override
+  String get settingsSectionGog => 'GOG.com';
+
+  @override
+  String get gogHint => 'Oyunlarını görmek ve kurmak için GOG hesabını bağla. Yalın, gogdl\'yi sistem paketi olmadan kendisi indirir ve günceller.';
+
+  @override
+  String get gogLoginButton => 'GOG\'a giriş yap';
+
+  @override
+  String get gogLogoutButton => 'Çıkış yap';
+
+  @override
+  String get gogLoggedIn => 'GOG\'a giriş yapıldı';
+
+  @override
+  String get gogNotLoggedIn => 'GOG\'a giriş yapılmadı';
+
+  @override
+  String get gogLoginTitle => 'GOG girişi';
+
+  @override
+  String get gogLoginBody => '1. Tarayıcın GOG giriş sayfasını açar.\n2. Giriş yaptıktan sonra sayfanın adresini (code=... içerir) veya yalnızca kodu kopyala.\n3. Aşağıya yapıştır ve onayla.';
+
+  @override
+  String get gogLoginFieldLabel => 'Kod veya dönüş adresi';
+
+  @override
+  String get gogLoginAction => 'Girişi onayla';
+
+  @override
+  String get gogLoginFailed => 'GOG\'a giriş yapılamadı. Kodu kontrol edip yeniden dene.';
+
+  @override
+  String get gogGamesButton => 'GOG oyunlarım';
+
+  @override
+  String get gogGamesTitle => 'GOG oyunlarım';
+
+  @override
+  String get gogGamesEmpty => 'Bu GOG hesabında oyun bulunamadı.';
+
+  @override
+  String get gogGamesLoading => 'GOG oyunların yükleniyor…';
+
+  @override
+  String get gogGamesError => 'GOG oyun listesi alınamadı (giriş veya ağ).';
+
+  @override
+  String get gogRetry => 'Yeniden dene';
+
+  @override
+  String get gogMenuOption => 'GOG.com oyunu';
+
+  @override
+  String get gogMenuSubtitle => 'GOG hesabından bir oyun indir ve kur';
+
+  @override
+  String gogInstallTitle(String name) {
+    return '$name oyununu kur';
+  }
+
+  @override
+  String get gogInstallBody => 'Oyunun indirilip kurulacağı yeri seç.';
+
+  @override
+  String get gogInstallDefault => 'Yalın varsayılan klasörü';
+
+  @override
+  String get gogInstallChoose => 'Başka bir klasör seç…';
+
+  @override
+  String gogDownloading(String name) {
+    return '$name indiriliyor ve kuruluyor…';
+  }
+
+  @override
+  String gogDownloadFailed(String name) {
+    return '$name indirilemedi.';
+  }
+
+  @override
+  String gogNoExe(String path) {
+    return 'Oyun $path klasörüne indirildi, ancak .exe programı bulunamadı.';
+  }
+
+  @override
+  String gogInstalled(String name) {
+    return '$name kitaplığa eklendi.';
+  }
+
+  @override
+  String get gogGogdlMissing => 'gogdl indirilemedi (ağ yok mu?).';
+
+  @override
+  String get gogSearchHint => 'Oyun ara';
+
+  @override
+  String gogVersionLabel(String version) {
+    return 'gogdl $version';
+  }
+
+  @override
+  String yalinUpdateReady(String version) {
+    return '$version güncellemesi hazır. Yalın bir sonraki açılışta kendiliğinden güncellenecek.';
+  }
+
+  @override
+  String get yalinAutoUpdateHint => 'Yalın arka planda kendini günceller, parola gerekmez. Yeni sürüm bir sonraki açılışta etkin olur.';
 }

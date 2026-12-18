@@ -899,4 +899,114 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get lutrisOnlineSubtitle => 'التثبيت أو التشغيل عبر Lutris';
+
+  @override
+  String get settingsSectionGog => 'GOG.com';
+
+  @override
+  String get gogHint => 'اربط حساب GOG لعرض ألعابك وتثبيتها. يقوم Yalın بتنزيل gogdl وتحديثه تلقائيًا دون حزم نظام.';
+
+  @override
+  String get gogLoginButton => 'تسجيل الدخول إلى GOG';
+
+  @override
+  String get gogLogoutButton => 'تسجيل الخروج';
+
+  @override
+  String get gogLoggedIn => 'تم تسجيل الدخول إلى GOG';
+
+  @override
+  String get gogNotLoggedIn => 'لم يتم تسجيل الدخول إلى GOG';
+
+  @override
+  String get gogLoginTitle => 'تسجيل الدخول إلى GOG';
+
+  @override
+  String get gogLoginBody => '1. يفتح المتصفح صفحة تسجيل الدخول إلى GOG.\n2. بعد تسجيل الدخول، انسخ عنوان الصفحة (يحتوي على code=...) أو الرمز فقط.\n3. الصقه أدناه ثم أكّد.';
+
+  @override
+  String get gogLoginFieldLabel => 'الرمز أو عنوان العودة';
+
+  @override
+  String get gogLoginAction => 'تأكيد تسجيل الدخول';
+
+  @override
+  String get gogLoginFailed => 'تعذر تسجيل الدخول إلى GOG. تحقق من الرمز وحاول مرة أخرى.';
+
+  @override
+  String get gogGamesButton => 'ألعاب GOG الخاصة بي';
+
+  @override
+  String get gogGamesTitle => 'ألعاب GOG الخاصة بي';
+
+  @override
+  String get gogGamesEmpty => 'لم يتم العثور على ألعاب في حساب GOG هذا.';
+
+  @override
+  String get gogGamesLoading => 'جارٍ تحميل ألعاب GOG…';
+
+  @override
+  String get gogGamesError => 'تعذر جلب قائمة ألعاب GOG (تسجيل الدخول أو الشبكة).';
+
+  @override
+  String get gogRetry => 'إعادة المحاولة';
+
+  @override
+  String get gogMenuOption => 'لعبة GOG.com';
+
+  @override
+  String get gogMenuSubtitle => 'تنزيل لعبة من حساب GOG وتثبيتها';
+
+  @override
+  String gogInstallTitle(String name) {
+    return 'تثبيت $name';
+  }
+
+  @override
+  String get gogInstallBody => 'اختر مكان تنزيل اللعبة وتثبيتها.';
+
+  @override
+  String get gogInstallDefault => 'المجلد الافتراضي لـ Yalın';
+
+  @override
+  String get gogInstallChoose => 'اختيار مجلد آخر…';
+
+  @override
+  String gogDownloading(String name) {
+    return 'جارٍ تنزيل $name وتثبيتها…';
+  }
+
+  @override
+  String gogDownloadFailed(String name) {
+    return 'فشل تنزيل $name.';
+  }
+
+  @override
+  String gogNoExe(String path) {
+    return 'تم تنزيل اللعبة في $path، لكن لم يتم العثور على برنامج .exe.';
+  }
+
+  @override
+  String gogInstalled(String name) {
+    return 'تمت إضافة $name إلى المكتبة.';
+  }
+
+  @override
+  String get gogGogdlMissing => 'تعذر تنزيل gogdl (لا توجد شبكة؟).';
+
+  @override
+  String get gogSearchHint => 'البحث عن لعبة';
+
+  @override
+  String gogVersionLabel(String version) {
+    return 'gogdl $version';
+  }
+
+  @override
+  String yalinUpdateReady(String version) {
+    return 'التحديث $version جاهز. سيتم تثبيته تلقائيًا عند التشغيل التالي لـ Yalın.';
+  }
+
+  @override
+  String get yalinAutoUpdateHint => 'يقوم Yalın بتحديث نفسه في الخلفية دون كلمة مرور. يُفعَّل الإصدار الجديد عند التشغيل التالي.';
 }

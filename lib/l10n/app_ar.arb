@@ -471,5 +471,86 @@
   "battleNetGameLabel": "رمز اللعبة (مثل WoW أو D3)",
   "battleNetAddArg": "إضافة الوسيط إلى أمر التشغيل",
   "lutrisOnlineSection": "Lutris (عبر الإنترنت)",
-  "lutrisOnlineSubtitle": "التثبيت أو التشغيل عبر Lutris"
+  "lutrisOnlineSubtitle": "التثبيت أو التشغيل عبر Lutris",
+  "settingsSectionGog": "GOG.com",
+  "gogHint": "اربط حساب GOG لعرض ألعابك وتثبيتها. يقوم Yalın بتنزيل gogdl وتحديثه تلقائيًا دون حزم نظام.",
+  "gogLoginButton": "تسجيل الدخول إلى GOG",
+  "gogLogoutButton": "تسجيل الخروج",
+  "gogLoggedIn": "تم تسجيل الدخول إلى GOG",
+  "gogNotLoggedIn": "لم يتم تسجيل الدخول إلى GOG",
+  "gogLoginTitle": "تسجيل الدخول إلى GOG",
+  "gogLoginBody": "1. يفتح المتصفح صفحة تسجيل الدخول إلى GOG.\n2. بعد تسجيل الدخول، انسخ عنوان الصفحة (يحتوي على code=...) أو الرمز فقط.\n3. الصقه أدناه ثم أكّد.",
+  "gogLoginFieldLabel": "الرمز أو عنوان العودة",
+  "gogLoginAction": "تأكيد تسجيل الدخول",
+  "gogLoginFailed": "تعذر تسجيل الدخول إلى GOG. تحقق من الرمز وحاول مرة أخرى.",
+  "gogGamesButton": "ألعاب GOG الخاصة بي",
+  "gogGamesTitle": "ألعاب GOG الخاصة بي",
+  "gogGamesEmpty": "لم يتم العثور على ألعاب في حساب GOG هذا.",
+  "gogGamesLoading": "جارٍ تحميل ألعاب GOG…",
+  "gogGamesError": "تعذر جلب قائمة ألعاب GOG (تسجيل الدخول أو الشبكة).",
+  "gogRetry": "إعادة المحاولة",
+  "gogMenuOption": "لعبة GOG.com",
+  "gogMenuSubtitle": "تنزيل لعبة من حساب GOG وتثبيتها",
+  "gogInstallTitle": "تثبيت {name}",
+  "@gogInstallTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gogInstallBody": "اختر مكان تنزيل اللعبة وتثبيتها.",
+  "gogInstallDefault": "المجلد الافتراضي لـ Yalın",
+  "gogInstallChoose": "اختيار مجلد آخر…",
+  "gogDownloading": "جارٍ تنزيل {name} وتثبيتها…",
+  "@gogDownloading": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gogDownloadFailed": "فشل تنزيل {name}.",
+  "@gogDownloadFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gogNoExe": "تم تنزيل اللعبة في {path}، لكن لم يتم العثور على برنامج .exe.",
+  "@gogNoExe": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "gogInstalled": "تمت إضافة {name} إلى المكتبة.",
+  "@gogInstalled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gogGogdlMissing": "تعذر تنزيل gogdl (لا توجد شبكة؟).",
+  "gogSearchHint": "البحث عن لعبة",
+  "gogVersionLabel": "gogdl {version}",
+  "@gogVersionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "yalinUpdateReady": "التحديث {version} جاهز. سيتم تثبيته تلقائيًا عند التشغيل التالي لـ Yalın.",
+  "@yalinUpdateReady": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "yalinAutoUpdateHint": "يقوم Yalın بتحديث نفسه في الخلفية دون كلمة مرور. يُفعَّل الإصدار الجديد عند التشغيل التالي."
 }

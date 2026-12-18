@@ -5,10 +5,7 @@ part of 'main.dart';
 // droite. Tous les réglages sont enregistrés immédiatement.
 // ---------------------------------------------------------------------------
 class SettingsScreen extends StatefulWidget {
-  /// Lance la vérification des mises à jour de Yalın (fournie par l'écran
-  /// principal, qui sait afficher la proposition d'installation).
-  final Future<void> Function() onCheckUpdate;
-  const SettingsScreen({super.key, required this.onCheckUpdate});
+  const SettingsScreen({super.key});
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -338,19 +335,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
         await AppDatabase.instance.setSetting('check_updates', v ? 'true' : 'false');
       }),
       _gap(8),
+      Text(
+        l.yalinAutoUpdateHint,
+        style: const TextStyle(color: YalinColors.textSecondary, fontSize: 12, height: 1.4),
+      ),
+      _gap(12),
       FilledButton(
         style: FilledButton.styleFrom(
           backgroundColor: YalinColors.turquoise,
           foregroundColor: Colors.black,
         ),
         onPressed: () async {
-          final info = await YalinUpdater.checkForUpdate();
+          final version = await YalinUpdater.autoUpdateInBackground();
           if (!mounted) return;
-          if (info == null) {
-            _toast(l.yalinUpToDate(kYalinVersion));
-          } else {
-            await widget.onCheckUpdate();
-          }
+          _toast(
+            version == null
+                ? l.yalinUpToDate(kYalinVersion)
+                : l.yalinUpdateReady(version),
+          );
         },
         child: Text(l.checkForUpdatesButton),
       ),

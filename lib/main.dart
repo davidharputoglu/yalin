@@ -41,8 +41,12 @@ const String kYalinGithubRepo = 'davidharputoglu/yalin';
 // ---------------------------------------------------------------------------
 // Point d'entrée
 // ---------------------------------------------------------------------------
-Future<void> main() async {
+Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Si une mise à jour a été téléchargée en arrière-plan, on lance tout de
+  // suite la nouvelle version (sans rien demander) et l'ancienne s'arrête.
+  await YalinUpdater.applyPendingUpdateAndRestart(args);
 
   // Initialisation du moteur SQLite FFI pour l'environnement desktop Linux.
   sqfliteFfiInit();
@@ -1635,7 +1639,13 @@ class YalinUpdateInfo {
   final String version;
   final String? rpmAssetUrl;
   final String? debAssetUrl;
-  const YalinUpdateInfo(this.version, this.rpmAssetUrl, this.debAssetUrl);
+  final String? tarAssetUrl;
+  const YalinUpdateInfo(
+    this.version,
+    this.rpmAssetUrl,
+    this.debAssetUrl,
+    this.tarAssetUrl,
+  );
 }
 
 class YalinUpdater {
@@ -1675,6 +1685,7 @@ class YalinUpdater {
       final assets = decoded['assets'] as List<dynamic>? ?? [];
       String? rpmUrl;
       String? debUrl;
+      String? tarUrl;
       for (final a in assets) {
         final map = a as Map<String, dynamic>;
         final name = (map['name'] as String? ?? '').toLowerCase();
@@ -1682,12 +1693,112 @@ class YalinUpdater {
         if (url == null) continue;
         if (name.endsWith('.rpm')) rpmUrl = url;
         if (name.endsWith('.deb')) debUrl = url;
+        if (name.endsWith('.tar.gz') && name.contains('linux')) tarUrl = url;
       }
-      return YalinUpdateInfo(tag, rpmUrl, debUrl);
+      return YalinUpdateInfo(tag, rpmUrl, debUrl, tarUrl);
     } catch (_) {
       return null;
     } finally {
       client.close();
+    }
+  }
+
+  static String get _updatesDir => p.join(
+        Platform.environment['HOME'] ?? '',
+        '.local',
+        'share',
+        'yalin',
+        'updates',
+      );
+  static String get _readyMarker => p.join(_updatesDir, 'ready');
+
+  /// Au démarrage : si une mise à jour a été préparée, lance la nouvelle
+  /// version avec les mêmes arguments et arrête l'ancienne. La nouvelle
+  /// version supprime ensuite le marqueur (elle se reconnaît elle-même).
+  static Future<void> applyPendingUpdateAndRestart(List<String> args) async {
+    try {
+      final marker = File(_readyMarker);
+      if (!await marker.exists()) return;
+      final target = (await marker.readAsString()).trim();
+      if (target.isEmpty) return;
+      final exe = File(target);
+      if (!await exe.exists()) {
+        await marker.delete();
+        return;
+      }
+      final current = File(Platform.resolvedExecutable).resolveSymbolicLinksSync();
+      final next = exe.resolveSymbolicLinksSync();
+      if (current == next) {
+        await marker.delete();
+        return;
+      }
+      await Process.start(
+        next,
+        args,
+        workingDirectory: p.dirname(next),
+        mode: ProcessStartMode.detached,
+      );
+      exit(0);
+    } catch (_) {
+      // En cas de souci, on continue simplement avec la version actuelle.
+    }
+  }
+
+  /// Télécharge la nouvelle version (archive portable Linux, sans droits
+  /// root) et la prépare pour le prochain lancement. Retourne le numéro de
+  /// version prêt, ou null si rien de nouveau / pas de réseau.
+  static Future<String?> autoUpdateInBackground() async {
+    try {
+      final info = await checkForUpdate();
+      if (info == null) return null;
+      final url = info.tarAssetUrl;
+      if (url == null) return null;
+      final dir = Directory(p.join(_updatesDir, info.version));
+      final bin = File(p.join(dir.path, 'yalin'));
+      if (!await bin.exists()) {
+        await Directory(_updatesDir).create(recursive: true);
+        final tmpDir = Directory(p.join(_updatesDir, '.tmp-${info.version}'));
+        if (await tmpDir.exists()) await tmpDir.delete(recursive: true);
+        await tmpDir.create(recursive: true);
+        final archive = File(p.join(_updatesDir, 'yalin-${info.version}.tar.gz'));
+        final client = newHttpClient();
+        try {
+          final req = await client.getUrl(Uri.parse(url));
+          req.headers.set('User-Agent', 'Yalin-App');
+          final resp = await req.close().timeout(_kHttpTimeout);
+          if (resp.statusCode != 200) {
+            await resp.drain<void>();
+            return null;
+          }
+          final sink = archive.openWrite();
+          await resp.pipe(sink);
+        } finally {
+          client.close();
+        }
+        final res = await Process.run(
+          'tar',
+          ['-xzf', archive.path, '-C', tmpDir.path],
+        );
+        try {
+          await archive.delete();
+        } catch (_) {}
+        if (res.exitCode != 0) {
+          await tmpDir.delete(recursive: true);
+          return null;
+        }
+        final extracted = File(p.join(tmpDir.path, 'yalin'));
+        if (!await extracted.exists()) {
+          await tmpDir.delete(recursive: true);
+          return null;
+        }
+        await Process.run('chmod', ['+x', extracted.path]);
+        if (await dir.exists()) await dir.delete(recursive: true);
+        await tmpDir.rename(dir.path);
+      }
+      await File(_readyMarker).writeAsString(p.join(dir.path, 'yalin'));
+      return info.version;
+    } catch (_) {
+      return null;
     }
   }
 
@@ -3319,44 +3430,11 @@ class _LauncherScreenState extends State<LauncherScreen> {
     }
   }
 
-  /// Vérifie silencieusement si une nouvelle version de Yalın est
-  /// publiée sur GitHub Releases. Jamais installée automatiquement —
-  /// toujours proposée, comme pour Wine/ScummVM.
+  /// Vérifie silencieusement si une nouvelle version de Yalın est publiée
+  /// et la télécharge en arrière-plan, sans rien demander. Elle s'active
+  /// toute seule au prochain lancement.
   Future<void> _checkYalinUpdate() async {
-    final info = await YalinUpdater.checkForUpdate();
-    if (info == null || !mounted) return;
-    final l = AppLocalizations.of(context)!;
-
-    final proceed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        backgroundColor: YalinColors.container,
-        title: Text(l.newYalinVersionTitle, style: const TextStyle(color: Colors.white)),
-        content: Text(
-          l.newYalinVersionBody(info.version, kYalinVersion),
-          style: const TextStyle(color: YalinColors.textSecondary),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(l.later),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(l.update, style: const TextStyle(color: YalinColors.turquoise)),
-          ),
-        ],
-      ),
-    );
-
-    if (proceed == true) {
-      final family = await SystemHelper.detectDistroFamily();
-      final opened = await YalinUpdater.downloadAndInstall(info, family);
-      if (!mounted) return;
-      _showSimpleMessage(
-        opened ? l.yalinUpdateOpened : l.yalinUpdateNoPackageOrTerminal,
-      );
-    }
+    await YalinUpdater.autoUpdateInBackground();
   }
 
   /// Vérifie silencieusement les mises à jour Wine/ScummVM disponibles.
@@ -3768,7 +3846,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
   Future<void> _showSettingsDialog() async {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => SettingsScreen(onCheckUpdate: _checkYalinUpdate),
+        builder: (_) => const SettingsScreen(),
       ),
     );
     if (mounted) await _onQueryChanged(_searchController.text);

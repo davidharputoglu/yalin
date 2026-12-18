@@ -901,4 +901,114 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lutrisOnlineSubtitle => 'Install or launch via Lutris';
+
+  @override
+  String get settingsSectionGog => 'GOG.com';
+
+  @override
+  String get gogHint => 'Connect your GOG account to see and install your games. Yalın downloads and updates gogdl by itself, with no system package.';
+
+  @override
+  String get gogLoginButton => 'Sign in to GOG';
+
+  @override
+  String get gogLogoutButton => 'Sign out';
+
+  @override
+  String get gogLoggedIn => 'Signed in to GOG';
+
+  @override
+  String get gogNotLoggedIn => 'Not signed in to GOG';
+
+  @override
+  String get gogLoginTitle => 'GOG sign-in';
+
+  @override
+  String get gogLoginBody => '1. Your browser opens the GOG sign-in page.\n2. After signing in, copy the page address (it contains code=...) or only the code.\n3. Paste it below and confirm.';
+
+  @override
+  String get gogLoginFieldLabel => 'Code or return address';
+
+  @override
+  String get gogLoginAction => 'Confirm sign-in';
+
+  @override
+  String get gogLoginFailed => 'GOG sign-in failed. Check the code and try again.';
+
+  @override
+  String get gogGamesButton => 'My GOG games';
+
+  @override
+  String get gogGamesTitle => 'My GOG games';
+
+  @override
+  String get gogGamesEmpty => 'No games found on this GOG account.';
+
+  @override
+  String get gogGamesLoading => 'Loading your GOG games…';
+
+  @override
+  String get gogGamesError => 'Could not get the GOG game list (sign-in or network).';
+
+  @override
+  String get gogRetry => 'Retry';
+
+  @override
+  String get gogMenuOption => 'GOG.com game';
+
+  @override
+  String get gogMenuSubtitle => 'Download and install a game from your GOG account';
+
+  @override
+  String gogInstallTitle(String name) {
+    return 'Install $name';
+  }
+
+  @override
+  String get gogInstallBody => 'Choose where to download and install the game.';
+
+  @override
+  String get gogInstallDefault => 'Yalın default folder';
+
+  @override
+  String get gogInstallChoose => 'Choose another folder…';
+
+  @override
+  String gogDownloading(String name) {
+    return 'Downloading and installing $name…';
+  }
+
+  @override
+  String gogDownloadFailed(String name) {
+    return 'Download of $name failed.';
+  }
+
+  @override
+  String gogNoExe(String path) {
+    return 'Game downloaded to $path, but no .exe program was found.';
+  }
+
+  @override
+  String gogInstalled(String name) {
+    return '$name added to the library.';
+  }
+
+  @override
+  String get gogGogdlMissing => 'Could not download gogdl (no network?).';
+
+  @override
+  String get gogSearchHint => 'Search for a game';
+
+  @override
+  String gogVersionLabel(String version) {
+    return 'gogdl $version';
+  }
+
+  @override
+  String yalinUpdateReady(String version) {
+    return 'Update $version is ready. It will install by itself the next time Yalın starts.';
+  }
+
+  @override
+  String get yalinAutoUpdateHint => 'Yalın updates itself in the background, with no password. The new version starts on the next launch.';
 }

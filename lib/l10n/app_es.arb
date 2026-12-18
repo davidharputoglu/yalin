@@ -1,6 +1,5 @@
 {
   "@@locale": "es",
-
   "cancel": "Cancelar",
   "validate": "Confirmar",
   "close": "Cerrar",
@@ -8,24 +7,26 @@
   "install": "Instalar",
   "later": "Más tarde",
   "update": "Actualizar",
-
   "searchHint": "Buscar una aplicación o comando...",
   "noResults": "Sin resultados",
   "settingsTooltip": "Ajustes (Ctrl+,)",
   "addAppTooltip": "Añadir una aplicación (Ctrl+O)",
   "noCategory": "Sin categoría",
   "indexingError": "Error de indexación: {error}",
-  "@indexingError": { "placeholders": { "error": { "type": "String" } } },
-
+  "@indexingError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "installedAppTitle": "Aplicación ya instalada",
   "searchPlaceholder": "Buscar...",
   "noAppFound": "No se encontró ninguna aplicación",
-
   "lutrisGameTitle": "Juego vía Lutris",
   "lutrisSearchHint": "Nombre del juego (catálogo Lutris en línea)...",
   "typeToSearchLutris": "Escribe un nombre y pulsa Intro para buscar",
   "noLutrisGameFound": "No se encontró ningún juego",
-
   "categoryLabel": "Categoría",
   "categoryGames": "Juegos",
   "categoryUtility": "Utilidad",
@@ -36,30 +37,52 @@
   "subcategoryLabel": "Subcategoría (opcional)",
   "createDesktopEntryLabel": "Añadir al menú de aplicaciones (.desktop)",
   "createBundleLabel": "Crear un paquete exportable (para compartir)",
-
   "newYalinVersionTitle": "Nueva versión de Yalın",
   "newYalinVersionBody": "Yalın {version} está disponible (tienes {current}).\n\n¿Descargar e instalar ahora en una terminal?",
-  "@newYalinVersionBody": { "placeholders": { "version": { "type": "String" }, "current": { "type": "String" } } },
-
+  "@newYalinVersionBody": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
   "updatesAvailableTitle": "Actualizaciones disponibles",
   "updatesAvailableBody": "Actualización disponible para: {list}.\n\n¿Ejecutar la actualización ahora en una terminal (se te pedirá tu contraseña)?",
-  "@updatesAvailableBody": { "placeholders": { "list": { "type": "String" } } },
-
+  "@updatesAvailableBody": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
   "yalinUpdateOpened": "Terminal abierta para la actualización.",
   "yalinUpdateNoPackageOrTerminal": "No hay paquete disponible para tu distribución, o no se encontró ninguna terminal gráfica.",
-
   "settingsTitle": "Ajustes",
   "autoCategorizationSection": "CATEGORIZACIÓN AUTOMÁTICA",
   "rawgExplanation": "Opcional — permite a Yalın sugerir automáticamente categoría/género mediante la base de datos pública RAWG (videojuegos). Clave gratuita en rawg.io/apidocs.\nYalın solo consulta RAWG en línea cuando añades un juego, nunca en segundo plano.",
   "rawgApiKeyLabel": "Clave API de RAWG",
   "aboutSection": "ACERCA DE",
   "yalinVersionLabel": "Yalın — versión {version}",
-  "@yalinVersionLabel": { "placeholders": { "version": { "type": "String" } } },
+  "@yalinVersionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "aboutBody": "Desarrollado por HARPUTOGLU David Yilmaz, con asistencia de IA.\nLicencia GPLv3 — ver el archivo LICENSE.\nContacto: kasparof57@gmail.com",
   "yalinUpToDate": "Yalın está actualizado ({version}).",
-  "@yalinUpToDate": { "placeholders": { "version": { "type": "String" } } },
+  "@yalinUpToDate": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "checkForUpdatesButton": "Buscar actualizaciones",
-
   "addToYalinTitle": "Añadir a Yalın",
   "browseFileOption": "Examinar un archivo",
   "browseFileSubtitle": ".swf, .exe, .appimage, .sh...",
@@ -70,19 +93,35 @@
   "lutrisGameOption": "Juego vía Lutris",
   "lutrisGameSubtitle": "Catálogo comunitario de Lutris (instalación delegada a Lutris)",
   "alreadyAddedMessage": "{name} ya está en tu biblioteca.",
-  "@alreadyAddedMessage": { "placeholders": { "name": { "type": "String" } } },
+  "@alreadyAddedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "addedSearchToLaunch": "{name} añadido — búscalo para iniciarlo.",
-  "@addedSearchToLaunch": { "placeholders": { "name": { "type": "String" } } },
+  "@addedSearchToLaunch": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "categorizeQuestion": "{name} — ¿en qué categoría?",
-  "@categorizeQuestion": { "placeholders": { "name": { "type": "String" } } },
-
+  "@categorizeQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "lutrisNotInstalledTitle": "Lutris no instalado",
   "lutrisNotInstalledBody": "Lutris es necesario para instalar juegos desde su catálogo comunitario. Es el propio Lutris quien gestiona la instalación (motor de scripts propio, no reimplementado por Yalın).",
   "classicInstallOption": "Instalación clásica",
   "viaFlatpakOption": "Vía Flatpak",
   "lutrisTerminalOpened": "Terminal abierta. Una vez instalado Lutris, repite la adición de un juego Lutris.",
   "noTerminalFound": "No se encontró ninguna terminal gráfica en este sistema.",
-
   "scummvmNotInstalledTitle": "ScummVM no instalado",
   "scummvmNotInstalledBody": "ScummVM es necesario para iniciar este tipo de juego. ¿Instalarlo ahora (repositorios oficiales de Fedora, en una terminal donde verás cada comando)?",
   "scummvmCategorizeTitle": "Juego ScummVM — ¿en qué categoría?",
@@ -90,8 +129,13 @@
   "windowsFilesystemBlocked": "Este archivo está en un disco con formato Windows (NTFS/exFAT/FAT). Los permisos de Linux (ejecución, prefijos de Wine) no funcionan correctamente ahí.\n\nYalın no puede gestionar este archivo mientras esté en este disco — muévelo a una partición ext4 o btrfs, o reformatea este disco a un sistema de archivos Linux.",
   "windowsFilesystemBlockedFolder": "Esta carpeta está en un disco con formato Windows (NTFS/exFAT/FAT). Muévela a una partición ext4 o btrfs.",
   "unsupportedFileType": "Tipo de archivo aún no compatible (.{ext}).",
-  "@unsupportedFileType": { "placeholders": { "ext": { "type": "String" } } },
-
+  "@unsupportedFileType": {
+    "placeholders": {
+      "ext": {
+        "type": "String"
+      }
+    }
+  },
   "ruffleNotInstalledMessage": "Ruffle no está instalado (o no está en el PATH). Instálalo desde https://ruffle.rs y vuelve a intentarlo.",
   "ruffleDownloading": "Ruffle aún no está instalado — descargando ahora (puede tardar un momento según tu conexión)...",
   "ruffleInstallFailed": "No se pudo instalar Ruffle automáticamente (¿sin red?). Instálalo manualmente desde https://ruffle.rs y vuelve a intentarlo.",
@@ -99,28 +143,44 @@
   "appimageDetected": "AppImage detectada — ¿hacerla ejecutable e iniciarla?",
   "shDetected": "Script (.sh) detectado. Elige su categoría y cómo iniciarlo.",
   "exeDetected": "Archivo Windows (.exe) detectado — ¿abrir con {handler}?",
-  "@exeDetected": { "placeholders": { "handler": { "type": "String" } } },
-
+  "@exeDetected": {
+    "placeholders": {
+      "handler": {
+        "type": "String"
+      }
+    }
+  },
   "handlerWine": "Wine",
   "handlerCrossOver": "CrossOver",
   "handlerWineZGUI": "WineZGUI",
-
   "directLaunch": "Inicio directo",
   "alreadyInstalledOnSystem": "Ya instalado en este sistema",
   "dedicatedPrefixGui": "Prefijo dedicado + interfaz gráfica",
   "whichToolTitle": "¿Abrir con qué herramienta?",
-
   "wineHqNotYetAvailableTitle": "Repositorio WineHQ aún no disponible",
   "wineHqFallbackBody": "WineHQ todavía no tiene un repositorio para tu versión exacta.\n\nVersiones disponibles en WineHQ: {versions}\n\n¿Usar \"{target}\" en su lugar (puede funcionar pero no está garantizado)? Si no, cancela e inténtalo de nuevo cuando WineHQ haya publicado la tuya.",
-  "@wineHqFallbackBody": { "placeholders": { "versions": { "type": "String" }, "target": { "type": "String" } } },
+  "@wineHqFallbackBody": {
+    "placeholders": {
+      "versions": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
   "cancelIWait": "Cancelar, espero",
   "useAnywayButton": "Usar {target} de todos modos",
-  "@useAnywayButton": { "placeholders": { "target": { "type": "String" } } },
-
+  "@useAnywayButton": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
   "warningTitle": "Advertencia",
   "wineRiskBody": "La instalación de WineHQ añade un repositorio de terceros a tu sistema e instala paquetes no proporcionados por Fedora. En raras ocasiones, esto puede causar conflictos de paquetes o inestabilidad.\n\nYalın ejecuta los comandos en una terminal visible, con tu propia contraseña — pero esta instalación se realiza BAJO TU PROPIO RIESGO. Ni Yalın ni su autor son responsables de los problemas que pueda causar WineHQ en sí.",
   "understoodContinue": "Entendido, continuar",
-
   "wineNotDetectedTitle": "Wine no detectado",
   "stableRecommended": "Estable (recomendado)",
   "nativePackageSubtitle": "Paquete nativo de tu distribución",
@@ -131,7 +191,6 @@
   "winezguiSubtitle": "Wine + interfaz gráfica, prefijo dedicado por juego",
   "wineInstallOpened": "Terminal abierta para la instalación. Una vez terminada, reinicia este archivo .exe para ejecutarlo con Wine.",
   "wineNoRepoNetworkError": "No se pudo contactar con el servidor de WineHQ para verificar las versiones disponibles (¿sin red?). Inténtalo de nuevo más tarde.",
-
   "installWineZguiTitle": "Instalar WineZGUI",
   "classicInstallRecommended": "Instalación clásica (recomendada)",
   "fromGithubSources": "Desde las fuentes de GitHub — sin Flatpak",
@@ -140,13 +199,11 @@
   "bothOption": "Ambas",
   "bothSubtitle": "Instala ambas versiones en paralelo",
   "wineZguiInstallOpened": "Terminal abierta para la instalación. Una vez terminada, reinicia este archivo .exe.",
-
   "afterLaunchSection": "DESPUÉS DE INICIAR UNA APLICACIÓN",
   "afterLaunchStay": "Mantener abierto",
   "afterLaunchHide": "Ocultar la ventana",
   "afterLaunchQuit": "Salir de Yalın",
   "afterLaunchHint": "«Ocultar» mantiene Yalın activo en segundo plano: vuelve a iniciarlo (menú o atajo) para mostrar la ventana de nuevo. Esc cierra Yalın, salvo en modo «Ocultar».",
-
   "dosboxNotInstalledTitle": "DOSBox no instalado",
   "dosboxNotInstalledBody": "DOSBox es necesario para ejecutar juegos MS-DOS. ¿Instalarlo ahora (en una terminal donde verás cada comando)?",
   "dosboxTerminalOpened": "Terminal abierta. Una vez instalado DOSBox, repite la adición del juego.",
@@ -159,7 +216,13 @@
   "dosSpeedMax": "Máxima",
   "dosSpeedHint": "En el juego: Ctrl+F11 ralentiza, Ctrl+F12 acelera.",
   "editEntryTitle": "Editar {name}",
-  "@editEntryTitle": { "placeholders": { "name": { "type": "String" } } },
+  "@editEntryTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "editEntryTooltip": "Editar (F2)",
   "bannerSection": "IMAGEN / BANNER",
   "bannerNone": "Sin imagen",
@@ -170,9 +233,7 @@
   "bannerAutoNotFound": "No se encontró ninguna imagen para este nombre.",
   "speedSection": "VELOCIDAD (DOSBOX)",
   "rawgCredit": "Datos e imágenes: RAWG",
-
   "isolateDataLabel": "Mantener los datos en la carpeta de la aplicación (no en el disco principal)",
-
   "wineRunnersSection": "VERSIONES DE WINE",
   "wineRunnersManage": "Gestionar las versiones de Wine…",
   "wineRunnersTitle": "Versiones de Wine",
@@ -184,11 +245,23 @@
   "wineRunnersFetchFailed": "No se pudo obtener la lista (sin red, o límite de GitHub alcanzado). Inténtalo de nuevo más tarde.",
   "wineRunnersInstalledBadge": "Instalada",
   "wineRunnersDownloading": "Descargando… {percent} %",
-  "@wineRunnersDownloading": { "placeholders": { "percent": { "type": "int" } } },
+  "@wineRunnersDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "wineRunnersVerifying": "Verificando…",
   "wineRunnersExtracting": "Extrayendo…",
   "wineRunnersInstallFailed": "Falló la instalación de {name}.",
-  "@wineRunnersInstallFailed": { "placeholders": { "name": { "type": "String" } } },
+  "@wineRunnersInstallFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "wineRunnersDeleteTooltip": "Eliminar esta versión",
   "wineRunnersSystem": "Wine del sistema",
   "wineRunnerChoiceSubtitle": "Versión privada de Yalın",
@@ -198,11 +271,25 @@
   "makeExecNone": "No hay archivos que hacer ejecutables en esta carpeta.",
   "makeExecConfirmTitle": "¿Hacer ejecutables?",
   "makeExecConfirmBody": "{count} archivo(s) se harán ejecutables (binarios y scripts):\n\n{list}",
-  "@makeExecConfirmBody": { "placeholders": { "count": { "type": "int" }, "list": { "type": "String" } } },
+  "@makeExecConfirmBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "list": {
+        "type": "String"
+      }
+    }
+  },
   "makeExecApply": "Hacer ejecutables",
   "makeExecDone": "{count} archivo(s) hechos ejecutables.",
-  "@makeExecDone": { "placeholders": { "count": { "type": "int" } } },
-
+  "@makeExecDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pickFileTitle": "Elegir un archivo",
   "pickFileAccept": "Abrir",
   "pickFolderTitle": "Elegir una carpeta",
@@ -210,8 +297,13 @@
   "windowMinimize": "Minimizar",
   "windowMaximize": "Maximizar / restaurar",
   "launchingApp": "Iniciando {name}…",
-  "@launchingApp": { "placeholders": { "name": { "type": "String" } } },
-
+  "@launchingApp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "settingsSectionGeneral": "General",
   "settingsSectionWindow": "Ventana",
   "settingsSectionLibrary": "Biblioteca",
@@ -235,25 +327,54 @@
   "librarySearchHint": "Filtrar por nombre o categoría...",
   "libraryEmpty": "Tu biblioteca está vacía. Añade aplicaciones con «+».",
   "libraryCount": "{count} elemento(s)",
-  "@libraryCount": { "placeholders": { "count": { "type": "int" } } },
+  "@libraryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "selectAll": "Seleccionar todo",
   "selectedCount": "{count} seleccionado(s)",
-  "@selectedCount": { "placeholders": { "count": { "type": "int" } } },
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "bulkCategoryButton": "Cambiar categoría…",
   "bulkCategoryTitle": "Cambiar la categoría de {count} elemento(s)",
-  "@bulkCategoryTitle": { "placeholders": { "count": { "type": "int" } } },
+  "@bulkCategoryTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "deleteButton": "Eliminar",
   "deleteEntriesTitle": "¿Quitar de la biblioteca?",
   "deleteEntriesBody": "{count} elemento(s) se quitarán de Yalın. Los archivos en sí no se eliminan.",
-  "@deleteEntriesBody": { "placeholders": { "count": { "type": "int" } } },
+  "@deleteEntriesBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "deleteOneBody": "{name} se quitará de Yalın. Los archivos en sí no se eliminan.",
-  "@deleteOneBody": { "placeholders": { "name": { "type": "String" } } },
+  "@deleteOneBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "editNameLabel": "Nombre",
   "editCommandLabel": "Comando de inicio",
   "editCommandHint": "Avanzado: modifícalo solo si sabes lo que haces.",
   "openFolderButton": "Abrir la carpeta",
   "editMenuItem": "Editar…",
-
   "settingsSectionDos": "DOS y QBasic",
   "qbasicDetected": "Programa QBasic (.bas) detectado — ¿ejecutarlo con DOSBox?",
   "qbasicNeedExeTitle": "Se necesita QBASIC.EXE",
@@ -261,17 +382,28 @@
   "qbasicPickExe": "Elegir QBASIC.EXE…",
   "qbasicBadFile": "Este archivo no es QBASIC.EXE (ni QB.EXE).",
   "qbasicShortName": "El nombre «{name}» no sirve para DOS (máximo 8 caracteres antes de la extensión, sin espacios). Renombra el archivo (por ejemplo GORILLAS.BAS) e inténtalo de nuevo.",
-  "@qbasicShortName": { "placeholders": { "name": { "type": "String" } } },
+  "@qbasicShortName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "qbasicPathLabel": "QBASIC.EXE en uso",
   "qbasicNotSet": "No definido",
   "qbasicRemove": "Quitar",
   "qbasicHint": "QBasic es el antiguo lenguaje de programación de Microsoft para MS-DOS. Para ejecutar un juego QBasic (archivo .bas), Yalın necesita el programa QBASIC.EXE, que Microsoft no permite distribuir. Si tienes una copia (MS-DOS 5/6.22, Windows 95/98…), haz clic en «Elegir QBASIC.EXE…»: Yalın la copia a su propia carpeta y la usará para todos tus juegos .bas. Cuando un programa termina, QBasic vuelve a su editor: cierra simplemente la ventana de DOSBox. ¿No juegas a juegos QBasic? Puedes ignorar esta página.",
-
   "installerMenuOption": "Instalar un programa de Windows",
   "installerMenuSubtitle": "Archivos de instalación .exe o .msi (con Wine)",
   "installerLooksTitle": "¿Programa de instalación?",
   "installerLooksBody": "«{name}» parece un programa de instalación. ¿Quieres instalarlo (Yalın encontrará después el programa instalado para añadirlo a tu biblioteca) o ejecutarlo tal cual?",
-  "@installerLooksBody": { "placeholders": { "name": { "type": "String" } } },
+  "@installerLooksBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "installerRunAsIs": "Ejecutar tal cual",
   "wineRequiredTitle": "Se necesita Wine",
   "wineRequiredBody": "Wine es necesario para instalar programas de Windows. Descarga una versión de Wine sin root («Gestionar las versiones de Wine») o instala Wine con el gestor de paquetes de tu distribución.",
@@ -285,11 +417,22 @@
   "installerFoundTitle": "Programas instalados",
   "installerFoundBody": "Elige los programas que añadir a tu biblioteca:",
   "installerNothingFound": "No se detectó ningún programa nuevo en el entorno Wine:\n{path}\n\nSi la instalación tuvo éxito, añade su .exe con «Examinar un archivo».",
-  "@installerNothingFound": { "placeholders": { "path": { "type": "String" } } },
+  "@installerNothingFound": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
   "installerAddSelected": "Añadir",
   "installerAdded": "{count} programa(s) añadido(s).",
-  "@installerAdded": { "placeholders": { "count": { "type": "int" } } },
-
+  "@installerAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "optShellSection": "INICIO DEL SCRIPT",
   "optTerminalShow": "Mostrar una terminal",
   "optTerminalInDir": "Abrir la terminal en la carpeta del programa",
@@ -307,7 +450,16 @@
   "optFrameRateHint": "Déjalo vacío para mantener la velocidad original del juego. Cuanto más bajo el número, más lento el juego.",
   "launchFailedTitle": "El programa se detuvo",
   "launchFailedBody": "{name} se detuvo justo después de iniciarse (código {code}). Esto es lo que mostró:",
-  "@launchFailedBody": { "placeholders": { "name": { "type": "String" }, "code": { "type": "int" } } },
+  "@launchFailedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "code": {
+        "type": "int"
+      }
+    }
+  },
   "launchNoOutput": "(el programa no mostró ningún mensaje)",
   "settingsSectionLaunch": "Inicio de programas",
   "shDefaultsTitle": "Scripts (.sh)",
@@ -319,5 +471,86 @@
   "battleNetGameLabel": "Código del juego (p. ej. WoW, D3)",
   "battleNetAddArg": "Añadir el argumento al inicio",
   "lutrisOnlineSection": "Lutris (en línea)",
-  "lutrisOnlineSubtitle": "Instalar o iniciar mediante Lutris"
+  "lutrisOnlineSubtitle": "Instalar o iniciar mediante Lutris",
+  "settingsSectionGog": "GOG.com",
+  "gogHint": "Conecta tu cuenta GOG para ver e instalar tus juegos. Yalın descarga y actualiza gogdl por sí solo, sin paquetes del sistema.",
+  "gogLoginButton": "Iniciar sesión en GOG",
+  "gogLogoutButton": "Cerrar sesión",
+  "gogLoggedIn": "Sesión iniciada en GOG",
+  "gogNotLoggedIn": "Sin sesión en GOG",
+  "gogLoginTitle": "Inicio de sesión en GOG",
+  "gogLoginBody": "1. Tu navegador abre la página de inicio de sesión de GOG.\n2. Tras iniciar sesión, copia la dirección de la página (contiene code=...) o solo el código.\n3. Pégala abajo y confirma.",
+  "gogLoginFieldLabel": "Código o dirección de retorno",
+  "gogLoginAction": "Confirmar inicio de sesión",
+  "gogLoginFailed": "No se pudo iniciar sesión en GOG. Comprueba el código e inténtalo de nuevo.",
+  "gogGamesButton": "Mis juegos de GOG",
+  "gogGamesTitle": "Mis juegos de GOG",
+  "gogGamesEmpty": "No se encontraron juegos en esta cuenta GOG.",
+  "gogGamesLoading": "Cargando tus juegos de GOG…",
+  "gogGamesError": "No se pudo obtener la lista de juegos de GOG (sesión o red).",
+  "gogRetry": "Reintentar",
+  "gogMenuOption": "Juego de GOG.com",
+  "gogMenuSubtitle": "Descargar e instalar un juego de tu cuenta GOG",
+  "gogInstallTitle": "Instalar {name}",
+  "@gogInstallTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gogInstallBody": "Elige dónde descargar e instalar el juego.",
+  "gogInstallDefault": "Carpeta predeterminada de Yalın",
+  "gogInstallChoose": "Elegir otra carpeta…",
+  "gogDownloading": "Descargando e instalando {name}…",
+  "@gogDownloading": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gogDownloadFailed": "Error al descargar {name}.",
+  "@gogDownloadFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gogNoExe": "Juego descargado en {path}, pero no se encontró ningún programa .exe.",
+  "@gogNoExe": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "gogInstalled": "{name} añadido a la biblioteca.",
+  "@gogInstalled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gogGogdlMissing": "No se pudo descargar gogdl (¿sin red?).",
+  "gogSearchHint": "Buscar un juego",
+  "gogVersionLabel": "gogdl {version}",
+  "@gogVersionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "yalinUpdateReady": "La actualización {version} está lista. Se instalará sola la próxima vez que inicies Yalın.",
+  "@yalinUpdateReady": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "yalinAutoUpdateHint": "Yalın se actualiza solo en segundo plano, sin contraseña. La nueva versión se activa en el próximo inicio."
 }
