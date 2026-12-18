@@ -18,9 +18,9 @@ finish-args:
   - --device=dri
   # IMPORTANT : permet d'exécuter des commandes sur l'HÔTE (dnf/apt/
   # wine/terminal) via `flatpak-spawn --host`, indispensable pour les
-  # fonctions d'installation de Yalın. Voir note dans le README de ce
-  # dossier : le code Dart doit préfixer ses appels Process.run avec
-  # flatpak-spawn --host quand il tourne en Flatpak (pas encore fait).
+  # fonctions d'installation de Yalın. Le code Dart le fait déjà :
+  # SystemHelper.hostRun/hostStart préfixent les commandes avec
+  # flatpak-spawn --host quand /.flatpak-info existe.
   - --talk-name=org.freedesktop.Flatpak
 
 modules:
@@ -32,10 +32,14 @@ modules:
       - install -d /app/bin
       - cp -r bundle/* /app/bin/
       - install -Dm644 yalin.desktop /app/share/applications/com.github.harputoglu.Yalin.desktop
+      # L'entrée .desktop utilise Icon=yalin : on installe l'icône sous
+      # ce nom, plus le nom de l'app-id Flathub.
+      - install -Dm644 app_icon.png /app/share/icons/hicolor/256x256/apps/yalin.png
       - install -Dm644 app_icon.png /app/share/icons/hicolor/256x256/apps/com.github.harputoglu.Yalin.png
     sources:
+      # Contenu du dossier bundle/ produit par Flutter (yalin, lib/, data/).
       - type: dir
-        path: ../../build/linux/x64/release
+        path: ../../build/linux/x64/release/bundle
         dest: bundle
       - type: file
         path: ../../yalin.desktop

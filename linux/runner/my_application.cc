@@ -296,6 +296,10 @@ static void my_application_activate(GApplication* application) {
   // des tâches, même si aucune décoration n'est visible.
   gtk_window_set_title(window, "Yalın");
 
+  // Icône de la fenêtre : nom installé dans le thème hicolor par les
+  // paquets et par install.sh (share/icons/hicolor/.../apps/yalin.png).
+  gtk_window_set_default_icon_name("yalin");
+
   // Style choisi dans les Paramètres : fenêtre normale (barre de titre
   // du système : réduire, agrandir, fermer) par défaut, ou "sans bordure"
   // (style lanceur, coins arrondis dessinés par Flutter).

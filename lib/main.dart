@@ -132,7 +132,29 @@ class WindowController {
     // Fenêtre toujours normale (barre de titre du système).
     windowStyle.value = 'normal';
     await _writeStyleFile('normal');
-    final lang = await AppDatabase.instance.getSetting('language');
+    var lang = await AppDatabase.instance.getSetting('language');
+    if (lang == null || lang.isEmpty) {
+      // Langue choisie pendant l'installation (script install.sh) :
+      // enregistrée une seule fois dans les réglages, puis le fichier
+      // est supprimé.
+      try {
+        final home = Platform.environment['HOME'] ?? '';
+        final xdg = Platform.environment['XDG_DATA_HOME'];
+        final shareDir = (xdg != null && xdg.isNotEmpty)
+            ? xdg
+            : p.join(home, '.local', 'share');
+        final file = File(p.join(shareDir, 'yalin', 'language'));
+        if (await file.exists()) {
+          final code = (await file.readAsString()).trim();
+          const supported = {'fr', 'en', 'it', 'pt', 'es', 'tr', 'ar'};
+          if (supported.contains(code)) {
+            await AppDatabase.instance.setSetting('language', code);
+            await file.delete();
+            lang = code;
+          }
+        }
+      } catch (_) {}
+    }
     appLocale.value = (lang == null || lang.isEmpty || lang == 'system')
         ? null
         : Locale(lang);
@@ -4903,6 +4925,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
   /// Écran affiché brièvement pendant le scan des .desktop / l'indexation
   /// SQLite (généralement quelques dizaines à quelques centaines de ms).
   Widget _buildSplash() {
+    // L'image contient déjà l'emblème centré sur le dégradé : aucun
+    // texte ni icône par-dessus.
     return Container(
       key: const ValueKey('splash'),
       decoration: const BoxDecoration(
@@ -4912,33 +4936,6 @@ class _LauncherScreenState extends State<LauncherScreen> {
         image: DecorationImage(
           image: AssetImage('assets/images/splash_background.png'),
           fit: BoxFit.cover,
-        ),
-      ),
-      child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Image.asset(
-              'assets/icons/app_icon.png',
-              width: 56,
-              height: 56,
-              errorBuilder: (context, error, stackTrace) => const Icon(
-                Icons.rocket_launch,
-                color: Colors.white,
-                size: 56,
-              ),
-            ),
-            const SizedBox(height: 14),
-            const Text(
-              'Yalın',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 26,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 0.5,
-              ),
-            ),
-          ],
         ),
       ),
     );
