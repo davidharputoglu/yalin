@@ -3998,6 +3998,294 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Import de la configuration impossible.'**
   String get importConfigFailed;
+
+  /// No description provided for @featureGamepadNavTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Navigation au gamepad'**
+  String get featureGamepadNavTitle;
+
+  /// No description provided for @featureGamepadNavHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Croix directionnelle ou stick pour te déplacer, A pour valider, B pour revenir en arrière.'**
+  String get featureGamepadNavHint;
+
+  /// No description provided for @dxvkSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'DXVK et VKD3D'**
+  String get dxvkSection;
+
+  /// No description provided for @dxvkHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'DXVK améliore les jeux Direct3D 9, 10 et 11. VKD3D améliore les jeux Direct3D 12. Ils sont copiés dans le préfixe Wine de ce jeu.'**
+  String get dxvkHint;
+
+  /// No description provided for @dxvkName.
+  ///
+  /// In fr, this message translates to:
+  /// **'DXVK'**
+  String get dxvkName;
+
+  /// No description provided for @vkd3dName.
+  ///
+  /// In fr, this message translates to:
+  /// **'VKD3D'**
+  String get vkd3dName;
+
+  /// No description provided for @dxvkInstalled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installé : {version}'**
+  String dxvkInstalled(String version);
+
+  /// No description provided for @dxvkNotInstalled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non installé'**
+  String get dxvkNotInstalled;
+
+  /// No description provided for @dxvkInstall.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installer'**
+  String get dxvkInstall;
+
+  /// No description provided for @dxvkUpdate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre à jour'**
+  String get dxvkUpdate;
+
+  /// No description provided for @dxvkRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désinstaller'**
+  String get dxvkRemove;
+
+  /// No description provided for @dxvkWorking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installation en cours…'**
+  String get dxvkWorking;
+
+  /// No description provided for @dxvkFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échec de l\'installation. Vérifie la connexion internet et le préfixe Wine.'**
+  String get dxvkFailed;
+
+  /// No description provided for @dxvkRemoved.
+  ///
+  /// In fr, this message translates to:
+  /// **'DXVK et VKD3D retirés du préfixe.'**
+  String get dxvkRemoved;
+
+  /// No description provided for @dxvkNoPrefix.
+  ///
+  /// In fr, this message translates to:
+  /// **'Préfixe Wine introuvable pour ce jeu.'**
+  String get dxvkNoPrefix;
+
+  /// No description provided for @gameUpdatesInstallButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installer les mises à jour'**
+  String get gameUpdatesInstallButton;
+
+  /// No description provided for @gameUpdatesNoneFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune mise à jour en attente.'**
+  String get gameUpdatesNoneFound;
+
+  /// No description provided for @gameUpdatesAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout mettre à jour'**
+  String get gameUpdatesAll;
+
+  /// No description provided for @gameUpdateDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} est à jour.'**
+  String gameUpdateDone(String name);
+
+  /// No description provided for @gameUpdateFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échec de la mise à jour de {name}.'**
+  String gameUpdateFailed(String name);
+
+  /// No description provided for @gameUpdateNotSupported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mise à jour automatique impossible pour {name}.'**
+  String gameUpdateNotSupported(String name);
+
+  /// No description provided for @gameUpdateSteam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Steam installe la mise à jour au prochain lancement.'**
+  String get gameUpdateSteam;
+
+  /// No description provided for @gameUpdateWorking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mise à jour de {name}…'**
+  String gameUpdateWorking(String name);
+
+  /// No description provided for @settingsSectionEmulators.
+  ///
+  /// In fr, this message translates to:
+  /// **'Émulateurs'**
+  String get settingsSectionEmulators;
+
+  /// No description provided for @emulatorsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Yalın détecte les émulateurs installés. Ajoute un dossier de jeux pour créer les entrées de la bibliothèque.'**
+  String get emulatorsHint;
+
+  /// No description provided for @emulatorsDetected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Émulateurs détectés'**
+  String get emulatorsDetected;
+
+  /// No description provided for @emulatorsNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun émulateur détecté.'**
+  String get emulatorsNone;
+
+  /// No description provided for @emulatorsAddFolder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un dossier de jeux'**
+  String get emulatorsAddFolder;
+
+  /// No description provided for @emulatorsScanDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} jeu(x) ajouté(s).'**
+  String emulatorsScanDone(int count);
+
+  /// No description provided for @emulatorsScanNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun jeu compatible trouvé.'**
+  String get emulatorsScanNone;
+
+  /// No description provided for @emulatorNotInstalledTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Émulateur non installé'**
+  String get emulatorNotInstalledTitle;
+
+  /// No description provided for @emulatorNotInstalledBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installe un émulateur pour les fichiers .{ext} avec le gestionnaire de paquets de ta distribution, puis réessaie.'**
+  String emulatorNotInstalledBody(String ext);
+
+  /// No description provided for @originEmulator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Émulateur'**
+  String get originEmulator;
+
+  /// No description provided for @diagnosticsButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier les prérequis'**
+  String get diagnosticsButton;
+
+  /// No description provided for @diagnosticsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Diagnostic des prérequis'**
+  String get diagnosticsTitle;
+
+  /// No description provided for @diagnosticsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifie les outils utiles à Yalın et aux jeux.'**
+  String get diagnosticsHint;
+
+  /// No description provided for @diagnosticsOk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prêt'**
+  String get diagnosticsOk;
+
+  /// No description provided for @diagnosticsMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Manquant'**
+  String get diagnosticsMissing;
+
+  /// No description provided for @diagnosticsCheckGtk.
+  ///
+  /// In fr, this message translates to:
+  /// **'GTK 3'**
+  String get diagnosticsCheckGtk;
+
+  /// No description provided for @diagnosticsCheckSqlite.
+  ///
+  /// In fr, this message translates to:
+  /// **'SQLite'**
+  String get diagnosticsCheckSqlite;
+
+  /// No description provided for @diagnosticsCheckXdg.
+  ///
+  /// In fr, this message translates to:
+  /// **'xdg-open'**
+  String get diagnosticsCheckXdg;
+
+  /// No description provided for @diagnosticsCheckTerminal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminal'**
+  String get diagnosticsCheckTerminal;
+
+  /// No description provided for @diagnosticsCheckWine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Wine'**
+  String get diagnosticsCheckWine;
+
+  /// No description provided for @diagnosticsCheckVulkan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vulkan'**
+  String get diagnosticsCheckVulkan;
+
+  /// No description provided for @diagnosticsCheckGpu.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte graphique'**
+  String get diagnosticsCheckGpu;
+
+  /// No description provided for @diagnosticsInstallHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installe-le avec le gestionnaire de paquets de ta distribution.'**
+  String get diagnosticsInstallHint;
+
+  /// No description provided for @diagnosticsVulkanHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vulkan est nécessaire pour DXVK et VKD3D.'**
+  String get diagnosticsVulkanHint;
+
+  /// No description provided for @diagnosticsAllOk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les prérequis principaux sont présents.'**
+  String get diagnosticsAllOk;
 }
 
 class _AppLocalizationsDelegate

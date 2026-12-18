@@ -456,6 +456,77 @@ class GogHelper {
 
   /// Cherche les programmes Linux natifs d'un jeu téléchargé : fichiers
   /// ELF exécutables, en ignorant les lanceurs .sh et les bibliothèques.
+  /// Dossier d'un jeu GOG installé : remonte depuis l'exécutable jusqu'au
+  /// dossier qui contient un fichier `goggame-*.info`.
+  static Future<String?> findGameDir(String exePath) async {
+    if (exePath.isEmpty) return null;
+    var dir = Directory(p.dirname(exePath));
+    for (var depth = 0; depth < 6; depth++) {
+      try {
+        if (!await dir.exists()) return null;
+        await for (final e in dir.list(followLinks: false)) {
+          if (e is File) {
+            final base = p.basename(e.path).toLowerCase();
+            if (base.startsWith('goggame-') && base.endsWith('.info')) {
+              return dir.path;
+            }
+          }
+        }
+      } catch (_) {}
+      final parent = dir.parent;
+      if (parent.path == dir.path) break;
+      dir = parent;
+    }
+    return null;
+  }
+
+  /// Met à jour un jeu GOG installé avec gogdl (`update`). Retourne true
+  /// si l'outil s'est terminé sans erreur.
+  static Future<bool> updateGame({
+    required int id,
+    required String gameDir,
+    String platform = 'windows',
+    void Function(String line)? onOutput,
+  }) async {
+    try {
+      final bin = await ensureInstalled();
+      if (bin == null) return false;
+      await Directory(configDir).create(recursive: true);
+      final proc = await SystemHelper.hostStart('env', [
+        'GOGDL_CONFIG_PATH=$configDir',
+        bin,
+        '--auth-config-path',
+        authPath,
+        'update',
+        '$id',
+        '--path',
+        gameDir,
+        '--platform',
+        platform,
+      ]);
+      void scan(String chunk) {
+        if (onOutput == null) return;
+        for (final line in chunk.split(RegExp(r'\r?\n'))) {
+          if (line.trim().isNotEmpty) onOutput(line.trim());
+        }
+      }
+
+      final outDone = proc.stdout
+          .transform(const Utf8Decoder(allowMalformed: true))
+          .listen(scan)
+          .asFuture<void>();
+      final errDone = proc.stderr
+          .transform(const Utf8Decoder(allowMalformed: true))
+          .listen(scan)
+          .asFuture<void>();
+      final code = await proc.exitCode;
+      await Future.wait([outDone, errDone]);
+      return code == 0;
+    } catch (_) {
+      return false;
+    }
+  }
+
   static Future<List<String>> findLinuxExecutables(String root) async {
     final out = <String>[];
     var scanned = 0;

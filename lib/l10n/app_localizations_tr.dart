@@ -2208,4 +2208,167 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get importConfigFailed => 'Yapılandırma içe aktarılamadı.';
+
+  @override
+  String get featureGamepadNavTitle => 'Gamepad ile gezinme';
+
+  @override
+  String get featureGamepadNavHint =>
+      'Hareket etmek için yön tuşlarını veya çubuğu, onaylamak için A, geri dönmek için B kullan.';
+
+  @override
+  String get dxvkSection => 'DXVK ve VKD3D';
+
+  @override
+  String get dxvkHint =>
+      'DXVK Direct3D 9, 10 ve 11 oyunlarını iyileştirir. VKD3D Direct3D 12 oyunlarını iyileştirir. Bu oyunun Wine önekine kopyalanır.';
+
+  @override
+  String get dxvkName => 'DXVK';
+
+  @override
+  String get vkd3dName => 'VKD3D';
+
+  @override
+  String dxvkInstalled(String version) {
+    return 'Kurulu: $version';
+  }
+
+  @override
+  String get dxvkNotInstalled => 'Kurulu değil';
+
+  @override
+  String get dxvkInstall => 'Kur';
+
+  @override
+  String get dxvkUpdate => 'Güncelle';
+
+  @override
+  String get dxvkRemove => 'Kaldır';
+
+  @override
+  String get dxvkWorking => 'Kuruluyor…';
+
+  @override
+  String get dxvkFailed =>
+      'Kurulum başarısız. İnternet bağlantısını ve Wine önekini denetle.';
+
+  @override
+  String get dxvkRemoved => 'DXVK ve VKD3D önekten kaldırıldı.';
+
+  @override
+  String get dxvkNoPrefix => 'Bu oyun için Wine öneki bulunamadı.';
+
+  @override
+  String get gameUpdatesInstallButton => 'Güncellemeleri kur';
+
+  @override
+  String get gameUpdatesNoneFound => 'Bekleyen güncelleme yok.';
+
+  @override
+  String get gameUpdatesAll => 'Tümünü güncelle';
+
+  @override
+  String gameUpdateDone(String name) {
+    return '$name güncel.';
+  }
+
+  @override
+  String gameUpdateFailed(String name) {
+    return '$name güncellenemedi.';
+  }
+
+  @override
+  String gameUpdateNotSupported(String name) {
+    return '$name otomatik güncellenemiyor.';
+  }
+
+  @override
+  String get gameUpdateSteam => 'Steam güncellemeyi sonraki başlatmada kurar.';
+
+  @override
+  String gameUpdateWorking(String name) {
+    return '$name güncelleniyor…';
+  }
+
+  @override
+  String get settingsSectionEmulators => 'Emülatörler';
+
+  @override
+  String get emulatorsHint =>
+      'Yalın kurulu emülatörleri algılar. Kitaplık girdileri oluşturmak için bir oyun klasörü ekle.';
+
+  @override
+  String get emulatorsDetected => 'Algılanan emülatörler';
+
+  @override
+  String get emulatorsNone => 'Emülatör algılanmadı.';
+
+  @override
+  String get emulatorsAddFolder => 'Oyun klasörü ekle';
+
+  @override
+  String emulatorsScanDone(int count) {
+    return '$count oyun eklendi.';
+  }
+
+  @override
+  String get emulatorsScanNone => 'Uyumlu oyun bulunamadı.';
+
+  @override
+  String get emulatorNotInstalledTitle => 'Emülatör kurulu değil';
+
+  @override
+  String emulatorNotInstalledBody(String ext) {
+    return '.$ext dosyaları için dağıtımının paket yöneticisiyle bir emülatör kur, sonra yeniden dene.';
+  }
+
+  @override
+  String get originEmulator => 'Emülatör';
+
+  @override
+  String get diagnosticsButton => 'Önkoşulları denetle';
+
+  @override
+  String get diagnosticsTitle => 'Önkoşul tanılaması';
+
+  @override
+  String get diagnosticsHint =>
+      'Yalın ve oyunlar için gerekli araçları denetler.';
+
+  @override
+  String get diagnosticsOk => 'Hazır';
+
+  @override
+  String get diagnosticsMissing => 'Eksik';
+
+  @override
+  String get diagnosticsCheckGtk => 'GTK 3';
+
+  @override
+  String get diagnosticsCheckSqlite => 'SQLite';
+
+  @override
+  String get diagnosticsCheckXdg => 'xdg-open';
+
+  @override
+  String get diagnosticsCheckTerminal => 'Uçbirim';
+
+  @override
+  String get diagnosticsCheckWine => 'Wine';
+
+  @override
+  String get diagnosticsCheckVulkan => 'Vulkan';
+
+  @override
+  String get diagnosticsCheckGpu => 'Ekran kartı';
+
+  @override
+  String get diagnosticsInstallHint => 'Dağıtımının paket yöneticisiyle kur.';
+
+  @override
+  String get diagnosticsVulkanHint => 'DXVK ve VKD3D için Vulkan gerekir.';
+
+  @override
+  String get diagnosticsAllOk => 'Tüm ana önkoşullar mevcut.';
 }

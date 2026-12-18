@@ -420,6 +420,109 @@ class EpicHelper {
     }
   }
 
+  /// Noms d'applications Epic ayant une mise à jour disponible. Utilise
+  /// `legendary list-installed --check-updates --csv` : la colonne
+  /// « Update available » vaut True quand la version installée diffère de
+  /// la dernière version publiée. Nécessite un compte connecté.
+  static Future<Set<String>> availableUpdates() async {
+    final out = <String>{};
+    try {
+      if (!await File(binaryPath).exists()) return out;
+      await _ensureConfig();
+      final res = await SystemHelper.hostRun('env', [
+        'LEGENDARY_CONFIG_PATH=$configDir',
+        binaryPath,
+        'list-installed',
+        '--check-updates',
+        '--csv',
+      ]);
+      if (res.exitCode != 0) return out;
+      final text = res.stdout as String? ?? '';
+      List<String> parseCsv(String line) {
+        final fields = <String>[];
+        final buf = StringBuffer();
+        var quoted = false;
+        for (var i = 0; i < line.length; i++) {
+          final ch = line[i];
+          if (ch == '"') {
+            if (quoted && i + 1 < line.length && line[i + 1] == '"') {
+              buf.write('"');
+              i++;
+            } else {
+              quoted = !quoted;
+            }
+          } else if (ch == ',' && !quoted) {
+            fields.add(buf.toString());
+            buf.clear();
+          } else {
+            buf.write(ch);
+          }
+        }
+        fields.add(buf.toString());
+        return fields;
+      }
+
+      final lines = text.split(RegExp(r'\r?\n'))
+          .where((l) => l.trim().isNotEmpty)
+          .toList();
+      if (lines.isEmpty) return out;
+      final header = parseCsv(lines.first)
+          .map((h) => h.trim().toLowerCase())
+          .toList();
+      final appIdx = header.indexOf('app name');
+      final updIdx = header.indexOf('update available');
+      if (appIdx < 0 || updIdx < 0) return out;
+      for (final line in lines.skip(1)) {
+        final fields = parseCsv(line);
+        if (fields.length <= updIdx || fields.length <= appIdx) continue;
+        final upd = fields[updIdx].trim().toLowerCase();
+        if (upd == 'true' || upd == '1' || upd == 'yes') {
+          final app = fields[appIdx].trim();
+          if (app.isNotEmpty) out.add(app);
+        }
+      }
+    } catch (_) {}
+    return out;
+  }
+
+  /// Met à jour un jeu Epic installé avec Legendary. Retourne true si
+  /// l'outil s'est terminé sans erreur.
+  static Future<bool> updateGame(
+    String appName, {
+    void Function(String line)? onOutput,
+  }) async {
+    try {
+      if (!await File(binaryPath).exists()) return false;
+      await _ensureConfig();
+      final proc = await SystemHelper.hostStart('env', [
+        'LEGENDARY_CONFIG_PATH=$configDir',
+        binaryPath,
+        'update',
+        appName,
+      ]);
+      void scan(String chunk) {
+        if (onOutput == null) return;
+        for (final line in chunk.split(RegExp(r'\r?\n'))) {
+          if (line.trim().isNotEmpty) onOutput(line.trim());
+        }
+      }
+
+      final outDone = proc.stdout
+          .transform(const Utf8Decoder(allowMalformed: true))
+          .listen(scan)
+          .asFuture<void>();
+      final errDone = proc.stderr
+          .transform(const Utf8Decoder(allowMalformed: true))
+          .listen(scan)
+          .asFuture<void>();
+      final code = await proc.exitCode;
+      await Future.wait([outDone, errDone]);
+      return code == 0;
+    } catch (_) {
+      return false;
+    }
+  }
+
   static String launchCommand(
     EpicInstalledGame installed, {
     String? wineBin,

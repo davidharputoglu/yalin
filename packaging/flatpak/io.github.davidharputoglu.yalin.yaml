@@ -1,0 +1,43 @@
+app-id: io.github.davidharputoglu.yalin
+runtime: org.gnome.Platform
+runtime-version: '48'
+sdk: org.gnome.Sdk
+command: yalin
+
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --share=network
+  # Yalın lance les jeux et applications de l'hôte par flatpak-spawn --host.
+  - --filesystem=host
+  - --talk-name=org.freedesktop.Flatpak
+
+modules:
+  - name: yalin
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/opt/yalin /app/bin /app/share/applications
+      - mkdir -p /app/share/icons/hicolor/256x256/apps /app/share/metainfo
+      - cp -a yalin lib data /app/opt/yalin/
+      - chmod 755 /app/opt/yalin/yalin
+      - install -Dm755 yalin-wrapper.sh /app/bin/yalin
+      - install -Dm644 yalin.desktop /app/share/applications/io.github.davidharputoglu.yalin.desktop
+      - install -Dm644 io.github.davidharputoglu.yalin.png /app/share/icons/hicolor/256x256/apps/io.github.davidharputoglu.yalin.png
+      - install -Dm644 yalin.desktop /app/share/applications/yalin.desktop
+      - install -Dm644 io.github.davidharputoglu.yalin.png /app/share/icons/hicolor/256x256/apps/yalin.png
+      - install -Dm644 io.github.davidharputoglu.yalin.metainfo.xml /app/share/metainfo/io.github.davidharputoglu.yalin.metainfo.xml
+    sources:
+      - type: archive
+        url: https://github.com/davidharputoglu/yalin/releases/download/v0.1.19/yalin-linux-x64.tar.gz
+        sha256: f4952c47419356dcaaf1b111d9ff6478b714e64cda9ecb2e33c4d089d3cc74c3
+      - type: file
+        path: yalin-wrapper.sh
+      - type: file
+        path: yalin.desktop
+      - type: file
+        path: io.github.davidharputoglu.yalin.png
+      - type: file
+        path: io.github.davidharputoglu.yalin.metainfo.xml

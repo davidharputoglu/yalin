@@ -309,6 +309,10 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
   final TextEditingController _bnGameController = TextEditingController();
   bool _busy = false;
   String? _message;
+  String? _dxvkPrefix;
+  String? _dxvkVersion;
+  String? _vkd3dVersion;
+  bool _dxvkBusy = false;
   // Copies créées pendant cette session d'édition (pour nettoyer celles
   // qui ne sont finalement pas retenues).
   final List<String> _created = [];
@@ -331,6 +335,59 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
     _gamemode = saved[PerfHelper.gamemodeKey] == true;
     _gamepadProfile = (saved[PerfHelper.gamepadKey] as String?) ?? 'auto';
     _loadFeatureFlags();
+    if (e.handler == 'wine') _loadDxvk();
+  }
+
+  Future<void> _loadDxvk() async {
+    final prefix = await DxvkHelper.prefixFromExec(widget.entry.exec);
+    if (prefix == null) return;
+    final dv = await DxvkHelper.installedVersion(prefix, DxvkKind.dxvk);
+    final vv = await DxvkHelper.installedVersion(prefix, DxvkKind.vkd3d);
+    if (!mounted) return;
+    setState(() {
+      _dxvkPrefix = prefix;
+      _dxvkVersion = dv;
+      _vkd3dVersion = vv;
+    });
+  }
+
+  Future<void> _runDxvk(DxvkKind kind, String action) async {
+    final l = AppLocalizations.of(context)!;
+    final prefix = _dxvkPrefix;
+    if (prefix == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l.dxvkNoPrefix),
+          backgroundColor: YalinColors.container,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      return;
+    }
+    setState(() => _dxvkBusy = true);
+    var ok = true;
+    if (action == 'remove') {
+      await DxvkHelper.remove(prefix, kind);
+    } else {
+      ok = await DxvkHelper.install(prefix, kind);
+    }
+    await _loadDxvk();
+    if (!mounted) return;
+    setState(() => _dxvkBusy = false);
+    final v = kind == DxvkKind.dxvk ? _dxvkVersion : _vkd3dVersion;
+    final msg = action == 'remove'
+        ? l.dxvkRemoved
+        : ok
+            ? l.dxvkInstalled(v ?? '')
+            : l.dxvkFailed;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(msg),
+        backgroundColor: YalinColors.container,
+        behavior: SnackBarBehavior.floating,
+        duration: const Duration(seconds: 4),
+      ),
+    );
   }
 
   Future<void> _loadFeatureFlags() async {
@@ -552,6 +609,65 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
         : c == 'Utilitaire'
             ? l.categoryUtility
             : c;
+
+    Widget dxvkRow(String title, DxvkKind kind, String? version) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    color: YalinColors.textPrimary,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    version == null
+                        ? l.dxvkNotInstalled
+                        : l.dxvkInstalled(version),
+                    style: TextStyle(
+                      color: version == null
+                          ? YalinColors.textSecondary
+                          : YalinColors.turquoise,
+                      fontSize: 11.5,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Wrap(
+              spacing: 4,
+              children: [
+                TextButton(
+                  onPressed:
+                      _dxvkBusy ? null : () => _runDxvk(kind, 'install'),
+                  child: Text(
+                    version == null ? l.dxvkInstall : l.dxvkUpdate,
+                    style: linkStyle,
+                  ),
+                ),
+                if (version != null)
+                  TextButton(
+                    onPressed:
+                        _dxvkBusy ? null : () => _runDxvk(kind, 'remove'),
+                    child: Text(
+                      l.dxvkRemove,
+                      style: TextStyle(color: YalinColors.danger, fontSize: 12),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      );
+    }
 
     return AlertDialog(
       backgroundColor: YalinColors.container,
@@ -844,6 +960,25 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
                     ),
                   ],
                 ),
+              ],
+              if (isWine) ...[
+                const SizedBox(height: 16),
+                Text(l.dxvkSection, style: sectionStyle),
+                const SizedBox(height: 4),
+                Text(l.dxvkHint, style: greyStyle),
+                if (_dxvkBusy)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(
+                      l.dxvkWorking,
+                      style: TextStyle(
+                        color: YalinColors.turquoise,
+                        fontSize: 11.5,
+                      ),
+                    ),
+                  ),
+                dxvkRow(l.dxvkName, DxvkKind.dxvk, _dxvkVersion),
+                dxvkRow(l.vkd3dName, DxvkKind.vkd3d, _vkd3dVersion),
               ],
               const SizedBox(height: 18),
               Text(l.editCommandLabel, style: sectionStyle),

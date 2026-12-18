@@ -2192,4 +2192,165 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get importConfigFailed => 'تعذّر استيراد الإعدادات.';
+
+  @override
+  String get featureGamepadNavTitle => 'التنقل بيد التحكم';
+
+  @override
+  String get featureGamepadNavHint =>
+      'استخدم أزرار الاتجاهات أو العصا للتنقل، وA للتأكيد، وB للرجوع.';
+
+  @override
+  String get dxvkSection => 'DXVK وVKD3D';
+
+  @override
+  String get dxvkHint =>
+      'يحسّن DXVK ألعاب Direct3D 9 و10 و11. ويحسّن VKD3D ألعاب Direct3D 12. يُنسخان إلى بادئة Wine لهذه اللعبة.';
+
+  @override
+  String get dxvkName => 'DXVK';
+
+  @override
+  String get vkd3dName => 'VKD3D';
+
+  @override
+  String dxvkInstalled(String version) {
+    return 'المثبّت: $version';
+  }
+
+  @override
+  String get dxvkNotInstalled => 'غير مثبّت';
+
+  @override
+  String get dxvkInstall => 'تثبيت';
+
+  @override
+  String get dxvkUpdate => 'تحديث';
+
+  @override
+  String get dxvkRemove => 'إزالة';
+
+  @override
+  String get dxvkWorking => 'جارٍ التثبيت…';
+
+  @override
+  String get dxvkFailed => 'فشل التثبيت. تحقق من اتصال الإنترنت وبادئة Wine.';
+
+  @override
+  String get dxvkRemoved => 'تمت إزالة DXVK وVKD3D من البادئة.';
+
+  @override
+  String get dxvkNoPrefix => 'لم يتم العثور على بادئة Wine لهذه اللعبة.';
+
+  @override
+  String get gameUpdatesInstallButton => 'تثبيت التحديثات';
+
+  @override
+  String get gameUpdatesNoneFound => 'لا توجد تحديثات معلّقة.';
+
+  @override
+  String get gameUpdatesAll => 'تحديث الكل';
+
+  @override
+  String gameUpdateDone(String name) {
+    return '$name محدّث.';
+  }
+
+  @override
+  String gameUpdateFailed(String name) {
+    return 'فشل تحديث $name.';
+  }
+
+  @override
+  String gameUpdateNotSupported(String name) {
+    return 'لا يمكن تحديث $name تلقائيًا.';
+  }
+
+  @override
+  String get gameUpdateSteam => 'يثبّت Steam التحديث عند التشغيل التالي.';
+
+  @override
+  String gameUpdateWorking(String name) {
+    return 'جارٍ تحديث $name…';
+  }
+
+  @override
+  String get settingsSectionEmulators => 'المحاكيات';
+
+  @override
+  String get emulatorsHint =>
+      'يكتشف Yalın المحاكيات المثبّتة. أضف مجلد ألعاب لإنشاء عناصر في المكتبة.';
+
+  @override
+  String get emulatorsDetected => 'المحاكيات المكتشفة';
+
+  @override
+  String get emulatorsNone => 'لم يتم اكتشاف أي محاكٍ.';
+
+  @override
+  String get emulatorsAddFolder => 'إضافة مجلد ألعاب';
+
+  @override
+  String emulatorsScanDone(int count) {
+    return 'تمت إضافة $count لعبة.';
+  }
+
+  @override
+  String get emulatorsScanNone => 'لم يتم العثور على لعبة متوافقة.';
+
+  @override
+  String get emulatorNotInstalledTitle => 'المحاكي غير مثبّت';
+
+  @override
+  String emulatorNotInstalledBody(String ext) {
+    return 'ثبّت محاكيًا لملفات .$ext باستخدام مدير حزم توزيعتك، ثم حاول مرة أخرى.';
+  }
+
+  @override
+  String get originEmulator => 'محاكٍ';
+
+  @override
+  String get diagnosticsButton => 'التحقق من المتطلبات';
+
+  @override
+  String get diagnosticsTitle => 'تشخيص المتطلبات';
+
+  @override
+  String get diagnosticsHint => 'يتحقق من الأدوات المفيدة لـ Yalın والألعاب.';
+
+  @override
+  String get diagnosticsOk => 'جاهز';
+
+  @override
+  String get diagnosticsMissing => 'مفقود';
+
+  @override
+  String get diagnosticsCheckGtk => 'GTK 3';
+
+  @override
+  String get diagnosticsCheckSqlite => 'SQLite';
+
+  @override
+  String get diagnosticsCheckXdg => 'xdg-open';
+
+  @override
+  String get diagnosticsCheckTerminal => 'الطرفية';
+
+  @override
+  String get diagnosticsCheckWine => 'Wine';
+
+  @override
+  String get diagnosticsCheckVulkan => 'Vulkan';
+
+  @override
+  String get diagnosticsCheckGpu => 'بطاقة الرسومات';
+
+  @override
+  String get diagnosticsInstallHint => 'ثبّته باستخدام مدير حزم توزيعتك.';
+
+  @override
+  String get diagnosticsVulkanHint => 'Vulkan مطلوب لـ DXVK وVKD3D.';
+
+  @override
+  String get diagnosticsAllOk => 'جميع المتطلبات الأساسية متوفرة.';
 }

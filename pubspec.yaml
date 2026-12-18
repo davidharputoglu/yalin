@@ -1,7 +1,7 @@
 name: yalin
 description: "Yalın — Launcher d'applications Linux ultra-rapide et épuré."
 publish_to: 'none'
-version: 0.1.19+20
+version: 0.2.0+21
 
 environment:
   sdk: '>=3.4.0 <4.0.0'

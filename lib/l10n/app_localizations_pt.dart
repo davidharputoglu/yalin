@@ -2223,4 +2223,171 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get importConfigFailed => 'Não foi possível importar a configuração.';
+
+  @override
+  String get featureGamepadNavTitle => 'Navegação com gamepad';
+
+  @override
+  String get featureGamepadNavHint =>
+      'Use o direcional ou o analógico para se mover, A para confirmar, B para voltar.';
+
+  @override
+  String get dxvkSection => 'DXVK e VKD3D';
+
+  @override
+  String get dxvkHint =>
+      'O DXVK melhora os jogos Direct3D 9, 10 e 11. O VKD3D melhora os jogos Direct3D 12. São copiados para o prefixo Wine deste jogo.';
+
+  @override
+  String get dxvkName => 'DXVK';
+
+  @override
+  String get vkd3dName => 'VKD3D';
+
+  @override
+  String dxvkInstalled(String version) {
+    return 'Instalado: $version';
+  }
+
+  @override
+  String get dxvkNotInstalled => 'Não instalado';
+
+  @override
+  String get dxvkInstall => 'Instalar';
+
+  @override
+  String get dxvkUpdate => 'Atualizar';
+
+  @override
+  String get dxvkRemove => 'Desinstalar';
+
+  @override
+  String get dxvkWorking => 'Instalação em curso…';
+
+  @override
+  String get dxvkFailed =>
+      'Falha na instalação. Verifique a conexão à internet e o prefixo Wine.';
+
+  @override
+  String get dxvkRemoved => 'DXVK e VKD3D removidos do prefixo.';
+
+  @override
+  String get dxvkNoPrefix => 'Prefixo Wine não encontrado para este jogo.';
+
+  @override
+  String get gameUpdatesInstallButton => 'Instalar atualizações';
+
+  @override
+  String get gameUpdatesNoneFound => 'Nenhuma atualização pendente.';
+
+  @override
+  String get gameUpdatesAll => 'Atualizar tudo';
+
+  @override
+  String gameUpdateDone(String name) {
+    return '$name está atualizado.';
+  }
+
+  @override
+  String gameUpdateFailed(String name) {
+    return 'Falha ao atualizar $name.';
+  }
+
+  @override
+  String gameUpdateNotSupported(String name) {
+    return 'Atualização automática não é possível para $name.';
+  }
+
+  @override
+  String get gameUpdateSteam =>
+      'O Steam instala a atualização no próximo lançamento.';
+
+  @override
+  String gameUpdateWorking(String name) {
+    return 'Atualizando $name…';
+  }
+
+  @override
+  String get settingsSectionEmulators => 'Emuladores';
+
+  @override
+  String get emulatorsHint =>
+      'O Yalın detecta os emuladores instalados. Adicione uma pasta de jogos para criar as entradas da biblioteca.';
+
+  @override
+  String get emulatorsDetected => 'Emuladores detectados';
+
+  @override
+  String get emulatorsNone => 'Nenhum emulador detectado.';
+
+  @override
+  String get emulatorsAddFolder => 'Adicionar uma pasta de jogos';
+
+  @override
+  String emulatorsScanDone(int count) {
+    return '$count jogo(s) adicionado(s).';
+  }
+
+  @override
+  String get emulatorsScanNone => 'Nenhum jogo compatível encontrado.';
+
+  @override
+  String get emulatorNotInstalledTitle => 'Emulador não instalado';
+
+  @override
+  String emulatorNotInstalledBody(String ext) {
+    return 'Instale um emulador para arquivos .$ext com o gerenciador de pacotes da sua distribuição e tente novamente.';
+  }
+
+  @override
+  String get originEmulator => 'Emulador';
+
+  @override
+  String get diagnosticsButton => 'Verificar pré-requisitos';
+
+  @override
+  String get diagnosticsTitle => 'Diagnóstico de pré-requisitos';
+
+  @override
+  String get diagnosticsHint =>
+      'Verifica as ferramentas úteis ao Yalın e aos jogos.';
+
+  @override
+  String get diagnosticsOk => 'Pronto';
+
+  @override
+  String get diagnosticsMissing => 'Em falta';
+
+  @override
+  String get diagnosticsCheckGtk => 'GTK 3';
+
+  @override
+  String get diagnosticsCheckSqlite => 'SQLite';
+
+  @override
+  String get diagnosticsCheckXdg => 'xdg-open';
+
+  @override
+  String get diagnosticsCheckTerminal => 'Terminal';
+
+  @override
+  String get diagnosticsCheckWine => 'Wine';
+
+  @override
+  String get diagnosticsCheckVulkan => 'Vulkan';
+
+  @override
+  String get diagnosticsCheckGpu => 'Placa gráfica';
+
+  @override
+  String get diagnosticsInstallHint =>
+      'Instale-o com o gerenciador de pacotes da sua distribuição.';
+
+  @override
+  String get diagnosticsVulkanHint =>
+      'O Vulkan é necessário para DXVK e VKD3D.';
+
+  @override
+  String get diagnosticsAllOk =>
+      'Todos os pré-requisitos principais estão presentes.';
 }

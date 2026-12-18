@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.davidharputoglu.yalin</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Yalın</name>
+  <summary>Fast, minimal Linux application and game launcher</summary>
+  <summary xml:lang="fr">Lanceur d'applications et de jeux Linux rapide et épuré</summary>
+  <description>
+    <p>
+      Yalın is a fast, minimal Linux launcher with instant search, a game
+      library, Wine prefixes, and support for Steam, Epic Games, GOG, itch,
+      EA, Ubisoft, Battle.net, Lutris, ScummVM and DOSBox.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.davidharputoglu.yalin.desktop</launchable>
+  <url type="homepage">https://github.com/davidharputoglu/yalin</url>
+  <url type="bugtracker">https://github.com/davidharputoglu/yalin/issues</url>
+  <developer id="io.github.davidharputoglu">
+    <name>HARPUTOGLU David Yilmaz</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.19" date="2026-12-18"/>
+  </releases>
+</component>

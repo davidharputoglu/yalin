@@ -2209,4 +2209,167 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importConfigFailed => 'Could not import configuration.';
+
+  @override
+  String get featureGamepadNavTitle => 'Gamepad navigation';
+
+  @override
+  String get featureGamepadNavHint =>
+      'Use the D-pad or stick to move, A to confirm, B to go back.';
+
+  @override
+  String get dxvkSection => 'DXVK and VKD3D';
+
+  @override
+  String get dxvkHint =>
+      'DXVK improves Direct3D 9, 10 and 11 games. VKD3D improves Direct3D 12 games. They are copied into this game\'s Wine prefix.';
+
+  @override
+  String get dxvkName => 'DXVK';
+
+  @override
+  String get vkd3dName => 'VKD3D';
+
+  @override
+  String dxvkInstalled(String version) {
+    return 'Installed: $version';
+  }
+
+  @override
+  String get dxvkNotInstalled => 'Not installed';
+
+  @override
+  String get dxvkInstall => 'Install';
+
+  @override
+  String get dxvkUpdate => 'Update';
+
+  @override
+  String get dxvkRemove => 'Uninstall';
+
+  @override
+  String get dxvkWorking => 'Installing…';
+
+  @override
+  String get dxvkFailed =>
+      'Installation failed. Check the internet connection and the Wine prefix.';
+
+  @override
+  String get dxvkRemoved => 'DXVK and VKD3D removed from the prefix.';
+
+  @override
+  String get dxvkNoPrefix => 'Wine prefix not found for this game.';
+
+  @override
+  String get gameUpdatesInstallButton => 'Install updates';
+
+  @override
+  String get gameUpdatesNoneFound => 'No pending updates.';
+
+  @override
+  String get gameUpdatesAll => 'Update all';
+
+  @override
+  String gameUpdateDone(String name) {
+    return '$name is up to date.';
+  }
+
+  @override
+  String gameUpdateFailed(String name) {
+    return 'Failed to update $name.';
+  }
+
+  @override
+  String gameUpdateNotSupported(String name) {
+    return 'Automatic update is not possible for $name.';
+  }
+
+  @override
+  String get gameUpdateSteam => 'Steam installs the update on the next launch.';
+
+  @override
+  String gameUpdateWorking(String name) {
+    return 'Updating $name…';
+  }
+
+  @override
+  String get settingsSectionEmulators => 'Emulators';
+
+  @override
+  String get emulatorsHint =>
+      'Yalın detects installed emulators. Add a games folder to create library entries.';
+
+  @override
+  String get emulatorsDetected => 'Detected emulators';
+
+  @override
+  String get emulatorsNone => 'No emulator detected.';
+
+  @override
+  String get emulatorsAddFolder => 'Add a games folder';
+
+  @override
+  String emulatorsScanDone(int count) {
+    return '$count game(s) added.';
+  }
+
+  @override
+  String get emulatorsScanNone => 'No compatible game found.';
+
+  @override
+  String get emulatorNotInstalledTitle => 'Emulator not installed';
+
+  @override
+  String emulatorNotInstalledBody(String ext) {
+    return 'Install an emulator for .$ext files with your distribution\'s package manager, then try again.';
+  }
+
+  @override
+  String get originEmulator => 'Emulator';
+
+  @override
+  String get diagnosticsButton => 'Check requirements';
+
+  @override
+  String get diagnosticsTitle => 'Requirements check';
+
+  @override
+  String get diagnosticsHint => 'Checks the tools needed by Yalın and games.';
+
+  @override
+  String get diagnosticsOk => 'Ready';
+
+  @override
+  String get diagnosticsMissing => 'Missing';
+
+  @override
+  String get diagnosticsCheckGtk => 'GTK 3';
+
+  @override
+  String get diagnosticsCheckSqlite => 'SQLite';
+
+  @override
+  String get diagnosticsCheckXdg => 'xdg-open';
+
+  @override
+  String get diagnosticsCheckTerminal => 'Terminal';
+
+  @override
+  String get diagnosticsCheckWine => 'Wine';
+
+  @override
+  String get diagnosticsCheckVulkan => 'Vulkan';
+
+  @override
+  String get diagnosticsCheckGpu => 'Graphics card';
+
+  @override
+  String get diagnosticsInstallHint =>
+      'Install it with your distribution\'s package manager.';
+
+  @override
+  String get diagnosticsVulkanHint => 'Vulkan is required for DXVK and VKD3D.';
+
+  @override
+  String get diagnosticsAllOk => 'All main requirements are present.';
 }

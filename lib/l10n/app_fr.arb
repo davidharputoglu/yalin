@@ -1176,5 +1176,102 @@
     }
   },
   "importConfigFailed": "Import de la configuration impossible.",
-  "@@locale": "fr"
+  "@@locale": "fr",
+  "featureGamepadNavTitle": "Navigation au gamepad",
+  "featureGamepadNavHint": "Croix directionnelle ou stick pour te déplacer, A pour valider, B pour revenir en arrière.",
+  "dxvkSection": "DXVK et VKD3D",
+  "dxvkHint": "DXVK améliore les jeux Direct3D 9, 10 et 11. VKD3D améliore les jeux Direct3D 12. Ils sont copiés dans le préfixe Wine de ce jeu.",
+  "dxvkName": "DXVK",
+  "vkd3dName": "VKD3D",
+  "dxvkInstalled": "Installé : {version}",
+  "@dxvkInstalled": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "dxvkNotInstalled": "Non installé",
+  "dxvkInstall": "Installer",
+  "dxvkUpdate": "Mettre à jour",
+  "dxvkRemove": "Désinstaller",
+  "dxvkWorking": "Installation en cours…",
+  "dxvkFailed": "Échec de l'installation. Vérifie la connexion internet et le préfixe Wine.",
+  "dxvkRemoved": "DXVK et VKD3D retirés du préfixe.",
+  "dxvkNoPrefix": "Préfixe Wine introuvable pour ce jeu.",
+  "gameUpdatesInstallButton": "Installer les mises à jour",
+  "gameUpdatesNoneFound": "Aucune mise à jour en attente.",
+  "gameUpdatesAll": "Tout mettre à jour",
+  "gameUpdateDone": "{name} est à jour.",
+  "@gameUpdateDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gameUpdateFailed": "Échec de la mise à jour de {name}.",
+  "@gameUpdateFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gameUpdateNotSupported": "Mise à jour automatique impossible pour {name}.",
+  "@gameUpdateNotSupported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gameUpdateSteam": "Steam installe la mise à jour au prochain lancement.",
+  "gameUpdateWorking": "Mise à jour de {name}…",
+  "@gameUpdateWorking": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSectionEmulators": "Émulateurs",
+  "emulatorsHint": "Yalın détecte les émulateurs installés. Ajoute un dossier de jeux pour créer les entrées de la bibliothèque.",
+  "emulatorsDetected": "Émulateurs détectés",
+  "emulatorsNone": "Aucun émulateur détecté.",
+  "emulatorsAddFolder": "Ajouter un dossier de jeux",
+  "emulatorsScanDone": "{count} jeu(x) ajouté(s).",
+  "@emulatorsScanDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emulatorsScanNone": "Aucun jeu compatible trouvé.",
+  "emulatorNotInstalledTitle": "Émulateur non installé",
+  "emulatorNotInstalledBody": "Installe un émulateur pour les fichiers .{ext} avec le gestionnaire de paquets de ta distribution, puis réessaie.",
+  "@emulatorNotInstalledBody": {
+    "placeholders": {
+      "ext": {
+        "type": "String"
+      }
+    }
+  },
+  "originEmulator": "Émulateur",
+  "diagnosticsButton": "Vérifier les prérequis",
+  "diagnosticsTitle": "Diagnostic des prérequis",
+  "diagnosticsHint": "Vérifie les outils utiles à Yalın et aux jeux.",
+  "diagnosticsOk": "Prêt",
+  "diagnosticsMissing": "Manquant",
+  "diagnosticsCheckGtk": "GTK 3",
+  "diagnosticsCheckSqlite": "SQLite",
+  "diagnosticsCheckXdg": "xdg-open",
+  "diagnosticsCheckTerminal": "Terminal",
+  "diagnosticsCheckWine": "Wine",
+  "diagnosticsCheckVulkan": "Vulkan",
+  "diagnosticsCheckGpu": "Carte graphique",
+  "diagnosticsInstallHint": "Installe-le avec le gestionnaire de paquets de ta distribution.",
+  "diagnosticsVulkanHint": "Vulkan est nécessaire pour DXVK et VKD3D.",
+  "diagnosticsAllOk": "Tous les prérequis principaux sont présents."
 }

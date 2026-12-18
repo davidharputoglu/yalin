@@ -1,3 +1,14 @@
+yalin (0.2.0-1) unstable; urgency=low
+
+  * DXVK et VKD3D : installation et retrait par préfixe Wine depuis la fiche du jeu.
+  * Mises à jour des jeux : Steam, Epic (Legendary) et GOG (gogdl).
+  * Navigation au gamepad : croix ou stick pour se déplacer, A pour valider, B pour revenir.
+  * Émulateurs : détection, import des ROMs et dossier de jeux.
+  * Diagnostic des prérequis.
+  * Packaging : Flatpak, flake Nix, script Alpine, PKGBUILD AUR, spec OBS.
+
+ -- HARPUTOGLU David Yilmaz <kasparof57@gmail.com>  Fri, 18 Dec 2026 00:00:00 +0000
+
 yalin (0.1.19-1) unstable; urgency=low
 
   * Détection des distributions étendue : Alpine, Void, Gentoo, NixOS, Mageia, Guix.

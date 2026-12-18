@@ -1,0 +1,26 @@
+pkgbase = yalin
+	pkgdesc = Fast, minimal Linux application and game launcher (Flutter/GTK)
+	pkgver = 0.1.19
+	pkgrel = 1
+	url = https://github.com/davidharputoglu/yalin
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = gtk3
+	depends = sqlite
+	depends = xdg-utils
+	depends = wget
+	depends = unzip
+	optdepends = wine: run Windows programs
+	optdepends = winetricks: install Windows dependencies
+	optdepends = lutris: install and launch Lutris games
+	optdepends = scummvm: run ScummVM games
+	optdepends = dosbox: run MS-DOS games
+	provides = yalin
+	conflicts = yalin
+	options = !strip
+	source = yalin-0.1.19.tar.gz::https://github.com/davidharputoglu/yalin/releases/download/v0.1.19/yalin-linux-x64.tar.gz
+	source = yalin.desktop
+	sha256sums = f4952c47419356dcaaf1b111d9ff6478b714e64cda9ecb2e33c4d089d3cc74c3
+	sha256sums = 272e250972ad3429c53755fee04639ee22639a25b49bbae2799cdae95f55ad5a
+
+pkgname = yalin

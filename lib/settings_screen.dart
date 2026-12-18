@@ -34,9 +34,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _featurePlaytime = false;
   bool _featureSaves = false;
   bool _featureGamepad = false;
+  bool _featureGamepadNav = false;
   bool _featurePerf = false;
   bool _featureUpdates = false;
   bool _syncingGames = false;
+  List<DetectedEmulator> _emulators = const [];
+  bool _scanningEmulators = false;
   bool _shortcutSupported = false;
   bool _shortcutEnabled = false;
   String? _shortcutBinding;
@@ -78,8 +81,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _featurePlaytime = await db.getSetting('feature_playtime') == 'true';
     _featureSaves = await db.getSetting('feature_saves') == 'true';
     _featureGamepad = await db.getSetting('feature_gamepad') == 'true';
+    _featureGamepadNav =
+        await db.getSetting('feature_gamepad_nav') == 'true';
     _featurePerf = await db.getSetting('feature_performance') == 'true';
     _featureUpdates = await db.getSetting('check_game_updates') == 'true';
+    _emulators = await EmulatorHelper.detect();
     _shortcutSupported = await GlobalShortcutHelper.isSupported();
     _shortcutEnabled =
         _shortcutSupported && await GlobalShortcutHelper.isEnabled();
@@ -281,6 +287,36 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _toast(
       result.isEmpty ? l.gameUpdatesNone : l.gameUpdatesFound(result.length),
     );
+  }
+
+  /// Dialogue listant les mises à jour Steam/Epic en attente et les jeux
+  /// GOG, avec installation à l'unité ou en lot.
+  Future<void> _openGameUpdatesDialog() async {
+    final l = AppLocalizations.of(context)!;
+    final entries = await AppDatabase.instance.listLibrary();
+    await GameUpdateChecker.checkNow(entries);
+    if (!mounted) return;
+    final pending = GameUpdateChecker.pendingEntries(entries);
+    final gog = GameUpdateChecker.gogEntries(entries);
+    if (pending.isEmpty && gog.isEmpty) {
+      _toast(l.gameUpdatesNoneFound);
+      return;
+    }
+    await showDialog<void>(
+      context: context,
+      builder: (_) => _GameUpdatesDialog(pending: pending, gog: gog),
+    );
+  }
+
+  Future<void> _scanEmulatorFolder() async {
+    final l = AppLocalizations.of(context)!;
+    final folder = await nativePick(context, folder: true);
+    if (folder == null || folder.isEmpty || !mounted) return;
+    setState(() => _scanningEmulators = true);
+    final count = await EmulatorHelper.importFolder(folder);
+    if (!mounted) return;
+    setState(() => _scanningEmulators = false);
+    _toast(count == 0 ? l.emulatorsScanNone : l.emulatorsScanDone(count));
   }
 
   Future<void> _importApplications() async {
@@ -732,6 +768,54 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ],
         ),
       ],
+      _gap(18),
+      Divider(color: YalinColors.divider, height: 1),
+      _gap(8),
+      OutlinedButton.icon(
+        onPressed: () => showDiagnosticsDialog(context),
+        icon: const Icon(Icons.fact_check_outlined, size: 17),
+        label: Text(l.diagnosticsButton),
+      ),
+      _hint(l.diagnosticsHint),
+    ]);
+  }
+
+  Widget _emulatorsSection(AppLocalizations l) {
+    return _page(l.settingsSectionEmulators, [
+      _hint(l.emulatorsHint),
+      _gap(8),
+      _label(l.emulatorsDetected),
+      if (_emulators.isEmpty)
+        Text(
+          l.emulatorsNone,
+          style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+        )
+      else
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          children: [
+            for (final e in _emulators)
+              Chip(
+                label: Text(
+                  e.def.name,
+                  style: TextStyle(color: YalinColors.textPrimary, fontSize: 12),
+                ),
+              ),
+          ],
+        ),
+      _gap(12),
+      OutlinedButton.icon(
+        onPressed: _scanningEmulators ? null : _scanEmulatorFolder,
+        icon: const Icon(Icons.create_new_folder_outlined, size: 17),
+        label: Text(l.emulatorsAddFolder),
+      ),
+      _gap(6),
+      OutlinedButton.icon(
+        onPressed: () => showEmulatorsDialog(context),
+        icon: const Icon(Icons.sports_esports_outlined, size: 17),
+        label: Text(l.settingsSectionEmulators),
+      ),
     ]);
   }
 
@@ -775,6 +859,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _hint(l.featureGamepadHint),
       if (_featureGamepad)
         _link(l.gamepadTestButton, () => showGamepadTestDialog(context)),
+      _switch(l.featureGamepadNavTitle, _featureGamepadNav, (v) async {
+        setState(() => _featureGamepadNav = v);
+        GamepadNav.enabled.value = v;
+        await AppDatabase.instance
+            .setSetting('feature_gamepad_nav', v ? 'true' : 'false');
+      }),
+      _hint(l.featureGamepadNavHint),
       _switch(l.featurePerformanceTitle, _featurePerf, (v) async {
         setState(() => _featurePerf = v);
         await AppDatabase.instance.setSetting('feature_performance', v ? 'true' : 'false');
@@ -792,6 +883,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
           onPressed: _checkGameUpdatesNow,
           icon: const Icon(Icons.system_update_alt, size: 17),
           label: Text(l.checkGameUpdatesButton),
+        ),
+        _gap(8),
+        OutlinedButton.icon(
+          onPressed: _openGameUpdatesDialog,
+          icon: const Icon(Icons.download_outlined, size: 17),
+          label: Text(l.gameUpdatesInstallButton),
         ),
       ],
     ]);
@@ -1562,6 +1659,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       (Icons.storefront_outlined, l.settingsSectionItch, () => _itchSection(l)),
       (Icons.videogame_asset_outlined, l.settingsSectionEa, () => _eaSection(l)),
       (Icons.sports_esports_outlined, l.settingsSectionUbisoft, () => _ubisoftSection(l)),
+      (Icons.videogame_asset_outlined, l.settingsSectionEmulators, () => _emulatorsSection(l)),
       (Icons.system_update_alt, l.settingsSectionUpdates, () => _updatesSection(l)),
       (Icons.info_outline, l.settingsSectionAbout, () => _aboutSection(l)),
     ];
@@ -1691,6 +1789,170 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
         ),
       ),
+    );
+  }
+}
+
+/// Dialogue d'installation des mises à jour de jeux (Steam, Epic, GOG).
+class _GameUpdatesDialog extends StatefulWidget {
+  final List<AppEntry> pending;
+  final List<AppEntry> gog;
+  const _GameUpdatesDialog({required this.pending, required this.gog});
+
+  @override
+  State<_GameUpdatesDialog> createState() => _GameUpdatesDialogState();
+}
+
+class _GameUpdatesDialogState extends State<_GameUpdatesDialog> {
+  final Set<String> _busy = <String>{};
+  final Set<String> _done = <String>{};
+  String? _status;
+
+  String _key(AppEntry e) => e.path ?? e.name;
+
+  String _store(AppEntry e) {
+    if (GameUpdateChecker.isSteamEntry(e)) return 'Steam';
+    if (GameUpdateChecker.isEpicEntry(e)) return 'Epic Games';
+    return 'GOG';
+  }
+
+  Future<void> _updateOne(AppEntry e, AppLocalizations l) async {
+    final key = _key(e);
+    if (_busy.contains(key)) return;
+    setState(() {
+      _busy.add(key);
+      _status = l.gameUpdateWorking(e.name);
+    });
+    final res = await GameUpdateChecker.applyUpdate(e);
+    if (!mounted) return;
+    setState(() {
+      _busy.remove(key);
+      switch (res) {
+        case GameUpdateResult.ok:
+          _done.add(key);
+          _status = l.gameUpdateDone(e.name);
+          break;
+        case GameUpdateResult.steamOpened:
+          _done.add(key);
+          _status = l.gameUpdateSteam;
+          break;
+        case GameUpdateResult.failed:
+          _status = l.gameUpdateFailed(e.name);
+          break;
+        case GameUpdateResult.unsupported:
+          _status = l.gameUpdateNotSupported(e.name);
+          break;
+      }
+    });
+  }
+
+  Future<void> _updateAll(AppLocalizations l) async {
+    final all = <AppEntry>[...widget.pending, ...widget.gog];
+    for (final e in all) {
+      if (_done.contains(_key(e))) continue;
+      await _updateOne(e, l);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final all = <AppEntry>[...widget.pending, ...widget.gog];
+    return AlertDialog(
+      backgroundColor: YalinColors.container,
+      title: Row(
+        children: [
+          Icon(Icons.system_update_alt, color: YalinColors.accent),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              l.gameUpdatesInstallButton,
+              style: TextStyle(color: YalinColors.textPrimary, fontSize: 16),
+            ),
+          ),
+        ],
+      ),
+      content: SizedBox(
+        width: 460,
+        height: 330,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: ListView(
+                children: [
+                  for (final e in all)
+                    ListTile(
+                      dense: true,
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(
+                        e.name,
+                        style: TextStyle(
+                          color: YalinColors.textPrimary,
+                          fontSize: 13.5,
+                        ),
+                      ),
+                      subtitle: Text(
+                        _store(e),
+                        style: TextStyle(
+                          color: YalinColors.textSecondary,
+                          fontSize: 11.5,
+                        ),
+                      ),
+                      trailing: _busy.contains(_key(e))
+                          ? const SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : _done.contains(_key(e))
+                              ? Icon(
+                                  Icons.check_circle_outline,
+                                  color: YalinColors.accent,
+                                  size: 20,
+                                )
+                              : TextButton(
+                                  onPressed: () => _updateOne(e, l),
+                                  child: Text(
+                                    l.update,
+                                    style: TextStyle(
+                                      color: YalinColors.accent,
+                                      fontSize: 12.5,
+                                    ),
+                                  ),
+                                ),
+                    ),
+                ],
+              ),
+            ),
+            if (_status != null) ...[
+              const SizedBox(height: 6),
+              Text(
+                _status!,
+                style: TextStyle(
+                  color: YalinColors.textSecondary,
+                  fontSize: 12,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _busy.isEmpty
+              ? () => Navigator.of(context).pop()
+              : null,
+          child: Text(l.close),
+        ),
+        TextButton(
+          onPressed: _busy.isEmpty ? () => _updateAll(l) : null,
+          child: Text(
+            l.gameUpdatesAll,
+            style: TextStyle(color: YalinColors.accent),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -1,0 +1,46 @@
+# Maintainer: HARPUTOGLU David Yilmaz <kasparof57@gmail.com>
+pkgname=yalin
+pkgver=0.1.19
+pkgrel=1
+pkgdesc="Fast, minimal Linux application and game launcher (Flutter/GTK)"
+arch=('x86_64')
+url="https://github.com/davidharputoglu/yalin"
+license=('GPL-3.0-or-later')
+depends=('gtk3' 'sqlite' 'xdg-utils' 'wget' 'unzip')
+optdepends=(
+  'wine: run Windows programs'
+  'winetricks: install Windows dependencies'
+  'lutris: install and launch Lutris games'
+  'scummvm: run ScummVM games'
+  'dosbox: run MS-DOS games'
+)
+provides=('yalin')
+conflicts=('yalin')
+options=('!strip')
+
+# Bundle Flutter précompilé publié dans la release GitHub v0.1.19.
+source=(
+  "$pkgname-$pkgver.tar.gz::https://github.com/davidharputoglu/yalin/releases/download/v$pkgver/yalin-linux-x64.tar.gz"
+  'yalin.desktop'
+)
+sha256sums=(
+  'f4952c47419356dcaaf1b111d9ff6478b714e64cda9ecb2e33c4d089d3cc74c3'
+  '272e250972ad3429c53755fee04639ee22639a25b49bbae2799cdae95f55ad5a'
+)
+
+package() {
+  install -d "$pkgdir/opt/$pkgname"
+  cp -a "$srcdir/yalin" "$srcdir/lib" "$srcdir/data" "$pkgdir/opt/$pkgname/"
+  chmod 755 "$pkgdir/opt/$pkgname/yalin"
+
+  install -d "$pkgdir/usr/bin"
+  ln -s "/opt/$pkgname/yalin" "$pkgdir/usr/bin/yalin"
+
+  install -Dm644 "$srcdir/yalin.desktop" \
+    "$pkgdir/usr/share/applications/yalin.desktop"
+
+  install -d "$pkgdir/usr/share/icons/hicolor/256x256/apps"
+  # Icône : reprend l'Asset embarqué dans le bundle Flutter.
+  install -Dm644 "$srcdir/data/flutter_assets/assets/icons/app_icon.png" \
+    "$pkgdir/usr/share/icons/hicolor/256x256/apps/yalin.png"
+}

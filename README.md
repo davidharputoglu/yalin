@@ -66,9 +66,12 @@ If the compiled bundle is missing, the script runs `flutter build linux --releas
 - RPM: `yalin.spec`
 - DEB: `debian/`
 - AppImage: `packaging/appimage/build-appimage.sh`
+- Flatpak: `packaging/flatpak/io.github.davidharputoglu.yalin.yaml` (`packaging/flatpak/build-flatpak.sh`)
+- Arch / AUR: `packaging/aur/PKGBUILD` (`.SRCINFO` included)
+- openSUSE Build Service: `packaging/obs/yalin.spec` (see `packaging/obs/README.md`)
 - Portable archive (`yalin-linux-x64.tar.gz`): built and published by GitHub Actions on each `v*` tag
 
-Build with `flutter build linux --release` first.
+Build with `flutter build linux --release` first. The Flatpak manifest, the AUR PKGBUILD and the OBS spec use the prebuilt bundle from the GitHub release.
 
 ### Packages by distribution
 
@@ -97,9 +100,23 @@ Optional tools are needed only for their feature. Yalın can install them for yo
 
 ### NixOS
 
-Yalın is distributed as a prebuilt glibc binary. NixOS cannot run it directly. Use one of these methods:
+**With the flake (recommended).** The repository provides a `flake.nix` that packages the release bundle and its GTK 3 / SQLite libraries:
 
-**AppImage (recommended).** Run it with `appimage-run`:
+```bash
+nix run github:davidharputoglu/yalin
+```
+
+To install Yalın:
+
+```bash
+nix profile install github:davidharputoglu/yalin
+```
+
+In a NixOS configuration, add the flake input (`inputs.yalin.url = "github:davidharputoglu/yalin";`) and `inputs.yalin.packages.x86_64-linux.default` to `environment.systemPackages`.
+
+Yalın is distributed as a prebuilt glibc binary, and NixOS cannot run it directly without a wrapper. If you prefer not to use the flake, use one of these methods:
+
+**AppImage.** Run it with `appimage-run`:
 
 ```bash
 nix-shell -p appimage-run
@@ -138,7 +155,18 @@ If a library is missing, add it to `programs.nix-ld.libraries`. Install optional
 
 ### Alpine Linux
 
-Alpine uses musl, and the prebuilt Yalın binary needs glibc. Run Yalın inside a glibc container with Distrobox. Distrobox shares your home folder and your display.
+**With the installation script (recommended).** `packaging/alpine/install-yalin-alpine.sh` installs Distrobox if needed, creates an Ubuntu 24.04 container, installs GTK 3 and SQLite inside it, downloads the latest Yalın release, and adds the `yalin` command and the menu entry on Alpine:
+
+```bash
+chmod +x packaging/alpine/install-yalin-alpine.sh
+./packaging/alpine/install-yalin-alpine.sh
+# or with an archive you already downloaded:
+./packaging/alpine/install-yalin-alpine.sh ~/Downloads/yalin-linux-x64.tar.gz
+```
+
+Remove it with `./packaging/alpine/install-yalin-alpine.sh --uninstall`.
+
+**Manual method.** Alpine uses musl, and the prebuilt Yalın binary needs glibc. Run Yalın inside a glibc container with Distrobox. Distrobox shares your home folder and your display.
 
 ```bash
 sudo apk add distrobox
@@ -231,9 +259,12 @@ Si le dossier compilé est absent, le script lance `flutter build linux --releas
 - RPM : `yalin.spec`
 - DEB : `debian/`
 - AppImage : `packaging/appimage/build-appimage.sh`
+- Flatpak : `packaging/flatpak/io.github.davidharputoglu.yalin.yaml` (`packaging/flatpak/build-flatpak.sh`)
+- Arch / AUR : `packaging/aur/PKGBUILD` (`.SRCINFO` fourni)
+- openSUSE Build Service : `packaging/obs/yalin.spec` (voir `packaging/obs/README.md`)
 - Archive portable (`yalin-linux-x64.tar.gz`) : construite et publiée par GitHub Actions à chaque tag `v*`
 
-Lance d'abord `flutter build linux --release`.
+Lance d'abord `flutter build linux --release`. Le manifeste Flatpak, le PKGBUILD AUR et le spec OBS utilisent le bundle précompilé de la release GitHub.
 
 ### Paquets selon la distribution
 
@@ -262,9 +293,23 @@ Les outils optionnels ne sont nécessaires que pour leur fonction. Yalın peut l
 
 ### NixOS
 
-Yalın est distribué comme un binaire glibc précompilé. NixOS ne peut pas le lancer directement. Utilise l'une de ces méthodes :
+**Avec le flake (recommandé).** Le dépôt fournit un `flake.nix` qui emballe le bundle de la release avec ses bibliothèques GTK 3 et SQLite :
 
-**AppImage (recommandé).** Lance-le avec `appimage-run` :
+```bash
+nix run github:davidharputoglu/yalin
+```
+
+Pour installer Yalın :
+
+```bash
+nix profile install github:davidharputoglu/yalin
+```
+
+Dans une configuration NixOS, ajoute l'entrée de flake (`inputs.yalin.url = "github:davidharputoglu/yalin";`) puis `inputs.yalin.packages.x86_64-linux.default` dans `environment.systemPackages`.
+
+Yalın est distribué comme un binaire glibc précompilé, et NixOS ne peut pas le lancer directement sans emballage. Si tu ne veux pas utiliser le flake, utilise l'une de ces méthodes :
+
+**AppImage.** Lance-le avec `appimage-run` :
 
 ```bash
 nix-shell -p appimage-run
@@ -303,7 +348,18 @@ Si une bibliothèque manque, ajoute-la dans `programs.nix-ld.libraries`. Install
 
 ### Alpine Linux
 
-Alpine utilise musl, et le binaire précompilé de Yalın a besoin de glibc. Lance Yalın dans un conteneur glibc avec Distrobox. Distrobox partage ton dossier personnel et ton affichage.
+**Avec le script d'installation (recommandé).** `packaging/alpine/install-yalin-alpine.sh` installe Distrobox si besoin, crée un conteneur Ubuntu 24.04, installe GTK 3 et SQLite dedans, télécharge la dernière version de Yalın, puis ajoute la commande `yalin` et l'entrée de menu sur Alpine :
+
+```bash
+chmod +x packaging/alpine/install-yalin-alpine.sh
+./packaging/alpine/install-yalin-alpine.sh
+# ou avec une archive déjà téléchargée :
+./packaging/alpine/install-yalin-alpine.sh ~/Downloads/yalin-linux-x64.tar.gz
+```
+
+Pour le retirer : `./packaging/alpine/install-yalin-alpine.sh --uninstall`.
+
+**Méthode manuelle.** Alpine utilise musl, et le binaire précompilé de Yalın a besoin de glibc. Lance Yalın dans un conteneur glibc avec Distrobox. Distrobox partage ton dossier personnel et ton affichage.
 
 ```bash
 sudo apk add distrobox
@@ -396,9 +452,12 @@ Derlenmiş klasör yoksa ve Flutter `PATH` içindeyse betik `flutter build linux
 - RPM: `yalin.spec`
 - DEB: `debian/`
 - AppImage: `packaging/appimage/build-appimage.sh`
+- Flatpak: `packaging/flatpak/io.github.davidharputoglu.yalin.yaml` (`packaging/flatpak/build-flatpak.sh`)
+- Arch / AUR: `packaging/aur/PKGBUILD` (`.SRCINFO` dahil)
+- openSUSE Build Service: `packaging/obs/yalin.spec` (bkz. `packaging/obs/README.md`)
 - Taşınabilir arşiv (`yalin-linux-x64.tar.gz`): her `v*` etiketinde GitHub Actions tarafından derlenir ve yayımlanır
 
-Önce `flutter build linux --release` komutunu çalıştır.
+Önce `flutter build linux --release` komutunu çalıştır. Flatpak manifesti, AUR PKGBUILD dosyası ve OBS spec dosyası GitHub sürümündeki önceden derlenmiş paketi kullanır.
 
 ### Dağıtıma göre paketler
 
@@ -427,9 +486,23 @@ Kaynaktan derlemek için ayrıca `clang`, `cmake`, `ninja` / `ninja-build`, `pkg
 
 ### NixOS
 
-Yalın önceden derlenmiş bir glibc ikilisi olarak dağıtılır. NixOS bunu doğrudan çalıştıramaz. Şu yöntemlerden birini kullan:
+**Flake ile (önerilen).** Depo, sürüm paketini GTK 3 ve SQLite kitaplıklarıyla birlikte paketleyen bir `flake.nix` içerir:
 
-**AppImage (önerilen).** `appimage-run` ile çalıştır:
+```bash
+nix run github:davidharputoglu/yalin
+```
+
+Yalın'ı kurmak için:
+
+```bash
+nix profile install github:davidharputoglu/yalin
+```
+
+NixOS yapılandırmasında flake girdisini ekle (`inputs.yalin.url = "github:davidharputoglu/yalin";`) ve `inputs.yalin.packages.x86_64-linux.default` değerini `environment.systemPackages` listesine koy.
+
+Yalın önceden derlenmiş bir glibc ikilisi olarak dağıtılır ve NixOS bunu sarmalayıcı olmadan doğrudan çalıştıramaz. Flake kullanmak istemiyorsan şu yöntemlerden birini kullan:
+
+**AppImage.** `appimage-run` ile çalıştır:
 
 ```bash
 nix-shell -p appimage-run
@@ -468,7 +541,18 @@ Eksik bir kütüphane varsa `programs.nix-ld.libraries` listesine ekle. İsteğe
 
 ### Alpine Linux
 
-Alpine musl kullanır, Yalın'ın önceden derlenmiş ikilisi ise glibc ister. Yalın'ı Distrobox ile glibc kullanan bir kapsayıcı içinde çalıştır. Distrobox ev klasörünü ve ekranı paylaşır.
+**Kurulum betiği ile (önerilen).** `packaging/alpine/install-yalin-alpine.sh` gerekirse Distrobox kurar, Ubuntu 24.04 kapsayıcısı oluşturur, içine GTK 3 ve SQLite kurar, Yalın'ın son sürümünü indirir ve Alpine üzerinde `yalin` komutunu ve menü girişini ekler:
+
+```bash
+chmod +x packaging/alpine/install-yalin-alpine.sh
+./packaging/alpine/install-yalin-alpine.sh
+# veya indirilmiş bir arşivle:
+./packaging/alpine/install-yalin-alpine.sh ~/Downloads/yalin-linux-x64.tar.gz
+```
+
+Kaldırmak için: `./packaging/alpine/install-yalin-alpine.sh --uninstall`.
+
+**Elle yöntem.** Alpine musl kullanır, Yalın'ın önceden derlenmiş ikilisi ise glibc ister. Yalın'ı Distrobox ile glibc kullanan bir kapsayıcı içinde çalıştır. Distrobox ev klasörünü ve ekranı paylaşır.
 
 ```bash
 sudo apk add distrobox

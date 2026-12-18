@@ -37,6 +37,10 @@ part 'battlenet.dart';
 part 'archive.dart';
 part 'export.dart';
 part 'theme.dart';
+part 'dxvk.dart';
+part 'diagnostics.dart';
+part 'emulators.dart';
+part 'gamepad_nav.dart';
 
 // ---------------------------------------------------------------------------
 // Palette & constantes de style — suit le thème actif (appTheme).
@@ -62,7 +66,7 @@ const double kWindowHeight = 480;
 
 // À garder synchronisé manuellement avec la version dans pubspec.yaml
 // et yalin.spec à chaque bump de version.
-const String kYalinVersion = '0.1.19';
+const String kYalinVersion = '0.2.0';
 const String kYalinGithubRepo = 'davidharputoglu/yalin';
 
 // ---------------------------------------------------------------------------
@@ -108,6 +112,9 @@ final ValueNotifier<String> appName = ValueNotifier<String>('Yalın');
 final ValueNotifier<String> windowStyle = ValueNotifier<String>('normal');
 
 const MethodChannel _kWindowChannel = MethodChannel('yalin/window');
+
+/// Clé du navigateur principal (navigation au gamepad et retours).
+final GlobalKey<NavigatorState> appNavigatorKey = GlobalKey<NavigatorState>();
 
 /// Commandes de fenêtre envoyées au code natif GTK (my_application.cc).
 class WindowController {
@@ -197,6 +204,15 @@ class WindowController {
         : Locale(lang);
     // Thème enregistré (intégré ou personnalisé).
     await ThemeController.load();
+    // Navigation au gamepad (désactivée par défaut).
+    try {
+      GamepadNav.enabled.value = await AppDatabase.instance.getSetting(
+            'feature_gamepad_nav',
+          ) ==
+          'true';
+    } catch (_) {
+      GamepadNav.enabled.value = false;
+    }
     // Nom affiché choisi pendant l'installation (script install.sh).
     try {
       final home = Platform.environment['HOME'] ?? '';
@@ -247,6 +263,10 @@ class YalinApp extends StatelessWidget {
           builder: (context, theme, _) => MaterialApp(
             title: name,
             locale: locale,
+            navigatorKey: appNavigatorKey,
+            builder: (context, child) => GamepadNavListener(
+              child: child ?? const SizedBox.shrink(),
+            ),
             debugShowCheckedModeBanner: false,
             localizationsDelegates: const [
               AppLocalizations.delegate,
@@ -2715,6 +2735,8 @@ class EntryInfo {
         return 'Lutris';
       case 'scummvm':
         return 'ScummVM';
+      case 'emulator':
+        return l.originEmulator;
       case 'steam':
         return 'Steam';
       case 'epic':
@@ -4613,6 +4635,13 @@ class _LauncherScreenState extends State<LauncherScreen> {
     HardwareKeyboard.instance.addHandler(_onHardwareKeyEvent);
     _windowChannel.setMethodCallHandler(_handleNativeMethodCall);
     appLocale.addListener(_onLocaleChanged);
+    GamepadNav.isLauncherCurrent =
+        () => mounted && (ModalRoute.of(context)?.isCurrent ?? false);
+    GamepadNav.onLauncherMove = (dx, dy) {
+      if (dy != 0) _moveSelection(dy);
+    };
+    GamepadNav.onLauncherConfirm = _launchSelected;
+    GamepadNav.onLauncherBack = _onEscape;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _searchFocusNode.requestFocus();
     });
@@ -5994,10 +6023,50 @@ class _LauncherScreenState extends State<LauncherScreen> {
         await runInstallerFlow(path);
         break;
       default:
-        if (mounted) {
+        if (EmulatorHelper.isSupportedExtension(extension)) {
+          await _handleEmulatorRom(path, extension);
+        } else if (mounted) {
           _showSimpleMessage(l.unsupportedFileType(extension));
         }
     }
+  }
+
+  /// ROM (SUPER NINTENDO, GBA, N64, PSP...) : détecte l'émulateur installé,
+  /// ajoute le jeu à la bibliothèque et le lance.
+  Future<void> _handleEmulatorRom(String path, String extension) async {
+    final l = AppLocalizations.of(context)!;
+    final binary = await EmulatorHelper.binaryForExtension(extension);
+    if (!mounted) return;
+    if (binary == null) {
+      await showDialog<void>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          backgroundColor: YalinColors.container,
+          title: Text(
+            l.emulatorNotInstalledTitle,
+            style: TextStyle(color: YalinColors.textPrimary),
+          ),
+          content: Text(
+            l.emulatorNotInstalledBody(extension),
+            style: TextStyle(color: YalinColors.textSecondary),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(l.close),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
+    await _saveAndLaunch(
+      path: path,
+      exec: EmulatorHelper.execFor(binary, path),
+      extension: extension,
+      handler: 'emulator',
+      info: const {'category': 'Jeux', 'subcategory': ''},
+    );
   }
 
   /// Archive compressée (ZIP, 7Z, RAR, TAR…) : demande le dossier
@@ -7206,6 +7275,10 @@ class _LauncherScreenState extends State<LauncherScreen> {
   void dispose() {
     HardwareKeyboard.instance.removeHandler(_onHardwareKeyEvent);
     appLocale.removeListener(_onLocaleChanged);
+    GamepadNav.isLauncherCurrent = null;
+    GamepadNav.onLauncherMove = null;
+    GamepadNav.onLauncherConfirm = null;
+    GamepadNav.onLauncherBack = null;
     _windowChannel.setMethodCallHandler(null);
     _searchController.dispose();
     _searchFocusNode.dispose();
