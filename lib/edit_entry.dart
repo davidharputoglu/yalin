@@ -52,12 +52,12 @@ Future<bool> confirmDeleteEntries(
     builder: (dialogContext) => AlertDialog(
       backgroundColor: YalinColors.container,
       scrollable: true,
-      title: Text(l.deleteEntriesTitle, style: const TextStyle(color: Colors.white)),
+      title: Text(l.deleteEntriesTitle, style: TextStyle(color: YalinColors.textPrimary)),
       content: Text(
         entries.length == 1
             ? l.deleteOneBody(entries.first.name)
             : l.deleteEntriesBody(entries.length),
-        style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+        style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
       ),
       actions: [
         TextButton(
@@ -66,7 +66,7 @@ Future<bool> confirmDeleteEntries(
         ),
         TextButton(
           onPressed: () => Navigator.of(dialogContext).pop(true),
-          child: Text(l.deleteButton, style: const TextStyle(color: Colors.redAccent)),
+          child: Text(l.deleteButton, style: TextStyle(color: YalinColors.danger)),
         ),
       ],
     ),
@@ -365,7 +365,7 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
         backgroundColor: YalinColors.container,
         title: Text(
           l.bannerFromFolderTitle,
-          style: const TextStyle(color: Colors.white, fontSize: 15),
+          style: TextStyle(color: YalinColors.textPrimary, fontSize: 15),
         ),
         content: SizedBox(
           width: 520,
@@ -388,8 +388,8 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
                     File(path),
                     fit: BoxFit.cover,
                     errorBuilder: (c, e, s) => Container(
-                      color: const Color(0xFF181818),
-                      child: const Icon(
+                      color: YalinColors.surface,
+                      child: Icon(
                         Icons.broken_image_outlined,
                         color: YalinColors.textSecondary,
                       ),
@@ -450,14 +450,14 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
     final isDos = widget.entry.extension == 'dos' || widget.entry.extension == 'bas';
     final isWine = widget.entry.handler == 'wine';
     final folder = _folderToOpen();
-    const sectionStyle = TextStyle(
+    sectionStyle = TextStyle(
       color: YalinColors.turquoise,
       fontSize: 11,
       fontWeight: FontWeight.w700,
       letterSpacing: 0.8,
     );
-    const linkStyle = TextStyle(color: YalinColors.turquoise, fontSize: 12.5);
-    const greyStyle = TextStyle(color: YalinColors.textSecondary, fontSize: 11.5);
+    linkStyle = TextStyle(color: YalinColors.turquoise, fontSize: 12.5);
+    greyStyle = TextStyle(color: YalinColors.textSecondary, fontSize: 11.5);
     final speeds = <(String, String)>[
       ('auto', l.dosSpeedAuto),
       ('slow', l.dosSpeedSlow),
@@ -477,7 +477,7 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
       backgroundColor: YalinColors.container,
       title: Text(
         l.editEntryTitle(widget.entry.name),
-        style: const TextStyle(color: Colors.white, fontSize: 15),
+        style: TextStyle(color: YalinColors.textPrimary, fontSize: 15),
       ),
       content: SizedBox(
         width: 440,
@@ -488,14 +488,14 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
             children: [
               TextField(
                 controller: _nameController,
-                style: const TextStyle(color: Colors.white),
+                style: TextStyle(color: YalinColors.textPrimary),
                 decoration: InputDecoration(
                   labelText: l.editNameLabel,
-                  labelStyle: const TextStyle(color: YalinColors.textSecondary),
+                  labelStyle: TextStyle(color: YalinColors.textSecondary),
                 ),
               ),
               const SizedBox(height: 14),
-              Text(l.categoryLabel, style: const TextStyle(color: YalinColors.textSecondary)),
+              Text(l.categoryLabel, style: TextStyle(color: YalinColors.textSecondary)),
               const SizedBox(height: 6),
               Wrap(
                 spacing: 8,
@@ -510,10 +510,10 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
               ),
               TextField(
                 controller: _subcategoryController,
-                style: const TextStyle(color: Colors.white),
+                style: TextStyle(color: YalinColors.textPrimary),
                 decoration: InputDecoration(
                   labelText: l.subcategoryLabel,
-                  labelStyle: const TextStyle(color: YalinColors.textSecondary),
+                  labelStyle: TextStyle(color: YalinColors.textSecondary),
                 ),
               ),
               const SizedBox(height: 18),
@@ -523,7 +523,7 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
                 height: 100,
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF181818),
+                  color: YalinColors.surface,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 clipBehavior: Clip.antiAlias,
@@ -536,13 +536,13 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
                     : Center(
                         child: Text(
                           l.bannerNone,
-                          style: const TextStyle(color: YalinColors.textSecondary, fontSize: 12),
+                          style: TextStyle(color: YalinColors.textSecondary, fontSize: 12),
                         ),
                       ),
               ),
               const SizedBox(height: 6),
               if (_busy)
-                const LinearProgressIndicator(color: YalinColors.turquoise, minHeight: 2),
+                LinearProgressIndicator(color: YalinColors.turquoise, minHeight: 2),
               Wrap(
                 spacing: 4,
                 children: [
@@ -569,7 +569,7 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
                               }),
                       child: Text(
                         l.bannerRemove,
-                        style: const TextStyle(color: YalinColors.textSecondary, fontSize: 12.5),
+                        style: TextStyle(color: YalinColors.textSecondary, fontSize: 12.5),
                       ),
                     ),
                 ],
@@ -579,7 +579,7 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
                   padding: const EdgeInsets.only(top: 2),
                   child: Text(
                     _message!,
-                    style: const TextStyle(color: Colors.orangeAccent, fontSize: 11.5),
+                    style: TextStyle(color: YalinColors.warning, fontSize: 11.5),
                   ),
                 ),
               if (widget.rawgConfigured)
@@ -592,7 +592,7 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
                   ),
                   child: Text(
                     l.rawgCredit,
-                    style: const TextStyle(color: YalinColors.textSecondary, fontSize: 11),
+                    style: TextStyle(color: YalinColors.textSecondary, fontSize: 11),
                   ),
                 ),
               if (isDos) ...[
@@ -659,7 +659,7 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
                 activeThumbColor: YalinColors.turquoise,
                 title: Text(
                   l.askFileAtLaunch,
-                  style: const TextStyle(color: Colors.white, fontSize: 13.5),
+                  style: TextStyle(color: YalinColors.textPrimary, fontSize: 13.5),
                 ),
                 subtitle: Text(l.askFileAtLaunchHint, style: greyStyle),
                 value: _askFile,
@@ -676,10 +676,10 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
                     Expanded(
                       child: TextField(
                         controller: _bnGameController,
-                        style: const TextStyle(color: Colors.white),
+                        style: TextStyle(color: YalinColors.textPrimary),
                         decoration: InputDecoration(
                           labelText: l.battleNetGameLabel,
-                          labelStyle: const TextStyle(color: YalinColors.textSecondary),
+                          labelStyle: TextStyle(color: YalinColors.textSecondary),
                         ),
                       ),
                     ),
@@ -698,8 +698,8 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
                 controller: _execController,
                 minLines: 1,
                 maxLines: 4,
-                style: const TextStyle(
-                  color: Colors.white,
+                style: TextStyle(
+                  color: YalinColors.textPrimary,
                   fontSize: 12,
                   fontFamily: 'monospace',
                 ),
@@ -719,7 +719,7 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
                     onPressed: _delete,
                     child: Text(
                       l.deleteButton,
-                      style: const TextStyle(color: Colors.redAccent, fontSize: 12.5),
+                      style: TextStyle(color: YalinColors.danger, fontSize: 12.5),
                     ),
                   ),
                 ],
@@ -754,7 +754,7 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
               'askFile': _askFile,
             });
           },
-          child: Text(l.save, style: const TextStyle(color: YalinColors.turquoise)),
+          child: Text(l.save, style: TextStyle(color: YalinColors.turquoise)),
         ),
       ],
     );

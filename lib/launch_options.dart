@@ -281,13 +281,13 @@ class _LaunchOptionsEditorState extends State<LaunchOptionsEditor> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    const sectionStyle = TextStyle(
+    sectionStyle = TextStyle(
       color: YalinColors.turquoise,
       fontSize: 11,
       fontWeight: FontWeight.w700,
       letterSpacing: 0.8,
     );
-    const greyStyle = TextStyle(color: YalinColors.textSecondary, fontSize: 11.5);
+    greyStyle = TextStyle(color: YalinColors.textSecondary, fontSize: 11.5);
 
     Widget toggle(
       String title,
@@ -302,7 +302,7 @@ class _LaunchOptionsEditorState extends State<LaunchOptionsEditor> {
         title: Text(
           title,
           style: TextStyle(
-            color: enabled ? Colors.white : YalinColors.textSecondary,
+            color: enabled ? YalinColors.textPrimary : YalinColors.textSecondary,
             fontSize: 13.5,
           ),
         ),
@@ -353,7 +353,7 @@ class _LaunchOptionsEditorState extends State<LaunchOptionsEditor> {
       children: [
         Text(l.optRuffleSection, style: sectionStyle),
         const SizedBox(height: 8),
-        Text(l.optQuality, style: const TextStyle(color: YalinColors.textSecondary, fontSize: 12.5)),
+        Text(l.optQuality, style: TextStyle(color: YalinColors.textSecondary, fontSize: 12.5)),
         const SizedBox(height: 4),
         chips(
           [
@@ -370,7 +370,7 @@ class _LaunchOptionsEditorState extends State<LaunchOptionsEditor> {
         toggle(l.optFullscreen, _o['fullscreen'] == true, (v) => _set('fullscreen', v ? true : null)),
         toggle(l.optNoGui, _o['noGui'] == true, (v) => _set('noGui', v ? true : null)),
         const SizedBox(height: 4),
-        Text(l.optGraphics, style: const TextStyle(color: YalinColors.textSecondary, fontSize: 12.5)),
+        Text(l.optGraphics, style: TextStyle(color: YalinColors.textSecondary, fontSize: 12.5)),
         const SizedBox(height: 4),
         chips(
           [
@@ -387,10 +387,10 @@ class _LaunchOptionsEditorState extends State<LaunchOptionsEditor> {
         TextField(
           controller: _frameRate,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          style: const TextStyle(color: Colors.white),
+          style: TextStyle(color: YalinColors.textPrimary),
           decoration: InputDecoration(
             labelText: l.optFrameRate,
-            labelStyle: const TextStyle(color: YalinColors.textSecondary),
+            labelStyle: TextStyle(color: YalinColors.textSecondary),
           ),
           onChanged: (text) {
             final v = double.tryParse(text.trim().replaceAll(',', '.'));

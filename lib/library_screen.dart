@@ -118,7 +118,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
             width: 24,
             height: 24,
             fit: BoxFit.contain,
-            errorBuilder: (c, err, s) => const Icon(
+            errorBuilder: (c, err, s) => Icon(
               Icons.apps,
               size: 20,
               color: YalinColors.textSecondary,
@@ -127,7 +127,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
         ),
       );
     }
-    return const SizedBox(
+    return SizedBox(
       width: 48,
       height: 28,
       child: Icon(Icons.apps, size: 20, color: YalinColors.textSecondary),
@@ -173,8 +173,10 @@ class _LibraryScreenState extends State<LibraryScreen> {
           backgroundColor: YalinColors.background,
           appBar: AppBar(
             backgroundColor: YalinColors.container,
-            foregroundColor: Colors.white,
+            foregroundColor: YalinColors.textPrimary,
             elevation: 0,
+            scrolledUnderElevation: 0,
+            shape: Border(bottom: BorderSide(color: YalinColors.divider)),
             // Boutons à droite : en mode sans bordure, le haut gauche de la
             // fenêtre sert à la déplacer.
             automaticallyImplyLeading: false,
@@ -188,7 +190,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 ),
                 IconButton(
                   tooltip: l.deleteButton,
-                  icon: const Icon(Icons.delete_outline, color: Colors.redAccent),
+                  icon: Icon(Icons.delete_outline, color: YalinColors.danger),
                   onPressed: _deleteSelected,
                 ),
               ],
@@ -201,7 +203,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
             ],
           ),
           body: _loading
-              ? const Center(
+              ? Center(
                   child: CircularProgressIndicator(color: YalinColors.turquoise),
                 )
               : Column(
@@ -214,11 +216,25 @@ class _LibraryScreenState extends State<LibraryScreen> {
                             child: TextField(
                               controller: _filter,
                               onChanged: (_) => setState(() {}),
-                              style: const TextStyle(color: Colors.white),
+                              style: TextStyle(color: YalinColors.textPrimary),
                               decoration: InputDecoration(
                                 hintText: l.librarySearchHint,
-                                hintStyle: const TextStyle(color: YalinColors.textSecondary),
-                                prefixIcon: const Icon(Icons.search, color: YalinColors.textSecondary),
+                                hintStyle: TextStyle(color: YalinColors.textSecondary),
+                                prefixIcon: Icon(Icons.search_rounded, color: YalinColors.textSecondary),
+                                suffixIcon: _filter.text.isEmpty
+                                    ? null
+                                    : IconButton(
+                                        tooltip: l.clearSearch,
+                                        icon: Icon(
+                                          Icons.close_rounded,
+                                          size: 18,
+                                          color: YalinColors.textSecondary,
+                                        ),
+                                        onPressed: () {
+                                          _filter.clear();
+                                          setState(() {});
+                                        },
+                                      ),
                                 isDense: true,
                               ),
                             ),
@@ -228,7 +244,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                             onPressed: visible.isEmpty ? null : () => _toggleAll(visible),
                             child: Text(
                               l.selectAll,
-                              style: const TextStyle(color: YalinColors.turquoise, fontSize: 12.5),
+                              style: TextStyle(color: YalinColors.turquoise, fontSize: 12.5),
                             ),
                           ),
                         ],
@@ -240,7 +256,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                         alignment: Alignment.centerLeft,
                         child: Text(
                           l.libraryCount(visible.length),
-                          style: const TextStyle(color: YalinColors.textSecondary, fontSize: 11.5),
+                          style: TextStyle(color: YalinColors.textSecondary, fontSize: 11.5),
                         ),
                       ),
                     ),
@@ -252,7 +268,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                 child: Text(
                                   l.libraryEmpty,
                                   textAlign: TextAlign.center,
-                                  style: const TextStyle(color: YalinColors.textSecondary),
+                                  style: TextStyle(color: YalinColors.textSecondary),
                                 ),
                               ),
                             )
@@ -262,8 +278,24 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                 final e = visible[index];
                                 final path = e.path;
                                 final checked = path != null && _selected.contains(path);
-                                return ListTile(
+                                return Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 2,
+                                  ),
+                                  child: ListTile(
                                   dense: true,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                    side: BorderSide(
+                                      color: checked
+                                          ? YalinColors.accent.withValues(alpha: 0.45)
+                                          : YalinColors.divider.withValues(alpha: 0.6),
+                                    ),
+                                  ),
+                                  tileColor: checked
+                                      ? YalinColors.accent.withValues(alpha: 0.08)
+                                      : YalinColors.container.withValues(alpha: 0.55),
                                   leading: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
@@ -287,7 +319,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                     e.name,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(color: Colors.white),
+                                    style: TextStyle(color: YalinColors.textPrimary),
                                   ),
                                   isThreeLine: true,
                                   subtitle: Column(
@@ -298,7 +330,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                         categoryText(e),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           color: YalinColors.textSecondary,
                                           fontSize: 11.5,
                                         ),
@@ -307,15 +339,16 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                         typeOriginText(e),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           color: YalinColors.turquoise,
                                           fontSize: 11,
                                         ),
                                       ),
                                     ],
                                   ),
-                                  trailing: const Icon(Icons.edit_outlined, size: 18, color: YalinColors.textSecondary),
+                                  trailing: Icon(Icons.edit_outlined, size: 18, color: YalinColors.textSecondary),
                                   onTap: () => _edit(e),
+                                ),
                                 );
                               },
                             ),
@@ -355,7 +388,7 @@ class _BulkCategoryDialogState extends State<_BulkCategoryDialog> {
       scrollable: true,
       title: Text(
         l.bulkCategoryTitle(widget.count),
-        style: const TextStyle(color: Colors.white, fontSize: 15),
+        style: TextStyle(color: YalinColors.textPrimary, fontSize: 15),
       ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -378,10 +411,10 @@ class _BulkCategoryDialogState extends State<_BulkCategoryDialog> {
           ),
           TextField(
             controller: _sub,
-            style: const TextStyle(color: Colors.white),
+            style: TextStyle(color: YalinColors.textPrimary),
             decoration: InputDecoration(
               labelText: l.subcategoryLabel,
-              labelStyle: const TextStyle(color: YalinColors.textSecondary),
+              labelStyle: TextStyle(color: YalinColors.textSecondary),
             ),
           ),
         ],
@@ -396,7 +429,7 @@ class _BulkCategoryDialogState extends State<_BulkCategoryDialog> {
             'category': _category,
             'subcategory': _sub.text,
           }),
-          child: Text(l.validate, style: const TextStyle(color: YalinColors.turquoise)),
+          child: Text(l.validate, style: TextStyle(color: YalinColors.turquoise)),
         ),
       ],
     );

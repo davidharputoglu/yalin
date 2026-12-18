@@ -1298,4 +1298,116 @@ class AppLocalizationsAr extends AppLocalizations {
   String exportFailed(String error) {
     return 'فشل التصدير: $error';
   }
+
+  @override
+  String get settingsSectionAppearance => 'المظهر';
+
+  @override
+  String get appearanceHint => 'خصّص مظهر Yalın. يتم حفظ الثيم المختار وإعادة تطبيقه عند التشغيل التالي.';
+
+  @override
+  String get themeSectionPresets => 'الثيمات المضمنة';
+
+  @override
+  String get themeSectionCustom => 'ثيماتي';
+
+  @override
+  String get themeCustomEmpty => 'لا يوجد ثيم مخصص بعد. أنشئ ثيمك بألوانك.';
+
+  @override
+  String get themeCreateButton => 'إنشاء ثيم مخصص…';
+
+  @override
+  String get themeEditButton => 'تعديل';
+
+  @override
+  String get themeDeleteButton => 'حذف';
+
+  @override
+  String get themeEditorTitleNew => 'ثيم مخصص جديد';
+
+  @override
+  String get themeEditorTitleEdit => 'تعديل الثيم';
+
+  @override
+  String get themeNameLabel => 'اسم الثيم';
+
+  @override
+  String get themeNameRequired => 'أعطِ الثيم اسمًا.';
+
+  @override
+  String get themeColorBackground => 'الخلفية';
+
+  @override
+  String get themeColorContainer => 'اللوحات';
+
+  @override
+  String get themeColorAccent => 'لون التمييز';
+
+  @override
+  String get themeColorText => 'النص';
+
+  @override
+  String get themePreview => 'معاينة';
+
+  @override
+  String get themeHue => 'اللون';
+
+  @override
+  String get themeSaturation => 'التشبع';
+
+  @override
+  String get themeBrightness => 'السطوع';
+
+  @override
+  String get themeHexLabel => 'رمز اللون (#RRGGBB)';
+
+  @override
+  String themeSaved(String name) {
+    return 'تم حفظ الثيم «$name».';
+  }
+
+  @override
+  String get themeDeleted => 'تم حذف الثيم.';
+
+  @override
+  String get themeDeleteConfirmTitle => 'حذف هذا الثيم؟';
+
+  @override
+  String themeDeleteConfirmBody(String name) {
+    return 'سيتم حذف الثيم «$name» من ثيماتك المخصصة.';
+  }
+
+  @override
+  String get clearSearch => 'مسح البحث';
+
+  @override
+  String get themeNameTurquoise => 'تركواز';
+
+  @override
+  String get themeNameAquamarine => 'أكوا مارين';
+
+  @override
+  String get themeNameBlack => 'أسود';
+
+  @override
+  String get themeNameDark => 'داكن';
+
+  @override
+  String get themeNameOcean => 'محيط';
+
+  @override
+  String get themeNameEmerald => 'زمردي';
+
+  @override
+  String get themeNameAmethyst => 'جمشتي';
+
+  @override
+  String get themeNameAmber => 'كهرماني';
+
+  @override
+  String get themeNameRuby => 'ياقوتي';
+
+  @override
+  String get themeNameRose => 'وردي';
 }

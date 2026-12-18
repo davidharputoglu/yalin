@@ -1300,4 +1300,116 @@ class AppLocalizationsEn extends AppLocalizations {
   String exportFailed(String error) {
     return 'Export failed: $error';
   }
+
+  @override
+  String get settingsSectionAppearance => 'Appearance';
+
+  @override
+  String get appearanceHint => 'Customize Yalın\'s look. The chosen theme is saved and applied again at the next launch.';
+
+  @override
+  String get themeSectionPresets => 'BUILT-IN THEMES';
+
+  @override
+  String get themeSectionCustom => 'MY THEMES';
+
+  @override
+  String get themeCustomEmpty => 'No custom theme yet. Create your own with your colors.';
+
+  @override
+  String get themeCreateButton => 'Create a custom theme…';
+
+  @override
+  String get themeEditButton => 'Edit';
+
+  @override
+  String get themeDeleteButton => 'Delete';
+
+  @override
+  String get themeEditorTitleNew => 'New custom theme';
+
+  @override
+  String get themeEditorTitleEdit => 'Edit theme';
+
+  @override
+  String get themeNameLabel => 'Theme name';
+
+  @override
+  String get themeNameRequired => 'Give the theme a name.';
+
+  @override
+  String get themeColorBackground => 'Background';
+
+  @override
+  String get themeColorContainer => 'Panels';
+
+  @override
+  String get themeColorAccent => 'Accent color';
+
+  @override
+  String get themeColorText => 'Text';
+
+  @override
+  String get themePreview => 'Preview';
+
+  @override
+  String get themeHue => 'Hue';
+
+  @override
+  String get themeSaturation => 'Saturation';
+
+  @override
+  String get themeBrightness => 'Brightness';
+
+  @override
+  String get themeHexLabel => 'Color code (#RRGGBB)';
+
+  @override
+  String themeSaved(String name) {
+    return 'Theme “$name” saved.';
+  }
+
+  @override
+  String get themeDeleted => 'Theme deleted.';
+
+  @override
+  String get themeDeleteConfirmTitle => 'Delete this theme?';
+
+  @override
+  String themeDeleteConfirmBody(String name) {
+    return 'Theme “$name” will be removed from your custom themes.';
+  }
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get themeNameTurquoise => 'Turquoise';
+
+  @override
+  String get themeNameAquamarine => 'Aquamarine';
+
+  @override
+  String get themeNameBlack => 'Black';
+
+  @override
+  String get themeNameDark => 'Dark';
+
+  @override
+  String get themeNameOcean => 'Ocean';
+
+  @override
+  String get themeNameEmerald => 'Emerald';
+
+  @override
+  String get themeNameAmethyst => 'Amethyst';
+
+  @override
+  String get themeNameAmber => 'Amber';
+
+  @override
+  String get themeNameRuby => 'Ruby';
+
+  @override
+  String get themeNameRose => 'Rose';
 }

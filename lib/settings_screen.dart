@@ -57,7 +57,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     messenger.hideCurrentSnackBar();
     messenger.showSnackBar(
       SnackBar(
-        content: Text(message, style: const TextStyle(color: Colors.white)),
+        content: Text(message, style: TextStyle(color: YalinColors.textPrimary)),
         backgroundColor: YalinColors.container,
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 3),
@@ -69,26 +69,63 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Widget _page(String title, List<Widget> children) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
+      padding: const EdgeInsets.fromLTRB(22, 18, 22, 28),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            title,
-            style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w600),
+          Row(
+            children: [
+              Container(
+                width: 4,
+                height: 20,
+                decoration: BoxDecoration(
+                  color: YalinColors.accent,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                title,
+                style: TextStyle(
+                  color: YalinColors.textPrimary,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.2,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 18),
-          ...children,
+          const SizedBox(height: 16),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: YalinColors.container.withValues(alpha: 0.72),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: YalinColors.divider),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: children,
+            ),
+          ),
         ],
       ),
     );
   }
 
+  TextStyle get _sectionLabelStyle => TextStyle(
+        color: YalinColors.accent,
+        fontSize: 11,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 0.8,
+      );
+
   Widget _label(String text) => Padding(
         padding: const EdgeInsets.only(bottom: 8),
         child: Text(
           text,
-          style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600),
+          style: TextStyle(color: YalinColors.textPrimary, fontSize: 14, fontWeight: FontWeight.w600),
         ),
       );
 
@@ -96,7 +133,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         padding: const EdgeInsets.only(top: 8, bottom: 4),
         child: Text(
           text,
-          style: const TextStyle(color: YalinColors.textSecondary, fontSize: 12, height: 1.4),
+          style: TextStyle(color: YalinColors.textSecondary, fontSize: 12, height: 1.4),
         ),
       );
 
@@ -111,7 +148,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             minimumSize: const Size(0, 0),
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
-          child: Text(text, style: const TextStyle(color: YalinColors.turquoise, fontSize: 13)),
+          child: Text(text, style: TextStyle(color: YalinColors.turquoise, fontSize: 13)),
         ),
       );
 
@@ -119,13 +156,283 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return SwitchListTile(
       contentPadding: EdgeInsets.zero,
       activeThumbColor: YalinColors.turquoise,
-      title: Text(title, style: const TextStyle(color: Colors.white, fontSize: 14)),
+      title: Text(title, style: TextStyle(color: YalinColors.textPrimary, fontSize: 14)),
       value: value,
       onChanged: onChanged,
     );
   }
 
   // --- Sections ------------------------------------------------------------
+
+  Future<void> _selectTheme(YalinTheme theme) async {
+    await ThemeController.select(theme);
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _createTheme() async {
+    final l = AppLocalizations.of(context)!;
+    final theme = await showThemeEditorDialog(context);
+    if (theme == null || !mounted) return;
+    await ThemeController.saveCustom(theme);
+    if (!mounted) return;
+    setState(() {});
+    _toast(l.themeSaved(theme.name));
+  }
+
+  Future<void> _editTheme(YalinTheme theme) async {
+    final l = AppLocalizations.of(context)!;
+    final updated = await showThemeEditorDialog(context, existing: theme);
+    if (updated == null || !mounted) return;
+    await ThemeController.saveCustom(updated);
+    if (!mounted) return;
+    setState(() {});
+    _toast(l.themeSaved(updated.name));
+  }
+
+  Future<void> _deleteTheme(YalinTheme theme) async {
+    final l = AppLocalizations.of(context)!;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(
+          l.themeDeleteConfirmTitle,
+          style: TextStyle(color: YalinColors.textPrimary),
+        ),
+        content: Text(
+          l.themeDeleteConfirmBody(theme.name),
+          style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(
+              l.themeDeleteButton,
+              style: TextStyle(color: YalinColors.danger),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    await ThemeController.deleteCustom(theme.id);
+    if (!mounted) return;
+    setState(() {});
+    _toast(l.themeDeleted);
+  }
+
+  Widget _dot(Color c) => Container(
+        width: 14,
+        height: 14,
+        decoration: BoxDecoration(
+          color: c,
+          shape: BoxShape.circle,
+          border: Border.all(color: YalinColors.divider),
+        ),
+      );
+
+  Widget _miniIcon(
+    IconData icon,
+    String tooltip,
+    VoidCallback onTap, {
+    bool danger = false,
+  }) {
+    return Tooltip(
+      message: tooltip,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(6),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(3),
+          child: Icon(
+            icon,
+            size: 16,
+            color: danger ? YalinColors.danger : YalinColors.textSecondary,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _themeCard(YalinTheme t, AppLocalizations l, {required bool selected}) {
+    final name = themeDisplayName(t, l);
+    return SizedBox(
+      width: 190,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: () => _selectTheme(t),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: t.background,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: selected ? t.accent : YalinColors.divider,
+              width: selected ? 2 : 1,
+            ),
+            boxShadow: selected
+                ? [
+                    BoxShadow(
+                      color: t.accent.withValues(alpha: 0.22),
+                      blurRadius: 14,
+                      spreadRadius: 1,
+                    ),
+                  ]
+                : null,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                height: 46,
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: t.container,
+                  borderRadius: BorderRadius.circular(9),
+                  border: Border.all(color: t.divider),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 10,
+                      height: 10,
+                      decoration: BoxDecoration(
+                        color: t.accent,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                            height: 5,
+                            width: 72,
+                            decoration: BoxDecoration(
+                              color: t.textPrimary.withValues(alpha: 0.85),
+                              borderRadius: BorderRadius.circular(3),
+                            ),
+                          ),
+                          const SizedBox(height: 5),
+                          Container(
+                            height: 5,
+                            width: 48,
+                            decoration: BoxDecoration(
+                              color: t.textSecondary.withValues(alpha: 0.8),
+                              borderRadius: BorderRadius.circular(3),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      width: 22,
+                      height: 16,
+                      decoration: BoxDecoration(
+                        color: t.accent,
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: t.textPrimary,
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  if (selected)
+                    Icon(Icons.check_circle_rounded, color: t.accent, size: 17),
+                ],
+              ),
+              const SizedBox(height: 7),
+              Row(
+                children: [
+                  _dot(t.accent),
+                  const SizedBox(width: 5),
+                  _dot(t.container),
+                  const SizedBox(width: 5),
+                  _dot(t.background),
+                  const Spacer(),
+                  if (t.custom) ...[
+                    _miniIcon(
+                      Icons.edit_outlined,
+                      l.themeEditButton,
+                      () => _editTheme(t),
+                    ),
+                    _miniIcon(
+                      Icons.delete_outline,
+                      l.themeDeleteButton,
+                      () => _deleteTheme(t),
+                      danger: true,
+                    ),
+                  ],
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _appearanceSection(AppLocalizations l) {
+    final activeId = appTheme.value.id;
+    final custom = ThemeController.customThemes;
+    return _page(l.settingsSectionAppearance, [
+      _hint(l.appearanceHint),
+      _gap(8),
+      Text(l.themeSectionPresets, style: _sectionLabelStyle),
+      _gap(8),
+      Wrap(
+        spacing: 12,
+        runSpacing: 12,
+        children: [
+          for (final t in YalinTheme.presets)
+            _themeCard(t, l, selected: activeId == t.id),
+        ],
+      ),
+      _gap(20),
+      Text(l.themeSectionCustom, style: _sectionLabelStyle),
+      _gap(8),
+      if (custom.isEmpty)
+        Text(
+          l.themeCustomEmpty,
+          style: TextStyle(color: YalinColors.textSecondary, fontSize: 12.5, height: 1.4),
+        )
+      else
+        Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          children: [
+            for (final t in custom)
+              _themeCard(t, l, selected: activeId == t.id),
+          ],
+        ),
+      _gap(14),
+      FilledButton.icon(
+        onPressed: _createTheme,
+        icon: const Icon(Icons.palette_outlined, size: 18),
+        label: Text(l.themeCreateButton),
+      ),
+    ]);
+  }
 
   Widget _generalSection(AppLocalizations l) {
     // (code de langue, nom dans sa propre langue, drapeau)
@@ -200,7 +507,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       FilledButton(
         style: FilledButton.styleFrom(
           backgroundColor: YalinColors.turquoise,
-          foregroundColor: Colors.black,
+          foregroundColor: YalinColors.onAccent,
         ),
         onPressed: () => Navigator.of(context).push(
           MaterialPageRoute<void>(builder: (_) => const LibraryScreen()),
@@ -223,11 +530,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
         scrollable: true,
         title: Text(
           l.exportLinuxOnlyTitle,
-          style: const TextStyle(color: Colors.white),
+          style: TextStyle(color: YalinColors.textPrimary),
         ),
         content: Text(
           l.exportLinuxOnlyBody,
-          style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+          style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
         ),
         actions: [
           TextButton(
@@ -285,7 +592,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         scrollable: true,
         title: Text(
           l.exportAppsTitle,
-          style: const TextStyle(color: Colors.white),
+          style: TextStyle(color: YalinColors.textPrimary),
         ),
         content: Text(
           result.metadataOnly > 0
@@ -295,7 +602,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   result.metadataOnly,
                 )
               : l.exportAppsDone(result.exported, result.folder),
-          style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+          style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
         ),
         actions: [
           TextButton(
@@ -346,11 +653,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
         scrollable: true,
         title: Text(
           l.exportConfigTitle,
-          style: const TextStyle(color: Colors.white),
+          style: TextStyle(color: YalinColors.textPrimary),
         ),
         content: Text(
           l.exportConfigDone(result.folder),
-          style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+          style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
         ),
         actions: [
           TextButton(
@@ -369,7 +676,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _label(l.exportAppsTitle),
       Text(
         l.exportAppsSubtitle,
-        style: const TextStyle(
+        style: TextStyle(
           color: YalinColors.textSecondary,
           fontSize: 12.5,
           height: 1.4,
@@ -379,7 +686,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       FilledButton(
         style: FilledButton.styleFrom(
           backgroundColor: YalinColors.turquoise,
-          foregroundColor: Colors.black,
+          foregroundColor: YalinColors.onAccent,
         ),
         onPressed: _exportApplications,
         child: Text(l.exportAppsButton),
@@ -388,7 +695,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _label(l.exportConfigTitle),
       Text(
         l.exportConfigSubtitle,
-        style: const TextStyle(
+        style: TextStyle(
           color: YalinColors.textSecondary,
           fontSize: 12.5,
           height: 1.4,
@@ -398,7 +705,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       FilledButton(
         style: FilledButton.styleFrom(
           backgroundColor: YalinColors.turquoise,
-          foregroundColor: Colors.black,
+          foregroundColor: YalinColors.onAccent,
         ),
         onPressed: _exportConfig,
         child: Text(l.exportConfigButton),
@@ -415,7 +722,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       FilledButton(
         style: FilledButton.styleFrom(
           backgroundColor: YalinColors.turquoise,
-          foregroundColor: Colors.black,
+          foregroundColor: YalinColors.onAccent,
         ),
         onPressed: () => showDialog<void>(
           context: context,
@@ -453,7 +760,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: YalinColors.turquoise,
-              foregroundColor: Colors.black,
+              foregroundColor: YalinColors.onAccent,
             ),
             onPressed: () async {
               final src = await nativePick(context, folder: false);
@@ -478,7 +785,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               },
               child: Text(
                 l.qbasicRemove,
-                style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+                style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
               ),
             ),
         ],
@@ -492,10 +799,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _gap(10),
       TextField(
         controller: _rawgController,
-        style: const TextStyle(color: Colors.white),
+        style: TextStyle(color: YalinColors.textPrimary),
         decoration: InputDecoration(
           labelText: l.rawgApiKeyLabel,
-          labelStyle: const TextStyle(color: YalinColors.textSecondary),
+          labelStyle: TextStyle(color: YalinColors.textSecondary),
         ),
       ),
       _gap(10),
@@ -504,7 +811,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: YalinColors.turquoise,
-              foregroundColor: Colors.black,
+              foregroundColor: YalinColors.onAccent,
             ),
             onPressed: () async {
               await AppDatabase.instance.setSetting('rawg_api_key', _rawgController.text.trim());
@@ -534,13 +841,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _gap(8),
       Text(
         l.yalinAutoUpdateHint,
-        style: const TextStyle(color: YalinColors.textSecondary, fontSize: 12, height: 1.4),
+        style: TextStyle(color: YalinColors.textSecondary, fontSize: 12, height: 1.4),
       ),
       _gap(12),
       FilledButton(
         style: FilledButton.styleFrom(
           backgroundColor: YalinColors.turquoise,
-          foregroundColor: Colors.black,
+          foregroundColor: YalinColors.onAccent,
         ),
         onPressed: () async {
           final version = await YalinUpdater.autoUpdateInBackground();
@@ -560,18 +867,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return _page(l.settingsSectionGog, [
       Text(
         l.gogHint,
-        style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13, height: 1.5),
+        style: TextStyle(color: YalinColors.textSecondary, fontSize: 13, height: 1.5),
       ),
       _gap(12),
       Text(
         _gogLoggedIn ? l.gogLoggedIn : l.gogNotLoggedIn,
-        style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600),
+        style: TextStyle(color: YalinColors.textPrimary, fontSize: 14, fontWeight: FontWeight.w600),
       ),
       if (_gogVersion != null) ...[
         _gap(4),
         Text(
           l.gogVersionLabel(_gogVersion!),
-          style: const TextStyle(color: YalinColors.textSecondary, fontSize: 12),
+          style: TextStyle(color: YalinColors.textSecondary, fontSize: 12),
         ),
       ],
       _gap(14),
@@ -582,7 +889,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: YalinColors.turquoise,
-              foregroundColor: Colors.black,
+              foregroundColor: YalinColors.onAccent,
             ),
             onPressed: () async {
               final ok = await showGogLoginDialog(context);
@@ -619,12 +926,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return _page(l.settingsSectionAbout, [
       Text(
         l.yalinVersionLabel(kYalinVersion),
-        style: const TextStyle(color: Colors.white, fontSize: 15),
+        style: TextStyle(color: YalinColors.textPrimary, fontSize: 15),
       ),
       _gap(10),
       Text(
         l.aboutBody,
-        style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13, height: 1.5),
+        style: TextStyle(color: YalinColors.textSecondary, fontSize: 13, height: 1.5),
       ),
       _gap(10),
       _link(l.rawgCredit, () => SystemHelper.openUrl(RawgHelper.siteUrl)),
@@ -637,6 +944,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     // Une seule liste : icône, titre et contenu de chaque section.
     final sections = <(IconData, String, Widget Function())>[
       (Icons.tune, l.settingsSectionGeneral, () => _generalSection(l)),
+      (Icons.palette_outlined, l.settingsSectionAppearance, () => _appearanceSection(l)),
       (Icons.play_circle_outline, l.settingsSectionLaunch, () => _launchSection(l)),
       (Icons.collections_bookmark_outlined, l.settingsSectionLibrary, () => _librarySection(l)),
       (Icons.save_alt, l.settingsSectionExport, () => _exportSection(l)),
@@ -660,8 +968,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
           backgroundColor: YalinColors.background,
           appBar: AppBar(
             backgroundColor: YalinColors.container,
-            foregroundColor: Colors.white,
+            foregroundColor: YalinColors.textPrimary,
             elevation: 0,
+            scrolledUnderElevation: 0,
+            shape: Border(bottom: BorderSide(color: YalinColors.divider)),
             // Pas de bouton retour à gauche : en mode sans bordure, le haut
             // de la fenêtre sert à la déplacer. Le bouton de sortie est à
             // droite.
@@ -677,32 +987,95 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ],
           ),
           body: !_loaded
-              ? const Center(
+              ? Center(
                   child: CircularProgressIndicator(color: YalinColors.turquoise),
                 )
               : Row(
                   children: [
                     SizedBox(
-                      width: 190,
-                      child: ListView(
-                        padding: const EdgeInsets.only(top: 16),
+                      width: 200,
+                      child: Column(
                         children: [
-                          for (var i = 0; i < sections.length; i++)
-                            ListTile(
-                              dense: true,
-                              selected: _section == i,
-                              selectedTileColor: YalinColors.turquoise.withValues(alpha: 0.12),
-                              selectedColor: YalinColors.turquoise,
-                              textColor: YalinColors.textSecondary,
-                              iconColor: YalinColors.textSecondary,
-                              leading: Icon(sections[i].$1, size: 18),
-                              title: Text(sections[i].$2),
-                              onTap: () => setState(() => _section = i),
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(18, 14, 16, 10),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.auto_awesome_rounded,
+                                  color: YalinColors.accent,
+                                  size: 18,
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    'Yalın',
+                                    style: TextStyle(
+                                      color: YalinColors.textPrimary,
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w700,
+                                      letterSpacing: 0.3,
+                                    ),
+                                  ),
+                                ),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 6,
+                                    vertical: 2,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: YalinColors.accent.withValues(alpha: 0.14),
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                  child: Text(
+                                    kYalinVersion,
+                                    style: TextStyle(
+                                      color: YalinColors.accent,
+                                      fontSize: 9.5,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
+                          ),
+                          Divider(height: 1, color: YalinColors.divider),
+                          Expanded(
+                            child: ListView(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 10,
+                              ),
+                              children: [
+                                for (var i = 0; i < sections.length; i++)
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 2),
+                                    child: ListTile(
+                                      dense: true,
+                                      visualDensity: VisualDensity.compact,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      selected: _section == i,
+                                      selectedTileColor: YalinColors.turquoise
+                                          .withValues(alpha: 0.14),
+                                      selectedColor: YalinColors.turquoise,
+                                      textColor: YalinColors.textSecondary,
+                                      iconColor: YalinColors.textSecondary,
+                                      leading: Icon(sections[i].$1, size: 18),
+                                      title: Text(
+                                        sections[i].$2,
+                                        style: const TextStyle(fontSize: 13),
+                                      ),
+                                      onTap: () => setState(() => _section = i),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
                         ],
                       ),
                     ),
-                    const VerticalDivider(width: 1, color: YalinColors.divider),
+                    VerticalDivider(width: 1, color: YalinColors.divider),
                     Expanded(child: sections[current].$3()),
                   ],
                 ),

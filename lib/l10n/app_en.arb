@@ -727,5 +727,55 @@
         "type": "String"
       }
     }
-  }
+  },
+  "settingsSectionAppearance": "Appearance",
+  "appearanceHint": "Customize Yalın's look. The chosen theme is saved and applied again at the next launch.",
+  "themeSectionPresets": "BUILT-IN THEMES",
+  "themeSectionCustom": "MY THEMES",
+  "themeCustomEmpty": "No custom theme yet. Create your own with your colors.",
+  "themeCreateButton": "Create a custom theme…",
+  "themeEditButton": "Edit",
+  "themeDeleteButton": "Delete",
+  "themeEditorTitleNew": "New custom theme",
+  "themeEditorTitleEdit": "Edit theme",
+  "themeNameLabel": "Theme name",
+  "themeNameRequired": "Give the theme a name.",
+  "themeColorBackground": "Background",
+  "themeColorContainer": "Panels",
+  "themeColorAccent": "Accent color",
+  "themeColorText": "Text",
+  "themePreview": "Preview",
+  "themeHue": "Hue",
+  "themeSaturation": "Saturation",
+  "themeBrightness": "Brightness",
+  "themeHexLabel": "Color code (#RRGGBB)",
+  "themeSaved": "Theme “{name}” saved.",
+  "@themeSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "themeDeleted": "Theme deleted.",
+  "themeDeleteConfirmTitle": "Delete this theme?",
+  "themeDeleteConfirmBody": "Theme “{name}” will be removed from your custom themes.",
+  "@themeDeleteConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "clearSearch": "Clear search",
+  "themeNameTurquoise": "Turquoise",
+  "themeNameAquamarine": "Aquamarine",
+  "themeNameBlack": "Black",
+  "themeNameDark": "Dark",
+  "themeNameOcean": "Ocean",
+  "themeNameEmerald": "Emerald",
+  "themeNameAmethyst": "Amethyst",
+  "themeNameAmber": "Amber",
+  "themeNameRuby": "Ruby",
+  "themeNameRose": "Rose"
 }

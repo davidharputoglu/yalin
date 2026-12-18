@@ -727,5 +727,55 @@
         "type": "String"
       }
     }
-  }
+  },
+  "settingsSectionAppearance": "Apariencia",
+  "appearanceHint": "Personaliza el aspecto de Yalın. El tema elegido se guarda y se vuelve a aplicar en el próximo inicio.",
+  "themeSectionPresets": "TEMAS INTEGRADOS",
+  "themeSectionCustom": "MIS TEMAS",
+  "themeCustomEmpty": "Aún no hay temas personalizados. Crea el tuyo con tus propios colores.",
+  "themeCreateButton": "Crear un tema personalizado…",
+  "themeEditButton": "Editar",
+  "themeDeleteButton": "Eliminar",
+  "themeEditorTitleNew": "Nuevo tema personalizado",
+  "themeEditorTitleEdit": "Editar tema",
+  "themeNameLabel": "Nombre del tema",
+  "themeNameRequired": "Ponle un nombre al tema.",
+  "themeColorBackground": "Fondo",
+  "themeColorContainer": "Paneles",
+  "themeColorAccent": "Color de acento",
+  "themeColorText": "Texto",
+  "themePreview": "Vista previa",
+  "themeHue": "Tono",
+  "themeSaturation": "Saturación",
+  "themeBrightness": "Brillo",
+  "themeHexLabel": "Código de color (#RRGGBB)",
+  "themeSaved": "Tema «{name}» guardado.",
+  "@themeSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "themeDeleted": "Tema eliminado.",
+  "themeDeleteConfirmTitle": "¿Eliminar este tema?",
+  "themeDeleteConfirmBody": "El tema «{name}» se eliminará de tus temas personalizados.",
+  "@themeDeleteConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "clearSearch": "Borrar búsqueda",
+  "themeNameTurquoise": "Turquesa",
+  "themeNameAquamarine": "Aguamarina",
+  "themeNameBlack": "Negro",
+  "themeNameDark": "Oscuro",
+  "themeNameOcean": "Océano",
+  "themeNameEmerald": "Esmeralda",
+  "themeNameAmethyst": "Amatista",
+  "themeNameAmber": "Ámbar",
+  "themeNameRuby": "Rubí",
+  "themeNameRose": "Rosa"
 }

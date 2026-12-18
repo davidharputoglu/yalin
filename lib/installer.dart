@@ -175,7 +175,7 @@ class _InstalledProgramsDialogState extends State<_InstalledProgramsDialog> {
     final root = p.join(widget.prefix, 'drive_c');
     return AlertDialog(
       backgroundColor: YalinColors.container,
-      title: Text(l.installerFoundTitle, style: const TextStyle(color: Colors.white)),
+      title: Text(l.installerFoundTitle, style: TextStyle(color: YalinColors.textPrimary)),
       content: SizedBox(
         width: 460,
         height: 320,
@@ -184,7 +184,7 @@ class _InstalledProgramsDialogState extends State<_InstalledProgramsDialog> {
           children: [
             Text(
               l.installerFoundBody,
-              style: const TextStyle(color: YalinColors.textSecondary, fontSize: 12.5),
+              style: TextStyle(color: YalinColors.textSecondary, fontSize: 12.5),
             ),
             const SizedBox(height: 8),
             Expanded(
@@ -196,10 +196,10 @@ class _InstalledProgramsDialogState extends State<_InstalledProgramsDialog> {
                       contentPadding: EdgeInsets.zero,
                       controlAffinity: ListTileControlAffinity.leading,
                       activeColor: YalinColors.turquoise,
-                      title: Text(p.basename(path), style: const TextStyle(color: Colors.white)),
+                      title: Text(p.basename(path), style: TextStyle(color: YalinColors.textPrimary)),
                       subtitle: Text(
                         p.relative(p.dirname(path), from: root),
-                        style: const TextStyle(color: YalinColors.textSecondary, fontSize: 11),
+                        style: TextStyle(color: YalinColors.textSecondary, fontSize: 11),
                       ),
                       value: _selected.contains(path),
                       onChanged: (v) => setState(() {
@@ -282,10 +282,10 @@ extension _InstallerFlow on _LauncherScreenState {
       builder: (dialogContext) => AlertDialog(
         backgroundColor: YalinColors.container,
         scrollable: true,
-        title: Text(l.offlineImportTitle, style: const TextStyle(color: Colors.white)),
+        title: Text(l.offlineImportTitle, style: TextStyle(color: YalinColors.textPrimary)),
         content: Text(
           message,
-          style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+          style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
         ),
         actions: [
           TextButton(
@@ -294,7 +294,7 @@ extension _InstallerFlow on _LauncherScreenState {
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(l.install, style: const TextStyle(color: YalinColors.turquoise)),
+            child: Text(l.install, style: TextStyle(color: YalinColors.turquoise)),
           ),
         ],
       ),
@@ -312,10 +312,10 @@ extension _InstallerFlow on _LauncherScreenState {
       builder: (dialogContext) => AlertDialog(
         backgroundColor: YalinColors.container,
         scrollable: true,
-        title: Text(l.installerLooksTitle, style: const TextStyle(color: Colors.white)),
+        title: Text(l.installerLooksTitle, style: TextStyle(color: YalinColors.textPrimary)),
         content: Text(
           l.installerLooksBody(fileName),
-          style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+          style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
         ),
         actions: [
           TextButton(
@@ -328,7 +328,7 @@ extension _InstallerFlow on _LauncherScreenState {
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop('install'),
-            child: Text(l.install, style: const TextStyle(color: YalinColors.turquoise)),
+            child: Text(l.install, style: TextStyle(color: YalinColors.turquoise)),
           ),
         ],
       ),
@@ -345,19 +345,19 @@ extension _InstallerFlow on _LauncherScreenState {
       builder: (dialogContext) => AlertDialog(
         backgroundColor: YalinColors.container,
         scrollable: true,
-        title: Text(l.installerPrefixTitle, style: const TextStyle(color: Colors.white)),
+        title: Text(l.installerPrefixTitle, style: TextStyle(color: YalinColors.textPrimary)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               l.installerPrefixBody,
-              style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+              style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
             ),
             const SizedBox(height: 10),
             Text(
               defaultPath,
-              style: const TextStyle(
+              style: TextStyle(
                 color: YalinColors.textSecondary,
                 fontSize: 11,
                 fontFamily: 'monospace',
@@ -378,7 +378,7 @@ extension _InstallerFlow on _LauncherScreenState {
             onPressed: () => Navigator.of(dialogContext).pop('default'),
             child: Text(
               l.installerPrefixDefault,
-              style: const TextStyle(color: YalinColors.turquoise),
+              style: TextStyle(color: YalinColors.turquoise),
             ),
           ),
         ],
@@ -417,10 +417,10 @@ extension _InstallerFlow on _LauncherScreenState {
         builder: (dialogContext) => AlertDialog(
           backgroundColor: YalinColors.container,
           scrollable: true,
-          title: Text(l.wineRequiredTitle, style: const TextStyle(color: Colors.white)),
+          title: Text(l.wineRequiredTitle, style: TextStyle(color: YalinColors.textPrimary)),
           content: Text(
             l.wineRequiredBody,
-            style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+            style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
           ),
           actions: [
             TextButton(
@@ -431,7 +431,7 @@ extension _InstallerFlow on _LauncherScreenState {
               onPressed: () => Navigator.of(dialogContext).pop(true),
               child: Text(
                 l.wineRunnersManage,
-                style: const TextStyle(color: YalinColors.turquoise),
+                style: TextStyle(color: YalinColors.turquoise),
               ),
             ),
           ],
@@ -478,16 +478,16 @@ extension _InstallerFlow on _LauncherScreenState {
       builder: (dialogContext) => AlertDialog(
         backgroundColor: YalinColors.container,
         scrollable: true,
-        title: Text(l.installerWaitTitle, style: const TextStyle(color: Colors.white)),
+        title: Text(l.installerWaitTitle, style: TextStyle(color: YalinColors.textPrimary)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const LinearProgressIndicator(color: YalinColors.turquoise, minHeight: 3),
+            LinearProgressIndicator(color: YalinColors.turquoise, minHeight: 3),
             const SizedBox(height: 14),
             Text(
               l.installerWaitBody,
-              style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+              style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
             ),
           ],
         ),

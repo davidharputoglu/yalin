@@ -555,7 +555,7 @@ Future<void> _gogMessage(BuildContext context, String message) async {
       scrollable: true,
       content: Text(
         message,
-        style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+        style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
       ),
       actions: [
         TextButton(
@@ -623,7 +623,7 @@ class _GogLoginDialogState extends State<_GogLoginDialog> {
       scrollable: true,
       title: Text(
         l.gogLoginTitle,
-        style: const TextStyle(color: Colors.white),
+        style: TextStyle(color: YalinColors.textPrimary),
       ),
       content: SizedBox(
         width: 460,
@@ -633,7 +633,7 @@ class _GogLoginDialogState extends State<_GogLoginDialog> {
           children: [
             Text(
               l.gogLoginBody,
-              style: const TextStyle(
+              style: TextStyle(
                 color: YalinColors.textSecondary,
                 fontSize: 13,
                 height: 1.5,
@@ -643,14 +643,14 @@ class _GogLoginDialogState extends State<_GogLoginDialog> {
             TextField(
               controller: _controller,
               autofocus: true,
-              style: const TextStyle(color: Colors.white, fontSize: 13),
+              style: TextStyle(color: YalinColors.textPrimary, fontSize: 13),
               decoration: InputDecoration(
                 labelText: l.gogLoginFieldLabel,
-                labelStyle: const TextStyle(color: YalinColors.textSecondary),
-                enabledBorder: const OutlineInputBorder(
+                labelStyle: TextStyle(color: YalinColors.textSecondary),
+                enabledBorder: OutlineInputBorder(
                   borderSide: BorderSide(color: YalinColors.divider),
                 ),
-                focusedBorder: const OutlineInputBorder(
+                focusedBorder: OutlineInputBorder(
                   borderSide: BorderSide(color: YalinColors.turquoise),
                 ),
               ),
@@ -660,7 +660,7 @@ class _GogLoginDialogState extends State<_GogLoginDialog> {
               const SizedBox(height: 10),
               Text(
                 l.gogLoginFailed,
-                style: const TextStyle(color: Colors.redAccent, fontSize: 12),
+                style: TextStyle(color: YalinColors.danger, fontSize: 12),
               ),
             ],
           ],
@@ -675,7 +675,7 @@ class _GogLoginDialogState extends State<_GogLoginDialog> {
           onPressed: _busy ? null : _submit,
           child: Text(
             _busy ? '…' : l.gogLoginAction,
-            style: const TextStyle(color: YalinColors.turquoise),
+            style: TextStyle(color: YalinColors.turquoise),
           ),
         ),
       ],
@@ -787,19 +787,19 @@ class _GogGamesDialogState extends State<_GogGamesDialog> {
             const SizedBox(height: 10),
             Text(
               '${l.gogToolDownloading} $mb MB$pct',
-              style: const TextStyle(
+              style: TextStyle(
                 color: YalinColors.textSecondary,
                 fontSize: 13,
               ),
             ),
           ] else ...[
-            const Center(
+            Center(
               child: CircularProgressIndicator(color: YalinColors.turquoise),
             ),
             const SizedBox(height: 14),
             Text(
               l.gogGamesLoading,
-              style: const TextStyle(
+              style: TextStyle(
                 color: YalinColors.textSecondary,
                 fontSize: 13,
               ),
@@ -814,14 +814,14 @@ class _GogGamesDialogState extends State<_GogGamesDialog> {
         children: [
           Text(
             l.gogNotLoggedIn,
-            style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+            style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
           ),
           const SizedBox(height: 14),
           TextButton(
             onPressed: _login,
             child: Text(
               l.gogLoginButton,
-              style: const TextStyle(color: YalinColors.turquoise),
+              style: TextStyle(color: YalinColors.turquoise),
             ),
           ),
         ],
@@ -833,14 +833,14 @@ class _GogGamesDialogState extends State<_GogGamesDialog> {
         children: [
           Text(
             l.gogGamesError,
-            style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+            style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
           ),
           const SizedBox(height: 10),
           TextButton(
             onPressed: _load,
             child: Text(
               l.gogRetry,
-              style: const TextStyle(color: YalinColors.turquoise),
+              style: TextStyle(color: YalinColors.turquoise),
             ),
           ),
         ],
@@ -848,7 +848,7 @@ class _GogGamesDialogState extends State<_GogGamesDialog> {
     } else if (_games.isEmpty) {
       body = Text(
         l.gogGamesEmpty,
-        style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+        style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
       );
     } else {
       body = Column(
@@ -856,20 +856,20 @@ class _GogGamesDialogState extends State<_GogGamesDialog> {
         children: [
           TextField(
             controller: _search,
-            style: const TextStyle(color: Colors.white, fontSize: 13),
+            style: TextStyle(color: YalinColors.textPrimary, fontSize: 13),
             decoration: InputDecoration(
-              prefixIcon: const Icon(
+              prefixIcon: Icon(
                 Icons.search,
                 color: YalinColors.textSecondary,
                 size: 18,
               ),
               hintText: l.gogSearchHint,
-              hintStyle: const TextStyle(color: YalinColors.textSecondary),
+              hintStyle: TextStyle(color: YalinColors.textSecondary),
               isDense: true,
-              enabledBorder: const OutlineInputBorder(
+              enabledBorder: OutlineInputBorder(
                 borderSide: BorderSide(color: YalinColors.divider),
               ),
-              focusedBorder: const OutlineInputBorder(
+              focusedBorder: OutlineInputBorder(
                 borderSide: BorderSide(color: YalinColors.turquoise),
               ),
             ),
@@ -894,25 +894,25 @@ class _GogGamesDialogState extends State<_GogGamesDialog> {
                             width: 48,
                             height: 28,
                             fit: BoxFit.cover,
-                            errorBuilder: (c, e, s) => const Icon(
+                            errorBuilder: (c, e, s) => Icon(
                               Icons.videogame_asset_outlined,
                               color: YalinColors.turquoise,
                               size: 20,
                             ),
                           ),
                         )
-                      : const Icon(
+                      : Icon(
                           Icons.videogame_asset_outlined,
                           color: YalinColors.turquoise,
                           size: 20,
                         ),
                   title: Text(
                     g.title,
-                    style: const TextStyle(color: Colors.white, fontSize: 13),
+                    style: TextStyle(color: YalinColors.textPrimary, fontSize: 13),
                   ),
                   subtitle: Text(
                     '${g.id}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: YalinColors.textSecondary,
                       fontSize: 11,
                     ),
@@ -930,7 +930,7 @@ class _GogGamesDialogState extends State<_GogGamesDialog> {
       scrollable: true,
       title: Text(
         l.gogGamesTitle,
-        style: const TextStyle(color: Colors.white),
+        style: TextStyle(color: YalinColors.textPrimary),
       ),
       content: body,
       actions: [
@@ -979,7 +979,7 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
         scrollable: true,
         title: Text(
           l.gogInstallTitle(game.title),
-          style: const TextStyle(color: Colors.white),
+          style: TextStyle(color: YalinColors.textPrimary),
         ),
         content: SizedBox(
           width: 460,
@@ -1002,7 +1002,7 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
               ],
               Text(
                 l.gogInstallBody,
-                style: const TextStyle(
+                style: TextStyle(
                   color: YalinColors.textSecondary,
                   fontSize: 13,
                 ),
@@ -1010,7 +1010,7 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
               const SizedBox(height: 12),
               Text(
                 l.gogInstallFolderLabel,
-                style: const TextStyle(
+                style: TextStyle(
                   color: YalinColors.textSecondary,
                   fontSize: 11.5,
                 ),
@@ -1020,12 +1020,12 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
                 width: double.infinity,
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF181818),
+                  color: YalinColors.surface,
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
                   root,
-                  style: const TextStyle(color: Colors.white, fontSize: 12),
+                  style: TextStyle(color: YalinColors.textPrimary, fontSize: 12),
                 ),
               ),
               Align(
@@ -1042,7 +1042,7 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
                   style: TextButton.styleFrom(padding: EdgeInsets.zero),
                   child: Text(
                     l.gogInstallChoose,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: YalinColors.turquoise,
                       fontSize: 12.5,
                     ),
@@ -1053,7 +1053,7 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
                 const SizedBox(height: 4),
                 Text(
                   l.gogInstallLanguage,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: YalinColors.textSecondary,
                     fontSize: 11.5,
                   ),
@@ -1062,8 +1062,8 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
                 DropdownButtonFormField<String>(
                   value: selectedLang,
                   dropdownColor: YalinColors.container,
-                  style: const TextStyle(color: Colors.white, fontSize: 13),
-                  decoration: const InputDecoration(
+                  style: TextStyle(color: YalinColors.textPrimary, fontSize: 13),
+                  decoration: InputDecoration(
                     isDense: true,
                     enabledBorder: OutlineInputBorder(
                       borderSide: BorderSide(color: YalinColors.divider),
@@ -1090,7 +1090,7 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
                 activeColor: YalinColors.turquoise,
                 title: Text(
                   l.gogInstallDlcs,
-                  style: const TextStyle(color: Colors.white, fontSize: 13.5),
+                  style: TextStyle(color: YalinColors.textPrimary, fontSize: 13.5),
                 ),
                 value: includeDlcs,
                 onChanged: (v) => setState(() => includeDlcs = v ?? false),
@@ -1099,14 +1099,14 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
                 TextButton.icon(
                   onPressed: () => SystemHelper.openUrl(game.storeUrl!),
                   style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.open_in_new,
                     size: 15,
                     color: YalinColors.turquoise,
                   ),
                   label: Text(
                     l.gogViewStore,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: YalinColors.turquoise,
                       fontSize: 12.5,
                     ),
@@ -1130,7 +1130,7 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
             ),
             child: Text(
               l.install,
-              style: const TextStyle(color: YalinColors.turquoise),
+              style: TextStyle(color: YalinColors.turquoise),
             ),
           ),
         ],
@@ -1151,34 +1151,34 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
         scrollable: true,
         title: Text(
           l.gogPlatformTitle(game.title),
-          style: const TextStyle(color: Colors.white),
+          style: TextStyle(color: YalinColors.textPrimary),
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.computer, color: YalinColors.turquoise),
+              leading: Icon(Icons.computer, color: YalinColors.turquoise),
               title: Text(
                 l.gogPlatformLinux,
-                style: const TextStyle(color: Colors.white),
+                style: TextStyle(color: YalinColors.textPrimary),
               ),
               subtitle: Text(
                 l.gogPlatformLinuxHint,
-                style: const TextStyle(color: YalinColors.textSecondary, fontSize: 12),
+                style: TextStyle(color: YalinColors.textSecondary, fontSize: 12),
               ),
               onTap: () => Navigator.of(dialogContext).pop('linux'),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.desktop_windows_outlined, color: YalinColors.turquoise),
+              leading: Icon(Icons.desktop_windows_outlined, color: YalinColors.turquoise),
               title: Text(
                 l.gogPlatformWindows,
-                style: const TextStyle(color: Colors.white),
+                style: TextStyle(color: YalinColors.textPrimary),
               ),
               subtitle: Text(
                 l.gogPlatformWindowsHint,
-                style: const TextStyle(color: YalinColors.textSecondary, fontSize: 12),
+                style: TextStyle(color: YalinColors.textSecondary, fontSize: 12),
               ),
               onTap: () => Navigator.of(dialogContext).pop('windows'),
             ),
@@ -1317,11 +1317,11 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
         scrollable: true,
         title: Text(
           l.wineRequiredTitle,
-          style: const TextStyle(color: Colors.white),
+          style: TextStyle(color: YalinColors.textPrimary),
         ),
         content: Text(
           l.wineRequiredBody,
-          style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+          style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
         ),
         actions: [
           TextButton(
@@ -1332,7 +1332,7 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(
               l.wineRunnersManage,
-              style: const TextStyle(color: YalinColors.turquoise),
+              style: TextStyle(color: YalinColors.turquoise),
             ),
           ),
         ],
@@ -1355,7 +1355,7 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
         backgroundColor: YalinColors.container,
         title: Text(
           l.wineRunnersTitle,
-          style: const TextStyle(color: Colors.white, fontSize: 16),
+          style: TextStyle(color: YalinColors.textPrimary, fontSize: 16),
         ),
         children: [
           for (final id in ids)
@@ -1363,7 +1363,7 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
               onPressed: () => Navigator.of(dialogContext).pop(id),
               child: Text(
                 id == 'wine' ? l.wineRunnersSystem : id.substring('runner:'.length),
-                style: const TextStyle(color: Colors.white, fontSize: 13),
+                style: TextStyle(color: YalinColors.textPrimary, fontSize: 13),
               ),
             ),
         ],

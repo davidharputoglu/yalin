@@ -1305,4 +1305,116 @@ class AppLocalizationsPt extends AppLocalizations {
   String exportFailed(String error) {
     return 'A exportação falhou: $error';
   }
+
+  @override
+  String get settingsSectionAppearance => 'Aspeto';
+
+  @override
+  String get appearanceHint => 'Personaliza o aspeto do Yalın. O tema escolhido é guardado e reaplicado no próximo arranque.';
+
+  @override
+  String get themeSectionPresets => 'TEMAS INTEGRADOS';
+
+  @override
+  String get themeSectionCustom => 'OS MEUS TEMAS';
+
+  @override
+  String get themeCustomEmpty => 'Ainda não há temas personalizados. Cria o teu com as tuas cores.';
+
+  @override
+  String get themeCreateButton => 'Criar um tema personalizado…';
+
+  @override
+  String get themeEditButton => 'Editar';
+
+  @override
+  String get themeDeleteButton => 'Eliminar';
+
+  @override
+  String get themeEditorTitleNew => 'Novo tema personalizado';
+
+  @override
+  String get themeEditorTitleEdit => 'Editar tema';
+
+  @override
+  String get themeNameLabel => 'Nome do tema';
+
+  @override
+  String get themeNameRequired => 'Dá um nome ao tema.';
+
+  @override
+  String get themeColorBackground => 'Fundo';
+
+  @override
+  String get themeColorContainer => 'Painéis';
+
+  @override
+  String get themeColorAccent => 'Cor de destaque';
+
+  @override
+  String get themeColorText => 'Texto';
+
+  @override
+  String get themePreview => 'Pré-visualização';
+
+  @override
+  String get themeHue => 'Matiz';
+
+  @override
+  String get themeSaturation => 'Saturação';
+
+  @override
+  String get themeBrightness => 'Brilho';
+
+  @override
+  String get themeHexLabel => 'Código de cor (#RRGGBB)';
+
+  @override
+  String themeSaved(String name) {
+    return 'Tema «$name» guardado.';
+  }
+
+  @override
+  String get themeDeleted => 'Tema eliminado.';
+
+  @override
+  String get themeDeleteConfirmTitle => 'Eliminar este tema?';
+
+  @override
+  String themeDeleteConfirmBody(String name) {
+    return 'O tema «$name» será removido dos teus temas personalizados.';
+  }
+
+  @override
+  String get clearSearch => 'Limpar pesquisa';
+
+  @override
+  String get themeNameTurquoise => 'Turquesa';
+
+  @override
+  String get themeNameAquamarine => 'Água-marinha';
+
+  @override
+  String get themeNameBlack => 'Preto';
+
+  @override
+  String get themeNameDark => 'Escuro';
+
+  @override
+  String get themeNameOcean => 'Oceano';
+
+  @override
+  String get themeNameEmerald => 'Esmeralda';
+
+  @override
+  String get themeNameAmethyst => 'Ametista';
+
+  @override
+  String get themeNameAmber => 'Âmbar';
+
+  @override
+  String get themeNameRuby => 'Rubi';
+
+  @override
+  String get themeNameRose => 'Rosa';
 }

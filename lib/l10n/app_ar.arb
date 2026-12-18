@@ -727,5 +727,55 @@
         "type": "String"
       }
     }
-  }
+  },
+  "settingsSectionAppearance": "المظهر",
+  "appearanceHint": "خصّص مظهر Yalın. يتم حفظ الثيم المختار وإعادة تطبيقه عند التشغيل التالي.",
+  "themeSectionPresets": "الثيمات المضمنة",
+  "themeSectionCustom": "ثيماتي",
+  "themeCustomEmpty": "لا يوجد ثيم مخصص بعد. أنشئ ثيمك بألوانك.",
+  "themeCreateButton": "إنشاء ثيم مخصص…",
+  "themeEditButton": "تعديل",
+  "themeDeleteButton": "حذف",
+  "themeEditorTitleNew": "ثيم مخصص جديد",
+  "themeEditorTitleEdit": "تعديل الثيم",
+  "themeNameLabel": "اسم الثيم",
+  "themeNameRequired": "أعطِ الثيم اسمًا.",
+  "themeColorBackground": "الخلفية",
+  "themeColorContainer": "اللوحات",
+  "themeColorAccent": "لون التمييز",
+  "themeColorText": "النص",
+  "themePreview": "معاينة",
+  "themeHue": "اللون",
+  "themeSaturation": "التشبع",
+  "themeBrightness": "السطوع",
+  "themeHexLabel": "رمز اللون (#RRGGBB)",
+  "themeSaved": "تم حفظ الثيم «{name}».",
+  "@themeSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "themeDeleted": "تم حذف الثيم.",
+  "themeDeleteConfirmTitle": "حذف هذا الثيم؟",
+  "themeDeleteConfirmBody": "سيتم حذف الثيم «{name}» من ثيماتك المخصصة.",
+  "@themeDeleteConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "clearSearch": "مسح البحث",
+  "themeNameTurquoise": "تركواز",
+  "themeNameAquamarine": "أكوا مارين",
+  "themeNameBlack": "أسود",
+  "themeNameDark": "داكن",
+  "themeNameOcean": "محيط",
+  "themeNameEmerald": "زمردي",
+  "themeNameAmethyst": "جمشتي",
+  "themeNameAmber": "كهرماني",
+  "themeNameRuby": "ياقوتي",
+  "themeNameRose": "وردي"
 }

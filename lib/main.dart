@@ -23,17 +23,25 @@ part 'task_progress.dart';
 part 'battlenet.dart';
 part 'archive.dart';
 part 'export.dart';
+part 'theme.dart';
 
 // ---------------------------------------------------------------------------
-// Palette & constantes de style — Dark Turquoise
+// Palette & constantes de style — suit le thème actif (appTheme).
+// `turquoise` reste l'alias historique de la couleur d'accent.
 // ---------------------------------------------------------------------------
 class YalinColors {
-  static const Color background = Color(0xFF121212);
-  static const Color container = Color(0xFF1E1E1E);
-  static const Color turquoise = Color(0xFF40E0D0);
-  static const Color textPrimary = Color(0xFFECECEC);
-  static const Color textSecondary = Color(0xFF9A9A9A);
-  static const Color divider = Color(0xFF2A2A2A);
+  static YalinTheme get current => appTheme.value;
+  static Color get background => current.background;
+  static Color get container => current.container;
+  static Color get surface => current.surface;
+  static Color get accent => current.accent;
+  static Color get turquoise => current.accent;
+  static Color get onAccent => current.onAccent;
+  static Color get textPrimary => current.textPrimary;
+  static Color get textSecondary => current.textSecondary;
+  static Color get divider => current.divider;
+  static Color get danger => current.danger;
+  static Color get warning => current.warning;
 }
 
 const double kWindowWidth = 680;
@@ -41,7 +49,7 @@ const double kWindowHeight = 480;
 
 // À garder synchronisé manuellement avec la version dans pubspec.yaml
 // et yalin.spec à chaque bump de version.
-const String kYalinVersion = '0.1.5';
+const String kYalinVersion = '0.1.6';
 const String kYalinGithubRepo = 'davidharputoglu/yalin';
 
 // ---------------------------------------------------------------------------
@@ -57,6 +65,13 @@ Future<void> main(List<String> args) async {
   // Initialisation du moteur SQLite FFI pour l'environnement desktop Linux.
   sqfliteFfiInit();
   databaseFactory = databaseFactoryFfi;
+
+  // Charge le thème, la langue et le nom avant le premier affichage.
+  try {
+    await WindowController.loadSavedSettings();
+  } catch (_) {
+    // Réglages illisibles : on démarre avec les valeurs par défaut.
+  }
 
   runApp(const YalinApp());
 }
@@ -172,6 +187,8 @@ class WindowController {
     appLocale.value = (lang == null || lang.isEmpty || lang == 'system')
         ? null
         : Locale(lang);
+    // Thème enregistré (intégré ou personnalisé).
+    await ThemeController.load();
     // Nom affiché choisi pendant l'installation (script install.sh).
     try {
       final home = Platform.environment['HOME'] ?? '';
@@ -217,35 +234,31 @@ class YalinApp extends StatelessWidget {
       valueListenable: appName,
       builder: (context, name, _) => ValueListenableBuilder<Locale?>(
         valueListenable: appLocale,
-        builder: (context, locale, _) => MaterialApp(
-          title: name,
-          locale: locale,
-      debugShowCheckedModeBanner: false,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      supportedLocales: const [
-        Locale('fr'),
-        Locale('en'),
-        Locale('it'),
-        Locale('pt'),
-        Locale('es'),
-        Locale('tr'),
-        Locale('ar'),
-      ],
-      theme: ThemeData(
-        brightness: Brightness.dark,
-        scaffoldBackgroundColor: Colors.transparent,
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: YalinColors.turquoise,
-          brightness: Brightness.dark,
-        ),
-      ),
-          home: const LauncherScreen(),
+        builder: (context, locale, _) => ValueListenableBuilder<YalinTheme>(
+          valueListenable: appTheme,
+          builder: (context, theme, _) => MaterialApp(
+            title: name,
+            locale: locale,
+            debugShowCheckedModeBanner: false,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: const [
+              Locale('fr'),
+              Locale('en'),
+              Locale('it'),
+              Locale('pt'),
+              Locale('es'),
+              Locale('tr'),
+              Locale('ar'),
+            ],
+            theme: theme.toThemeData(),
+            themeAnimationDuration: const Duration(milliseconds: 250),
+            home: const LauncherScreen(),
+          ),
         ),
       ),
     );
@@ -2918,7 +2931,7 @@ class _InstalledAppPickerDialogState extends State<_InstalledAppPickerDialog> {
       backgroundColor: YalinColors.container,
       title: Text(
         l.installedAppTitle,
-        style: const TextStyle(color: Colors.white),
+        style: TextStyle(color: YalinColors.textPrimary),
       ),
       content: SizedBox(
         width: 420,
@@ -2928,17 +2941,17 @@ class _InstalledAppPickerDialogState extends State<_InstalledAppPickerDialog> {
             TextField(
               controller: _controller,
               autofocus: true,
-              style: const TextStyle(color: Colors.white),
+              style: TextStyle(color: YalinColors.textPrimary),
               decoration: InputDecoration(
                 hintText: l.searchPlaceholder,
-                hintStyle: const TextStyle(color: YalinColors.textSecondary),
+                hintStyle: TextStyle(color: YalinColors.textSecondary),
               ),
               onChanged: _runSearch,
             ),
             const SizedBox(height: 10),
             Expanded(
               child: _loading
-                  ? const Center(
+                  ? Center(
                       child: CircularProgressIndicator(
                         color: YalinColors.turquoise,
                       ),
@@ -2947,7 +2960,7 @@ class _InstalledAppPickerDialogState extends State<_InstalledAppPickerDialog> {
                       ? Center(
                           child: Text(
                             l.noAppFound,
-                            style: const TextStyle(color: YalinColors.textSecondary),
+                            style: TextStyle(color: YalinColors.textSecondary),
                           ),
                         )
                       : ListView.builder(
@@ -2957,12 +2970,12 @@ class _InstalledAppPickerDialogState extends State<_InstalledAppPickerDialog> {
                             return ListTile(
                               title: Text(
                                 entry.name,
-                                style: const TextStyle(color: Colors.white),
+                                style: TextStyle(color: YalinColors.textPrimary),
                               ),
                               subtitle: entry.comment != null
                                   ? Text(
                                       entry.comment!,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         color: YalinColors.textSecondary,
                                       ),
                                     )
@@ -3029,7 +3042,7 @@ class _LutrisGamePickerDialogState extends State<_LutrisGamePickerDialog> {
     final l = AppLocalizations.of(context)!;
     return AlertDialog(
       backgroundColor: YalinColors.container,
-      title: Text(l.lutrisGameTitle, style: const TextStyle(color: Colors.white)),
+      title: Text(l.lutrisGameTitle, style: TextStyle(color: YalinColors.textPrimary)),
       content: SizedBox(
         width: 420,
         height: 380,
@@ -3038,37 +3051,37 @@ class _LutrisGamePickerDialogState extends State<_LutrisGamePickerDialog> {
             TextField(
               controller: _controller,
               autofocus: true,
-              style: const TextStyle(color: Colors.white),
+              style: TextStyle(color: YalinColors.textPrimary),
               decoration: InputDecoration(
                 hintText: l.lutrisSearchHint,
-                hintStyle: const TextStyle(color: YalinColors.textSecondary),
+                hintStyle: TextStyle(color: YalinColors.textSecondary),
               ),
               onSubmitted: _runSearch,
             ),
             const SizedBox(height: 10),
             Expanded(
               child: _loading
-                  ? const Center(
+                  ? Center(
                       child: CircularProgressIndicator(color: YalinColors.turquoise),
                     )
                   : !_searched
                       ? Center(
                           child: Text(
                             l.typeToSearchLutris,
-                            style: const TextStyle(color: YalinColors.textSecondary),
+                            style: TextStyle(color: YalinColors.textSecondary),
                           ),
                         )
                       : _results.isEmpty
                           ? Center(
-                              child: Text(l.noLutrisGameFound, style: const TextStyle(color: YalinColors.textSecondary)),
+                              child: Text(l.noLutrisGameFound, style: TextStyle(color: YalinColors.textSecondary)),
                             )
                           : ListView.builder(
                               itemCount: _results.length,
                               itemBuilder: (context, index) {
                                 final game = _results[index];
                                 return ListTile(
-                                  title: Text(game.name, style: const TextStyle(color: Colors.white)),
-                                  subtitle: Text(game.slug, style: const TextStyle(color: YalinColors.textSecondary, fontSize: 11)),
+                                  title: Text(game.name, style: TextStyle(color: YalinColors.textPrimary)),
+                                  subtitle: Text(game.slug, style: TextStyle(color: YalinColors.textSecondary, fontSize: 11)),
                                   onTap: () => Navigator.of(context).pop(game),
                                 );
                               },
@@ -3082,7 +3095,7 @@ class _LutrisGamePickerDialogState extends State<_LutrisGamePickerDialog> {
           onPressed: () => Navigator.of(context).pop('offline'),
           child: Text(
             l.offlineImportButton,
-            style: const TextStyle(color: YalinColors.turquoise),
+            style: TextStyle(color: YalinColors.turquoise),
           ),
         ),
         TextButton(
@@ -3179,7 +3192,7 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
       backgroundColor: YalinColors.container,
       title: Text(
         widget.suggestion,
-        style: const TextStyle(color: Colors.white, fontSize: 15),
+        style: TextStyle(color: YalinColors.textPrimary, fontSize: 15),
       ),
       content: SingleChildScrollView(
         child: Column(
@@ -3191,7 +3204,7 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF181818),
+                  color: YalinColors.surface,
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Column(
@@ -3200,12 +3213,12 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
                     if (widget.fileType != null)
                       Text(
                         '${l.labelFileType}: ${widget.fileType}',
-                        style: const TextStyle(color: Colors.white, fontSize: 12.5),
+                        style: TextStyle(color: YalinColors.textPrimary, fontSize: 12.5),
                       ),
                     if (widget.origin != null)
                       Text(
                         '${l.labelOrigin}: ${widget.origin}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: YalinColors.textSecondary,
                           fontSize: 12.5,
                         ),
@@ -3215,7 +3228,7 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
               ),
               const SizedBox(height: 12),
             ],
-            Text(l.categoryLabel, style: const TextStyle(color: YalinColors.textSecondary)),
+            Text(l.categoryLabel, style: TextStyle(color: YalinColors.textSecondary)),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -3240,13 +3253,13 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
               if (_rawgLoading)
                 Row(
                   children: [
-                    const SizedBox(width: 12, height: 12, child: CircularProgressIndicator(strokeWidth: 2, color: YalinColors.turquoise)),
+                    SizedBox(width: 12, height: 12, child: CircularProgressIndicator(strokeWidth: 2, color: YalinColors.turquoise)),
                     const SizedBox(width: 8),
-                    Text(l.rawgSearching, style: const TextStyle(color: YalinColors.textSecondary, fontSize: 11.5)),
+                    Text(l.rawgSearching, style: TextStyle(color: YalinColors.textSecondary, fontSize: 11.5)),
                   ],
                 )
               else if (_rawgGenres != null && _rawgGenres!.isNotEmpty) ...[
-                Text(l.rawgSuggestedGenre, style: const TextStyle(color: YalinColors.textSecondary, fontSize: 11.5)),
+                Text(l.rawgSuggestedGenre, style: TextStyle(color: YalinColors.textSecondary, fontSize: 11.5)),
                 const SizedBox(height: 6),
                 Wrap(
                   spacing: 6,
@@ -3258,7 +3271,7 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
                 TextButton(
                   onPressed: () => SystemHelper.openUrl(RawgHelper.siteUrl),
                   style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(0, 0), tapTargetSize: MaterialTapTargetSize.shrinkWrap),
-                  child: Text(l.rawgCredit, style: const TextStyle(color: YalinColors.textSecondary, fontSize: 11)),
+                  child: Text(l.rawgCredit, style: TextStyle(color: YalinColors.textSecondary, fontSize: 11)),
                 ),
               ] else if (_rawgFailedWithKey)
                 Row(
@@ -3266,13 +3279,13 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
                     Expanded(
                       child: Text(
                         l.rawgUnreachable,
-                        style: const TextStyle(color: YalinColors.textSecondary, fontSize: 11.5),
+                        style: TextStyle(color: YalinColors.textSecondary, fontSize: 11.5),
                       ),
                     ),
                     TextButton(
                       onPressed: () => SystemHelper.openUrl(RawgHelper.apiDocsUrl),
                       style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(0, 0)),
-                      child: Text(l.checkMyKey, style: const TextStyle(color: YalinColors.turquoise, fontSize: 11.5)),
+                      child: Text(l.checkMyKey, style: TextStyle(color: YalinColors.turquoise, fontSize: 11.5)),
                     ),
                   ],
                 ),
@@ -3280,10 +3293,10 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
             const SizedBox(height: 14),
             TextField(
               controller: _subcategoryController,
-              style: const TextStyle(color: Colors.white),
+              style: TextStyle(color: YalinColors.textPrimary),
               decoration: InputDecoration(
                 labelText: l.subcategoryLabel,
-                labelStyle: const TextStyle(color: YalinColors.textSecondary),
+                labelStyle: TextStyle(color: YalinColors.textSecondary),
               ),
             ),
             if (widget.optionsKind != null) ...[
@@ -3302,7 +3315,7 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
                 activeColor: YalinColors.turquoise,
                 title: Text(
                   l.searchImagesLabel,
-                  style: const TextStyle(color: Colors.white, fontSize: 13.5),
+                  style: TextStyle(color: YalinColors.textPrimary, fontSize: 13.5),
                 ),
                 value: _searchImages,
                 onChanged: (v) => setState(() {
@@ -3315,7 +3328,7 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
               if (_searchImages) ...[
                 Text(
                   l.bannerFromFolderTitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: YalinColors.textSecondary,
                     fontSize: 11.5,
                   ),
@@ -3349,8 +3362,8 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
                             File(path),
                             fit: BoxFit.cover,
                             errorBuilder: (c, e, s) => Container(
-                              color: const Color(0xFF181818),
-                              child: const Icon(
+                              color: YalinColors.surface,
+                              child: Icon(
                                 Icons.broken_image_outlined,
                                 color: YalinColors.textSecondary,
                               ),
@@ -3368,7 +3381,7 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
               contentPadding: EdgeInsets.zero,
               controlAffinity: ListTileControlAffinity.leading,
               activeColor: YalinColors.turquoise,
-              title: Text(l.createDesktopEntryLabel, style: const TextStyle(color: Colors.white, fontSize: 13.5)),
+              title: Text(l.createDesktopEntryLabel, style: TextStyle(color: YalinColors.textPrimary, fontSize: 13.5)),
               value: _createDesktopEntry,
               onChanged: (v) => setState(() => _createDesktopEntry = v ?? false),
             ),
@@ -3376,7 +3389,7 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
               contentPadding: EdgeInsets.zero,
               controlAffinity: ListTileControlAffinity.leading,
               activeColor: YalinColors.turquoise,
-              title: Text(l.createBundleLabel, style: const TextStyle(color: Colors.white, fontSize: 13.5)),
+              title: Text(l.createBundleLabel, style: TextStyle(color: YalinColors.textPrimary, fontSize: 13.5)),
               value: _createBundle,
               onChanged: (v) => setState(() => _createBundle = v ?? false),
             ),
@@ -3385,7 +3398,7 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
                 contentPadding: EdgeInsets.zero,
                 controlAffinity: ListTileControlAffinity.leading,
                 activeColor: YalinColors.turquoise,
-                title: Text(l.isolateDataLabel, style: const TextStyle(color: Colors.white, fontSize: 13.5)),
+                title: Text(l.isolateDataLabel, style: TextStyle(color: YalinColors.textPrimary, fontSize: 13.5)),
                 value: _isolate,
                 onChanged: (v) => setState(() => _isolate = v ?? false),
               ),
@@ -3408,7 +3421,7 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
             'searchImages': _searchImages,
             'bannerSource': _searchImages ? _selectedBanner : null,
           }),
-          child: Text(l.validate, style: const TextStyle(color: YalinColors.turquoise)),
+          child: Text(l.validate, style: TextStyle(color: YalinColors.turquoise)),
         ),
       ],
     );
@@ -3493,13 +3506,13 @@ class _WineRunnersDialogState extends State<_WineRunnersDialog> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    const sectionStyle = TextStyle(
+    sectionStyle = TextStyle(
       color: YalinColors.turquoise,
       fontSize: 11,
       fontWeight: FontWeight.w700,
       letterSpacing: 0.8,
     );
-    const greyStyle = TextStyle(color: YalinColors.textSecondary, fontSize: 12, height: 1.4);
+    greyStyle = TextStyle(color: YalinColors.textSecondary, fontSize: 12, height: 1.4);
     final available = (_available ?? const <RemoteRunner>[])
         .where((r) => r.staging == _staging)
         .take(15)
@@ -3533,7 +3546,7 @@ class _WineRunnersDialogState extends State<_WineRunnersDialog> {
 
     return AlertDialog(
       backgroundColor: YalinColors.container,
-      title: Text(l.wineRunnersTitle, style: const TextStyle(color: Colors.white)),
+      title: Text(l.wineRunnersTitle, style: TextStyle(color: YalinColors.textPrimary)),
       content: SizedBox(
         width: 440,
         height: 440,
@@ -3555,9 +3568,9 @@ class _WineRunnersDialogState extends State<_WineRunnersDialog> {
                   ListTile(
                     dense: true,
                     contentPadding: EdgeInsets.zero,
-                    title: Text(r.label, style: const TextStyle(color: Colors.white)),
+                    title: Text(r.label, style: TextStyle(color: YalinColors.textPrimary)),
                     trailing: IconButton(
-                      icon: const Icon(Icons.delete_outline, size: 18, color: YalinColors.textSecondary),
+                      icon: Icon(Icons.delete_outline, size: 18, color: YalinColors.textSecondary),
                       tooltip: l.wineRunnersDeleteTooltip,
                       onPressed: _busyFolder != null ? null : () => _delete(r),
                     ),
@@ -3585,14 +3598,14 @@ class _WineRunnersDialogState extends State<_WineRunnersDialog> {
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
                     l.wineRunnersInstallFailed(_failedName!),
-                    style: const TextStyle(color: Colors.orangeAccent, fontSize: 12),
+                    style: TextStyle(color: YalinColors.warning, fontSize: 12),
                   ),
                 ),
               const SizedBox(height: 6),
               if (_fetching)
                 Row(
                   children: [
-                    const SizedBox(
+                    SizedBox(
                       width: 12,
                       height: 12,
                       child: CircularProgressIndicator(strokeWidth: 2, color: YalinColors.turquoise),
@@ -3607,11 +3620,11 @@ class _WineRunnersDialogState extends State<_WineRunnersDialog> {
                     Expanded(
                       child: Text(
                         l.wineRunnersFetchFailed,
-                        style: const TextStyle(color: Colors.orangeAccent, fontSize: 12),
+                        style: TextStyle(color: YalinColors.warning, fontSize: 12),
                       ),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.refresh, size: 18, color: YalinColors.turquoise),
+                      icon: Icon(Icons.refresh, size: 18, color: YalinColors.turquoise),
                       onPressed: () {
                         setState(() {
                           _fetching = true;
@@ -3627,23 +3640,23 @@ class _WineRunnersDialogState extends State<_WineRunnersDialog> {
                   ListTile(
                     dense: true,
                     contentPadding: EdgeInsets.zero,
-                    title: Text(r.label, style: const TextStyle(color: Colors.white)),
+                    title: Text(r.label, style: TextStyle(color: YalinColors.textPrimary)),
                     subtitle: _busyFolder == r.folder
                         ? busyLine()
                         : Text(
                             '${(r.sizeBytes / 1e6).round()} MB',
-                            style: const TextStyle(color: YalinColors.textSecondary, fontSize: 11),
+                            style: TextStyle(color: YalinColors.textSecondary, fontSize: 11),
                           ),
                     trailing: _busyFolder == r.folder
                         ? null
                         : installedFolders.contains(r.folder)
                             ? Text(
                                 l.wineRunnersInstalledBadge,
-                                style: const TextStyle(color: YalinColors.turquoise, fontSize: 12),
+                                style: TextStyle(color: YalinColors.turquoise, fontSize: 12),
                               )
                             : TextButton(
                                 onPressed: _busyFolder != null ? null : () => _install(r),
-                                child: Text(l.install, style: const TextStyle(color: YalinColors.turquoise)),
+                                child: Text(l.install, style: TextStyle(color: YalinColors.turquoise)),
                               ),
                   ),
             ],
@@ -3857,10 +3870,10 @@ class _LauncherScreenState extends State<LauncherScreen> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         backgroundColor: YalinColors.container,
-        title: Text(l.updatesAvailableTitle, style: const TextStyle(color: Colors.white)),
+        title: Text(l.updatesAvailableTitle, style: TextStyle(color: YalinColors.textPrimary)),
         content: Text(
           l.updatesAvailableBody(updates.join(', ')),
-          style: const TextStyle(color: YalinColors.textSecondary),
+          style: TextStyle(color: YalinColors.textSecondary),
         ),
         actions: [
           TextButton(
@@ -3869,7 +3882,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(l.update, style: const TextStyle(color: YalinColors.turquoise)),
+            child: Text(l.update, style: TextStyle(color: YalinColors.turquoise)),
           ),
         ],
       ),
@@ -4047,7 +4060,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
       builder: (dialogContext) => AlertDialog(
         backgroundColor: YalinColors.container,
         scrollable: true,
-        title: Text(l.launchFailedTitle, style: const TextStyle(color: Colors.white)),
+        title: Text(l.launchFailedTitle, style: TextStyle(color: YalinColors.textPrimary)),
         content: SizedBox(
           width: 460,
           child: Column(
@@ -4056,7 +4069,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
             children: [
               Text(
                 l.launchFailedBody(name, code),
-                style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+                style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
               ),
               const SizedBox(height: 10),
               Container(
@@ -4064,14 +4077,14 @@ class _LauncherScreenState extends State<LauncherScreen> {
                 constraints: const BoxConstraints(maxHeight: 220),
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF181818),
+                  color: YalinColors.surface,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: SingleChildScrollView(
                   child: SelectableText(
                     output.isEmpty ? l.launchNoOutput : output,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: YalinColors.textPrimary,
                       fontSize: 11.5,
                       fontFamily: 'monospace',
                     ),
@@ -4112,7 +4125,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
     final path = app.path;
     if (path == null) return;
     final l = AppLocalizations.of(context)!;
-    const itemStyle = TextStyle(color: Colors.white, fontSize: 13);
+    itemStyle = TextStyle(color: YalinColors.textPrimary, fontSize: 13);
     final choice = await showMenu<String>(
       context: context,
       color: YalinColors.container,
@@ -4122,7 +4135,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
         PopupMenuItem<String>(value: 'folder', child: Text(l.openFolderButton, style: itemStyle)),
         PopupMenuItem<String>(
           value: 'delete',
-          child: Text(l.deleteButton, style: const TextStyle(color: Colors.redAccent, fontSize: 13)),
+          child: Text(l.deleteButton, style: TextStyle(color: YalinColors.danger, fontSize: 13)),
         ),
       ],
     );
@@ -4170,7 +4183,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
           height: 28,
           child: iconPath != null
               ? Image.file(File(iconPath), fit: BoxFit.contain)
-              : const Icon(Icons.apps, color: YalinColors.textSecondary, size: 22),
+              : Icon(Icons.apps, color: YalinColors.textSecondary, size: 22),
         ),
       );
     }
@@ -4220,10 +4233,10 @@ class _LauncherScreenState extends State<LauncherScreen> {
       builder: (dialogContext) => AlertDialog(
         backgroundColor: YalinColors.container,
         scrollable: true,
-        title: Text(l.makeExecConfirmTitle, style: const TextStyle(color: Colors.white)),
+        title: Text(l.makeExecConfirmTitle, style: TextStyle(color: YalinColors.textPrimary)),
         content: Text(
           l.makeExecConfirmBody(targets.length, list),
-          style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+          style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
         ),
         actions: [
           TextButton(
@@ -4232,7 +4245,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(l.makeExecApply, style: const TextStyle(color: YalinColors.turquoise)),
+            child: Text(l.makeExecApply, style: TextStyle(color: YalinColors.turquoise)),
           ),
         ],
       ),
@@ -4262,86 +4275,86 @@ class _LauncherScreenState extends State<LauncherScreen> {
       builder: (dialogContext) => AlertDialog(
         backgroundColor: YalinColors.container,
         scrollable: true,
-        title: Text(l.addToYalinTitle, style: const TextStyle(color: Colors.white)),
+        title: Text(l.addToYalinTitle, style: TextStyle(color: YalinColors.textPrimary)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.folder_open, color: YalinColors.turquoise),
-              title: Text(l.browseFileOption, style: const TextStyle(color: Colors.white)),
-              subtitle: Text(l.browseFileSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
+              leading: Icon(Icons.folder_open, color: YalinColors.turquoise),
+              title: Text(l.browseFileOption, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.browseFileSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
               onTap: () => Navigator.of(dialogContext).pop('file'),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.folder_zip_outlined, color: YalinColors.turquoise),
-              title: Text(l.archiveMenuOption, style: const TextStyle(color: Colors.white)),
-              subtitle: Text(l.archiveMenuSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
+              leading: Icon(Icons.folder_zip_outlined, color: YalinColors.turquoise),
+              title: Text(l.archiveMenuOption, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.archiveMenuSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
               onTap: () => Navigator.of(dialogContext).pop('archive'),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.apps, color: YalinColors.turquoise),
-              title: Text(l.installedAppOption, style: const TextStyle(color: Colors.white)),
-              subtitle: Text(l.installedAppSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
+              leading: Icon(Icons.apps, color: YalinColors.turquoise),
+              title: Text(l.installedAppOption, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.installedAppSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
               onTap: () => Navigator.of(dialogContext).pop('installed'),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.videogame_asset, color: YalinColors.turquoise),
-              title: Text(l.scummvmGameOption, style: const TextStyle(color: Colors.white)),
-              subtitle: Text(l.scummvmGameSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
+              leading: Icon(Icons.videogame_asset, color: YalinColors.turquoise),
+              title: Text(l.scummvmGameOption, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.scummvmGameSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
               onTap: () => Navigator.of(dialogContext).pop('scummvm'),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.sports_esports, color: YalinColors.turquoise),
-              title: Text(l.lutrisGameOption, style: const TextStyle(color: Colors.white)),
-              subtitle: Text(l.lutrisGameSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
+              leading: Icon(Icons.sports_esports, color: YalinColors.turquoise),
+              title: Text(l.lutrisGameOption, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.lutrisGameSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
               onTap: () => Navigator.of(dialogContext).pop('lutris'),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.storefront, color: YalinColors.turquoise),
-              title: Text(l.gogMenuOption, style: const TextStyle(color: Colors.white)),
-              subtitle: Text(l.gogMenuSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
+              leading: Icon(Icons.storefront, color: YalinColors.turquoise),
+              title: Text(l.gogMenuOption, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.gogMenuSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
               onTap: () => Navigator.of(dialogContext).pop('gog'),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.gamepad_outlined, color: YalinColors.turquoise),
-              title: Text(l.steamMenuOption, style: const TextStyle(color: Colors.white)),
-              subtitle: Text(l.steamMenuSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
+              leading: Icon(Icons.gamepad_outlined, color: YalinColors.turquoise),
+              title: Text(l.steamMenuOption, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.steamMenuSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
               onTap: () => Navigator.of(dialogContext).pop('steam'),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.cloud_download_outlined, color: YalinColors.turquoise),
-              title: Text(l.battlenetMenuOption, style: const TextStyle(color: Colors.white)),
-              subtitle: Text(l.battlenetMenuSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
+              leading: Icon(Icons.cloud_download_outlined, color: YalinColors.turquoise),
+              title: Text(l.battlenetMenuOption, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.battlenetMenuSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
               onTap: () => Navigator.of(dialogContext).pop('battlenet'),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.folder_open, color: YalinColors.turquoise),
-              title: Text(l.offlineMenuOption, style: const TextStyle(color: Colors.white)),
-              subtitle: Text(l.offlineMenuSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
+              leading: Icon(Icons.folder_open, color: YalinColors.turquoise),
+              title: Text(l.offlineMenuOption, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.offlineMenuSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
               onTap: () => Navigator.of(dialogContext).pop('offline'),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.lock_open, color: YalinColors.turquoise),
-              title: Text(l.makeExecOption, style: const TextStyle(color: Colors.white)),
-              subtitle: Text(l.makeExecSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
+              leading: Icon(Icons.lock_open, color: YalinColors.turquoise),
+              title: Text(l.makeExecOption, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.makeExecSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
               onTap: () => Navigator.of(dialogContext).pop('makeexec'),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.install_desktop, color: YalinColors.turquoise),
-              title: Text(l.installerMenuOption, style: const TextStyle(color: Colors.white)),
-              subtitle: Text(l.installerMenuSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
+              leading: Icon(Icons.install_desktop, color: YalinColors.turquoise),
+              title: Text(l.installerMenuOption, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.installerMenuSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
               onTap: () => Navigator.of(dialogContext).pop('installer'),
             ),
           ],
@@ -4394,10 +4407,10 @@ class _LauncherScreenState extends State<LauncherScreen> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         backgroundColor: YalinColors.container,
-        title: Text(l.lutrisNotInstalledTitle, style: const TextStyle(color: Colors.white)),
+        title: Text(l.lutrisNotInstalledTitle, style: TextStyle(color: YalinColors.textPrimary)),
         content: Text(
           l.lutrisNotInstalledBody,
-          style: const TextStyle(color: YalinColors.textSecondary),
+          style: TextStyle(color: YalinColors.textSecondary),
         ),
         actions: [
           TextButton(
@@ -4406,11 +4419,11 @@ class _LauncherScreenState extends State<LauncherScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop('native'),
-            child: Text(l.classicInstallOption, style: const TextStyle(color: YalinColors.turquoise)),
+            child: Text(l.classicInstallOption, style: TextStyle(color: YalinColors.turquoise)),
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop('flatpak'),
-            child: Text(l.viaFlatpakOption, style: const TextStyle(color: YalinColors.turquoise)),
+            child: Text(l.viaFlatpakOption, style: TextStyle(color: YalinColors.turquoise)),
           ),
         ],
       ),
@@ -4491,10 +4504,10 @@ class _LauncherScreenState extends State<LauncherScreen> {
         builder: (dialogContext) => AlertDialog(
           backgroundColor: YalinColors.container,
           scrollable: true,
-          title: Text(l.wineRequiredTitle, style: const TextStyle(color: Colors.white)),
+          title: Text(l.wineRequiredTitle, style: TextStyle(color: YalinColors.textPrimary)),
           content: Text(
             l.wineRequiredBody,
-            style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+            style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
           ),
           actions: [
             TextButton(
@@ -4505,7 +4518,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
               onPressed: () => Navigator.of(dialogContext).pop(true),
               child: Text(
                 l.wineRunnersManage,
-                style: const TextStyle(color: YalinColors.turquoise),
+                style: TextStyle(color: YalinColors.turquoise),
               ),
             ),
           ],
@@ -4698,10 +4711,10 @@ class _LauncherScreenState extends State<LauncherScreen> {
         context: context,
         builder: (dialogContext) => AlertDialog(
           backgroundColor: YalinColors.container,
-          title: Text(l.scummvmNotInstalledTitle, style: const TextStyle(color: Colors.white)),
+          title: Text(l.scummvmNotInstalledTitle, style: TextStyle(color: YalinColors.textPrimary)),
           content: Text(
             l.scummvmNotInstalledBody,
-            style: const TextStyle(color: YalinColors.textSecondary),
+            style: TextStyle(color: YalinColors.textSecondary),
           ),
           actions: [
             TextButton(
@@ -4710,7 +4723,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
             ),
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: Text(l.install, style: const TextStyle(color: YalinColors.turquoise)),
+              child: Text(l.install, style: TextStyle(color: YalinColors.turquoise)),
             ),
           ],
         ),
@@ -4907,7 +4920,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
           scrollable: true,
           title: Text(
             l.archiveDetected(name),
-            style: const TextStyle(color: Colors.white),
+            style: TextStyle(color: YalinColors.textPrimary),
           ),
           content: SizedBox(
             width: 460,
@@ -4917,7 +4930,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
               children: [
                 Text(
                   l.archiveBody,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: YalinColors.textSecondary,
                     fontSize: 13,
                   ),
@@ -4925,7 +4938,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
                 const SizedBox(height: 12),
                 Text(
                   l.archiveFolderLabel,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: YalinColors.textSecondary,
                     fontSize: 11.5,
                   ),
@@ -4935,12 +4948,12 @@ class _LauncherScreenState extends State<LauncherScreen> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF181818),
+                    color: YalinColors.surface,
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
                     root,
-                    style: const TextStyle(color: Colors.white, fontSize: 12),
+                    style: TextStyle(color: YalinColors.textPrimary, fontSize: 12),
                   ),
                 ),
                 Align(
@@ -4957,7 +4970,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
                     style: TextButton.styleFrom(padding: EdgeInsets.zero),
                     child: Text(
                       l.gogInstallChoose,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: YalinColors.turquoise,
                         fontSize: 12.5,
                       ),
@@ -4976,7 +4989,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
               onPressed: () => Navigator.of(dialogContext).pop(root),
               child: Text(
                 l.archiveExtract,
-                style: const TextStyle(color: YalinColors.turquoise),
+                style: TextStyle(color: YalinColors.turquoise),
               ),
             ),
           ],
@@ -5035,7 +5048,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
           scrollable: true,
           title: Text(
             l.archiveChooseTitle,
-            style: const TextStyle(color: Colors.white),
+            style: TextStyle(color: YalinColors.textPrimary),
           ),
           content: SizedBox(
             width: 460,
@@ -5053,11 +5066,11 @@ class _LauncherScreenState extends State<LauncherScreen> {
                     ),
                     title: Text(
                       p.relative(c.path, from: root),
-                      style: const TextStyle(color: Colors.white, fontSize: 13),
+                      style: TextStyle(color: YalinColors.textPrimary, fontSize: 13),
                     ),
                     subtitle: Text(
                       EntryInfo.typeLabel(l, c.kind == 'native' ? 'bin' : c.kind),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: YalinColors.textSecondary,
                         fontSize: 11.5,
                       ),
@@ -5358,10 +5371,10 @@ class _LauncherScreenState extends State<LauncherScreen> {
       builder: (dialogContext) => AlertDialog(
         backgroundColor: YalinColors.container,
         scrollable: true,
-        title: Text(l.dosboxNotInstalledTitle, style: const TextStyle(color: Colors.white)),
+        title: Text(l.dosboxNotInstalledTitle, style: TextStyle(color: YalinColors.textPrimary)),
         content: Text(
           l.dosboxNotInstalledBody,
-          style: const TextStyle(color: YalinColors.textSecondary),
+          style: TextStyle(color: YalinColors.textSecondary),
         ),
         actions: [
           TextButton(
@@ -5370,7 +5383,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(l.install, style: const TextStyle(color: YalinColors.turquoise)),
+            child: Text(l.install, style: TextStyle(color: YalinColors.turquoise)),
           ),
         ],
       ),
@@ -5394,10 +5407,10 @@ class _LauncherScreenState extends State<LauncherScreen> {
       builder: (dialogContext) => AlertDialog(
         backgroundColor: YalinColors.container,
         scrollable: true,
-        title: Text(l.qbasicNeedExeTitle, style: const TextStyle(color: Colors.white)),
+        title: Text(l.qbasicNeedExeTitle, style: TextStyle(color: YalinColors.textPrimary)),
         content: Text(
           l.qbasicNeedExeBody,
-          style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+          style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
         ),
         actions: [
           TextButton(
@@ -5406,7 +5419,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(l.qbasicPickExe, style: const TextStyle(color: YalinColors.turquoise)),
+            child: Text(l.qbasicPickExe, style: TextStyle(color: YalinColors.turquoise)),
           ),
         ],
       ),
@@ -5529,7 +5542,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
       builder: (dialogContext) => AlertDialog(
         backgroundColor: YalinColors.container,
         scrollable: true,
-        title: Text(l.dosSpeedTitle, style: const TextStyle(color: Colors.white)),
+        title: Text(l.dosSpeedTitle, style: TextStyle(color: YalinColors.textPrimary)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -5537,13 +5550,13 @@ class _LauncherScreenState extends State<LauncherScreen> {
             for (final o in options)
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(o.$2, style: const TextStyle(color: Colors.white)),
+                title: Text(o.$2, style: TextStyle(color: YalinColors.textPrimary)),
                 onTap: () => Navigator.of(dialogContext).pop(o.$1),
               ),
             const SizedBox(height: 6),
             Text(
               l.dosSpeedHint,
-              style: const TextStyle(color: YalinColors.textSecondary, fontSize: 11.5),
+              style: TextStyle(color: YalinColors.textSecondary, fontSize: 11.5),
             ),
           ],
         ),
@@ -5753,14 +5766,14 @@ class _LauncherScreenState extends State<LauncherScreen> {
       builder: (dialogContext) => AlertDialog(
         backgroundColor: YalinColors.container,
         scrollable: true,
-        title: Text(l.whichToolTitle, style: const TextStyle(color: Colors.white)),
+        title: Text(l.whichToolTitle, style: TextStyle(color: YalinColors.textPrimary)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: handlerIds
               .map((id) => ListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: Text(labelOf(id), style: const TextStyle(color: Colors.white)),
-                    subtitle: Text(subtitleOf(id), style: const TextStyle(color: YalinColors.textSecondary)),
+                    title: Text(labelOf(id), style: TextStyle(color: YalinColors.textPrimary)),
+                    subtitle: Text(subtitleOf(id), style: TextStyle(color: YalinColors.textSecondary)),
                     onTap: () => Navigator.of(dialogContext).pop(id),
                   ))
               .toList(),
@@ -5787,10 +5800,10 @@ class _LauncherScreenState extends State<LauncherScreen> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         backgroundColor: YalinColors.container,
-        title: Text(l.wineHqNotYetAvailableTitle, style: const TextStyle(color: Colors.white)),
+        title: Text(l.wineHqNotYetAvailableTitle, style: TextStyle(color: YalinColors.textPrimary)),
         content: Text(
           l.wineHqFallbackBody(versions, resolution.target),
-          style: const TextStyle(color: YalinColors.textSecondary),
+          style: TextStyle(color: YalinColors.textSecondary),
         ),
         actions: [
           TextButton(
@@ -5801,7 +5814,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(
               l.useAnywayButton(resolution.target),
-              style: const TextStyle(color: YalinColors.turquoise),
+              style: TextStyle(color: YalinColors.turquoise),
             ),
           ),
         ],
@@ -5885,7 +5898,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
     messenger.hideCurrentSnackBar();
     messenger.showSnackBar(
       SnackBar(
-        content: Text(message, style: const TextStyle(color: Colors.white)),
+        content: Text(message, style: TextStyle(color: YalinColors.textPrimary)),
         backgroundColor: YalinColors.container,
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 3),
@@ -5898,11 +5911,11 @@ class _LauncherScreenState extends State<LauncherScreen> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         backgroundColor: YalinColors.container,
-        content: Text(message, style: const TextStyle(color: Colors.white)),
+        content: Text(message, style: TextStyle(color: YalinColors.textPrimary)),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('OK', style: TextStyle(color: YalinColors.turquoise)),
+            child: Text('OK', style: TextStyle(color: YalinColors.turquoise)),
           ),
         ],
       ),
@@ -5948,14 +5961,14 @@ class _LauncherScreenState extends State<LauncherScreen> {
         backgroundColor: YalinColors.container,
         title: Row(
           children: [
-            const Icon(Icons.warning_amber_rounded, color: Colors.orangeAccent),
+            Icon(Icons.warning_amber_rounded, color: YalinColors.warning),
             const SizedBox(width: 10),
-            Text(l.warningTitle, style: const TextStyle(color: Colors.white)),
+            Text(l.warningTitle, style: TextStyle(color: YalinColors.textPrimary)),
           ],
         ),
         content: Text(
           l.wineRiskBody,
-          style: const TextStyle(color: YalinColors.textSecondary, height: 1.4),
+          style: TextStyle(color: YalinColors.textSecondary, height: 1.4),
         ),
         actions: [
           TextButton(
@@ -5966,7 +5979,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(
               l.understoodContinue,
-              style: const TextStyle(color: YalinColors.turquoise),
+              style: TextStyle(color: YalinColors.turquoise),
             ),
           ),
         ],
@@ -5981,33 +5994,33 @@ class _LauncherScreenState extends State<LauncherScreen> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         backgroundColor: YalinColors.container,
-        title: Text(l.wineNotDetectedTitle, style: const TextStyle(color: Colors.white)),
+        title: Text(l.wineNotDetectedTitle, style: TextStyle(color: YalinColors.textPrimary)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(l.stableRecommended, style: const TextStyle(color: Colors.white)),
-              subtitle: Text(l.nativePackageSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
+              title: Text(l.stableRecommended, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.nativePackageSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
               onTap: () => Navigator.of(dialogContext).pop(WineVariant.stable),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(l.stagingOption, style: const TextStyle(color: Colors.white)),
-              subtitle: Text(l.stagingSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
+              title: Text(l.stagingOption, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.stagingSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
               onTap: () => Navigator.of(dialogContext).pop(WineVariant.staging),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(l.develOption, style: const TextStyle(color: Colors.white)),
-              subtitle: Text(l.develSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
+              title: Text(l.develOption, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.develSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
               onTap: () => Navigator.of(dialogContext).pop(WineVariant.devel),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(l.handlerWineZGUI, style: const TextStyle(color: Colors.white)),
-              subtitle: Text(l.winezguiSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
+              title: Text(l.handlerWineZGUI, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.winezguiSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
               onTap: () => Navigator.of(dialogContext).pop(WineVariant.winezgui),
             ),
           ],
@@ -6032,27 +6045,27 @@ class _LauncherScreenState extends State<LauncherScreen> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         backgroundColor: YalinColors.container,
-        title: Text(l.installWineZguiTitle, style: const TextStyle(color: Colors.white)),
+        title: Text(l.installWineZguiTitle, style: TextStyle(color: YalinColors.textPrimary)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(l.classicInstallRecommended, style: const TextStyle(color: Colors.white)),
-              subtitle: Text(l.fromGithubSources, style: const TextStyle(color: YalinColors.textSecondary)),
+              title: Text(l.classicInstallRecommended, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.fromGithubSources, style: TextStyle(color: YalinColors.textSecondary)),
               onTap: () => Navigator.of(dialogContext).pop('native'),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(l.flatpakVersionOption, style: const TextStyle(color: Colors.white)),
-              subtitle: Text(l.viaFlathub, style: const TextStyle(color: YalinColors.textSecondary)),
+              title: Text(l.flatpakVersionOption, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.viaFlathub, style: TextStyle(color: YalinColors.textSecondary)),
               onTap: () => Navigator.of(dialogContext).pop('flatpak'),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(l.bothOption, style: const TextStyle(color: Colors.white)),
-              subtitle: Text(l.bothSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
+              title: Text(l.bothOption, style: TextStyle(color: YalinColors.textPrimary)),
+              subtitle: Text(l.bothSubtitle, style: TextStyle(color: YalinColors.textSecondary)),
               onTap: () => Navigator.of(dialogContext).pop('both'),
             ),
           ],
@@ -6119,7 +6132,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
     // texte ni icône par-dessus.
     return Container(
       key: const ValueKey('splash'),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         // Couleur de repli visible si l'image ne charge pas (fichier
         // absent/corrompu) : évite un écran cassé au démarrage.
         color: YalinColors.background,
@@ -6132,13 +6145,33 @@ class _LauncherScreenState extends State<LauncherScreen> {
   }
 
   Widget _buildMainContent() {
-    return Column(
+    return Stack(
       key: const ValueKey('main'),
       children: [
-        _buildHeader(),
-        _buildSearchField(),
-        const Divider(height: 1, color: YalinColors.divider),
-        Expanded(child: _buildResultsList()),
+        Positioned.fill(
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: RadialGradient(
+                  center: const Alignment(0.85, -1.05),
+                  radius: 1.1,
+                  colors: [
+                    YalinColors.accent.withValues(alpha: 0.12),
+                    YalinColors.background.withValues(alpha: 0.0),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        Column(
+          children: [
+            _buildHeader(),
+            _buildSearchField(),
+            Divider(height: 1, thickness: 1, color: YalinColors.divider),
+            Expanded(child: _buildResultsList()),
+          ],
+        ),
       ],
     );
   }
@@ -6146,44 +6179,75 @@ class _LauncherScreenState extends State<LauncherScreen> {
   Widget _buildHeader() {
     final l = AppLocalizations.of(context)!;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+      padding: const EdgeInsets.fromLTRB(20, 16, 16, 10),
       child: Row(
         children: [
-          Image.asset(
-            'assets/icons/app_icon.png',
-            width: 28,
-            height: 28,
-            errorBuilder: (context, error, stackTrace) => const Icon(
-              Icons.rocket_launch,
-              color: YalinColors.turquoise,
-              size: 28,
+          Container(
+            padding: const EdgeInsets.all(6),
+            decoration: BoxDecoration(
+              color: YalinColors.accent.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(
+                color: YalinColors.accent.withValues(alpha: 0.25),
+              ),
+            ),
+            child: Image.asset(
+              'assets/icons/app_icon.png',
+              width: 22,
+              height: 22,
+              errorBuilder: (context, error, stackTrace) => Icon(
+                Icons.rocket_launch,
+                color: YalinColors.accent,
+                size: 22,
+              ),
             ),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: 11),
           ValueListenableBuilder<String>(
             valueListenable: appName,
             builder: (context, name, _) => Text(
               name,
-              style: const TextStyle(
-                color: YalinColors.turquoise,
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 0.5,
+              style: TextStyle(
+                color: YalinColors.accent,
+                fontSize: 21,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.3,
               ),
             ),
           ),
           const Spacer(),
           IconButton(
             onPressed: _showSettingsDialog,
-            icon: const Icon(Icons.settings_outlined, color: YalinColors.textSecondary, size: 20),
+            style: IconButton.styleFrom(
+              backgroundColor: YalinColors.container,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+                side: BorderSide(color: YalinColors.divider),
+              ),
+              padding: const EdgeInsets.all(8),
+              minimumSize: const Size(36, 36),
+            ),
+            icon: Icon(
+              Icons.settings_outlined,
+              color: YalinColors.textSecondary,
+              size: 19,
+            ),
             tooltip: l.settingsTooltip,
-            splashRadius: 20,
           ),
+          const SizedBox(width: 8),
           IconButton(
             onPressed: _showImportChoiceDialog,
-            icon: const Icon(Icons.add_circle_outline, color: YalinColors.turquoise),
+            style: IconButton.styleFrom(
+              backgroundColor: YalinColors.accent,
+              foregroundColor: YalinColors.onAccent,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+              padding: const EdgeInsets.all(8),
+              minimumSize: const Size(36, 36),
+            ),
+            icon: Icon(Icons.add_rounded, color: YalinColors.onAccent, size: 21),
             tooltip: l.addAppTooltip,
-            splashRadius: 20,
           ),
           ValueListenableBuilder<String>(
             valueListenable: windowStyle,
@@ -6197,19 +6261,19 @@ class _LauncherScreenState extends State<LauncherScreen> {
                   const SizedBox(width: 4),
                   IconButton(
                     onPressed: WindowController.minimize,
-                    icon: const Icon(Icons.remove, size: 18, color: YalinColors.textSecondary),
+                    icon: Icon(Icons.remove, size: 18, color: YalinColors.textSecondary),
                     tooltip: l.windowMinimize,
                     splashRadius: 16,
                   ),
                   IconButton(
                     onPressed: WindowController.toggleMaximize,
-                    icon: const Icon(Icons.crop_square, size: 16, color: YalinColors.textSecondary),
+                    icon: Icon(Icons.crop_square, size: 16, color: YalinColors.textSecondary),
                     tooltip: l.windowMaximize,
                     splashRadius: 16,
                   ),
                   IconButton(
                     onPressed: WindowController.close,
-                    icon: const Icon(Icons.close, size: 18, color: YalinColors.textSecondary),
+                    icon: Icon(Icons.close, size: 18, color: YalinColors.textSecondary),
                     tooltip: l.close,
                     splashRadius: 16,
                   ),
@@ -6230,29 +6294,50 @@ class _LauncherScreenState extends State<LauncherScreen> {
         controller: _searchController,
         focusNode: _searchFocusNode,
         autofocus: true,
-        cursorColor: YalinColors.turquoise,
-        style: const TextStyle(color: YalinColors.textPrimary, fontSize: 16),
-        onChanged: _onQueryChanged,
+        cursorColor: YalinColors.accent,
+        style: TextStyle(color: YalinColors.textPrimary, fontSize: 16),
+        onChanged: (v) {
+          setState(() {});
+          _onQueryChanged(v);
+        },
         decoration: InputDecoration(
           hintText: l.searchHint,
-          hintStyle: const TextStyle(color: YalinColors.textSecondary),
+          hintStyle: TextStyle(color: YalinColors.textSecondary),
           filled: true,
           fillColor: YalinColors.container,
-          prefixIcon:
-              const Icon(Icons.search, color: YalinColors.textSecondary),
-          contentPadding: const EdgeInsets.symmetric(vertical: 12),
+          prefixIcon: Icon(
+            Icons.search_rounded,
+            color: YalinColors.textSecondary,
+          ),
+          suffixIcon: _searchController.text.isEmpty
+              ? null
+              : IconButton(
+                  tooltip: l.clearSearch,
+                  icon: Icon(
+                    Icons.close_rounded,
+                    size: 18,
+                    color: YalinColors.textSecondary,
+                  ),
+                  onPressed: () {
+                    _searchController.clear();
+                    setState(() {});
+                    _onQueryChanged('');
+                    _searchFocusNode.requestFocus();
+                  },
+                ),
+          contentPadding:
+              const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide.none,
+            borderRadius: BorderRadius.circular(14),
+            borderSide: BorderSide(color: YalinColors.divider),
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide.none,
+            borderRadius: BorderRadius.circular(14),
+            borderSide: BorderSide(color: YalinColors.divider),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide:
-                const BorderSide(color: YalinColors.turquoise, width: 1.5),
+            borderRadius: BorderRadius.circular(14),
+            borderSide: BorderSide(color: YalinColors.accent, width: 1.6),
           ),
         ),
       ),
@@ -6267,7 +6352,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
           child: SingleChildScrollView(
             child: SelectableText(
               AppLocalizations.of(context)!.indexingError(_errorMessage!),
-              style: const TextStyle(color: Colors.redAccent, fontSize: 12),
+              style: TextStyle(color: YalinColors.danger, fontSize: 12),
               textAlign: TextAlign.center,
             ),
           ),
@@ -6277,9 +6362,32 @@ class _LauncherScreenState extends State<LauncherScreen> {
 
     if (_results.isEmpty && _lutrisResults.isEmpty) {
       return Center(
-        child: Text(
-          AppLocalizations.of(context)!.noResults,
-          style: const TextStyle(color: YalinColors.textSecondary),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 58,
+              height: 58,
+              decoration: BoxDecoration(
+                color: YalinColors.container,
+                shape: BoxShape.circle,
+                border: Border.all(color: YalinColors.divider),
+              ),
+              child: Icon(
+                Icons.search_rounded,
+                color: YalinColors.textSecondary,
+                size: 28,
+              ),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              AppLocalizations.of(context)!.noResults,
+              style: TextStyle(
+                color: YalinColors.textSecondary,
+                fontSize: 13.5,
+              ),
+            ),
+          ],
         ),
       );
     }
@@ -6298,7 +6406,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
               alignment: Alignment.bottomLeft,
               child: Text(
                 row.label.toUpperCase(),
-                style: const TextStyle(
+                style: TextStyle(
                   color: YalinColors.turquoise,
                   fontSize: 10.5,
                   fontWeight: FontWeight.w700,
@@ -6322,7 +6430,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: Row(
                   children: [
-                    const Icon(Icons.sports_esports, color: YalinColors.turquoise, size: 22),
+                    Icon(Icons.sports_esports, color: YalinColors.turquoise, size: 22),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
@@ -6333,7 +6441,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
                             game.name,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: YalinColors.textPrimary,
                               fontSize: 14.5,
                               fontWeight: FontWeight.w500,
@@ -6343,7 +6451,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
                             l.lutrisOnlineSubtitle,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: YalinColors.textSecondary,
                               fontSize: 11.5,
                             ),
@@ -6351,7 +6459,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
                         ],
                       ),
                     ),
-                    const Icon(Icons.download_outlined, color: YalinColors.textSecondary, size: 18),
+                    Icon(Icons.download_outlined, color: YalinColors.textSecondary, size: 18),
                   ],
                 ),
               ),
@@ -6424,7 +6532,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
                             app.comment!,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: YalinColors.textSecondary,
                               fontSize: 11.5,
                             ),
@@ -6435,7 +6543,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
                   if (isSelected) ...[
                     IconButton(
                       onPressed: _launchSelected,
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.play_arrow_rounded,
                         size: 20,
                         color: YalinColors.turquoise,
@@ -6448,7 +6556,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
                     if (app.path != null)
                       IconButton(
                         onPressed: () => _showEditEntryDialog(app),
-                        icon: const Icon(Icons.tune, size: 18, color: YalinColors.textSecondary),
+                        icon: Icon(Icons.tune, size: 18, color: YalinColors.textSecondary),
                         tooltip: AppLocalizations.of(context)!.editEntryTooltip,
                         splashRadius: 16,
                         padding: EdgeInsets.zero,

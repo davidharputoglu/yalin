@@ -192,11 +192,11 @@ class _SteamGamesDialogState extends State<_SteamGamesDialog> {
       body = Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const CircularProgressIndicator(color: YalinColors.turquoise),
+          CircularProgressIndicator(color: YalinColors.turquoise),
           const SizedBox(height: 14),
           Text(
             l.steamGamesLoading,
-            style: const TextStyle(
+            style: TextStyle(
               color: YalinColors.textSecondary,
               fontSize: 13,
             ),
@@ -206,7 +206,7 @@ class _SteamGamesDialogState extends State<_SteamGamesDialog> {
     } else if (_games.isEmpty) {
       body = Text(
         l.steamGamesEmpty,
-        style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+        style: TextStyle(color: YalinColors.textSecondary, fontSize: 13),
       );
     } else {
       body = Column(
@@ -215,21 +215,21 @@ class _SteamGamesDialogState extends State<_SteamGamesDialog> {
           TextField(
             controller: _search,
             autofocus: true,
-            style: const TextStyle(color: Colors.white, fontSize: 13),
+            style: TextStyle(color: YalinColors.textPrimary, fontSize: 13),
             onChanged: (_) => setState(() {}),
             decoration: InputDecoration(
-              prefixIcon: const Icon(
+              prefixIcon: Icon(
                 Icons.search,
                 color: YalinColors.textSecondary,
                 size: 18,
               ),
               hintText: l.gogSearchHint,
-              hintStyle: const TextStyle(color: YalinColors.textSecondary),
+              hintStyle: TextStyle(color: YalinColors.textSecondary),
               isDense: true,
-              enabledBorder: const OutlineInputBorder(
+              enabledBorder: OutlineInputBorder(
                 borderSide: BorderSide(color: YalinColors.divider),
               ),
-              focusedBorder: const OutlineInputBorder(
+              focusedBorder: OutlineInputBorder(
                 borderSide: BorderSide(color: YalinColors.turquoise),
               ),
             ),
@@ -242,7 +242,7 @@ class _SteamGamesDialogState extends State<_SteamGamesDialog> {
                 ? Center(
                     child: Text(
                       l.noResults,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: YalinColors.textSecondary,
                       ),
                     ),
@@ -254,21 +254,21 @@ class _SteamGamesDialogState extends State<_SteamGamesDialog> {
                       return ListTile(
                         dense: true,
                         contentPadding: EdgeInsets.zero,
-                        leading: const Icon(
+                        leading: Icon(
                           Icons.sports_esports_outlined,
                           color: YalinColors.turquoise,
                           size: 20,
                         ),
                         title: Text(
                           g.name,
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: YalinColors.textPrimary,
                             fontSize: 13,
                           ),
                         ),
                         subtitle: Text(
                           'Steam · ${g.appId}',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: YalinColors.textSecondary,
                             fontSize: 11,
                           ),
@@ -286,12 +286,12 @@ class _SteamGamesDialogState extends State<_SteamGamesDialog> {
       backgroundColor: YalinColors.container,
       title: Row(
         children: [
-          const Icon(Icons.gamepad_outlined, color: YalinColors.turquoise),
+          Icon(Icons.gamepad_outlined, color: YalinColors.turquoise),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
               l.steamGamesTitle,
-              style: const TextStyle(color: Colors.white, fontSize: 16),
+              style: TextStyle(color: YalinColors.textPrimary, fontSize: 16),
             ),
           ),
         ],

@@ -2295,6 +2295,113 @@ abstract class AppLocalizations {
 
   /// No description provided for @exportFailed.
   String exportFailed(String error);
+  /// No description provided for @settingsSectionAppearance.
+  String get settingsSectionAppearance;
+
+  /// No description provided for @appearanceHint.
+  String get appearanceHint;
+
+  /// No description provided for @themeSectionPresets.
+  String get themeSectionPresets;
+
+  /// No description provided for @themeSectionCustom.
+  String get themeSectionCustom;
+
+  /// No description provided for @themeCustomEmpty.
+  String get themeCustomEmpty;
+
+  /// No description provided for @themeCreateButton.
+  String get themeCreateButton;
+
+  /// No description provided for @themeEditButton.
+  String get themeEditButton;
+
+  /// No description provided for @themeDeleteButton.
+  String get themeDeleteButton;
+
+  /// No description provided for @themeEditorTitleNew.
+  String get themeEditorTitleNew;
+
+  /// No description provided for @themeEditorTitleEdit.
+  String get themeEditorTitleEdit;
+
+  /// No description provided for @themeNameLabel.
+  String get themeNameLabel;
+
+  /// No description provided for @themeNameRequired.
+  String get themeNameRequired;
+
+  /// No description provided for @themeColorBackground.
+  String get themeColorBackground;
+
+  /// No description provided for @themeColorContainer.
+  String get themeColorContainer;
+
+  /// No description provided for @themeColorAccent.
+  String get themeColorAccent;
+
+  /// No description provided for @themeColorText.
+  String get themeColorText;
+
+  /// No description provided for @themePreview.
+  String get themePreview;
+
+  /// No description provided for @themeHue.
+  String get themeHue;
+
+  /// No description provided for @themeSaturation.
+  String get themeSaturation;
+
+  /// No description provided for @themeBrightness.
+  String get themeBrightness;
+
+  /// No description provided for @themeHexLabel.
+  String get themeHexLabel;
+
+  /// No description provided for @themeSaved.
+  String themeSaved(String name);
+
+  /// No description provided for @themeDeleted.
+  String get themeDeleted;
+
+  /// No description provided for @themeDeleteConfirmTitle.
+  String get themeDeleteConfirmTitle;
+
+  /// No description provided for @themeDeleteConfirmBody.
+  String themeDeleteConfirmBody(String name);
+
+  /// No description provided for @clearSearch.
+  String get clearSearch;
+
+  /// No description provided for @themeNameTurquoise.
+  String get themeNameTurquoise;
+
+  /// No description provided for @themeNameAquamarine.
+  String get themeNameAquamarine;
+
+  /// No description provided for @themeNameBlack.
+  String get themeNameBlack;
+
+  /// No description provided for @themeNameDark.
+  String get themeNameDark;
+
+  /// No description provided for @themeNameOcean.
+  String get themeNameOcean;
+
+  /// No description provided for @themeNameEmerald.
+  String get themeNameEmerald;
+
+  /// No description provided for @themeNameAmethyst.
+  String get themeNameAmethyst;
+
+  /// No description provided for @themeNameAmber.
+  String get themeNameAmber;
+
+  /// No description provided for @themeNameRuby.
+  String get themeNameRuby;
+
+  /// No description provided for @themeNameRose.
+  String get themeNameRose;
 }
 
 class _AppLocalizationsDelegate

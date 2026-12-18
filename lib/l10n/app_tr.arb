@@ -727,5 +727,55 @@
         "type": "String"
       }
     }
-  }
+  },
+  "settingsSectionAppearance": "Görünüm",
+  "appearanceHint": "Yalın'ın görünümünü kişiselleştir. Seçilen tema kaydedilir ve sonraki açılışta yeniden uygulanır.",
+  "themeSectionPresets": "YERLEŞİK TEMALAR",
+  "themeSectionCustom": "TEMALARIM",
+  "themeCustomEmpty": "Henüz özel tema yok. Kendi renklerinle bir tane oluştur.",
+  "themeCreateButton": "Özel tema oluştur…",
+  "themeEditButton": "Düzenle",
+  "themeDeleteButton": "Sil",
+  "themeEditorTitleNew": "Yeni özel tema",
+  "themeEditorTitleEdit": "Temayı düzenle",
+  "themeNameLabel": "Tema adı",
+  "themeNameRequired": "Temaya bir ad ver.",
+  "themeColorBackground": "Arka plan",
+  "themeColorContainer": "Paneller",
+  "themeColorAccent": "Vurgu rengi",
+  "themeColorText": "Metin",
+  "themePreview": "Önizleme",
+  "themeHue": "Ton",
+  "themeSaturation": "Doygunluk",
+  "themeBrightness": "Parlaklık",
+  "themeHexLabel": "Renk kodu (#RRGGBB)",
+  "themeSaved": "«{name}» teması kaydedildi.",
+  "@themeSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "themeDeleted": "Tema silindi.",
+  "themeDeleteConfirmTitle": "Bu tema silinsin mi?",
+  "themeDeleteConfirmBody": "«{name}» teması özel temalarından kaldırılacak.",
+  "@themeDeleteConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "clearSearch": "Aramayı temizle",
+  "themeNameTurquoise": "Turkuaz",
+  "themeNameAquamarine": "Akuamarin",
+  "themeNameBlack": "Siyah",
+  "themeNameDark": "Koyu",
+  "themeNameOcean": "Okyanus",
+  "themeNameEmerald": "Zümrüt",
+  "themeNameAmethyst": "Ametist",
+  "themeNameAmber": "Kehribar",
+  "themeNameRuby": "Yakut",
+  "themeNameRose": "Pembe"
 }

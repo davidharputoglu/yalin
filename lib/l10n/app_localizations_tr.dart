@@ -1301,4 +1301,116 @@ class AppLocalizationsTr extends AppLocalizations {
   String exportFailed(String error) {
     return 'Dışa aktarma başarısız: $error';
   }
+
+  @override
+  String get settingsSectionAppearance => 'Görünüm';
+
+  @override
+  String get appearanceHint => 'Yalın\'ın görünümünü kişiselleştir. Seçilen tema kaydedilir ve sonraki açılışta yeniden uygulanır.';
+
+  @override
+  String get themeSectionPresets => 'YERLEŞİK TEMALAR';
+
+  @override
+  String get themeSectionCustom => 'TEMALARIM';
+
+  @override
+  String get themeCustomEmpty => 'Henüz özel tema yok. Kendi renklerinle bir tane oluştur.';
+
+  @override
+  String get themeCreateButton => 'Özel tema oluştur…';
+
+  @override
+  String get themeEditButton => 'Düzenle';
+
+  @override
+  String get themeDeleteButton => 'Sil';
+
+  @override
+  String get themeEditorTitleNew => 'Yeni özel tema';
+
+  @override
+  String get themeEditorTitleEdit => 'Temayı düzenle';
+
+  @override
+  String get themeNameLabel => 'Tema adı';
+
+  @override
+  String get themeNameRequired => 'Temaya bir ad ver.';
+
+  @override
+  String get themeColorBackground => 'Arka plan';
+
+  @override
+  String get themeColorContainer => 'Paneller';
+
+  @override
+  String get themeColorAccent => 'Vurgu rengi';
+
+  @override
+  String get themeColorText => 'Metin';
+
+  @override
+  String get themePreview => 'Önizleme';
+
+  @override
+  String get themeHue => 'Ton';
+
+  @override
+  String get themeSaturation => 'Doygunluk';
+
+  @override
+  String get themeBrightness => 'Parlaklık';
+
+  @override
+  String get themeHexLabel => 'Renk kodu (#RRGGBB)';
+
+  @override
+  String themeSaved(String name) {
+    return '«$name» teması kaydedildi.';
+  }
+
+  @override
+  String get themeDeleted => 'Tema silindi.';
+
+  @override
+  String get themeDeleteConfirmTitle => 'Bu tema silinsin mi?';
+
+  @override
+  String themeDeleteConfirmBody(String name) {
+    return '«$name» teması özel temalarından kaldırılacak.';
+  }
+
+  @override
+  String get clearSearch => 'Aramayı temizle';
+
+  @override
+  String get themeNameTurquoise => 'Turkuaz';
+
+  @override
+  String get themeNameAquamarine => 'Akuamarin';
+
+  @override
+  String get themeNameBlack => 'Siyah';
+
+  @override
+  String get themeNameDark => 'Koyu';
+
+  @override
+  String get themeNameOcean => 'Okyanus';
+
+  @override
+  String get themeNameEmerald => 'Zümrüt';
+
+  @override
+  String get themeNameAmethyst => 'Ametist';
+
+  @override
+  String get themeNameAmber => 'Kehribar';
+
+  @override
+  String get themeNameRuby => 'Yakut';
+
+  @override
+  String get themeNameRose => 'Pembe';
 }

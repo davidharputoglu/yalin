@@ -727,5 +727,55 @@
         "type": "String"
       }
     }
-  }
+  },
+  "settingsSectionAppearance": "Apparence",
+  "appearanceHint": "Personnalise l'apparence de Yalın. Le thème choisi est enregistré et réappliqué au prochain lancement.",
+  "themeSectionPresets": "THÈMES INTÉGRÉS",
+  "themeSectionCustom": "MES THÈMES",
+  "themeCustomEmpty": "Aucun thème personnalisé pour l'instant. Crée le tien avec tes propres couleurs.",
+  "themeCreateButton": "Créer un thème personnalisé…",
+  "themeEditButton": "Modifier",
+  "themeDeleteButton": "Supprimer",
+  "themeEditorTitleNew": "Nouveau thème personnalisé",
+  "themeEditorTitleEdit": "Modifier le thème",
+  "themeNameLabel": "Nom du thème",
+  "themeNameRequired": "Donne un nom au thème.",
+  "themeColorBackground": "Arrière-plan",
+  "themeColorContainer": "Panneaux",
+  "themeColorAccent": "Couleur d'accent",
+  "themeColorText": "Texte",
+  "themePreview": "Aperçu",
+  "themeHue": "Teinte",
+  "themeSaturation": "Saturation",
+  "themeBrightness": "Luminosité",
+  "themeHexLabel": "Code couleur (#RRGGBB)",
+  "themeSaved": "Thème « {name} » enregistré.",
+  "@themeSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "themeDeleted": "Thème supprimé.",
+  "themeDeleteConfirmTitle": "Supprimer ce thème ?",
+  "themeDeleteConfirmBody": "Le thème « {name} » sera supprimé de tes thèmes personnalisés.",
+  "@themeDeleteConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "clearSearch": "Effacer la recherche",
+  "themeNameTurquoise": "Turquoise",
+  "themeNameAquamarine": "Aigue-marine",
+  "themeNameBlack": "Noir",
+  "themeNameDark": "Sombre",
+  "themeNameOcean": "Océan",
+  "themeNameEmerald": "Émeraude",
+  "themeNameAmethyst": "Améthyste",
+  "themeNameAmber": "Ambre",
+  "themeNameRuby": "Rubis",
+  "themeNameRose": "Rose"
 }

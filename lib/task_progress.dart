@@ -43,7 +43,7 @@ class TaskProgressDialog extends StatelessWidget {
       scrollable: true,
       title: Text(
         title,
-        style: const TextStyle(color: Colors.white, fontSize: 15),
+        style: TextStyle(color: YalinColors.textPrimary, fontSize: 15),
       ),
       content: SizedBox(
         width: 420,
@@ -65,7 +65,7 @@ class TaskProgressDialog extends StatelessWidget {
                 const SizedBox(height: 12),
                 Text(
                   '${p.message}$pct',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: YalinColors.textSecondary,
                     fontSize: 13,
                   ),
