@@ -45,7 +45,7 @@ void main() {
     });
 
     test('dossier dédié créé pour chaque script .sh', () {
-      final dir = ShellLaunch.ensureWorkDir('/tmp/Mon Jeu/run.sh');
+      final dir = ShellLaunch.ensureWorkDir('/tmp/Mes jeux/Mon Jeu.sh');
       expect(dir, endsWith('/.local/share/yalin/scripts/Mon_Jeu'));
       expect(Directory(dir).existsSync(), isTrue);
       try {
