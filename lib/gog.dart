@@ -256,6 +256,30 @@ class GogHelper {
     }
   }
 
+  /// Arguments passés à gogdl pour télécharger le jeu [id].
+  static List<String> downloadArgs(
+    String bin,
+    int id,
+    String installRoot,
+    String platform,
+  ) {
+    return [
+      'GOGDL_CONFIG_PATH=$configDir',
+      bin,
+      '--auth-config-path',
+      authPath,
+      'download',
+      '$id',
+      '--path',
+      installRoot,
+      '--platform',
+      platform,
+      '--lang',
+      'en-US',
+      '--skip-dlcs',
+    ];
+  }
+
   /// Télécharge et installe le jeu [id] dans [installRoot] pour la
   /// plateforme [platform] (`windows` ou `linux`). gogdl crée lui-même le
   /// sous-dossier du jeu.
@@ -269,21 +293,10 @@ class GogHelper {
     try {
       await Directory(installRoot).create(recursive: true);
       await Directory(configDir).create(recursive: true);
-      final res = await SystemHelper.hostRun('env', [
-        'GOGDL_CONFIG_PATH=$configDir',
-        bin,
-        '--auth-config-path',
-        authPath,
-        'download',
-        '$id',
-        '--path',
-        installRoot,
-        '--platform',
-        platform,
-        '--lang',
-        'en-US',
-        '--skip-dlcs',
-      ]);
+      final res = await SystemHelper.hostRun(
+        'env',
+        downloadArgs(bin, id, installRoot, platform),
+      );
       return res.exitCode == 0;
     } catch (_) {
       return false;
@@ -291,20 +304,30 @@ class GogHelper {
   }
 
   /// Cherche les programmes Linux natifs d'un jeu téléchargé : fichiers
-  /// ELF exécutables ou scripts .sh, hors bibliothèques partagées.
+  /// ELF exécutables, en ignorant les lanceurs .sh et les bibliothèques.
   static Future<List<String>> findLinuxExecutables(String root) async {
     final out = <String>[];
     var scanned = 0;
+    const libDirs = {'lib', 'lib32', 'lib64', 'libs', 'libexec'};
+    final soPattern = RegExp(r'\.so(\.|$)');
     try {
       await for (final e
           in Directory(root).list(recursive: true, followLinks: false)) {
         if (e is! File) continue;
         if (++scanned > 40000) break;
         final name = p.basename(e.path).toLowerCase();
-        if (name.endsWith('.so') || name.contains('.so.')) continue;
-        if (name.endsWith('.sh')) {
-          out.add(e.path);
+        // Ignore les lanceurs shell et les bibliothèques.
+        if (name.endsWith('.sh')) continue;
+        if (soPattern.hasMatch(name) ||
+            name.endsWith('.a') ||
+            name.endsWith('.o') ||
+            name.endsWith('.la')) {
           continue;
+        }
+        final relDir = p.dirname(p.relative(e.path, from: root));
+        if (relDir != '.') {
+          final parts = p.split(relDir).map((s) => s.toLowerCase());
+          if (parts.any(libDirs.contains)) continue;
         }
         try {
           final raf = await e.open();
