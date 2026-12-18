@@ -216,7 +216,7 @@ abstract class AppLocalizations {
   /// No description provided for @typeToSearchLutris.
   ///
   /// In fr, this message translates to:
-  /// **'Tape un nom puis Entrée pour chercher'**
+  /// **'Tape au moins 2 lettres pour voir les jeux'**
   String get typeToSearchLutris;
 
   /// No description provided for @noLutrisGameFound.

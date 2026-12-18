@@ -25,7 +25,7 @@
   "noAppFound": "No se encontró ninguna aplicación",
   "lutrisGameTitle": "Juego vía Lutris",
   "lutrisSearchHint": "Nombre del juego (catálogo Lutris en línea)...",
-  "typeToSearchLutris": "Escribe un nombre y pulsa Intro para buscar",
+  "typeToSearchLutris": "Escribe al menos 2 letras para ver los juegos",
   "noLutrisGameFound": "No se encontró ningún juego",
   "categoryLabel": "Categoría",
   "categoryGames": "Juegos",

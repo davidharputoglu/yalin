@@ -53,7 +53,7 @@ const double kWindowHeight = 480;
 
 // À garder synchronisé manuellement avec la version dans pubspec.yaml
 // et yalin.spec à chaque bump de version.
-const String kYalinVersion = '0.1.13';
+const String kYalinVersion = '0.1.14';
 const String kYalinGithubRepo = 'davidharputoglu/yalin';
 
 // ---------------------------------------------------------------------------
@@ -3110,18 +3110,12 @@ class _LutrisGamePickerDialogState extends State<_LutrisGamePickerDialog> {
   List<LutrisGame> _results = [];
   bool _loading = false;
   bool _searched = false;
+  Timer? _debounce;
+  int _searchToken = 0;
 
-  Future<void> _runSearch(String query) async {
-    if (query.trim().isEmpty) {
-      setState(() {
-        _results = [];
-        _searched = false;
-      });
-      return;
-    }
-    setState(() => _loading = true);
+  Future<void> _runSearch(String query, int token) async {
     final results = await LutrisHelper.searchGames(query);
-    if (!mounted) return;
+    if (!mounted || token != _searchToken) return;
     setState(() {
       _results = results;
       _loading = false;
@@ -3129,8 +3123,51 @@ class _LutrisGamePickerDialogState extends State<_LutrisGamePickerDialog> {
     });
   }
 
+  /// Recherche au fil de la frappe (délai court pour éviter une requête
+  /// à chaque lettre). Les réponses anciennes sont ignorées.
+  void _onChanged(String value) {
+    _debounce?.cancel();
+    final query = value.trim();
+    final token = ++_searchToken;
+    if (query.length < 2) {
+      setState(() {
+        _results = [];
+        _loading = false;
+        _searched = false;
+      });
+      return;
+    }
+    setState(() {
+      _loading = true;
+      _searched = true;
+    });
+    _debounce = Timer(const Duration(milliseconds: 350), () {
+      _runSearch(query, token);
+    });
+  }
+
+  void _submit(String value) {
+    _debounce?.cancel();
+    final query = value.trim();
+    final token = ++_searchToken;
+    if (query.isEmpty) {
+      setState(() {
+        _results = [];
+        _loading = false;
+        _searched = false;
+      });
+      return;
+    }
+    setState(() {
+      _loading = true;
+      _searched = true;
+    });
+    _runSearch(query, token);
+  }
+
   @override
   void dispose() {
+    _debounce?.cancel();
     _controller.dispose();
     super.dispose();
   }
@@ -3154,7 +3191,8 @@ class _LutrisGamePickerDialogState extends State<_LutrisGamePickerDialog> {
                 hintText: l.lutrisSearchHint,
                 hintStyle: TextStyle(color: YalinColors.textSecondary),
               ),
-              onSubmitted: _runSearch,
+              onChanged: _onChanged,
+              onSubmitted: _submit,
             ),
             const SizedBox(height: 10),
             Expanded(

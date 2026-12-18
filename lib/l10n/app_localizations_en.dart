@@ -65,7 +65,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lutrisSearchHint => 'Game name (online Lutris catalog)...';
 
   @override
-  String get typeToSearchLutris => 'Type a name then press Enter to search';
+  String get typeToSearchLutris => 'Type at least 2 letters to see games';
 
   @override
   String get noLutrisGameFound => 'No game found';

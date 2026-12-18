@@ -67,7 +67,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get typeToSearchLutris =>
-      'Escribe un nombre y pulsa Intro para buscar';
+      'Escribe al menos 2 letras para ver los juegos';
 
   @override
   String get noLutrisGameFound => 'No se encontró ningún juego';

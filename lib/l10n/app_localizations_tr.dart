@@ -65,7 +65,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get lutrisSearchHint => 'Oyun adı (çevrimiçi Lutris kataloğu)...';
 
   @override
-  String get typeToSearchLutris => 'Bir ad yaz, aramak için Enter\'a bas';
+  String get typeToSearchLutris => 'Oyunları görmek için en az 2 harf yaz';
 
   @override
   String get noLutrisGameFound => 'Oyun bulunamadı';

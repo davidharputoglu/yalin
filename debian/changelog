@@ -1,3 +1,10 @@
+yalin (0.1.14-1) unstable; urgency=low
+
+  * La recherche de jeux Lutris affiche maintenant les résultats automatiquement pendant la frappe (à partir de 2 lettres, avec un court délai).
+  * Entrée lance toujours la recherche immédiatement ; les réponses obsolètes sont ignorées.
+
+ -- HARPUTOGLU David Yilmaz <kasparof57@gmail.com>  Fri, 18 Dec 2026 00:00:00 +0000
+
 yalin (0.1.13-1) unstable; urgency=low
 
   * Le dialogue « Contrôle après suppression » propose un bouton pour effacer les restes supprimables sans risque, après confirmation.
