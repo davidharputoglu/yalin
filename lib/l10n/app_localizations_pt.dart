@@ -1187,4 +1187,16 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get gogToolDownloading => 'Baixando o gogdl…';
+
+  @override
+  String get gogInstallFolderLabel => 'Pasta de instalação';
+
+  @override
+  String get gogInstallDlcs => 'Instalar também os DLC';
+
+  @override
+  String get gogInstallLanguage => 'Idioma do jogo';
+
+  @override
+  String get gogViewStore => 'Ver a página GOG (vídeos, imagens)';
 }

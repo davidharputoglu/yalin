@@ -2244,4 +2244,16 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
 
   /// No description provided for @gogToolDownloading.
   String get gogToolDownloading;
+
+  /// No description provided for @gogInstallFolderLabel.
+  String get gogInstallFolderLabel;
+
+  /// No description provided for @gogInstallDlcs.
+  String get gogInstallDlcs;
+
+  /// No description provided for @gogInstallLanguage.
+  String get gogInstallLanguage;
+
+  /// No description provided for @gogViewStore.
+  String get gogViewStore;
 }

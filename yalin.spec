@@ -1,5 +1,5 @@
 Name:           yalin
-Version:        0.1.1
+Version:        0.1.2
 Release:        1%{?dist}
 Summary:        Fast, minimal Linux application launcher
 Summary(fr):    Launcher d'applications Linux ultra-rapide et épuré
@@ -78,6 +78,8 @@ update-desktop-database %{_datadir}/applications &> /dev/null || :
 gtk-update-icon-cache %{_datadir}/icons/hicolor &> /dev/null || :
 
 %changelog
+* Fri Dec 18 2026 HARPUTOGLU David Yilmaz <kasparof57@gmail.com> - 0.1.2-1
+- Icônes des applications importées conservées, options GOG (dossier, langue, DLC, aperçu).
 * Fri Dec 18 2026 HARPUTOGLU David Yilmaz <kasparof57@gmail.com> - 0.1.1-1
 - Barres de progression pour tous les téléchargements (GOG, Ruffle, Battle.net, gogdl).
 - Bannières Steam sans clé, Battle.net, Steam, version 0.1.1.

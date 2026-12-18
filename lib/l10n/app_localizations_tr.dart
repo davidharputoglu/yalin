@@ -1183,4 +1183,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get gogToolDownloading => 'gogdl indiriliyor…';
+
+  @override
+  String get gogInstallFolderLabel => 'Kurulum klasörü';
+
+  @override
+  String get gogInstallDlcs => 'DLC\'leri de kur';
+
+  @override
+  String get gogInstallLanguage => 'Oyun dili';
+
+  @override
+  String get gogViewStore => 'GOG sayfasını gör (videolar, resimler)';
 }

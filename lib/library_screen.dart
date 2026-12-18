@@ -107,6 +107,26 @@ class _LibraryScreenState extends State<LibraryScreen> {
         ),
       );
     }
+    final iconPath = IconResolver.resolve(e.icon);
+    if (iconPath != null) {
+      return SizedBox(
+        width: 48,
+        height: 28,
+        child: Center(
+          child: Image.file(
+            File(iconPath),
+            width: 24,
+            height: 24,
+            fit: BoxFit.contain,
+            errorBuilder: (c, err, s) => const Icon(
+              Icons.apps,
+              size: 20,
+              color: YalinColors.textSecondary,
+            ),
+          ),
+        ),
+      );
+    }
     return const SizedBox(
       width: 48,
       height: 28,

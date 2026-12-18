@@ -39,7 +39,7 @@ const double kWindowHeight = 480;
 
 // À garder synchronisé manuellement avec la version dans pubspec.yaml
 // et yalin.spec à chaque bump de version.
-const String kYalinVersion = '0.1.1';
+const String kYalinVersion = '0.1.2';
 const String kYalinGithubRepo = 'davidharputoglu/yalin';
 
 // ---------------------------------------------------------------------------
@@ -2630,6 +2630,7 @@ class AppDatabase {
     required String category,
     required String subcategory,
     required String handler,
+    String? icon,
     String? speed,
     String? bannerPath,
     String? runner,
@@ -2642,7 +2643,7 @@ class AppDatabase {
         'path': path,
         'name': name,
         'exec': exec,
-        'icon': null,
+        'icon': icon,
         'comment': comment,
         'keywords': keywords,
         'search_text': [name, comment, keywords].join(' ').toLowerCase(),
@@ -4787,6 +4788,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
       category: category,
       subcategory: subcategory,
       handler: 'desktop',
+      icon: picked.icon,
     );
     if (info['createDesktopEntry'] == true) {
       await IntegrationHelper.createDesktopEntry(

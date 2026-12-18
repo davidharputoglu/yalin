@@ -628,5 +628,9 @@
   "battlenetInstallFailed": "Impossibile installare Battle.net (launcher non trovato).",
   "typeBattleNet": "Launcher Battle.net",
   "originBattleNet": "Blizzard · Battle.net (Wine)",
-  "gogToolDownloading": "Download di gogdl…"
+  "gogToolDownloading": "Download di gogdl…",
+  "gogInstallFolderLabel": "Cartella di installazione",
+  "gogInstallDlcs": "Installa anche i DLC",
+  "gogInstallLanguage": "Lingua del gioco",
+  "gogViewStore": "Vedi la scheda GOG (video, immagini)"
 }

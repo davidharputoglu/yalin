@@ -18,6 +18,33 @@ void main() {
       final j = windows.indexOf('--platform');
       expect(windows[j + 1], 'windows');
     });
+
+    test('langue et DLC', () {
+      final args = GogHelper.downloadArgs(
+        '/tmp/gogdl',
+        42,
+        '/tmp/games',
+        'windows',
+        lang: 'fr-FR',
+        includeDlcs: true,
+      );
+      expect(args[args.indexOf('--lang') + 1], 'fr-FR');
+      expect(args, isNot(contains('--skip-dlcs')));
+
+      final skip = GogHelper.downloadArgs('/tmp/gogdl', 42, '/tmp/games', 'windows');
+      expect(skip[skip.indexOf('--lang') + 1], 'en-US');
+      expect(skip, contains('--skip-dlcs'));
+    });
+  });
+
+  group('GogHelper.localeForLanguage', () {
+    test('convertit les codes GOG en locales gogdl', () {
+      expect(GogHelper.localeForLanguage('fr'), 'fr-FR');
+      expect(GogHelper.localeForLanguage('en'), 'en-US');
+      expect(GogHelper.localeForLanguage('de'), 'de-DE');
+      expect(GogHelper.localeForLanguage('pt'), 'pt-BR');
+      expect(GogHelper.localeForLanguage('fr-FR'), 'fr-FR');
+    });
   });
 
   group('GogHelper.findLinuxExecutables', () {

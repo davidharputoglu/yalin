@@ -628,5 +628,9 @@
   "battlenetInstallFailed": "تعذر تثبيت Battle.net (لم يتم العثور على المشغل).",
   "typeBattleNet": "مشغل Battle.net",
   "originBattleNet": "Blizzard · Battle.net (Wine)",
-  "gogToolDownloading": "جارٍ تنزيل gogdl…"
+  "gogToolDownloading": "جارٍ تنزيل gogdl…",
+  "gogInstallFolderLabel": "مجلد التثبيت",
+  "gogInstallDlcs": "تثبيت الإضافات (DLC) أيضاً",
+  "gogInstallLanguage": "لغة اللعبة",
+  "gogViewStore": "عرض صفحة GOG (فيديوهات، صور)"
 }

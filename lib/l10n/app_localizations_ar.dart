@@ -1180,4 +1180,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gogToolDownloading => 'جارٍ تنزيل gogdl…';
+
+  @override
+  String get gogInstallFolderLabel => 'مجلد التثبيت';
+
+  @override
+  String get gogInstallDlcs => 'تثبيت الإضافات (DLC) أيضاً';
+
+  @override
+  String get gogInstallLanguage => 'لغة اللعبة';
+
+  @override
+  String get gogViewStore => 'عرض صفحة GOG (فيديوهات، صور)';
 }

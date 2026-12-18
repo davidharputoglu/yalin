@@ -12,13 +12,29 @@ class GogGame {
   final String title;
   final String? imageUrl;
   final String? bannerUrl; // Grande image d'arrière-plan (bannière)
+  final String? storeUrl; // Page GOG (vidéos, images)
+  final Map<String, String> languages; // code -> nom affiché
   final bool hasLinux;
   const GogGame(
     this.id,
     this.title, {
     this.imageUrl,
     this.bannerUrl,
+    this.storeUrl,
+    this.languages = const <String, String>{},
     this.hasLinux = false,
+  });
+}
+
+/// Options choisies dans le dialogue d'installation GOG.
+class GogInstallOptions {
+  final String root;
+  final bool includeDlcs;
+  final String lang; // locale gogdl, ex. fr-FR
+  const GogInstallOptions(
+    this.root, {
+    this.includeDlcs = false,
+    this.lang = 'en-US',
   });
 }
 
@@ -279,11 +295,31 @@ class GogHelper {
           var hasLinux = false;
           final compat = item['content_system_compatibility'];
           if (compat is Map && compat['linux'] == true) hasLinux = true;
+          String? storeUrl;
+          final links = item['links'];
+          if (links is Map && links['product_card'] is String) {
+            storeUrl = links['product_card'] as String;
+          }
+          final slug = item['slug'];
+          if (storeUrl == null && slug is String && slug.isNotEmpty) {
+            storeUrl = 'https://www.gog.com/game/$slug';
+          }
+          final languages = <String, String>{};
+          final rawLangs = item['languages'];
+          if (rawLangs is Map) {
+            rawLangs.forEach((key, value) {
+              if (key is String && value is String && value.isNotEmpty) {
+                languages[key] = value;
+              }
+            });
+          }
           games.add(GogGame(
             id,
             title,
             imageUrl: img,
             bannerUrl: banner,
+            storeUrl: storeUrl,
+            languages: languages,
             hasLinux: hasLinux,
           ));
         }
@@ -304,8 +340,10 @@ class GogHelper {
     String bin,
     int id,
     String installRoot,
-    String platform,
-  ) {
+    String platform, {
+    String lang = 'en-US',
+    bool includeDlcs = false,
+  }) {
     return [
       'GOGDL_CONFIG_PATH=$configDir',
       bin,
@@ -318,9 +356,44 @@ class GogHelper {
       '--platform',
       platform,
       '--lang',
-      'en-US',
-      '--skip-dlcs',
+      lang,
+      if (!includeDlcs) '--skip-dlcs',
     ];
+  }
+
+  /// Convertit un code de langue GOG (fr, en, pt...) en locale gogdl.
+  static String localeForLanguage(String code) {
+    const map = {
+      'en': 'en-US',
+      'fr': 'fr-FR',
+      'de': 'de-DE',
+      'es': 'es-ES',
+      'it': 'it-IT',
+      'pt': 'pt-BR',
+      'pl': 'pl-PL',
+      'ru': 'ru-RU',
+      'zh': 'zh-Hans',
+      'ja': 'ja-JP',
+      'ko': 'ko-KR',
+      'nl': 'nl-NL',
+      'cs': 'cs-CZ',
+      'tr': 'tr-TR',
+      'uk': 'uk-UA',
+      'hu': 'hu-HU',
+      'ro': 'ro-RO',
+      'sv': 'sv-SE',
+      'da': 'da-DK',
+      'fi': 'fi-FI',
+      'nb': 'nb-NO',
+      'no': 'nb-NO',
+      'el': 'el-GR',
+      'bg': 'bg-BG',
+      'ar': 'ar-SA',
+      'he': 'he-IL',
+    };
+    final c = code.trim();
+    if (c.contains('-')) return c;
+    return map[c.toLowerCase()] ?? '$c-${c.toUpperCase()}';
   }
 
   /// Télécharge et installe le jeu [id] dans [installRoot] pour la
@@ -330,6 +403,8 @@ class GogHelper {
     int id,
     String installRoot, {
     String platform = 'windows',
+    String lang = 'en-US',
+    bool includeDlcs = false,
     void Function(double? progress)? onProgress,
   }) async {
     final bin = await ensureInstalled();
@@ -339,7 +414,14 @@ class GogHelper {
       await Directory(configDir).create(recursive: true);
       final proc = await SystemHelper.hostStart(
         'env',
-        downloadArgs(bin, id, installRoot, platform),
+        downloadArgs(
+          bin,
+          id,
+          installRoot,
+          platform,
+          lang: lang,
+          includeDlcs: includeDlcs,
+        ),
       );
       final percentRe = RegExp(r'(\d{1,3})(?:[.,]\d+)?\s*%');
       var lastPercent = -1;
@@ -804,11 +886,26 @@ class _GogGamesDialogState extends State<_GogGamesDialog> {
                 return ListTile(
                   dense: true,
                   contentPadding: EdgeInsets.zero,
-                  leading: const Icon(
-                    Icons.videogame_asset_outlined,
-                    color: YalinColors.turquoise,
-                    size: 20,
-                  ),
+                  leading: g.imageUrl != null && g.imageUrl!.isNotEmpty
+                      ? ClipRRect(
+                          borderRadius: BorderRadius.circular(4),
+                          child: Image.network(
+                            g.imageUrl!,
+                            width: 48,
+                            height: 28,
+                            fit: BoxFit.cover,
+                            errorBuilder: (c, e, s) => const Icon(
+                              Icons.videogame_asset_outlined,
+                              color: YalinColors.turquoise,
+                              size: 20,
+                            ),
+                          ),
+                        )
+                      : const Icon(
+                          Icons.videogame_asset_outlined,
+                          color: YalinColors.turquoise,
+                          size: 20,
+                        ),
                   title: Text(
                     g.title,
                     style: const TextStyle(color: Colors.white, fontSize: 13),
@@ -857,61 +954,191 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
   }
   if (!context.mounted) return;
 
-  // 1. Dossier d'installation.
+  // 1. Options d'installation : dossier, DLC, langue, aperçu GOG.
   final defaultRoot = GogHelper.defaultGamesDir;
-  final choice = await showDialog<String>(
+  final langEntries = game.languages.entries.toList()
+    ..sort((a, b) => a.value.toLowerCase().compareTo(b.value.toLowerCase()));
+  final langOptions = <String, String>{}
+    ..addEntries(langEntries.map((e) => MapEntry(
+          GogHelper.localeForLanguage(e.key),
+          '${e.value} (${e.key})',
+        )));
+  var root = defaultRoot;
+  var includeDlcs = false;
+  var selectedLang = langOptions.isEmpty
+      ? 'en-US'
+      : langOptions.containsKey('en-US')
+          ? 'en-US'
+          : langOptions.keys.first;
+  final previewUrl = game.bannerUrl ?? game.imageUrl;
+  final chosenOptions = await showDialog<GogInstallOptions>(
     context: context,
-    builder: (dialogContext) => AlertDialog(
-      backgroundColor: YalinColors.container,
-      scrollable: true,
-      title: Text(
-        l.gogInstallTitle(game.title),
-        style: const TextStyle(color: Colors.white),
-      ),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l.gogInstallBody,
-            style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+    builder: (dialogContext) => StatefulBuilder(
+      builder: (context, setState) => AlertDialog(
+        backgroundColor: YalinColors.container,
+        scrollable: true,
+        title: Text(
+          l.gogInstallTitle(game.title),
+          style: const TextStyle(color: Colors.white),
+        ),
+        content: SizedBox(
+          width: 460,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (previewUrl != null && previewUrl.isNotEmpty) ...[
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.network(
+                    previewUrl,
+                    height: 110,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    errorBuilder: (c, e, s) => const SizedBox.shrink(),
+                  ),
+                ),
+                const SizedBox(height: 10),
+              ],
+              Text(
+                l.gogInstallBody,
+                style: const TextStyle(
+                  color: YalinColors.textSecondary,
+                  fontSize: 13,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                l.gogInstallFolderLabel,
+                style: const TextStyle(
+                  color: YalinColors.textSecondary,
+                  fontSize: 11.5,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF181818),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  root,
+                  style: const TextStyle(color: Colors.white, fontSize: 12),
+                ),
+              ),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  onPressed: () async {
+                    final folder = await nativePick(dialogContext, folder: true);
+                    if (folder != null &&
+                        folder.isNotEmpty &&
+                        dialogContext.mounted) {
+                      setState(() => root = folder);
+                    }
+                  },
+                  style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                  child: Text(
+                    l.gogInstallChoose,
+                    style: const TextStyle(
+                      color: YalinColors.turquoise,
+                      fontSize: 12.5,
+                    ),
+                  ),
+                ),
+              ),
+              if (langEntries.isNotEmpty) ...[
+                const SizedBox(height: 4),
+                Text(
+                  l.gogInstallLanguage,
+                  style: const TextStyle(
+                    color: YalinColors.textSecondary,
+                    fontSize: 11.5,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                DropdownButtonFormField<String>(
+                  value: selectedLang,
+                  dropdownColor: YalinColors.container,
+                  style: const TextStyle(color: Colors.white, fontSize: 13),
+                  decoration: const InputDecoration(
+                    isDense: true,
+                    enabledBorder: OutlineInputBorder(
+                      borderSide: BorderSide(color: YalinColors.divider),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(color: YalinColors.turquoise),
+                    ),
+                  ),
+                  items: [
+                    for (final e in langOptions.entries)
+                      DropdownMenuItem<String>(
+                        value: e.key,
+                        child: Text(e.value),
+                      ),
+                  ],
+                  onChanged: (v) {
+                    if (v != null) setState(() => selectedLang = v);
+                  },
+                ),
+              ],
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                activeColor: YalinColors.turquoise,
+                title: Text(
+                  l.gogInstallDlcs,
+                  style: const TextStyle(color: Colors.white, fontSize: 13.5),
+                ),
+                value: includeDlcs,
+                onChanged: (v) => setState(() => includeDlcs = v ?? false),
+              ),
+              if (game.storeUrl != null && game.storeUrl!.isNotEmpty)
+                TextButton.icon(
+                  onPressed: () => SystemHelper.openUrl(game.storeUrl!),
+                  style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                  icon: const Icon(
+                    Icons.open_in_new,
+                    size: 15,
+                    color: YalinColors.turquoise,
+                  ),
+                  label: Text(
+                    l.gogViewStore,
+                    style: const TextStyle(
+                      color: YalinColors.turquoise,
+                      fontSize: 12.5,
+                    ),
+                  ),
+                ),
+            ],
           ),
-          const SizedBox(height: 10),
-          Text(
-            defaultRoot,
-            style: const TextStyle(color: Colors.white, fontSize: 12),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(l.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(
+              GogInstallOptions(
+                root,
+                includeDlcs: includeDlcs,
+                lang: selectedLang,
+              ),
+            ),
+            child: Text(
+              l.install,
+              style: const TextStyle(color: YalinColors.turquoise),
+            ),
           ),
         ],
       ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(dialogContext).pop(),
-          child: Text(l.cancel),
-        ),
-        TextButton(
-          onPressed: () => Navigator.of(dialogContext).pop('choose'),
-          child: Text(
-            l.gogInstallChoose,
-            style: const TextStyle(color: YalinColors.turquoise),
-          ),
-        ),
-        TextButton(
-          onPressed: () => Navigator.of(dialogContext).pop('default'),
-          child: Text(
-            l.gogInstallDefault,
-            style: const TextStyle(color: YalinColors.turquoise),
-          ),
-        ),
-      ],
     ),
   );
-  if (choice == null || !context.mounted) return;
-  var root = defaultRoot;
-  if (choice == 'choose') {
-    final folder = await nativePick(context, folder: true);
-    if (folder == null || folder.isEmpty) return;
-    root = folder;
-  }
+  if (chosenOptions == null || !context.mounted) return;
+  root = chosenOptions.root;
 
   // 1b. Version à installer : Linux native (si disponible) ou Windows.
   var platform = 'windows';
@@ -987,6 +1214,8 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
     game.id,
     root,
     platform: platform,
+    lang: chosenOptions.lang,
+    includeDlcs: chosenOptions.includeDlcs,
     onProgress: (p) => progress.update(p, l.gogDownloading(game.title)),
   );
   if (context.mounted) Navigator.of(context, rootNavigator: true).pop();

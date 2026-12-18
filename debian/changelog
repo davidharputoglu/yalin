@@ -1,3 +1,10 @@
+yalin (0.1.2-1) unstable; urgency=low
+
+  * Icônes des applications importées conservées.
+  * Options GOG : dossier, langue, DLC, aperçu et lien fiche GOG.
+
+ -- HARPUTOGLU David Yilmaz <kasparof57@gmail.com>  Fri, 18 Dec 2026 00:00:00 +0000
+
 yalin (0.1.1-1) unstable; urgency=low
 
   * Barres de progression pour tous les téléchargements et installations.

@@ -628,5 +628,9 @@
   "battlenetInstallFailed": "Battle.net kurulamadı (başlatıcı bulunamadı).",
   "typeBattleNet": "Battle.net başlatıcısı",
   "originBattleNet": "Blizzard · Battle.net (Wine)",
-  "gogToolDownloading": "gogdl indiriliyor…"
+  "gogToolDownloading": "gogdl indiriliyor…",
+  "gogInstallFolderLabel": "Kurulum klasörü",
+  "gogInstallDlcs": "DLC'leri de kur",
+  "gogInstallLanguage": "Oyun dili",
+  "gogViewStore": "GOG sayfasını gör (videolar, resimler)"
 }
