@@ -36,8 +36,11 @@ if [ ! -f "$SCRIPT_DIR/appimagetool" ]; then
   chmod +x "$SCRIPT_DIR/appimagetool"
 fi
 
+VERSION="${VERSION:-$(grep '^version:' "$PROJECT_ROOT/pubspec.yaml" | sed 's/version: *//; s/+.*//')}"
+APPIMAGE_NAME="yalin-${VERSION}-x86_64.AppImage"
+
 echo ">>> Construction de l'AppImage"
 cd "$SCRIPT_DIR"
-ARCH=x86_64 ./appimagetool yalin.AppDir "yalin-0.1.0-x86_64.AppImage"
+ARCH=x86_64 ./appimagetool yalin.AppDir "$APPIMAGE_NAME"
 
-echo ">>> Terminé : $SCRIPT_DIR/yalin-0.1.0-x86_64.AppImage"
+echo ">>> Terminé : $SCRIPT_DIR/$APPIMAGE_NAME"

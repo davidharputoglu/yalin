@@ -1184,4 +1184,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get originBattleNet => 'Blizzard · Battle.net (Wine)';
+
+  @override
+  String get gogToolDownloading => 'Baixando o gogdl…';
 }

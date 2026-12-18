@@ -2241,4 +2241,7 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   /// In fr, this message translates to:
   /// **'Blizzard · Battle.net (Wine)'**
   String get originBattleNet;
+
+  /// No description provided for @gogToolDownloading.
+  String get gogToolDownloading;
 }

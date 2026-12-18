@@ -627,5 +627,6 @@
   "battlenetInstalling": "جارٍ تثبيت مشغل Battle.net باستخدام Wine…",
   "battlenetInstallFailed": "تعذر تثبيت Battle.net (لم يتم العثور على المشغل).",
   "typeBattleNet": "مشغل Battle.net",
-  "originBattleNet": "Blizzard · Battle.net (Wine)"
+  "originBattleNet": "Blizzard · Battle.net (Wine)",
+  "gogToolDownloading": "جارٍ تنزيل gogdl…"
 }

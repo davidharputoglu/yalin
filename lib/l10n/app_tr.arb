@@ -627,5 +627,6 @@
   "battlenetInstalling": "Battle.net başlatıcısı Wine ile kuruluyor…",
   "battlenetInstallFailed": "Battle.net kurulamadı (başlatıcı bulunamadı).",
   "typeBattleNet": "Battle.net başlatıcısı",
-  "originBattleNet": "Blizzard · Battle.net (Wine)"
+  "originBattleNet": "Blizzard · Battle.net (Wine)",
+  "gogToolDownloading": "gogdl indiriliyor…"
 }

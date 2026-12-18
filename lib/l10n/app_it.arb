@@ -627,5 +627,6 @@
   "battlenetInstalling": "Installazione del launcher Battle.net con Wine…",
   "battlenetInstallFailed": "Impossibile installare Battle.net (launcher non trovato).",
   "typeBattleNet": "Launcher Battle.net",
-  "originBattleNet": "Blizzard · Battle.net (Wine)"
+  "originBattleNet": "Blizzard · Battle.net (Wine)",
+  "gogToolDownloading": "Download di gogdl…"
 }

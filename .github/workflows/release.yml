@@ -33,7 +33,7 @@ jobs:
           cp packaging/appimage/yalin-*-x86_64.AppImage .
       - name: Construire le paquet .deb
         run: |
-          VER=0.1.0
+          VER="${GITHUB_REF_NAME#v}"
           ROOT="$PWD/package-deb/yalin_${VER}-1_amd64"
           rm -rf package-deb
           mkdir -p "$ROOT/DEBIAN" "$ROOT/opt/yalin" "$ROOT/usr/bin" \
@@ -60,10 +60,11 @@ jobs:
         id: rpm
         continue-on-error: true
         run: |
+          VER="${GITHUB_REF_NAME#v}"
           mkdir -p "$HOME/rpmbuild"/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
-          tar -czf "$HOME/rpmbuild/SOURCES/yalin-0.1.0.tar.gz" \
+          tar -czf "$HOME/rpmbuild/SOURCES/yalin-${VER}.tar.gz" \
             --exclude=.git --exclude='*.AppImage' --exclude=appimagetool \
-            --transform 's,^\.,yalin-0.1.0,' .
+            --transform "s,^\.,yalin-${VER}," .
           set +e
           OUT=$(rpmbuild -bb --nodeps --define "_topdir $HOME/rpmbuild" \
             --define '_rpmformat 4' --define 'debug_package %{nil}' yalin.spec 2>&1)

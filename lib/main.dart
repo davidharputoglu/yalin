@@ -39,7 +39,7 @@ const double kWindowHeight = 480;
 
 // À garder synchronisé manuellement avec la version dans pubspec.yaml
 // et yalin.spec à chaque bump de version.
-const String kYalinVersion = '0.1.0';
+const String kYalinVersion = '0.1.1';
 const String kYalinGithubRepo = 'davidharputoglu/yalin';
 
 // ---------------------------------------------------------------------------
@@ -579,7 +579,9 @@ class RuffleUpdater {
   /// (ré)installe la copie privée si une nouvelle version est
   /// disponible. Échoue toujours silencieusement : une vérification en
   /// arrière-plan ne doit jamais interrompre l'utilisateur.
-  static Future<void> checkAndUpdateInBackground() async {
+  static Future<void> checkAndUpdateInBackground({
+    void Function(int received, int? total)? onProgress,
+  }) async {
     try {
       final latestTag = await _fetchLatestNightlyTag();
       if (latestTag == null) return;
@@ -589,7 +591,7 @@ class RuffleUpdater {
           await versionFile.exists() ? await versionFile.readAsString() : '';
       if (currentTag.trim() == latestTag) return; // déjà à jour
 
-      await _downloadAndInstall(latestTag);
+      await _downloadAndInstall(latestTag, onProgress: onProgress);
     } catch (_) {
       // Échec silencieux (réseau absent, GitHub indisponible, etc.).
     }
@@ -619,7 +621,10 @@ class RuffleUpdater {
     }
   }
 
-  static Future<void> _downloadAndInstall(String tag) async {
+  static Future<void> _downloadAndInstall(
+    String tag, {
+    void Function(int received, int? total)? onProgress,
+  }) async {
     // Tag : "nightly-2026-08-18" -> fichier : "..._2026_08_18-linux-x86_64...".
     final datePart = tag.replaceFirst('nightly-', '').replaceAll('-', '_');
     final url = 'https://github.com/ruffle-rs/ruffle/releases/download/'
@@ -633,9 +638,31 @@ class RuffleUpdater {
     final client = newHttpClient();
     try {
       final request = await client.getUrl(Uri.parse(url));
+      request.headers.set('User-Agent', 'Yalin-App');
       final response = await request.close().timeout(_kHttpTimeout);
-      if (response.statusCode != 200) return;
-      await response.timeout(const Duration(seconds: 30)).pipe(File(archivePath).openWrite());
+      if (response.statusCode != 200) {
+        await response.drain<void>();
+        return;
+      }
+      final total = response.contentLength > 0 ? response.contentLength : null;
+      final sink = File(archivePath).openWrite();
+      var received = 0;
+      var lastTick = 0;
+      try {
+        await for (final chunk
+            in response.timeout(const Duration(seconds: 30))) {
+          sink.add(chunk);
+          received += chunk.length;
+          final now = DateTime.now().millisecondsSinceEpoch;
+          if (now - lastTick > 100) {
+            lastTick = now;
+            onProgress?.call(received, total);
+          }
+        }
+      } finally {
+        await sink.close();
+      }
+      onProgress?.call(received, total ?? received);
     } finally {
       client.close();
     }
@@ -4854,10 +4881,32 @@ class _LauncherScreenState extends State<LauncherScreen> {
       ruffleCommand = await RuffleUpdater.managedBinaryPath();
     } else {
       // Aucune copie disponible : on télécharge la copie privée de
-      // Yalın maintenant (premier besoin), plutôt que de bloquer.
+      // Yalın maintenant (premier besoin), avec barre de progression.
       if (!mounted) return;
-      _showSimpleMessage(l.ruffleDownloading);
-      await RuffleUpdater.checkAndUpdateInBackground();
+      final progress = TaskProgressNotifier(
+        TaskProgress(message: l.ruffleDownloading),
+      );
+      // ignore: unawaited_futures
+      showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => TaskProgressDialog(
+          title: 'Ruffle',
+          progress: progress,
+        ),
+      );
+      await RuffleUpdater.checkAndUpdateInBackground(
+        onProgress: (received, total) {
+          final mb = (received / 1048576).toStringAsFixed(1);
+          final value = (total != null && total > 0) ? received / total : null;
+          final size = total != null && total > 0
+              ? '$mb / ${(total / 1048576).toStringAsFixed(1)} MB'
+              : '$mb MB';
+          progress.update(value, '${l.ruffleDownloading} $size');
+        },
+      );
+      if (mounted) Navigator.of(context, rootNavigator: true).pop();
+      if (!mounted) return;
       if (await RuffleUpdater.isManagedInstalled()) {
         ruffleCommand = await RuffleUpdater.managedBinaryPath();
       }

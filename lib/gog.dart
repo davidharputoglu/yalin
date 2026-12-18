@@ -56,7 +56,9 @@ class GogHelper {
   /// Télécharge gogdl s'il manque et le met à jour silencieusement dès
   /// qu'une nouvelle version est publiée. Retourne le chemin du binaire, ou
   /// null si aucun binaire n'est disponible (pas de réseau, etc.).
-  static Future<String?> ensureInstalled() async {
+  static Future<String?> ensureInstalled({
+    void Function(int received, int? total)? onProgress,
+  }) async {
     final bin = File(binaryPath);
     try {
       final installed = await bin.exists();
@@ -91,8 +93,26 @@ class GogHelper {
             r2.headers.set('User-Agent', 'Yalin-App');
             final resp2 = await r2.close().timeout(_kHttpTimeout);
             if (resp2.statusCode == 200) {
+              final total =
+                  resp2.contentLength > 0 ? resp2.contentLength : null;
               final sink = tmp.openWrite();
-              await resp2.pipe(sink);
+              var received = 0;
+              var lastTick = 0;
+              try {
+                await for (final chunk
+                    in resp2.timeout(const Duration(seconds: 30))) {
+                  sink.add(chunk);
+                  received += chunk.length;
+                  final now = DateTime.now().millisecondsSinceEpoch;
+                  if (now - lastTick > 100) {
+                    lastTick = now;
+                    onProgress?.call(received, total);
+                  }
+                }
+              } finally {
+                await sink.close();
+              }
+              onProgress?.call(received, total ?? received);
               await tmp.rename(binaryPath);
               await SystemHelper.hostRun('chmod', ['+x', binaryPath]);
               await versionFile.writeAsString(tag);
@@ -117,9 +137,11 @@ class GogHelper {
 
   /// Mise à jour automatique en arrière-plan : jamais bloquante, échoue
   /// silencieusement.
-  static Future<void> checkAndUpdateInBackground() async {
+  static Future<void> checkAndUpdateInBackground({
+    void Function(int received, int? total)? onProgress,
+  }) async {
     try {
-      await ensureInstalled();
+      await ensureInstalled(onProgress: onProgress);
     } catch (_) {}
   }
 
@@ -599,6 +621,8 @@ class _GogGamesDialogState extends State<_GogGamesDialog> {
   bool _loading = true;
   bool _loggedIn = false;
   bool _error = false;
+  double? _toolProgress;
+  int _toolReceived = 0;
   List<GogGame> _games = const [];
 
   @override
@@ -617,8 +641,19 @@ class _GogGamesDialogState extends State<_GogGamesDialog> {
     setState(() {
       _loading = true;
       _error = false;
+      _toolReceived = 0;
+      _toolProgress = null;
     });
-    await GogHelper.ensureInstalled();
+    await GogHelper.ensureInstalled(
+      onProgress: (received, total) {
+        if (!mounted) return;
+        setState(() {
+          _toolReceived = received;
+          _toolProgress =
+              (total != null && total > 0) ? received / total : null;
+        });
+      },
+    );
     final logged = await GogHelper.isLoggedIn();
     if (!mounted) return;
     if (!logged) {
@@ -653,15 +688,41 @@ class _GogGamesDialogState extends State<_GogGamesDialog> {
         : _games.where((g) => g.title.toLowerCase().contains(q)).toList();
     Widget body;
     if (_loading) {
+      final mb = (_toolReceived / 1048576).toStringAsFixed(1);
+      final pct = _toolProgress != null
+          ? ' ${(_toolProgress! * 100).round().clamp(0, 100)} %'
+          : '';
       body = Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const CircularProgressIndicator(color: YalinColors.turquoise),
-          const SizedBox(height: 14),
-          Text(
-            l.gogGamesLoading,
-            style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
-          ),
+          if (_toolReceived > 0) ...[
+            LinearProgressIndicator(
+              value: _toolProgress,
+              color: YalinColors.turquoise,
+              minHeight: 5,
+            ),
+            const SizedBox(height: 10),
+            Text(
+              '${l.gogToolDownloading} $mb MB$pct',
+              style: const TextStyle(
+                color: YalinColors.textSecondary,
+                fontSize: 13,
+              ),
+            ),
+          ] else ...[
+            const Center(
+              child: CircularProgressIndicator(color: YalinColors.turquoise),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              l.gogGamesLoading,
+              style: const TextStyle(
+                color: YalinColors.textSecondary,
+                fontSize: 13,
+              ),
+            ),
+          ],
         ],
       );
     } else if (!_loggedIn) {
