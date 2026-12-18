@@ -49,7 +49,7 @@ const double kWindowHeight = 480;
 
 // À garder synchronisé manuellement avec la version dans pubspec.yaml
 // et yalin.spec à chaque bump de version.
-const String kYalinVersion = '0.1.7';
+const String kYalinVersion = '0.1.8';
 const String kYalinGithubRepo = 'davidharputoglu/yalin';
 
 // ---------------------------------------------------------------------------
@@ -5822,7 +5822,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
     required String exec,
     required String extension,
     required String handler,
-    required Map<String, Object> info,
+    required Map<String, Object?> info,
     String? speed,
     String? runner,
     Map<String, Object?>? options,
@@ -5917,7 +5917,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
     );
   }
 
-  Future<Map<String, Object>?> _showCategorizeDialog(
+  Future<Map<String, Object?>?> _showCategorizeDialog(
     String suggestion, {
     String? itemName,
     bool canIsolate = false,
@@ -5929,7 +5929,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
   }) async {
     final apiKey = await AppDatabase.instance.getSetting('rawg_api_key');
     if (!mounted) return null;
-    return showDialog<Map<String, Object>>(
+    return showDialog<Map<String, Object?>>(
       context: context,
       builder: (dialogContext) => _CategorizeDialog(
         suggestion: suggestion,

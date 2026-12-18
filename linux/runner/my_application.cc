@@ -314,9 +314,26 @@ static void my_application_activate(GApplication* application) {
   g_autofree gchar* local_name = read_local_name();
   gtk_window_set_title(window, local_name);
 
-  // Icône de la fenêtre : nom installé dans le thème hicolor par les
-  // paquets et par install.sh (share/icons/hicolor/.../apps/yalin.png).
-  gtk_window_set_default_icon_name("yalin");
+  // Icône de la fenêtre : d'abord le PNG embarqué dans le bundle Flutter
+  // (data/flutter_assets/assets/icons/app_icon.png, à côté de l'exécutable),
+  // pour que l'icône s'affiche aussi en AppImage ou en archive sans
+  // installation. Sinon, on retombe sur l'icône du thème hicolor installée
+  // par les paquets et par install.sh.
+  g_autofree gchar* exe_path = g_file_read_link("/proc/self/exe", nullptr);
+  if (exe_path != nullptr) {
+    g_autofree gchar* exe_dir = g_path_get_dirname(exe_path);
+    g_autofree gchar* icon_path = g_build_filename(
+        exe_dir, "data", "flutter_assets", "assets", "icons",
+        "app_icon.png", nullptr);
+    if (g_file_test(icon_path, G_FILE_TEST_EXISTS)) {
+      gtk_window_set_icon_from_file(window, icon_path, nullptr);
+      gtk_window_set_default_icon_from_file(icon_path, nullptr);
+    } else {
+      gtk_window_set_default_icon_name("yalin");
+    }
+  } else {
+    gtk_window_set_default_icon_name("yalin");
+  }
 
   // Style choisi dans les Paramètres : fenêtre normale (barre de titre
   // du système : réduire, agrandir, fermer) par défaut, ou "sans bordure"
