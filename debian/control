@@ -10,10 +10,14 @@ Package: yalin
 Architecture: amd64
 Depends: ${shlibs:Depends}, ${misc:Depends}, libgtk-3-0, libsqlite3-0
 Description: Launcher d'applications Linux ultra-rapide et épuré
- Yalın est un lanceur d'applications minimaliste inspiré de
- Rofi / Albert / Spotlight, avec indexation SQLite, recherche
- instantanée, et prise en charge de fichiers .swf (Ruffle),
- .appimage, .exe (Wine/CrossOver) et .sh.
+ Yalın est un lanceur pour Linux rapide et épuré, avec des fonctions
+ proches de Lutris et Heroic Games Launcher : indexation SQLite,
+ recherche instantanée, bibliothèque de jeux et de programmes,
+ installation de programmes Windows avec Wine (préfixe dédié par
+ programme, plusieurs versions de Wine), et prise en charge de fichiers
+ .swf (Ruffle), .appimage, .exe (Wine/CrossOver/WineZGUI), .sh, de jeux
+ (Lutris, ScummVM, MS-DOS) et de jeux QBasic comme Gorillas (.bas via
+ DOSBox).
  .
  Développé par HARPUTOGLU David Yilmaz, aidé par l'IA.
  Licence GPLv3.

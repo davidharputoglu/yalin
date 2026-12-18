@@ -5,7 +5,8 @@ Heroic Games Launcher : recherche instantanée des applications (indexation
 SQLite), bibliothèque de jeux et de programmes, installation de programmes
 Windows avec Wine (préfixe dédié par programme, plusieurs versions de Wine),
 et prise en charge des fichiers `.swf` (Ruffle), `.appimage`, `.exe` (Wine,
-CrossOver, WineZGUI), `.sh` et des jeux (Lutris, ScummVM, MS-DOS).
+CrossOver, WineZGUI), `.sh`, des jeux (Lutris, ScummVM, MS-DOS) et des jeux
+QBasic comme Gorillas (`.bas`, lus par QBASIC.EXE dans DOSBox).
 
 Interface disponible en français, anglais, italien, portugais, espagnol,
 turc et arabe.

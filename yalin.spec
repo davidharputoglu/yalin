@@ -21,13 +21,22 @@ Requires:       gtk3
 Requires:       sqlite-libs
 
 %description
-Yalın is a minimal, fast Linux application launcher inspired by
-Rofi / Albert / Spotlight, targeting Fedora and Red Hat Enterprise
-Linux (RHEL).
+Yalın is a fast, minimal launcher for Linux with features close to Lutris
+and Heroic Games Launcher: instant application search (SQLite indexing),
+a library of games and programs, Windows program installation with Wine
+(dedicated prefix per program, multiple Wine versions), and support for
+.swf (Ruffle), .appimage, .exe (Wine, CrossOver, WineZGUI), .sh, games
+(Lutris, ScummVM, MS-DOS) and QBasic games such as Gorillas (.bas via
+DOSBox). Targets Fedora and Red Hat Enterprise Linux (RHEL).
 
 %description -l fr
-Yalın est un launcher d'applications Linux minimaliste et rapide,
-inspiré des interfaces Rofi / Albert / Spotlight, destiné aux
+Yalın est un lanceur pour Linux rapide et épuré, avec des fonctions
+proches de Lutris et Heroic Games Launcher : recherche instantanée des
+applications (indexation SQLite), bibliothèque de jeux et de programmes,
+installation de programmes Windows avec Wine (préfixe dédié par programme,
+plusieurs versions de Wine), et prise en charge de fichiers .swf (Ruffle),
+.appimage, .exe (Wine/CrossOver/WineZGUI), .sh, de jeux (Lutris, ScummVM,
+MS-DOS) et de jeux QBasic comme Gorillas (.bas via DOSBox). Destiné aux
 environnements Fedora et Red Hat Enterprise Linux (RHEL).
 
 %prep
