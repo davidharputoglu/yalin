@@ -71,7 +71,7 @@ class ShellLaunch {
     final db = AppDatabase.instance;
     return <String, Object?>{
       'terminal': (await db.getSetting('sh_terminal')) == 'true',
-      'terminalInDir': (await db.getSetting('sh_term_in_dir')) != 'false',
+      'runInDir': (await db.getSetting('sh_term_in_dir')) != 'false',
     };
   }
 
@@ -88,12 +88,21 @@ class ShellLaunch {
       'alacritty',
       'kitty',
     ];
+    final inDir = exec.contains('--working-directory') ||
+        exec.contains('--workdir') ||
+        exec.contains('cd ');
     return <String, Object?>{
       'terminal': terminals.any(exec.contains),
-      'terminalInDir': exec.contains('--working-directory') ||
-          exec.contains('--workdir') ||
-          exec.contains('cd '),
+      'runInDir': inDir,
+      'terminalInDir': inDir,
     };
+  }
+
+  /// Dossier du programme pour le lancement. Les anciens réglages
+  /// n'avaient que « terminalInDir » : il sert de repli.
+  static bool runInDir(Map<String, Object?> options) {
+    if (options.containsKey('runInDir')) return options['runInDir'] != false;
+    return options['terminalInDir'] != false;
   }
 
   static String buildExec(
@@ -105,9 +114,11 @@ class ShellLaunch {
     final s = shellQuote(script);
     final d = shellQuote(workDir ?? p.dirname(script));
     final show = options['terminal'] == true && terminal != null;
-    // Sans terminal : lancé en arrière-plan, depuis le dossier du programme.
-    if (!show) return 'cd $d && $s';
-    final inDir = options['terminalInDir'] != false;
+    final inDir = runInDir(options);
+    const home = r'"$HOME"';
+    // Sans terminal : lancé en arrière-plan, dans le dossier du programme
+    // ou dans le dossier personnel.
+    if (!show) return inDir ? 'cd $d && $s' : 'cd $home && $s';
     switch (terminal) {
       case 'gnome-terminal':
         return inDir ? 'gnome-terminal --working-directory=$d -- $s' : 'gnome-terminal -- $s';
@@ -116,7 +127,7 @@ class ShellLaunch {
       case 'xfce4-terminal':
         return inDir ? 'xfce4-terminal --working-directory=$d -x $s' : 'xfce4-terminal -x $s';
       default:
-        final inner = inDir ? 'cd $d && exec $s' : 'exec $s';
+        final inner = inDir ? 'cd $d && exec $s' : 'cd $home && exec $s';
         return '$terminal -e sh -c ${shellQuote(inner)}';
     }
   }
@@ -302,10 +313,9 @@ class _LaunchOptionsEditorState extends State<LaunchOptionsEditor> {
           const SizedBox(height: 4),
           toggle(l.optTerminalShow, show, (v) => _set('terminal', v)),
           toggle(
-            l.optTerminalInDir,
-            _o['terminalInDir'] != false,
-            (v) => _set('terminalInDir', v),
-            enabled: show,
+            l.optRunInDir,
+            ShellLaunch.runInDir(_o),
+            (v) => _set('runInDir', v),
           ),
         ],
       );

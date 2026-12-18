@@ -2001,4 +2001,16 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   /// In fr, this message translates to:
   /// **'Images trouvées dans le dossier'**
   String get bannerFromFolderTitle;
+
+  /// No description provided for @optRunInDir.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lancer dans le dossier de l\'application'**
+  String get optRunInDir;
+
+  /// No description provided for @searchImagesLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chercher des images dans le dossier'**
+  String get searchImagesLabel;
 }

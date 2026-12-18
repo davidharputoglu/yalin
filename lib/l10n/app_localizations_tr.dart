@@ -1060,4 +1060,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get bannerFromFolderTitle => 'Klasörde bulunan resimler';
+
+  @override
+  String get optRunInDir => 'Uygulamanın klasöründe çalıştır';
+
+  @override
+  String get searchImagesLabel => 'Klasörde resim ara';
 }

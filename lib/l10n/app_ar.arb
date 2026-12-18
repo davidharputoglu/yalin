@@ -587,5 +587,7 @@
     }
   },
   "bannerFromFolder": "اختر من المجلد…",
-  "bannerFromFolderTitle": "الصور الموجودة في المجلد"
+  "bannerFromFolderTitle": "الصور الموجودة في المجلد",
+  "optRunInDir": "تشغيل في مجلد التطبيق",
+  "searchImagesLabel": "البحث عن صور في المجلد"
 }

@@ -1057,4 +1057,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bannerFromFolderTitle => 'الصور الموجودة في المجلد';
+
+  @override
+  String get optRunInDir => 'تشغيل في مجلد التطبيق';
+
+  @override
+  String get searchImagesLabel => 'البحث عن صور في المجلد';
 }

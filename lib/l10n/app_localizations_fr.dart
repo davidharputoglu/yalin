@@ -1066,4 +1066,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bannerFromFolderTitle => 'Images trouvées dans le dossier';
+
+  @override
+  String get optRunInDir => 'Lancer dans le dossier de l\'application';
+
+  @override
+  String get searchImagesLabel => 'Chercher des images dans le dossier';
 }

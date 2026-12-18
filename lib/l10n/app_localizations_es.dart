@@ -1069,4 +1069,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bannerFromFolderTitle => 'Imágenes encontradas en la carpeta';
+
+  @override
+  String get optRunInDir => 'Ejecutar en la carpeta de la aplicación';
+
+  @override
+  String get searchImagesLabel => 'Buscar imágenes en la carpeta';
 }

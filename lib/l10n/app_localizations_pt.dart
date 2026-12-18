@@ -1064,4 +1064,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get bannerFromFolderTitle => 'Imagens encontradas na pasta';
+
+  @override
+  String get optRunInDir => 'Executar na pasta da aplicação';
+
+  @override
+  String get searchImagesLabel => 'Procurar imagens na pasta';
 }

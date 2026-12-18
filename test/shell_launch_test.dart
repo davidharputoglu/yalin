@@ -1,0 +1,45 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:yalin/main.dart';
+
+void main() {
+  group('ShellLaunch', () {
+    test('lance dans le dossier du programme par défaut', () {
+      final exec = ShellLaunch.buildExec(
+        '/tmp/game/run.sh',
+        {'terminal': false, 'runInDir': true},
+        null,
+      );
+      expect(exec, "cd '/tmp/game' && '/tmp/game/run.sh'");
+    });
+
+    test('sans dossier du programme : lance depuis le dossier personnel', () {
+      final exec = ShellLaunch.buildExec(
+        '/tmp/game/run.sh',
+        {'terminal': false, 'runInDir': false},
+        null,
+      );
+      expect(exec, startsWith(r'cd "$HOME" &&'));
+      expect(exec, isNot(contains('cd \'/tmp/game\'')));
+    });
+
+    test('terminal sans dossier du programme', () {
+      final exec = ShellLaunch.buildExec(
+        '/tmp/game/run.sh',
+        {'terminal': true, 'runInDir': false},
+        'gnome-terminal',
+      );
+      expect(exec, "gnome-terminal -- '/tmp/game/run.sh'");
+      expect(exec, isNot(contains('working-directory')));
+    });
+
+    test('ancien réglage terminalInDir est respecté', () {
+      expect(ShellLaunch.runInDir({'terminalInDir': false}), isFalse);
+      expect(
+        ShellLaunch.runInDir({'runInDir': false, 'terminalInDir': true}),
+        isFalse,
+      );
+      expect(ShellLaunch.runInDir({'runInDir': true}), isTrue);
+      expect(ShellLaunch.runInDir({}), isTrue);
+    });
+  });
+}

@@ -587,5 +587,7 @@
     }
   },
   "bannerFromFolder": "Elegir de la carpeta…",
-  "bannerFromFolderTitle": "Imágenes encontradas en la carpeta"
+  "bannerFromFolderTitle": "Imágenes encontradas en la carpeta",
+  "optRunInDir": "Ejecutar en la carpeta de la aplicación",
+  "searchImagesLabel": "Buscar imágenes en la carpeta"
 }

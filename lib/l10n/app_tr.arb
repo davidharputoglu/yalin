@@ -587,5 +587,7 @@
     }
   },
   "bannerFromFolder": "Klasörden seç…",
-  "bannerFromFolderTitle": "Klasörde bulunan resimler"
+  "bannerFromFolderTitle": "Klasörde bulunan resimler",
+  "optRunInDir": "Uygulamanın klasöründe çalıştır",
+  "searchImagesLabel": "Klasörde resim ara"
 }

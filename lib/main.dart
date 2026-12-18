@@ -1690,7 +1690,11 @@ class IsolationHelper {
   /// Script .sh : crée un script enveloppe qui lance le .sh dans son
   /// dossier, avec les dossiers de données XDG redirigés vers
   /// <dossier>/.yalin/. Retourne le chemin de l'enveloppe (ou null).
-  static Future<String?> writeShellWrapper(String path, String name) async {
+  static Future<String?> writeShellWrapper(
+    String path,
+    String name, {
+    bool runInDir = true,
+  }) async {
     try {
       final home = Platform.environment['HOME'] ?? '';
       final dir = Directory(p.join(home, '.local', 'share', 'yalin', 'launchers'));
@@ -1702,7 +1706,7 @@ class IsolationHelper {
       final lines = <String>[
         '#!/bin/sh',
         '# Généré par Yalın : les données du script restent dans son dossier.',
-        'cd ${_shq(itemDir)} || exit 1',
+        if (runInDir) 'cd ${_shq(itemDir)} || exit 1',
         'export XDG_DATA_HOME=${_shq(p.join(data, 'data'))}',
         'export XDG_CONFIG_HOME=${_shq(p.join(data, 'config'))}',
         'export XDG_CACHE_HOME=${_shq(p.join(data, 'cache'))}',
@@ -2918,6 +2922,7 @@ class _CategorizeDialog extends StatefulWidget {
   final bool canIsolate; // Propose "garder les données dans le dossier".
   final String? optionsKind; // 'sh' ou 'swf' : réglages de lancement affichés
   final Map<String, Object?> initialOptions;
+  final List<String> nearbyImages; // Images du dossier proposées pour la bannière
   const _CategorizeDialog({
     required this.suggestion,
     this.itemName,
@@ -2925,6 +2930,7 @@ class _CategorizeDialog extends StatefulWidget {
     this.canIsolate = false,
     this.optionsKind,
     this.initialOptions = const <String, Object?>{},
+    this.nearbyImages = const <String>[],
   });
 
   @override
@@ -2937,6 +2943,8 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
   bool _createDesktopEntry = false;
   bool _createBundle = false;
   bool _isolate = false;
+  bool _searchImages = false;
+  String? _selectedBanner;
   late Map<String, Object?> _options;
 
   bool _rawgLoading = false;
@@ -2948,6 +2956,9 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
   void initState() {
     super.initState();
     _options = Map<String, Object?>.of(widget.initialOptions);
+    _searchImages = true;
+    _selectedBanner =
+        widget.nearbyImages.isNotEmpty ? widget.nearbyImages.first : null;
     if (_category == 'Jeux') _tryRawgLookup();
   }
 
@@ -3067,6 +3078,75 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
                 onChanged: (o) => _options = o,
               ),
             ],
+            if (widget.nearbyImages.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                activeColor: YalinColors.turquoise,
+                title: Text(
+                  l.searchImagesLabel,
+                  style: const TextStyle(color: Colors.white, fontSize: 13.5),
+                ),
+                value: _searchImages,
+                onChanged: (v) => setState(() {
+                  _searchImages = v ?? false;
+                  if (_searchImages && _selectedBanner == null) {
+                    _selectedBanner = widget.nearbyImages.first;
+                  }
+                }),
+              ),
+              if (_searchImages) ...[
+                Text(
+                  l.bannerFromFolderTitle,
+                  style: const TextStyle(
+                    color: YalinColors.textSecondary,
+                    fontSize: 11.5,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                SizedBox(
+                  height: 92,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: widget.nearbyImages.length,
+                    separatorBuilder: (_, __) => const SizedBox(width: 8),
+                    itemBuilder: (context, i) {
+                      final path = widget.nearbyImages[i];
+                      final selected = _selectedBanner == path;
+                      return GestureDetector(
+                        onTap: () =>
+                            setState(() => _selectedBanner = path),
+                        child: Container(
+                          width: 145,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(6),
+                            border: Border.all(
+                              color: selected
+                                  ? YalinColors.turquoise
+                                  : Colors.transparent,
+                              width: 2,
+                            ),
+                          ),
+                          clipBehavior: Clip.antiAlias,
+                          child: Image.file(
+                            File(path),
+                            fit: BoxFit.cover,
+                            errorBuilder: (c, e, s) => Container(
+                              color: const Color(0xFF181818),
+                              child: const Icon(
+                                Icons.broken_image_outlined,
+                                color: YalinColors.textSecondary,
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ],
             const SizedBox(height: 8),
             CheckboxListTile(
               contentPadding: EdgeInsets.zero,
@@ -3109,6 +3189,8 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
             'createBundle': _createBundle,
             'isolate': _isolate,
             'options': _options,
+            'searchImages': _searchImages,
+            'bannerSource': _searchImages ? _selectedBanner : null,
           }),
           child: Text(l.validate, style: const TextStyle(color: YalinColors.turquoise)),
         ),
@@ -4417,6 +4499,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
 
     final terminal = await SystemHelper.findTerminalEmulator();
     final defaults = await ShellLaunch.defaultOptions();
+    final nearby = await BannerHelper.imagesNear(path);
     if (!mounted) return;
     final info = await _showCategorizeDialog(
       l.shDetected,
@@ -4424,6 +4507,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
       canIsolate: true,
       optionsKind: 'sh',
       initialOptions: defaults,
+      nearbyImages: nearby,
     );
     if (info == null) return;
     final options = (info['options'] as Map<String, Object?>?) ?? defaults;
@@ -4433,7 +4517,10 @@ class _LauncherScreenState extends State<LauncherScreen> {
     var target = path;
     if (info['isolate'] == true) {
       target = await IsolationHelper.writeShellWrapper(
-              path, p.basenameWithoutExtension(path)) ??
+            path,
+            p.basenameWithoutExtension(path),
+            runInDir: ShellLaunch.runInDir(options),
+          ) ??
           path;
     }
     final exec = ShellLaunch.buildExec(
@@ -4450,6 +4537,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
       handler: 'shell',
       info: info,
       options: options,
+      bannerSource: info['bannerSource'] as String?,
+      autoBanner: info['searchImages'] != false,
     );
   }
 
@@ -4932,6 +5021,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
     String? speed,
     String? runner,
     Map<String, Object?>? options,
+    String? bannerSource,
+    bool autoBanner = true,
   }) async {
     final category = info['category'] as String;
     final subcategory = (info['subcategory'] as String?) ?? '';
@@ -4953,10 +5044,21 @@ class _LauncherScreenState extends State<LauncherScreen> {
       options: options,
     );
 
-    // Bannière automatique en arrière-plan : image du dossier, sinon RAWG
-    // (pour les jeux seulement, si une clé est réglée).
-    // ignore: unawaited_futures
-    _autoBannerFor(path, name, allowRawg: category == 'Jeux');
+    // Bannière choisie pendant l'ajout, sinon automatique en arrière-plan :
+    // image du dossier, puis RAWG (pour les jeux seulement, si une clé est
+    // réglée).
+    var bannerSet = false;
+    if (bannerSource != null) {
+      final imported = await BannerHelper.importFile(bannerSource, name);
+      if (imported != null) {
+        await AppDatabase.instance.updateEntryExtras(path, bannerPath: imported);
+        bannerSet = true;
+      }
+    }
+    if (autoBanner && !bannerSet) {
+      // ignore: unawaited_futures
+      _autoBannerFor(path, name, allowRawg: category == 'Jeux');
+    }
 
     if (info['createDesktopEntry'] == true) {
       await IntegrationHelper.createDesktopEntry(
@@ -5015,6 +5117,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
     bool canIsolate = false,
     String? optionsKind,
     Map<String, Object?>? initialOptions,
+    List<String> nearbyImages = const <String>[],
   }) async {
     final apiKey = await AppDatabase.instance.getSetting('rawg_api_key');
     if (!mounted) return null;
@@ -5026,7 +5129,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
         rawgApiKey: apiKey,
         canIsolate: canIsolate,
         optionsKind: optionsKind,
-        initialOptions: initialOptions ?? const <String, Object?>{},
+        initialOptions: initialOptions ?? const <String, Object?> {},
+        nearbyImages: nearbyImages,
       ),
     );
   }
