@@ -1,6 +1,6 @@
 # Maintainer: HARPUTOGLU David Yilmaz <kasparof57@gmail.com>
 pkgname=yalin
-pkgver=0.1.19
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Fast, minimal Linux application and game launcher (Flutter/GTK)"
 arch=('x86_64')
@@ -18,13 +18,13 @@ provides=('yalin')
 conflicts=('yalin')
 options=('!strip')
 
-# Bundle Flutter précompilé publié dans la release GitHub v0.1.19.
+# Bundle Flutter précompilé publié dans la release GitHub v0.2.0.
 source=(
   "$pkgname-$pkgver.tar.gz::https://github.com/davidharputoglu/yalin/releases/download/v$pkgver/yalin-linux-x64.tar.gz"
   'yalin.desktop'
 )
 sha256sums=(
-  'f4952c47419356dcaaf1b111d9ff6478b714e64cda9ecb2e33c4d089d3cc74c3'
+  'abb6399f65f4bbd2418efc1bb02a93ffd87ce959f9a7abb436bb9b84825d42c5'
   '272e250972ad3429c53755fee04639ee22639a25b49bbae2799cdae95f55ad5a'
 )
 

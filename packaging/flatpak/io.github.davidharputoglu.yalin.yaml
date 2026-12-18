@@ -31,8 +31,8 @@ modules:
       - install -Dm644 io.github.davidharputoglu.yalin.metainfo.xml /app/share/metainfo/io.github.davidharputoglu.yalin.metainfo.xml
     sources:
       - type: archive
-        url: https://github.com/davidharputoglu/yalin/releases/download/v0.1.19/yalin-linux-x64.tar.gz
-        sha256: f4952c47419356dcaaf1b111d9ff6478b714e64cda9ecb2e33c4d089d3cc74c3
+        url: https://github.com/davidharputoglu/yalin/releases/download/v0.2.0/yalin-linux-x64.tar.gz
+        sha256: abb6399f65f4bbd2418efc1bb02a93ffd87ce959f9a7abb436bb9b84825d42c5
       - type: file
         path: yalin-wrapper.sh
       - type: file
