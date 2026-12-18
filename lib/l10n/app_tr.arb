@@ -617,5 +617,15 @@
   "steamGamesTitle": "Yüklü Steam oyunları",
   "steamGamesEmpty": "Yüklü Steam oyunu bulunamadı. Steam'in yüklü olduğunu kontrol et.",
   "steamGamesLoading": "Steam oyunları aranıyor…",
-  "typeSteamGame": "Steam oyunu"
+  "typeSteamGame": "Steam oyunu",
+  "battlenetMenuOption": "Battle.net (Blizzard)",
+  "battlenetMenuSubtitle": "Battle.net başlatıcısını yükle veya ekle",
+  "battlenetDownloadTitle": "Battle.net kurulumu",
+  "battlenetDownloading": "Battle.net yükleyicisi indiriliyor…",
+  "battlenetDownloadFailed": "Battle.net indirilemedi.",
+  "battlenetInstallTitle": "Battle.net kurulumu",
+  "battlenetInstalling": "Battle.net başlatıcısı Wine ile kuruluyor…",
+  "battlenetInstallFailed": "Battle.net kurulamadı (başlatıcı bulunamadı).",
+  "typeBattleNet": "Battle.net başlatıcısı",
+  "originBattleNet": "Blizzard · Battle.net (Wine)"
 }

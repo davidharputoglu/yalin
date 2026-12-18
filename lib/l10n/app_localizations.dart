@@ -2181,4 +2181,64 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   /// In fr, this message translates to:
   /// **'Jeu Steam'**
   String get typeSteamGame;
+
+  /// No description provided for @battlenetMenuOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Battle.net (Blizzard)'**
+  String get battlenetMenuOption;
+
+  /// No description provided for @battlenetMenuSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installer ou ajouter le lanceur Battle.net'**
+  String get battlenetMenuSubtitle;
+
+  /// No description provided for @battlenetDownloadTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installation de Battle.net'**
+  String get battlenetDownloadTitle;
+
+  /// No description provided for @battlenetDownloading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargement de l\'installeur Battle.net…'**
+  String get battlenetDownloading;
+
+  /// No description provided for @battlenetDownloadFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le téléchargement de Battle.net a échoué.'**
+  String get battlenetDownloadFailed;
+
+  /// No description provided for @battlenetInstallTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installation de Battle.net'**
+  String get battlenetInstallTitle;
+
+  /// No description provided for @battlenetInstalling.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installation du lanceur Battle.net avec Wine…'**
+  String get battlenetInstalling;
+
+  /// No description provided for @battlenetInstallFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Battle.net n\'a pas pu être installé (lanceur introuvable).'**
+  String get battlenetInstallFailed;
+
+  /// No description provided for @typeBattleNet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lanceur Battle.net'**
+  String get typeBattleNet;
+
+  /// No description provided for @originBattleNet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Blizzard · Battle.net (Wine)'**
+  String get originBattleNet;
 }

@@ -287,17 +287,43 @@ class GogHelper {
     int id,
     String installRoot, {
     String platform = 'windows',
+    void Function(double? progress)? onProgress,
   }) async {
     final bin = await ensureInstalled();
     if (bin == null) return false;
     try {
       await Directory(installRoot).create(recursive: true);
       await Directory(configDir).create(recursive: true);
-      final res = await SystemHelper.hostRun(
+      final proc = await SystemHelper.hostStart(
         'env',
         downloadArgs(bin, id, installRoot, platform),
       );
-      return res.exitCode == 0;
+      final percentRe = RegExp(r'(\d{1,3})(?:[.,]\d+)?\s*%');
+      var lastPercent = -1;
+      void parse(String chunk) {
+        if (onProgress == null) return;
+        for (final m in percentRe.allMatches(chunk)) {
+          final v = int.tryParse(m.group(1)!);
+          if (v == null) continue;
+          final clamped = v.clamp(0, 100);
+          if (clamped != lastPercent) {
+            lastPercent = clamped;
+            onProgress(clamped / 100);
+          }
+        }
+      }
+
+      final outDone = proc.stdout
+          .transform(const Utf8Decoder(allowMalformed: true))
+          .listen(parse)
+          .asFuture<void>();
+      final errDone = proc.stderr
+          .transform(const Utf8Decoder(allowMalformed: true))
+          .listen(parse)
+          .asFuture<void>();
+      final code = await proc.exitCode;
+      await Future.wait([outDone, errDone]);
+      return code == 0;
     } catch (_) {
       return false;
     }
@@ -863,28 +889,24 @@ Future<void> installGogGame(BuildContext context, GogGame game) async {
 
   // 2. Téléchargement (gogdl crée le sous-dossier du jeu).
   if (!context.mounted) return;
+  final progress = TaskProgressNotifier(
+    TaskProgress(message: l.gogDownloading(game.title)),
+  );
   // ignore: unawaited_futures
   showDialog<void>(
     context: context,
     barrierDismissible: false,
-    builder: (dialogContext) => AlertDialog(
-      backgroundColor: YalinColors.container,
-      scrollable: true,
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const LinearProgressIndicator(color: YalinColors.turquoise, minHeight: 3),
-          const SizedBox(height: 14),
-          Text(
-            l.gogDownloading(game.title),
-            style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
-          ),
-        ],
-      ),
+    builder: (_) => TaskProgressDialog(
+      title: l.gogDownloading(game.title),
+      progress: progress,
     ),
   );
-  final ok = await GogHelper.download(game.id, root, platform: platform);
+  final ok = await GogHelper.download(
+    game.id,
+    root,
+    platform: platform,
+    onProgress: (p) => progress.update(p, l.gogDownloading(game.title)),
+  );
   if (context.mounted) Navigator.of(context, rootNavigator: true).pop();
   if (!context.mounted) return;
   if (!ok) {

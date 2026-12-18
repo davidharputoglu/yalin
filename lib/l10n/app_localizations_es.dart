@@ -1159,4 +1159,34 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get typeSteamGame => 'Juego de Steam';
+
+  @override
+  String get battlenetMenuOption => 'Battle.net (Blizzard)';
+
+  @override
+  String get battlenetMenuSubtitle => 'Instalar o añadir el lanzador Battle.net';
+
+  @override
+  String get battlenetDownloadTitle => 'Instalación de Battle.net';
+
+  @override
+  String get battlenetDownloading => 'Descargando el instalador de Battle.net…';
+
+  @override
+  String get battlenetDownloadFailed => 'La descarga de Battle.net ha fallado.';
+
+  @override
+  String get battlenetInstallTitle => 'Instalación de Battle.net';
+
+  @override
+  String get battlenetInstalling => 'Instalando el lanzador Battle.net con Wine…';
+
+  @override
+  String get battlenetInstallFailed => 'No se pudo instalar Battle.net (lanzador no encontrado).';
+
+  @override
+  String get typeBattleNet => 'Lanzador Battle.net';
+
+  @override
+  String get originBattleNet => 'Blizzard · Battle.net (Wine)';
 }

@@ -1150,4 +1150,34 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get typeSteamGame => 'Steam oyunu';
+
+  @override
+  String get battlenetMenuOption => 'Battle.net (Blizzard)';
+
+  @override
+  String get battlenetMenuSubtitle => 'Battle.net başlatıcısını yükle veya ekle';
+
+  @override
+  String get battlenetDownloadTitle => 'Battle.net kurulumu';
+
+  @override
+  String get battlenetDownloading => 'Battle.net yükleyicisi indiriliyor…';
+
+  @override
+  String get battlenetDownloadFailed => 'Battle.net indirilemedi.';
+
+  @override
+  String get battlenetInstallTitle => 'Battle.net kurulumu';
+
+  @override
+  String get battlenetInstalling => 'Battle.net başlatıcısı Wine ile kuruluyor…';
+
+  @override
+  String get battlenetInstallFailed => 'Battle.net kurulamadı (başlatıcı bulunamadı).';
+
+  @override
+  String get typeBattleNet => 'Battle.net başlatıcısı';
+
+  @override
+  String get originBattleNet => 'Blizzard · Battle.net (Wine)';
 }

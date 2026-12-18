@@ -617,5 +617,15 @@
   "steamGamesTitle": "Juegos de Steam instalados",
   "steamGamesEmpty": "No se encontraron juegos de Steam instalados. Comprueba que Steam esté instalado.",
   "steamGamesLoading": "Buscando juegos de Steam…",
-  "typeSteamGame": "Juego de Steam"
+  "typeSteamGame": "Juego de Steam",
+  "battlenetMenuOption": "Battle.net (Blizzard)",
+  "battlenetMenuSubtitle": "Instalar o añadir el lanzador Battle.net",
+  "battlenetDownloadTitle": "Instalación de Battle.net",
+  "battlenetDownloading": "Descargando el instalador de Battle.net…",
+  "battlenetDownloadFailed": "La descarga de Battle.net ha fallado.",
+  "battlenetInstallTitle": "Instalación de Battle.net",
+  "battlenetInstalling": "Instalando el lanzador Battle.net con Wine…",
+  "battlenetInstallFailed": "No se pudo instalar Battle.net (lanzador no encontrado).",
+  "typeBattleNet": "Lanzador Battle.net",
+  "originBattleNet": "Blizzard · Battle.net (Wine)"
 }

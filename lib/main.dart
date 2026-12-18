@@ -19,6 +19,8 @@ part 'installer.dart';
 part 'launch_options.dart';
 part 'gog.dart';
 part 'steam.dart';
+part 'task_progress.dart';
+part 'battlenet.dart';
 
 // ---------------------------------------------------------------------------
 // Palette & constantes de style — Dark Turquoise
@@ -2112,6 +2114,7 @@ class EntryInfo {
       'lutris' => l.typeLutrisGame,
       'scummvm' => l.typeScummVmGame,
       'steam' => l.typeSteamGame,
+      'battlenet' => l.typeBattleNet,
       'desktop' => l.typeDesktopApp,
       _ => ext.isEmpty ? l.typeUnknown : '.${ext.toUpperCase()}',
     };
@@ -2125,6 +2128,9 @@ class EntryInfo {
   }) {
     final ext = (extension ?? '').toLowerCase();
     final key = (keywords ?? '').toLowerCase();
+    if (key.contains('battlenet') || key.contains('blizzard')) {
+      return l.originBattleNet;
+    }
     if (key.contains('gog')) {
       return ext == 'bin' ? l.originGogLinux : l.originGogWindows;
     }
@@ -4196,6 +4202,13 @@ class _LauncherScreenState extends State<LauncherScreen> {
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.cloud_download_outlined, color: YalinColors.turquoise),
+              title: Text(l.battlenetMenuOption, style: const TextStyle(color: Colors.white)),
+              subtitle: Text(l.battlenetMenuSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
+              onTap: () => Navigator.of(dialogContext).pop('battlenet'),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.folder_open, color: YalinColors.turquoise),
               title: Text(l.offlineMenuOption, style: const TextStyle(color: Colors.white)),
               subtitle: Text(l.offlineMenuSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
@@ -4242,6 +4255,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
       await _onQueryChanged(_searchController.text);
     } else if (choice == 'steam') {
       await _pickSteamGame();
+    } else if (choice == 'battlenet') {
+      await _installBattleNet();
     } else if (choice == 'offline') {
       await importOfflineInstaller();
     } else if (choice == 'makeexec') {
@@ -4337,6 +4352,193 @@ class _LauncherScreenState extends State<LauncherScreen> {
       handler: 'steam',
       info: info,
       nameOverride: game.name,
+    );
+  }
+
+  /// Installe Battle.net (Blizzard) : télécharge l'installeur officiel
+  /// avec une barre de progression, l'installe avec Wine dans un préfixe
+  /// dédié, puis ajoute le lanceur à la bibliothèque.
+  Future<void> _installBattleNet() async {
+    final l = AppLocalizations.of(context)!;
+    final runners = await WineRunnerHelper.listInstalled();
+    final wineInstalled = await WineHelper.isWineInstalled();
+    final ids = <String>[
+      if (wineInstalled) 'wine',
+      for (final r in runners) 'runner:${r.folder}',
+    ];
+    if (ids.isEmpty) {
+      if (!mounted) return;
+      final open = await showDialog<bool>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          backgroundColor: YalinColors.container,
+          scrollable: true,
+          title: Text(l.wineRequiredTitle, style: const TextStyle(color: Colors.white)),
+          content: Text(
+            l.wineRequiredBody,
+            style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: Text(l.cancel),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: Text(
+                l.wineRunnersManage,
+                style: const TextStyle(color: YalinColors.turquoise),
+              ),
+            ),
+          ],
+        ),
+      );
+      if (open == true && mounted) {
+        await showDialog<void>(
+          context: context,
+          builder: (_) => const _WineRunnersDialog(),
+        );
+      }
+      return;
+    }
+    var chosen = ids.first;
+    if (ids.length > 1) {
+      if (!mounted) return;
+      final c = await _showHandlerChoiceDialog(ids);
+      if (c == null) return;
+      chosen = c;
+    }
+    InstalledRunner? runner;
+    if (chosen.startsWith('runner:')) {
+      final folder = chosen.substring('runner:'.length);
+      for (final r in runners) {
+        if (r.folder == folder) runner = r;
+      }
+    }
+    final wineBin = runner != null ? p.join(runner.dir, 'bin', 'wine') : 'wine';
+    final prefix = BattleNetHelper.prefixDir;
+
+    // Déjà installé : on ajoute (ou relance) simplement le lanceur.
+    var exe = await BattleNetHelper.findLauncherExe(prefix);
+    if (exe != null) {
+      await _addBattleNetToLibrary(exe, runner);
+      return;
+    }
+
+    if (!mounted) return;
+    // 1. Téléchargement avec barre de progression réelle.
+    final downloadProgress = TaskProgressNotifier(
+      TaskProgress(message: l.battlenetDownloading),
+    );
+    // ignore: unawaited_futures
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => TaskProgressDialog(
+        title: l.battlenetDownloadTitle,
+        progress: downloadProgress,
+      ),
+    );
+    final ok = await BattleNetHelper.downloadInstaller(
+      onProgress: (received, total) {
+        final mb = (received / 1048576).toStringAsFixed(1);
+        final value = (total != null && total > 0) ? received / total : null;
+        final size = total != null && total > 0
+            ? '$mb / ${(total / 1048576).toStringAsFixed(1)} MB'
+            : '$mb MB';
+        downloadProgress.update(
+          value,
+          '${l.battlenetDownloading} $size',
+        );
+      },
+    );
+    if (mounted) Navigator.of(context, rootNavigator: true).pop();
+    if (!mounted) return;
+    if (!ok) {
+      _showSimpleMessage(l.battlenetDownloadFailed);
+      return;
+    }
+
+    // 2. Installation avec Wine (Barre de progression indéterminée :
+    // l'installeur graphique gère sa propre progression).
+    await Directory(prefix).create(recursive: true);
+    final installProgress = TaskProgressNotifier(
+      TaskProgress(message: l.battlenetInstalling),
+    );
+    // ignore: unawaited_futures
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => TaskProgressDialog(
+        title: l.battlenetInstallTitle,
+        progress: installProgress,
+      ),
+    );
+    await InstallerHelper.run(
+      wineBin: wineBin,
+      prefix: prefix,
+      path: BattleNetHelper.installerPath,
+      isMsi: false,
+    );
+    exe = await BattleNetHelper.findLauncherExe(prefix);
+    for (var i = 0; exe == null && i < 10; i++) {
+      await Future.delayed(const Duration(seconds: 1));
+      exe = await BattleNetHelper.findLauncherExe(prefix);
+    }
+    if (mounted) Navigator.of(context, rootNavigator: true).pop();
+    if (!mounted) return;
+    if (exe == null) {
+      _showSimpleMessage(l.battlenetInstallFailed);
+      return;
+    }
+    await _addBattleNetToLibrary(exe, runner);
+  }
+
+  /// Ajoute le lanceur Battle.net à la bibliothèque (ou le relance s'il y
+  /// est déjà), puis le lance.
+  Future<void> _addBattleNetToLibrary(
+    String exe,
+    InstalledRunner? runner,
+  ) async {
+    final l = AppLocalizations.of(context)!;
+    final existing = await AppDatabase.instance.getCategorization(exe);
+    if (existing != null) {
+      await _launchCommand(existing['exec'] as String, label: 'Battle.net');
+      return;
+    }
+    if (!mounted) return;
+    final info = await _showCategorizeDialog(
+      l.categorizeQuestion('Battle.net'),
+      itemName: 'Battle.net',
+      fileType: EntryInfo.typeLabel(l, 'battlenet'),
+      origin: EntryInfo.originLabel(
+        l,
+        extension: 'battlenet',
+        handler: 'wine',
+        keywords: 'battlenet blizzard',
+      ),
+    );
+    if (info == null) return;
+    final exec = runner != null
+        ? WineRunnerHelper.execFor(
+            runner: runner,
+            path: exe,
+            isolated: false,
+            prefix: BattleNetHelper.prefixDir,
+          )
+        : WineRunnerHelper.systemExec(
+            exe,
+            isolated: false,
+            prefix: BattleNetHelper.prefixDir,
+          );
+    await _saveAndLaunch(
+      path: exe,
+      exec: exec,
+      extension: 'battlenet',
+      handler: 'wine',
+      info: info,
+      runner: runner?.folder,
+      nameOverride: 'Battle.net',
     );
   }
 

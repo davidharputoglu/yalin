@@ -1147,4 +1147,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get typeSteamGame => 'لعبة Steam';
+
+  @override
+  String get battlenetMenuOption => 'Battle.net (Blizzard)';
+
+  @override
+  String get battlenetMenuSubtitle => 'تثبيت أو إضافة مشغل Battle.net';
+
+  @override
+  String get battlenetDownloadTitle => 'تثبيت Battle.net';
+
+  @override
+  String get battlenetDownloading => 'جارٍ تنزيل مثبت Battle.net…';
+
+  @override
+  String get battlenetDownloadFailed => 'فشل تنزيل Battle.net.';
+
+  @override
+  String get battlenetInstallTitle => 'تثبيت Battle.net';
+
+  @override
+  String get battlenetInstalling => 'جارٍ تثبيت مشغل Battle.net باستخدام Wine…';
+
+  @override
+  String get battlenetInstallFailed => 'تعذر تثبيت Battle.net (لم يتم العثور على المشغل).';
+
+  @override
+  String get typeBattleNet => 'مشغل Battle.net';
+
+  @override
+  String get originBattleNet => 'Blizzard · Battle.net (Wine)';
 }

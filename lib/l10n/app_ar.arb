@@ -617,5 +617,15 @@
   "steamGamesTitle": "ألعاب Steam المثبتة",
   "steamGamesEmpty": "لم يتم العثور على ألعاب Steam مثبتة. تأكد من تثبيت Steam.",
   "steamGamesLoading": "جارٍ البحث عن ألعاب Steam…",
-  "typeSteamGame": "لعبة Steam"
+  "typeSteamGame": "لعبة Steam",
+  "battlenetMenuOption": "Battle.net (Blizzard)",
+  "battlenetMenuSubtitle": "تثبيت أو إضافة مشغل Battle.net",
+  "battlenetDownloadTitle": "تثبيت Battle.net",
+  "battlenetDownloading": "جارٍ تنزيل مثبت Battle.net…",
+  "battlenetDownloadFailed": "فشل تنزيل Battle.net.",
+  "battlenetInstallTitle": "تثبيت Battle.net",
+  "battlenetInstalling": "جارٍ تثبيت مشغل Battle.net باستخدام Wine…",
+  "battlenetInstallFailed": "تعذر تثبيت Battle.net (لم يتم العثور على المشغل).",
+  "typeBattleNet": "مشغل Battle.net",
+  "originBattleNet": "Blizzard · Battle.net (Wine)"
 }
