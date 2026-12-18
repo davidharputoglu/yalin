@@ -1917,4 +1917,40 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   /// In fr, this message translates to:
   /// **'Yalın se met à jour tout seul en arrière-plan, sans mot de passe. La nouvelle version s\'active au prochain lancement.'**
   String get yalinAutoUpdateHint;
+
+  /// No description provided for @offlineImportButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'ai déjà les fichiers d\'installation…'**
+  String get offlineImportButton;
+
+  /// No description provided for @offlineImportTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installateur hors ligne'**
+  String get offlineImportTitle;
+
+  /// No description provided for @offlineImportFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} fichier(s) .bin trouvé(s) à côté de l\'installateur. Yalın va lancer l\'installation avec Wine depuis ce dossier.'**
+  String offlineImportFound(String count);
+
+  /// No description provided for @offlineImportNoBin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun fichier .bin trouvé à côté de l\'installateur. Continue si c\'est normal (par exemple pour un .msi).'**
+  String get offlineImportNoBin;
+
+  /// No description provided for @offlineMenuOption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installateur hors ligne (GOG…)'**
+  String get offlineMenuOption;
+
+  /// No description provided for @offlineMenuSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installer avec des fichiers .exe et .bin déjà téléchargés'**
+  String get offlineMenuSubtitle;
 }

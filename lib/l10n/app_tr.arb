@@ -552,5 +552,18 @@
       }
     }
   },
-  "yalinAutoUpdateHint": "Yalın arka planda kendini günceller, parola gerekmez. Yeni sürüm bir sonraki açılışta etkin olur."
+  "yalinAutoUpdateHint": "Yalın arka planda kendini günceller, parola gerekmez. Yeni sürüm bir sonraki açılışta etkin olur.",
+  "offlineImportButton": "Kurulum dosyalarım zaten var…",
+  "offlineImportTitle": "Çevrimdışı kurulum dosyası",
+  "offlineImportFound": "Kurulum dosyasının yanında {count} .bin dosyası bulundu. Yalın bu klasörden Wine ile kurulumu başlatacak.",
+  "@offlineImportFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineImportNoBin": "Kurulum dosyasının yanında .bin dosyası bulunamadı. Bu normal ise devam et (örneğin bir .msi için).",
+  "offlineMenuOption": "Çevrimdışı kurulum dosyası (GOG…)",
+  "offlineMenuSubtitle": "Zaten indirilmiş .exe ve .bin dosyalarıyla kur"
 }

@@ -552,5 +552,18 @@
       }
     }
   },
-  "yalinAutoUpdateHint": "يقوم Yalın بتحديث نفسه في الخلفية دون كلمة مرور. يُفعَّل الإصدار الجديد عند التشغيل التالي."
+  "yalinAutoUpdateHint": "يقوم Yalın بتحديث نفسه في الخلفية دون كلمة مرور. يُفعَّل الإصدار الجديد عند التشغيل التالي.",
+  "offlineImportButton": "لديّ ملفات التثبيت بالفعل…",
+  "offlineImportTitle": "ملف تثبيت دون اتصال",
+  "offlineImportFound": "تم العثور على {count} ملف .bin بجوار ملف التثبيت. سيبدأ Yalın التثبيت باستخدام Wine من هذا المجلد.",
+  "@offlineImportFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineImportNoBin": "لم يتم العثور على ملف .bin بجوار ملف التثبيت. تابع إذا كان هذا طبيعيًا (مثلًا لملف .msi).",
+  "offlineMenuOption": "ملف تثبيت دون اتصال (GOG…)",
+  "offlineMenuSubtitle": "التثبيت باستخدام ملفات .exe و .bin التي تم تنزيلها بالفعل"
 }

@@ -1020,4 +1020,24 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get yalinAutoUpdateHint => 'Yalın si aggiorna da solo in background, senza password. La nuova versione si attiva al prossimo avvio.';
+
+  @override
+  String get offlineImportButton => 'Ho già i file di installazione…';
+
+  @override
+  String get offlineImportTitle => 'Programma di installazione offline';
+
+  @override
+  String offlineImportFound(String count) {
+    return 'Trovati $count file .bin accanto al programma di installazione. Yalın avvierà l\'installazione con Wine da questa cartella.';
+  }
+
+  @override
+  String get offlineImportNoBin => 'Nessun file .bin trovato accanto al programma di installazione. Continua se è normale (per esempio per un .msi).';
+
+  @override
+  String get offlineMenuOption => 'Programma di installazione offline (GOG…)';
+
+  @override
+  String get offlineMenuSubtitle => 'Installa con file .exe e .bin già scaricati';
 }

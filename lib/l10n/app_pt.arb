@@ -552,5 +552,18 @@
       }
     }
   },
-  "yalinAutoUpdateHint": "O Yalın atualiza-se sozinho em segundo plano, sem palavra-passe. A nova versão fica ativa no próximo arranque."
+  "yalinAutoUpdateHint": "O Yalın atualiza-se sozinho em segundo plano, sem palavra-passe. A nova versão fica ativa no próximo arranque.",
+  "offlineImportButton": "Já tenho os ficheiros de instalação…",
+  "offlineImportTitle": "Instalador offline",
+  "offlineImportFound": "Encontrado(s) {count} ficheiro(s) .bin junto ao instalador. O Yalın vai iniciar a instalação com Wine a partir desta pasta.",
+  "@offlineImportFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineImportNoBin": "Nenhum ficheiro .bin encontrado junto ao instalador. Continua se for normal (por exemplo, para um .msi).",
+  "offlineMenuOption": "Instalador offline (GOG…)",
+  "offlineMenuSubtitle": "Instalar com ficheiros .exe e .bin já descarregados"
 }

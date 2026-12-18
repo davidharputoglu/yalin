@@ -1018,4 +1018,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get yalinAutoUpdateHint => 'Yalın se met à jour tout seul en arrière-plan, sans mot de passe. La nouvelle version s\'active au prochain lancement.';
+
+  @override
+  String get offlineImportButton => 'J\'ai déjà les fichiers d\'installation…';
+
+  @override
+  String get offlineImportTitle => 'Installateur hors ligne';
+
+  @override
+  String offlineImportFound(String count) {
+    return '$count fichier(s) .bin trouvé(s) à côté de l\'installateur. Yalın va lancer l\'installation avec Wine depuis ce dossier.';
+  }
+
+  @override
+  String get offlineImportNoBin => 'Aucun fichier .bin trouvé à côté de l\'installateur. Continue si c\'est normal (par exemple pour un .msi).';
+
+  @override
+  String get offlineMenuOption => 'Installateur hors ligne (GOG…)';
+
+  @override
+  String get offlineMenuSubtitle => 'Installer avec des fichiers .exe et .bin déjà téléchargés';
 }

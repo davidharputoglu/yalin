@@ -552,5 +552,18 @@
       }
     }
   },
-  "yalinAutoUpdateHint": "Yalın si aggiorna da solo in background, senza password. La nuova versione si attiva al prossimo avvio."
+  "yalinAutoUpdateHint": "Yalın si aggiorna da solo in background, senza password. La nuova versione si attiva al prossimo avvio.",
+  "offlineImportButton": "Ho già i file di installazione…",
+  "offlineImportTitle": "Programma di installazione offline",
+  "offlineImportFound": "Trovati {count} file .bin accanto al programma di installazione. Yalın avvierà l'installazione con Wine da questa cartella.",
+  "@offlineImportFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineImportNoBin": "Nessun file .bin trovato accanto al programma di installazione. Continua se è normale (per esempio per un .msi).",
+  "offlineMenuOption": "Programma di installazione offline (GOG…)",
+  "offlineMenuSubtitle": "Installa con file .exe e .bin già scaricati"
 }

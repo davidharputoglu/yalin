@@ -1012,4 +1012,24 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get yalinAutoUpdateHint => 'Yalın arka planda kendini günceller, parola gerekmez. Yeni sürüm bir sonraki açılışta etkin olur.';
+
+  @override
+  String get offlineImportButton => 'Kurulum dosyalarım zaten var…';
+
+  @override
+  String get offlineImportTitle => 'Çevrimdışı kurulum dosyası';
+
+  @override
+  String offlineImportFound(String count) {
+    return 'Kurulum dosyasının yanında $count .bin dosyası bulundu. Yalın bu klasörden Wine ile kurulumu başlatacak.';
+  }
+
+  @override
+  String get offlineImportNoBin => 'Kurulum dosyasının yanında .bin dosyası bulunamadı. Bu normal ise devam et (örneğin bir .msi için).';
+
+  @override
+  String get offlineMenuOption => 'Çevrimdışı kurulum dosyası (GOG…)';
+
+  @override
+  String get offlineMenuSubtitle => 'Zaten indirilmiş .exe ve .bin dosyalarıyla kur';
 }

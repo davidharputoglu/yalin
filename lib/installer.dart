@@ -253,6 +253,56 @@ extension _InstallerFlow on _LauncherScreenState {
     await runInstallerFlow(path);
   }
 
+  /// Installeur hors ligne (GOG, etc.) : le .exe et ses fichiers .bin sont
+  /// dans le même dossier. Wine est lancé avec ce dossier comme dossier de
+  /// travail, donc l'installateur trouve les .bin tout seul.
+  Future<void> importOfflineInstaller() async {
+    final l = AppLocalizations.of(context)!;
+    final path = await nativePick(context, folder: false);
+    if (path == null || path.isEmpty) return;
+    final ext = p.extension(path).toLowerCase();
+    if (ext != '.exe' && ext != '.msi') {
+      if (mounted) _showSimpleMessage(l.unsupportedFileType(ext.replaceFirst('.', '')));
+      return;
+    }
+    var binCount = 0;
+    if (ext == '.exe') {
+      try {
+        await for (final e in Directory(p.dirname(path)).list(followLinks: false)) {
+          if (e is File && p.extension(e.path).toLowerCase() == '.bin') binCount++;
+        }
+      } catch (_) {}
+    }
+    if (!mounted) return;
+    final message = binCount > 0
+        ? l.offlineImportFound('$binCount')
+        : l.offlineImportNoBin;
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: YalinColors.container,
+        scrollable: true,
+        title: Text(l.offlineImportTitle, style: const TextStyle(color: Colors.white)),
+        content: Text(
+          message,
+          style: const TextStyle(color: YalinColors.textSecondary, fontSize: 13),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l.install, style: const TextStyle(color: YalinColors.turquoise)),
+          ),
+        ],
+      ),
+    );
+    if (go != true || !mounted) return;
+    await runInstallerFlow(path);
+  }
+
   /// Un .exe dont le nom ressemble à un installeur : l'installer, ou le
   /// lancer tel quel ? Retourne 'install', 'run' ou null (annulé).
   Future<String?> askInstallOrRun(String fileName) async {

@@ -2801,6 +2801,13 @@ class _LutrisGamePickerDialogState extends State<_LutrisGamePickerDialog> {
       ),
       actions: [
         TextButton(
+          onPressed: () => Navigator.of(context).pop('offline'),
+          child: Text(
+            l.offlineImportButton,
+            style: const TextStyle(color: YalinColors.turquoise),
+          ),
+        ),
+        TextButton(
           onPressed: () => Navigator.of(context).pop(),
           child: Text(l.cancel),
         ),
@@ -3905,6 +3912,13 @@ class _LauncherScreenState extends State<LauncherScreen> {
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.folder_open, color: YalinColors.turquoise),
+              title: Text(l.offlineMenuOption, style: const TextStyle(color: Colors.white)),
+              subtitle: Text(l.offlineMenuSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
+              onTap: () => Navigator.of(dialogContext).pop('offline'),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.lock_open, color: YalinColors.turquoise),
               title: Text(l.makeExecOption, style: const TextStyle(color: Colors.white)),
               subtitle: Text(l.makeExecSubtitle, style: const TextStyle(color: YalinColors.textSecondary)),
@@ -3942,6 +3956,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
       if (!mounted) return;
       await installGogGame(context, game);
       await _onQueryChanged(_searchController.text);
+    } else if (choice == 'offline') {
+      await importOfflineInstaller();
     } else if (choice == 'makeexec') {
       await _makeFolderExecutable();
     } else if (choice == 'installer') {
@@ -3995,12 +4011,17 @@ class _LauncherScreenState extends State<LauncherScreen> {
   Future<void> _pickLutrisGame() async {
     if (!await _ensureLutrisInstalled()) return;
     if (!mounted) return;
-    final picked = await showDialog<LutrisGame>(
+    final picked = await showDialog<Object>(
       context: context,
       builder: (dialogContext) => const _LutrisGamePickerDialog(),
     );
     if (picked == null) return;
-    await _installLutrisGame(picked);
+    if (picked == 'offline') {
+      if (!mounted) return;
+      await importOfflineInstaller();
+      return;
+    }
+    await _installLutrisGame(picked as LutrisGame);
   }
 
   /// Ajoute un jeu du catalogue Lutris à la bibliothèque et le lance

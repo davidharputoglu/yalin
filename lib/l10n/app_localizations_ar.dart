@@ -1009,4 +1009,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get yalinAutoUpdateHint => 'يقوم Yalın بتحديث نفسه في الخلفية دون كلمة مرور. يُفعَّل الإصدار الجديد عند التشغيل التالي.';
+
+  @override
+  String get offlineImportButton => 'لديّ ملفات التثبيت بالفعل…';
+
+  @override
+  String get offlineImportTitle => 'ملف تثبيت دون اتصال';
+
+  @override
+  String offlineImportFound(String count) {
+    return 'تم العثور على $count ملف .bin بجوار ملف التثبيت. سيبدأ Yalın التثبيت باستخدام Wine من هذا المجلد.';
+  }
+
+  @override
+  String get offlineImportNoBin => 'لم يتم العثور على ملف .bin بجوار ملف التثبيت. تابع إذا كان هذا طبيعيًا (مثلًا لملف .msi).';
+
+  @override
+  String get offlineMenuOption => 'ملف تثبيت دون اتصال (GOG…)';
+
+  @override
+  String get offlineMenuSubtitle => 'التثبيت باستخدام ملفات .exe و .bin التي تم تنزيلها بالفعل';
 }

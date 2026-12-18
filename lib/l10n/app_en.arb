@@ -552,5 +552,18 @@
       }
     }
   },
-  "yalinAutoUpdateHint": "Yalın updates itself in the background, with no password. The new version starts on the next launch."
+  "yalinAutoUpdateHint": "Yalın updates itself in the background, with no password. The new version starts on the next launch.",
+  "offlineImportButton": "I already have the installer files…",
+  "offlineImportTitle": "Offline installer",
+  "offlineImportFound": "{count} .bin file(s) found next to the installer. Yalın will start the installation with Wine from this folder.",
+  "@offlineImportFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineImportNoBin": "No .bin file found next to the installer. Continue if this is normal (for example for an .msi).",
+  "offlineMenuOption": "Offline installer (GOG…)",
+  "offlineMenuSubtitle": "Install from .exe and .bin files you already downloaded"
 }
