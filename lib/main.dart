@@ -41,6 +41,7 @@ part 'dxvk.dart';
 part 'diagnostics.dart';
 part 'emulators.dart';
 part 'gamepad_nav.dart';
+part 'sound.dart';
 
 // ---------------------------------------------------------------------------
 // Palette & constantes de style — suit le thème actif (appTheme).
@@ -66,7 +67,7 @@ const double kWindowHeight = 480;
 
 // À garder synchronisé manuellement avec la version dans pubspec.yaml
 // et yalin.spec à chaque bump de version.
-const String kYalinVersion = '0.2.0';
+const String kYalinVersion = '0.3.0';
 const String kYalinGithubRepo = 'davidharputoglu/yalin';
 
 // ---------------------------------------------------------------------------
@@ -115,6 +116,9 @@ const MethodChannel _kWindowChannel = MethodChannel('yalin/window');
 
 /// Clé du navigateur principal (navigation au gamepad et retours).
 final GlobalKey<NavigatorState> appNavigatorKey = GlobalKey<NavigatorState>();
+
+/// Observateur stable des routes pour les sons d'ouverture/retour.
+final SoundNavigatorObserver soundNavigatorObserver = SoundNavigatorObserver();
 
 /// Commandes de fenêtre envoyées au code natif GTK (my_application.cc).
 class WindowController {
@@ -264,6 +268,7 @@ class YalinApp extends StatelessWidget {
             title: name,
             locale: locale,
             navigatorKey: appNavigatorKey,
+            navigatorObservers: [soundNavigatorObserver],
             builder: (context, child) => GamepadNavListener(
               child: child ?? const SizedBox.shrink(),
             ),
@@ -4122,6 +4127,7 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
                   label: Text(l.categoryGames),
                   selected: _category == 'Jeux',
                   onSelected: (_) {
+                    SoundHelper.play(SoundCue.click);
                     setState(() => _category = 'Jeux');
                     _tryRawgLookup();
                   },
@@ -4129,7 +4135,10 @@ class _CategorizeDialogState extends State<_CategorizeDialog> {
                 ChoiceChip(
                   label: Text(l.categoryUtility),
                   selected: _category == 'Utilitaire',
-                  onSelected: (_) => setState(() => _category = 'Utilitaire'),
+                  onSelected: (_) {
+                    SoundHelper.play(SoundCue.click);
+                    setState(() => _category = 'Utilitaire');
+                  },
                 ),
               ],
             ),
@@ -4699,6 +4708,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
     try {
       // Style de fenêtre et langue enregistrés (ouvre aussi la base).
       await WindowController.loadSavedSettings();
+      await SoundHelper.init();
       final apps = await DesktopFileScanner.scanAll();
       await AppDatabase.instance.rebuildIndex(apps);
       final initial = await AppDatabase.instance.search('');
@@ -4903,6 +4913,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
 
   void _moveSelection(int delta) {
     if (_results.isEmpty) return;
+    SoundHelper.play(SoundCue.click);
     setState(() {
       _selectedIndex =
           (_selectedIndex + delta).clamp(0, _results.length - 1).toInt();
@@ -4926,7 +4937,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
 
   Future<void> _launchSelected() async {
     if (_results.isEmpty || _selectedIndex >= _results.length) return;
-    final entry = _results[_selectedIndex];
+          final entry = _results[_selectedIndex];
     var exec = entry.exec;
     if (entry.launchOptions['askFile'] == true) {
       // L'utilisateur a demandé un fichier au lancement : on ouvre le
@@ -4959,6 +4970,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
     String? label,
     AppEntry? entry,
   }) async {
+    SoundHelper.play(SoundCue.launch);
     if (label != null && mounted) {
       _toast(AppLocalizations.of(context)!.launchingApp(label));
     }
@@ -5006,6 +5018,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
     final code = int.tryParse((await exitFile.readAsString()).trim()) ?? 0;
     if (code == 0) return;
     final output = await LaunchDiagnostics.tail(logPath);
+    SoundHelper.play(SoundCue.error);
     if (!mounted) return;
     final l = AppLocalizations.of(context)!;
     await showDialog<void>(
@@ -7673,6 +7686,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
             // accidentel). Double-clic, touche Entrée ou bouton Lancer
             // pour démarrer l'application.
             onTap: () {
+              SoundHelper.play(SoundCue.click);
               setState(() => _selectedIndex = index);
             },
             onDoubleTap: () {

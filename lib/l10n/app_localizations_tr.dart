@@ -2379,4 +2379,11 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get dxvkZstdMissing =>
       'VKD3D kurmak için zstd gerekli. Dağıtımının paket yöneticisiyle kur.';
+
+  @override
+  String get uiSoundsTitle => 'Arayüz sesleri';
+
+  @override
+  String get uiSoundsHint =>
+      'Tıklamalar, gezinme, anahtarlar ve onaylar için kısa, nötr sesler. Oyun sesi yok.';
 }

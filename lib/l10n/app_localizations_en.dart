@@ -2380,4 +2380,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dxvkZstdMissing =>
       'zstd is required to install VKD3D. Install it with your distribution package manager.';
+
+  @override
+  String get uiSoundsTitle => 'Interface sounds';
+
+  @override
+  String get uiSoundsHint =>
+      'Short, neutral sounds for clicks, navigation, switches and confirmations. No game sounds.';
 }

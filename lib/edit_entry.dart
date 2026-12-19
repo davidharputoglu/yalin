@@ -584,7 +584,9 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
 
   Future<void> _delete() async {
     final done = await confirmDeleteEntries(context, [widget.entry]);
-    if (!done || !mounted) return;
+    if (!done) return;
+    SoundHelper.play(SoundCue.delete);
+    if (!mounted) return;
     _cleanup(null);
     Navigator.of(context).pop(<String, Object?>{'deleted': true});
   }
@@ -592,7 +594,9 @@ class _EditEntryDialogState extends State<_EditEntryDialog> {
   Future<void> _deleteForever() async {
     final done =
         await confirmPermanentDeleteEntries(context, [widget.entry]);
-    if (!done || !mounted) return;
+    if (!done) return;
+    SoundHelper.play(SoundCue.delete);
+    if (!mounted) return;
     _cleanup(null);
     Navigator.of(context).pop(<String, Object?>{'deleted': true});
   }

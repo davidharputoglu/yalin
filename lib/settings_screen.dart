@@ -184,7 +184,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget _link(String text, VoidCallback onPressed) => Align(
         alignment: Alignment.centerLeft,
         child: TextButton(
-          onPressed: onPressed,
+          onPressed: () {
+            SoundHelper.play(SoundCue.click);
+            onPressed();
+          },
           style: TextButton.styleFrom(
             padding: const EdgeInsets.symmetric(vertical: 6),
             minimumSize: const Size(0, 0),
@@ -194,24 +197,36 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
       );
 
-  Widget _switch(String title, bool value, ValueChanged<bool> onChanged) {
+  Widget _switch(
+    String title,
+    bool value,
+    ValueChanged<bool> onChanged, {
+    bool sound = true,
+  }) {
     return SwitchListTile(
       contentPadding: EdgeInsets.zero,
       activeThumbColor: YalinColors.turquoise,
       title: Text(title, style: TextStyle(color: YalinColors.textPrimary, fontSize: 14)),
       value: value,
-      onChanged: onChanged,
+      onChanged: (v) {
+        if (sound) {
+          SoundHelper.play(v ? SoundCue.toggleOn : SoundCue.toggleOff);
+        }
+        onChanged(v);
+      },
     );
   }
 
   // --- Sections ------------------------------------------------------------
 
   Future<void> _selectTheme(YalinTheme theme) async {
+    SoundHelper.play(SoundCue.click);
     await ThemeController.select(theme);
     if (mounted) setState(() {});
   }
 
   Future<void> _applyAccent(Color color) async {
+    SoundHelper.play(SoundCue.click);
     final l = AppLocalizations.of(context)!;
     await ThemeController.applyAccent(
       color,
@@ -221,6 +236,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _setBannerSize(String size) async {
+    SoundHelper.play(SoundCue.click);
     await ThemeController.setBannerSize(size);
     if (mounted) setState(() {});
   }
@@ -236,12 +252,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
       final ok = await GlobalShortcutHelper.apply(binding);
       if (!mounted) return;
       if (ok) {
+        SoundHelper.play(SoundCue.success);
         setState(() {
           _shortcutEnabled = true;
           _shortcutBinding = binding;
         });
         _toast(l.globalShortcutSaved);
       } else {
+        SoundHelper.play(SoundCue.error);
         _toast(l.globalShortcutFailed);
       }
     } else {
@@ -260,12 +278,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final ok = await GlobalShortcutHelper.apply(binding);
     if (!mounted) return;
     if (ok) {
+      SoundHelper.play(SoundCue.success);
       setState(() {
         _shortcutBinding = binding;
         _shortcutEnabled = true;
       });
       _toast(l.globalShortcutSaved);
     } else {
+      SoundHelper.play(SoundCue.error);
       _toast(l.globalShortcutFailed);
     }
   }
@@ -274,6 +294,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final l = AppLocalizations.of(context)!;
     setState(() => _syncingGames = true);
     final result = await AutoStoreSync.sync();
+    SoundHelper.play(SoundCue.success);
     if (!mounted) return;
     setState(() => _syncingGames = false);
     _toast(l.featureSyncDone(result.added));
@@ -283,6 +304,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final l = AppLocalizations.of(context)!;
     final entries = await AppDatabase.instance.listLibrary();
     final result = await GameUpdateChecker.checkNow(entries);
+    SoundHelper.play(result.isEmpty ? SoundCue.click : SoundCue.notify);
     if (!mounted) return;
     _toast(
       result.isEmpty ? l.gameUpdatesNone : l.gameUpdatesFound(result.length),
@@ -314,6 +336,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (folder == null || folder.isEmpty || !mounted) return;
     setState(() => _scanningEmulators = true);
     final count = await EmulatorHelper.importFolder(folder);
+    SoundHelper.play(count == 0 ? SoundCue.click : SoundCue.success);
     if (!mounted) return;
     setState(() => _scanningEmulators = false);
     _toast(count == 0 ? l.emulatorsScanNone : l.emulatorsScanDone(count));
@@ -324,6 +347,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final folder = await nativePick(context, folder: true);
     if (folder == null || folder.isEmpty || !mounted) return;
     final count = await ImportHelper.importApplications(folder);
+    if (count == null) {
+      SoundHelper.play(SoundCue.error);
+    } else if (count == 0) {
+      SoundHelper.play(SoundCue.click);
+    } else {
+      SoundHelper.play(SoundCue.success);
+    }
     if (!mounted) return;
     if (count == null) {
       _toast(l.importAppsFailed);
@@ -367,6 +397,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
     if (ok != true || !mounted) return;
     final count = await ImportHelper.importConfig(folder);
+    SoundHelper.play(count == null ? SoundCue.error : SoundCue.success);
     if (!mounted) return;
     if (count == null) {
       _toast(l.importConfigFailed);
@@ -428,6 +459,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
     if (ok != true || !mounted) return;
     await ThemeController.deleteCustom(theme.id);
+    SoundHelper.play(SoundCue.delete);
     if (!mounted) return;
     setState(() {});
     _toast(l.themeDeleted);
@@ -770,6 +802,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ],
       _gap(18),
       Divider(color: YalinColors.divider, height: 1),
+      _gap(4),
+      _switch(l.uiSoundsTitle, SoundHelper.enabled.value, (v) async {
+        await SoundHelper.setEnabled(v);
+        if (mounted) setState(() {});
+      }, sound: false),
+      _hint(l.uiSoundsHint),
+      _gap(14),
+      Divider(color: YalinColors.divider, height: 1),
       _gap(8),
       OutlinedButton.icon(
         onPressed: () => showDiagnosticsDialog(context),
@@ -989,6 +1029,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       onProgress: (v, name) => progress.update(v, l.exportAppsProgress(name)),
     );
     if (mounted) Navigator.of(context, rootNavigator: true).pop();
+    SoundHelper.play(result.ok ? SoundCue.success : SoundCue.error);
     if (!mounted) return;
     if (!result.ok) {
       _toast(l.exportFailed(result.message));
@@ -1050,6 +1091,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       onProgress: (v, _) => progress.update(v, l.exportConfigProgress),
     );
     if (mounted) Navigator.of(context, rootNavigator: true).pop();
+    SoundHelper.play(result.ok ? SoundCue.success : SoundCue.error);
     if (!mounted) return;
     if (!result.ok) {
       _toast(l.exportFailed(result.message));
@@ -1250,6 +1292,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             onPressed: () async {
               await AppDatabase.instance.setSetting('rawg_api_key', _rawgController.text.trim());
+              SoundHelper.play(SoundCue.success);
               if (mounted) _toast(l.rawgKeySaved);
             },
             child: Text(l.save),
@@ -1328,6 +1371,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             onPressed: () async {
               final ok = await showGogLoginDialog(context);
+              if (ok) SoundHelper.play(SoundCue.success);
               if (!mounted) return;
               if (ok) _toast(l.gogLoggedIn);
               await _load();
@@ -1385,6 +1429,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             onPressed: () async {
               final ok = await showSteamConnectDialog(context);
+              if (ok == true) SoundHelper.play(SoundCue.success);
               if (!mounted) return;
               if (ok == true) _toast(l.steamConnectedToast);
               await _load();
@@ -1437,6 +1482,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             onPressed: () async {
               final ok = await showEpicLoginDialog(context);
+              if (ok == true) SoundHelper.play(SoundCue.success);
               if (!mounted) return;
               if (ok == true) _toast(l.epicConnectedToast);
               await _load();
@@ -1507,6 +1553,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             onPressed: () async {
               final result = await ItchHelper.connect(_itchKeyController.text);
+              SoundHelper.play(
+                result.name != null ? SoundCue.success : SoundCue.error,
+              );
               if (!mounted) return;
               if (result.name != null) {
                 _itchKeyController.clear();
@@ -1774,7 +1823,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                         sections[i].$2,
                                         style: const TextStyle(fontSize: 13),
                                       ),
-                                      onTap: () => setState(() => _section = i),
+                                      onTap: () {
+                                        SoundHelper.play(SoundCue.click);
+                                        setState(() => _section = i);
+                                      },
                                     ),
                                   ),
                               ],
@@ -1844,6 +1896,11 @@ class _GameUpdatesDialogState extends State<_GameUpdatesDialog> {
           break;
       }
     });
+    SoundHelper.play(
+      res == GameUpdateResult.ok || res == GameUpdateResult.steamOpened
+          ? SoundCue.success
+          : SoundCue.error,
+    );
   }
 
   Future<void> _updateAll(AppLocalizations l) async {

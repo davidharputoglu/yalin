@@ -4298,6 +4298,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'zstd est nécessaire pour installer VKD3D. Installe-le avec le gestionnaire de paquets de ta distribution.'**
   String get dxvkZstdMissing;
+
+  /// Titre du réglage des sons d'interface
+  ///
+  /// In fr, this message translates to:
+  /// **'Sons de l\'interface'**
+  String get uiSoundsTitle;
+
+  /// Description des sons d'interface
+  ///
+  /// In fr, this message translates to:
+  /// **'Sons courts et neutres pour les clics, la navigation, les bascules et les confirmations. Aucun son de jeu.'**
+  String get uiSoundsHint;
 }
 
 class _AppLocalizationsDelegate

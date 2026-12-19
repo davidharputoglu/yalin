@@ -1055,5 +1055,7 @@
   "diagnosticsVulkanHint": "Vulkan مطلوب لـ DXVK وVKD3D.",
   "diagnosticsAllOk": "جميع المتطلبات الأساسية متوفرة.",
   "dxvkInvalidPrefix": "بادئة Wine غير صالحة: ملف user.reg مفقود. شغّل اللعبة مرة واحدة لإنشاء البادئة.",
-  "dxvkZstdMissing": "يلزم zstd لتثبيت VKD3D. ثبّته بمدير حزم توزيعتك."
+  "dxvkZstdMissing": "يلزم zstd لتثبيت VKD3D. ثبّته بمدير حزم توزيعتك.",
+  "uiSoundsTitle": "أصوات الواجهة",
+  "uiSoundsHint": "أصوات قصيرة ومحايدة للنقر والتنقل والمفاتيح والتأكيدات. دون أصوات ألعاب."
 }

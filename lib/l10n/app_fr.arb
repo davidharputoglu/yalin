@@ -1281,5 +1281,13 @@
   },
   "@dxvkZstdMissing": {
     "description": "zstd absent pour extraire VKD3D"
+  },
+  "uiSoundsTitle": "Sons de l'interface",
+  "uiSoundsHint": "Sons courts et neutres pour les clics, la navigation, les bascules et les confirmations. Aucun son de jeu.",
+  "@uiSoundsTitle": {
+    "description": "Titre du réglage des sons d'interface"
+  },
+  "@uiSoundsHint": {
+    "description": "Description des sons d'interface"
   }
 }

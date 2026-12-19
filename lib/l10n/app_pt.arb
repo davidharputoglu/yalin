@@ -1055,5 +1055,7 @@
   "diagnosticsVulkanHint": "O Vulkan é necessário para DXVK e VKD3D.",
   "diagnosticsAllOk": "Todos os pré-requisitos principais estão presentes.",
   "dxvkInvalidPrefix": "Prefixo Wine inválido: falta o user.reg. Inicia o jogo uma vez para criar o prefixo.",
-  "dxvkZstdMissing": "O zstd é necessário para instalar o VKD3D. Instala-o com o gestor de pacotes da tua distribuição."
+  "dxvkZstdMissing": "O zstd é necessário para instalar o VKD3D. Instala-o com o gestor de pacotes da tua distribuição.",
+  "uiSoundsTitle": "Sons da interface",
+  "uiSoundsHint": "Sons curtos e neutros para cliques, navegação, interruptores e confirmações. Sem sons de jogo."
 }

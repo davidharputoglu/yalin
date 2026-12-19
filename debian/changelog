@@ -1,3 +1,11 @@
+yalin (0.3.0-1) unstable; urgency=low
+
+  * Sons d'interface courts et neutres, liés aux actions (clic, ouverture, retour,
+    bascule, lancement, validation, erreur, suppression, notification).
+  * Réglage « Sons de l'interface » activé par défaut dans Paramètres.
+
+ -- HARPUTOGLU David Yilmaz <kasparof57@gmail.com>  Fri, 18 Dec 2026 00:00:00 +0000
+
 yalin (0.2.1-1) unstable; urgency=low
 
   * DXVK/VKD3D : préfixe Wine valide obligatoire (user.reg présent), aucun préfixe créé.

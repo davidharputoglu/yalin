@@ -2361,4 +2361,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get dxvkZstdMissing =>
       'يلزم zstd لتثبيت VKD3D. ثبّته بمدير حزم توزيعتك.';
+
+  @override
+  String get uiSoundsTitle => 'أصوات الواجهة';
+
+  @override
+  String get uiSoundsHint =>
+      'أصوات قصيرة ومحايدة للنقر والتنقل والمفاتيح والتأكيدات. دون أصوات ألعاب.';
 }

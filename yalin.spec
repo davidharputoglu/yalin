@@ -1,5 +1,5 @@
 Name:           yalin
-Version:        0.2.1
+Version:        0.3.0
 Release:        1%{?dist}
 Summary:        Fast, minimal Linux application launcher
 Summary(fr):    Launcher d'applications Linux ultra-rapide et épuré

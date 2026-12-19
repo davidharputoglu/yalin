@@ -1,7 +1,7 @@
 name: yalin
 description: "Yalın — Launcher d'applications Linux ultra-rapide et épuré."
 publish_to: 'none'
-version: 0.2.1+22
+version: 0.3.0+23
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -38,3 +38,4 @@ flutter:
     - assets/icons/app_icon.png
     - assets/images/splash_background.png
     - assets/flags/
+    - assets/sounds/

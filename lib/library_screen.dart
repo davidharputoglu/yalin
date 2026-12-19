@@ -65,6 +65,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
   Future<void> _deleteSelected() async {
     final done = await confirmDeleteEntries(context, _selectedEntries);
     if (done) {
+      SoundHelper.play(SoundCue.delete);
       _selected.clear();
       await _reload();
     }
@@ -74,6 +75,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
     final done =
         await confirmPermanentDeleteEntries(context, _selectedEntries);
     if (done) {
+      SoundHelper.play(SoundCue.delete);
       _selected.clear();
       await _reload();
     }
@@ -476,12 +478,18 @@ class _BulkCategoryDialogState extends State<_BulkCategoryDialog> {
               ChoiceChip(
                 label: Text(l.categoryGames),
                 selected: _category == 'Jeux',
-                onSelected: (_) => setState(() => _category = 'Jeux'),
+                onSelected: (_) {
+                  SoundHelper.play(SoundCue.click);
+                  setState(() => _category = 'Jeux');
+                },
               ),
               ChoiceChip(
                 label: Text(l.categoryUtility),
                 selected: _category == 'Utilitaire',
-                onSelected: (_) => setState(() => _category = 'Utilitaire'),
+                onSelected: (_) {
+                  SoundHelper.play(SoundCue.click);
+                  setState(() => _category = 'Utilitaire');
+                },
               ),
             ],
           ),
